@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-11-27T16:47:32.146Z",
+  "generatedAt": "2026-11-28T22:04:09.172Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -663,6 +663,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Scored from letter rarity, repeats, and length."
+    },
+    "2026-11-29": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 14 letters."
     }
   },
   "prose": {
@@ -719,6 +731,7 @@
     "2026-11-25": "Spotle puzzle Day 1713 occurs on November 25, 2026. This specific entry follows a ten-letter pattern across two words.",
     "2026-11-26": "The Spotle puzzle for November 26, 2026 (Day 1714) is live with today's answer confirmed. The answer runs 7 characters, starting with T and ending with E — see the letter hints above before you peek.",
     "2026-11-27": "The Spotle puzzle for November 27, 2026 (Day 1715) is live with today's answer confirmed. The answer runs 4 characters, starting with J and ending with Z — see the letter hints above before you peek.",
-    "2026-11-28": "The Spotle puzzle for November 28, 2026 (Day 1716) is live with today's answer confirmed. The answer runs 3 characters, starting with T and ending with E — see the letter hints above before you peek."
+    "2026-11-28": "The Spotle puzzle for November 28, 2026 (Day 1716) is live with today's answer confirmed. The answer runs 3 characters, starting with T and ending with E — see the letter hints above before you peek.",
+    "2026-11-29": "The Spotle puzzle for November 29, 2026 (Day 1717) is live with today's answer confirmed. The answer runs 14 characters, starting with T and ending with S — see the letter hints above before you peek."
   }
 }

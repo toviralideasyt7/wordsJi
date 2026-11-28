@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-11-27T16:47:32.283Z",
+  "generatedAt": "2026-11-28T22:04:09.438Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -636,6 +636,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Scored from letter rarity, repeats, and length."
+    },
+    "2026-11-29": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -690,6 +702,7 @@
     "2026-11-25": "The Searchle puzzle for November 25, 2026 (#123) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with A — see the letter hints above before you peek.",
     "2026-11-26": "The Searchle puzzle for November 26, 2026 (#124) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with E — see the letter hints above before you peek.",
     "2026-11-27": "The Searchle puzzle for November 27, 2026 (#125) is live with today's answer confirmed. The answer runs 6 characters, starting with G and ending with C — see the letter hints above before you peek.",
-    "2026-11-28": "The Searchle puzzle for November 28, 2026 (#126) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek."
+    "2026-11-28": "The Searchle puzzle for November 28, 2026 (#126) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
+    "2026-11-29": "The Searchle puzzle for November 29, 2026 (#127) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
   }
 }
