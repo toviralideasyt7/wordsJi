@@ -1301,5 +1301,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/18/1879e1d7-a776feb9-618e14d4-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-11-28",
     "fetchedAt": "2026-11-28T14:03:34.459Z"
+  },
+  "2026-11-29": {
+    "date": "2026-11-29",
+    "gameNumber": 1015,
+    "player": {
+      "player_name": "Addison Barger",
+      "player_id": "4997589",
+      "team_name": "Blue Jays",
+      "born": "USA",
+      "birth_date": "1999-11-12",
+      "position": [
+        "RF"
+      ],
+      "debut": 2024,
+      "jersey_number": 47
+    },
+    "videoDescription": "[09/03/25 : TOR 13 - 9 CIN] Addison Barger lines a two-run home run to center field, tying the game at 5 in the top of the 5th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2025/2025-09/03/ee1db6bc-650077b3-ff071ea5-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-11-29",
+    "fetchedAt": "2026-11-29T01:05:40.070Z"
   }
 }
