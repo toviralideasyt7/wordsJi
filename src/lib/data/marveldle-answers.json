@@ -3637,5 +3637,55 @@
       ]
     },
     "solvedAt": "2026-11-28T15:51:36.196Z"
+  },
+  "2026-11-29": {
+    "date": "2026-11-29",
+    "dateId": "11/29/2026 12:00:00 AM",
+    "comics": {
+      "id": "sandman",
+      "name": "Sandman",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Elemental",
+        "Shapeshifting"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1963,
+      "firstApparitionComicTitle": "The Amazing Spider-Man #4",
+      "keywords": [
+        "william",
+        "baker",
+        "william baker"
+      ]
+    },
+    "mcu": {
+      "id": "stakarogord",
+      "name": "Stakar Ogord",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Arcturan"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Arcturus",
+      "actorName": "Sylvester Stallone",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "Ravagers"
+      ],
+      "keywords": [
+        "ogord"
+      ]
+    },
+    "solvedAt": "2026-11-29T06:06:11.184Z"
   }
 }
