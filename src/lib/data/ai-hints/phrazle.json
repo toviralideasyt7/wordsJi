@@ -1,6 +1,6 @@
 {
   "game": "phrazle",
-  "generatedAt": "2026-11-28T22:05:37.915Z",
+  "generatedAt": "2026-11-29T22:05:50.293Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 13 vowels.",
@@ -675,6 +675,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 27 letters."
+    },
+    "2026-11-30": {
+      "vowel_hint": "It contains 7 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 21 letters."
     }
   },
   "prose": {
@@ -732,6 +744,7 @@
     "2026-11-26": "The Phrazle puzzle for November 26, 2026 (2026-11-26) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with S — see the letter hints above before you peek.",
     "2026-11-27": "The Phrazle puzzle for November 27, 2026 (2026-11-27) is live with today's answer confirmed. The answer runs 36 characters, starting with W and ending with D — see the letter hints above before you peek.",
     "2026-11-28": "The Phrazle puzzle for November 28, 2026 (2026-11-28) is live with today's answer confirmed. The answer runs 25 characters, starting with P and ending with G — see the letter hints above before you peek.",
-    "2026-11-29": "The Phrazle puzzle for November 29, 2026 (2026-11-29) is live with today's answer confirmed. The answer runs 27 characters, starting with D and ending with T — see the letter hints above before you peek."
+    "2026-11-29": "The Phrazle puzzle for November 29, 2026 (2026-11-29) is live with today's answer confirmed. The answer runs 27 characters, starting with D and ending with T — see the letter hints above before you peek.",
+    "2026-11-30": "The Phrazle puzzle for November 30, 2026 (2026-11-30) is live with today's answer confirmed. The answer runs 21 characters, starting with T and ending with L — see the letter hints above before you peek."
   }
 }
