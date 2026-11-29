@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-11-28T06:04:23.203Z",
+  "generatedAt": "2026-11-29T06:04:15.453Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -672,6 +672,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Scored from letter rarity, repeats, and length."
+    },
+    "2026-11-29": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "R",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -728,6 +740,7 @@
     "2026-11-25": "The Globle puzzle for November 25, 2026 (2026-11-25) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with A — see the letter hints above before you peek.",
     "2026-11-26": "The Globle puzzle for November 26, 2026 (2026-11-26) is live with today's answer confirmed. The answer runs 6 characters, starting with K and ending with T — see the letter hints above before you peek.",
     "2026-11-27": "The Globle puzzle for November 27, 2026 (2026-11-27) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with O — see the letter hints above before you peek.",
-    "2026-11-28": "The Globle puzzle for November 28, 2026 (2026-11-28) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with N — see the letter hints above before you peek."
+    "2026-11-28": "The Globle puzzle for November 28, 2026 (2026-11-28) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with N — see the letter hints above before you peek.",
+    "2026-11-29": "The Globle puzzle for November 29, 2026 (2026-11-29) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with A — see the letter hints above before you peek."
   }
 }
