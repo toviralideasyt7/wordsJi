@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-11-29T22:04:22.224Z",
+  "generatedAt": "2026-11-30T16:32:54.313Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -687,6 +687,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2026-12-01": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "4 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
     }
   },
   "prose": {
@@ -745,6 +757,7 @@
     "2026-11-27": "The Spotle puzzle for November 27, 2026 (Day 1715) is live with today's answer confirmed. The answer runs 4 characters, starting with J and ending with Z — see the letter hints above before you peek.",
     "2026-11-28": "The Spotle puzzle for November 28, 2026 (Day 1716) is live with today's answer confirmed. The answer runs 3 characters, starting with T and ending with E — see the letter hints above before you peek.",
     "2026-11-29": "The Spotle puzzle for November 29, 2026 (Day 1717) is live with today's answer confirmed. The answer runs 14 characters, starting with T and ending with S — see the letter hints above before you peek.",
-    "2026-11-30": "The Spotle puzzle for November 30, 2026 (Day 1718) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with R — see the letter hints above before you peek."
+    "2026-11-30": "The Spotle puzzle for November 30, 2026 (Day 1718) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with R — see the letter hints above before you peek.",
+    "2026-12-01": "The Spotle puzzle for December 1, 2026 (Day 1719) is live with today's answer confirmed. The answer runs 15 characters, starting with T and ending with S — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-11-29T15:41:10.590Z",
+  "generatedAt": "2026-11-30T16:32:54.967Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -691,6 +691,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters; it opens with V, an uncommon first letter."
+    },
+    "2026-12-01": {
+      "vowel_hint": "It contains 6 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "O",
+      "ends_with": "F",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it runs long at 14 letters."
     }
   },
   "prose": {
@@ -749,6 +761,7 @@
     "2026-11-27": "The Colordle puzzle for November 27, 2026 (#1708) is live with today's answer confirmed. The answer runs 16 characters, starting with B and ending with D — see the letter hints above before you peek.",
     "2026-11-28": "The Colordle puzzle for November 28, 2026 (#1709) is live with today's answer confirmed. The answer runs 14 characters, starting with G and ending with F — see the letter hints above before you peek.",
     "2026-11-29": "The Colordle puzzle for November 29, 2026 (#1710) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with E — see the letter hints above before you peek.",
-    "2026-11-30": "The Colordle puzzle for November 30, 2026 (#1711) is live with today's answer confirmed. The answer runs 10 characters, starting with V and ending with A — see the letter hints above before you peek."
+    "2026-11-30": "The Colordle puzzle for November 30, 2026 (#1711) is live with today's answer confirmed. The answer runs 10 characters, starting with V and ending with A — see the letter hints above before you peek.",
+    "2026-12-01": "The Colordle puzzle for December 1, 2026 (#1712) is live with today's answer confirmed. The answer runs 14 characters, starting with O and ending with F — see the letter hints above before you peek."
   }
 }

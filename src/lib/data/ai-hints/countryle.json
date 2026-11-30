@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-11-29T22:12:11.560Z",
+  "generatedAt": "2026-11-30T16:34:22.650Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -689,6 +689,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter J; it opens with J, an uncommon first letter."
+    },
+    "2026-12-01": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -747,6 +759,7 @@
     "2026-11-27": "The Countryle puzzle for November 27, 2026 (Game #1743) is live with today's answer confirmed. The answer runs 6 characters, starting with M and ending with I — see the letter hints above before you peek.",
     "2026-11-28": "The Countryle puzzle for November 28, 2026 (Game #1744) is live with today's answer confirmed. The answer runs 7 characters, starting with V and ending with U — see the letter hints above before you peek.",
     "2026-11-29": "The Countryle puzzle for November 29, 2026 (Game #1745) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with A — see the letter hints above before you peek.",
-    "2026-11-30": "The Countryle puzzle for November 30, 2026 (Game #1746) is live with today's answer confirmed. The answer runs 6 characters, starting with J and ending with N — see the letter hints above before you peek."
+    "2026-11-30": "The Countryle puzzle for November 30, 2026 (Game #1746) is live with today's answer confirmed. The answer runs 6 characters, starting with J and ending with N — see the letter hints above before you peek.",
+    "2026-12-01": "The Countryle puzzle for December 1, 2026 (Game #1747) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with A — see the letter hints above before you peek."
   }
 }
