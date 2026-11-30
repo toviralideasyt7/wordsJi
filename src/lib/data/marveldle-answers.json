@@ -3687,5 +3687,56 @@
       ]
     },
     "solvedAt": "2026-11-29T15:53:32.902Z"
+  },
+  "2026-11-30": {
+    "date": "2026-11-30",
+    "dateId": "11/30/2026 12:00:00 AM",
+    "comics": {
+      "id": "wrecker",
+      "name": "Wrecker",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Psychic"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1967,
+      "firstApparitionComicTitle": "Thor #148",
+      "keywords": [
+        "Dirk Garthwaite",
+        "Garthwaite"
+      ]
+    },
+    "mcu": {
+      "id": "thanos",
+      "name": "Thanos",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Titan"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance"
+      ],
+      "origin": "Titan",
+      "actorName": "Damion Poitier, Josh Brolin",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "BlackOrder"
+      ],
+      "keywords": [
+        "thanos"
+      ]
+    },
+    "solvedAt": "2026-11-30T06:06:27.305Z"
   }
 }
