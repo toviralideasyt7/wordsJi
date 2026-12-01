@@ -1,6 +1,6 @@
 {
   "game": "nerdle",
-  "generatedAt": "2026-11-30T16:32:55.411Z",
+  "generatedAt": "2026-12-01T16:33:02.115Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 0 vowels.",
@@ -905,6 +905,22 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Scored from operators, number size, and equation length."
+    },
+    "2026-12-02": {
+      "kind": "math",
+      "operator_hint": "Uses division and subtraction.",
+      "length_hint": "The equation is 8 characters long.",
+      "result_hint": "The result is a single digit and odd.",
+      "riddle": "",
+      "starts_with": "7",
+      "ends_with": "7",
+      "vowel_hint": "",
+      "repeat_hint": "",
+      "clue1": "",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Scored from operators, number size, and equation length."
     }
   },
   "prose": {
@@ -964,6 +980,7 @@
     "2026-11-28": "The Nerdle puzzle for November 28, 2026 (#1774) is live with today's equation confirmed. The equation runs 8 characters using addition — see the math hints above before you peek.",
     "2026-11-29": "The Nerdle puzzle for November 29, 2026 (#1775) is live with today's equation confirmed. The equation runs 8 characters using subtraction — see the math hints above before you peek.",
     "2026-11-30": "The Nerdle puzzle for November 30, 2026 (#1776) is live with today's equation confirmed. The equation runs 8 characters using multiplication and subtraction — see the math hints above before you peek.",
-    "2026-12-01": "The Nerdle puzzle for December 1, 2026 (#1777) is live with today's equation confirmed. The equation runs 8 characters using subtraction and multiplication — see the math hints above before you peek."
+    "2026-12-01": "The Nerdle puzzle for December 1, 2026 (#1777) is live with today's equation confirmed. The equation runs 8 characters using subtraction and multiplication — see the math hints above before you peek.",
+    "2026-12-02": "The Nerdle puzzle for December 2, 2026 (#1778) is live with today's equation confirmed. The equation runs 8 characters using division and subtraction — see the math hints above before you peek."
   }
 }
