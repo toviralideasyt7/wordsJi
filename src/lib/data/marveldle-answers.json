@@ -3738,5 +3738,55 @@
       ]
     },
     "solvedAt": "2026-11-30T19:46:19.330Z"
+  },
+  "2026-12-01": {
+    "date": "2026-12-01",
+    "dateId": "12/1/2026 12:00:00 AM",
+    "comics": {
+      "id": "lunasnow",
+      "name": "Luna Snow",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Regeneration",
+        "Elemental"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2019,
+      "firstApparitionComicTitle": "War of the Realms: New Agents of Atlas #1",
+      "keywords": [
+        "snow",
+        "seol hee",
+        "hee"
+      ]
+    },
+    "mcu": {
+      "id": "curtishoyle",
+      "name": "Curtis Hoyle",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Jason R. Moore",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "hoyle"
+      ]
+    },
+    "solvedAt": "2026-12-01T06:05:55.187Z"
   }
 }
