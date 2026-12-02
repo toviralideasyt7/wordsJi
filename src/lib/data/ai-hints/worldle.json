@@ -1,6 +1,6 @@
 {
   "game": "worldle",
-  "generatedAt": "2026-11-29T22:05:49.859Z",
+  "generatedAt": "2026-12-02T02:37:53.047Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -575,6 +575,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-02": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -624,6 +636,7 @@
     "2026-11-27": "The Worldle puzzle for November 27, 2026 (#1772) is live with today's answer confirmed. The answer runs 7 characters, starting with N and ending with A — see the letter hints above before you peek.",
     "2026-11-28": "The Worldle puzzle for November 28, 2026 (#1773) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with M — see the letter hints above before you peek.",
     "2026-11-29": "The Worldle puzzle for November 29, 2026 (#1774) is live with today's answer confirmed. The answer runs 8 characters, starting with M and ending with A — see the letter hints above before you peek.",
-    "2026-11-30": "The Worldle puzzle for November 30, 2026 (#1775) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek."
+    "2026-11-30": "The Worldle puzzle for November 30, 2026 (#1775) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek.",
+    "2026-12-02": "The Worldle puzzle for December 2, 2026 (#1777) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with S — see the letter hints above before you peek."
   }
 }
