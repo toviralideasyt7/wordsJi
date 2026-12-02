@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-01T16:33:01.273Z",
+  "generatedAt": "2026-12-02T16:38:04.866Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -711,6 +711,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-03": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -771,6 +783,7 @@
     "2026-11-29": "The Semantle puzzle for November 29, 2026 (#1765) is live with today's answer confirmed. The answer runs 9 characters, starting with T and ending with M — see the letter hints above before you peek.",
     "2026-11-30": "The Semantle puzzle for November 30, 2026 (#1766) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with N — see the letter hints above before you peek.",
     "2026-12-01": "The Semantle puzzle for December 1, 2026 (#1767) is live with today's answer confirmed. The answer runs 6 characters, starting with H and ending with Y — see the letter hints above before you peek.",
-    "2026-12-02": "The Semantle puzzle for December 2, 2026 (#1768) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with E — see the letter hints above before you peek."
+    "2026-12-02": "The Semantle puzzle for December 2, 2026 (#1768) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with E — see the letter hints above before you peek.",
+    "2026-12-03": "The Semantle puzzle for December 3, 2026 (#1769) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek."
   }
 }

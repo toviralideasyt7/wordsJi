@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-01T16:34:30.395Z",
+  "generatedAt": "2026-12-02T16:39:33.295Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -713,6 +713,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-03": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -773,6 +785,7 @@
     "2026-11-29": "The Contexto puzzle for November 29, 2026 (#1533) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with M — see the letter hints above before you peek.",
     "2026-11-30": "The Contexto puzzle for November 30, 2026 (#1534) is live with today's answer confirmed. The answer runs 3 characters, starting with R and ending with T — see the letter hints above before you peek.",
     "2026-12-01": "The Contexto puzzle for December 1, 2026 (#1535) is live with today's answer confirmed. The answer runs 4 characters, starting with D and ending with E — see the letter hints above before you peek.",
-    "2026-12-02": "The Contexto puzzle for December 2, 2026 (#1536) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with R — see the letter hints above before you peek."
+    "2026-12-02": "The Contexto puzzle for December 2, 2026 (#1536) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with R — see the letter hints above before you peek.",
+    "2026-12-03": "The Contexto puzzle for December 3, 2026 (#1537) is live with today's answer confirmed. The answer runs 8 characters, starting with A and ending with E — see the letter hints above before you peek."
   }
 }

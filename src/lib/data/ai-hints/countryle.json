@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-12-01T16:34:30.369Z",
+  "generatedAt": "2026-12-02T16:39:33.022Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -713,6 +713,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-03": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "K",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -773,6 +785,7 @@
     "2026-11-29": "The Countryle puzzle for November 29, 2026 (Game #1745) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with A — see the letter hints above before you peek.",
     "2026-11-30": "The Countryle puzzle for November 30, 2026 (Game #1746) is live with today's answer confirmed. The answer runs 6 characters, starting with J and ending with N — see the letter hints above before you peek.",
     "2026-12-01": "The Countryle puzzle for December 1, 2026 (Game #1747) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with A — see the letter hints above before you peek.",
-    "2026-12-02": "The Countryle puzzle for December 2, 2026 (Game #1748) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek."
+    "2026-12-02": "The Countryle puzzle for December 2, 2026 (Game #1748) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek.",
+    "2026-12-03": "The Countryle puzzle for December 3, 2026 (Game #1749) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with A — see the letter hints above before you peek."
   }
 }

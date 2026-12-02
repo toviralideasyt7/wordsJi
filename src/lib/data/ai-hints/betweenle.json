@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-01T16:34:37.077Z",
+  "generatedAt": "2026-12-02T16:39:32.406Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -712,6 +712,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-03": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "G",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -772,6 +784,7 @@
     "2026-11-29": "The Betweenle puzzle for November 29, 2026 (#1354) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-11-30": "The Betweenle puzzle for November 30, 2026 (#1355) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with I — see the letter hints above before you peek.",
     "2026-12-01": "The Betweenle puzzle for December 1, 2026 (#1356) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with K — see the letter hints above before you peek.",
-    "2026-12-02": "The Betweenle puzzle for December 2, 2026 (#1357) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with F — see the letter hints above before you peek."
+    "2026-12-02": "The Betweenle puzzle for December 2, 2026 (#1357) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with F — see the letter hints above before you peek.",
+    "2026-12-03": "The Betweenle puzzle for December 3, 2026 (#1358) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with H — see the letter hints above before you peek."
   }
 }
