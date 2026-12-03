@@ -1361,5 +1361,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/17/f6ab8483-b2fe4439-f1313436-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-01",
     "fetchedAt": "2026-12-02T00:12:25.127Z"
+  },
+  "2026-12-02": {
+    "date": "2026-12-02",
+    "gameNumber": 1018,
+    "player": {
+      "player_name": "Xavier Edwards",
+      "player_id": "41326",
+      "team_name": "Marlins",
+      "born": "USA",
+      "birth_date": "1999-08-09",
+      "position": [
+        "2B"
+      ],
+      "debut": 2023,
+      "jersey_number": 9
+    },
+    "videoDescription": "[05/19/26 : ATL 8 - 4 MIA] Xavier Edwards gives the Marlins their first run of the game on a solo home run to left field in the bottom of the 1st inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/19/b764743e-dbc6eef3-9cbeebfe-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-02",
+    "fetchedAt": "2026-12-03T01:06:20.187Z"
   }
 }
