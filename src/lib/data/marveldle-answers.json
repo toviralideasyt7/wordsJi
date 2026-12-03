@@ -3789,6 +3789,56 @@
     },
     "solvedAt": "2026-12-02T06:35:52.881Z"
   },
+  "2026-12-02": {
+    "date": "2026-12-02",
+    "dateId": "yesterday-of:12/3/2026 12:00:00 AM",
+    "comics": {
+      "id": "cuckoo_celeste",
+      "name": "Celeste Cuckoo",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutant"
+      ],
+      "powerTypes": [
+        "Shapeshifting",
+        "Psychic"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2001,
+      "firstApparitionComicTitle": "New X-Men #118",
+      "keywords": [
+        "stepforce cuckoos",
+        "cuckoo"
+      ]
+    },
+    "mcu": {
+      "id": "fitz",
+      "name": "Fitz",
+      "gender": "Male",
+      "type": "Agent",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Iain De Caestecker",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "Hydra",
+        "SHIELD"
+      ],
+      "keywords": [
+        "leo fitz"
+      ]
+    },
+    "solvedAt": "2026-12-03T06:36:17.456Z"
+  },
   "2026-12-03": {
     "date": "2026-12-03",
     "dateId": "12/3/2026 12:00:00 AM",
