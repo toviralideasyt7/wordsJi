@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-02T16:39:32.823Z",
+  "generatedAt": "2026-12-03T16:34:23.707Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -729,6 +729,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-04": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -790,6 +802,7 @@
     "2026-11-30": "The Phoodle puzzle for November 30, 2026 (2026-11-30) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with Y — see the letter hints above before you peek.",
     "2026-12-01": "The Phoodle puzzle for December 1, 2026 (2026-12-01) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with H — see the letter hints above before you peek.",
     "2026-12-02": "The Phoodle puzzle for December 2, 2026 (2026-12-02) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with E — see the letter hints above before you peek.",
-    "2026-12-03": "The Phoodle puzzle for December 3, 2026 (2026-12-03) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with Y — see the letter hints above before you peek."
+    "2026-12-03": "The Phoodle puzzle for December 3, 2026 (2026-12-03) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with Y — see the letter hints above before you peek.",
+    "2026-12-04": "The Phoodle puzzle for December 4, 2026 (2026-12-04) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with H — see the letter hints above before you peek."
   }
 }
