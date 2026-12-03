@@ -1381,5 +1381,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/19/b764743e-dbc6eef3-9cbeebfe-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-02",
     "fetchedAt": "2026-12-03T01:06:20.187Z"
+  },
+  "2026-12-03": {
+    "date": "2026-12-03",
+    "gameNumber": 1019,
+    "player": {
+      "player_name": "Corey Seager",
+      "player_id": "32691",
+      "team_name": "Rangers",
+      "born": "USA",
+      "birth_date": "1994-04-27",
+      "position": [
+        "SS"
+      ],
+      "debut": 2015,
+      "jersey_number": 5
+    },
+    "videoDescription": "[09/13/26 : TEX 7 - 6 ARI] Corey Seager hammers a two-run homer to right field, giving the Rangers a 1-0 lead in the 1st inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/13/744f524d-7aad6bd4-f8041064-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-03",
+    "fetchedAt": "2026-12-03T05:29:34.469Z"
   }
 }
