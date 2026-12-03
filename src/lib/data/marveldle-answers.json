@@ -3788,5 +3788,59 @@
       ]
     },
     "solvedAt": "2026-12-02T06:35:52.881Z"
+  },
+  "2026-12-03": {
+    "date": "2026-12-03",
+    "dateId": "12/3/2026 12:00:00 AM",
+    "comics": {
+      "id": "baronstrucker",
+      "name": "Baron Strucker",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Resistance",
+        "Regeneration",
+        "Toxicity"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1963,
+      "firstApparitionComicTitle": "Sgt. Fury #5",
+      "keywords": [
+        "wolfgang von strucker",
+        "von strucker",
+        "supreme hydra",
+        "strucker"
+      ]
+    },
+    "mcu": {
+      "id": "ward",
+      "name": "Ward",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Trenton Rogers, Austin Lyon, Brett Dalton",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "Hydra",
+        "SHIELD"
+      ],
+      "keywords": [
+        "grant ward",
+        "hive"
+      ]
+    },
+    "solvedAt": "2026-12-03T06:06:37.110Z"
   }
 }
