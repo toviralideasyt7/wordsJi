@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-02T02:37:53.080Z",
+  "generatedAt": "2026-12-03T07:24:05.113Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -684,6 +684,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-03": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "M",
+      "ends_with": "C",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -742,6 +754,7 @@
     "2026-11-29": "The Searchle puzzle for November 29, 2026 (#127) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
     "2026-11-30": "The Searchle puzzle for November 30, 2026 (#128) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with A — see the letter hints above before you peek.",
     "2026-12-01": "The Searchle puzzle for December 1, 2026 (#129) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with K — see the letter hints above before you peek.",
-    "2026-12-02": "The Searchle puzzle for December 2, 2026 (#130) is live with today's answer confirmed. The answer runs 4 characters, starting with S and ending with D — see the letter hints above before you peek."
+    "2026-12-02": "The Searchle puzzle for December 2, 2026 (#130) is live with today's answer confirmed. The answer runs 4 characters, starting with S and ending with D — see the letter hints above before you peek.",
+    "2026-12-03": "The Searchle puzzle for December 3, 2026 (#310) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek."
   }
 }
