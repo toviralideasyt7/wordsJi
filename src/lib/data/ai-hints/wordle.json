@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-03T16:32:55.743Z",
+  "generatedAt": "2026-12-04T15:28:07.557Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -741,6 +741,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-05": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -803,6 +815,7 @@
     "2026-12-01": "The Wordle puzzle for December 1, 2026 (#1991) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-02": "The Wordle puzzle for December 2, 2026 (#1992) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with Y — see the letter hints above before you peek.",
     "2026-12-03": "The Wordle puzzle for December 3, 2026 (#1993) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with R — see the letter hints above before you peek.",
-    "2026-12-04": "The Wordle puzzle for December 4, 2026 (#1994) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with T — see the letter hints above before you peek."
+    "2026-12-04": "The Wordle puzzle for December 4, 2026 (#1994) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with T — see the letter hints above before you peek.",
+    "2026-12-05": "The Wordle puzzle for December 5, 2026 (#1995) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with S — see the letter hints above before you peek."
   }
 }
