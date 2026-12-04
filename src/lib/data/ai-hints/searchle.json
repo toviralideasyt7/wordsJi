@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-03T18:28:18.550Z",
+  "generatedAt": "2026-12-04T23:02:53.633Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -708,6 +708,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter Z; a repeated letter hides one of the slots."
+    },
+    "2026-12-05": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "E",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -768,6 +780,7 @@
     "2026-12-01": "The Searchle puzzle for December 1, 2026 (#129) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with K — see the letter hints above before you peek.",
     "2026-12-02": "The Searchle puzzle for December 2, 2026 (#130) is live with today's answer confirmed. The answer runs 4 characters, starting with S and ending with D — see the letter hints above before you peek.",
     "2026-12-03": "The Searchle puzzle for December 3, 2026 (#310) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek.",
-    "2026-12-04": "The Searchle puzzle for December 4, 2026 (#132) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek."
+    "2026-12-04": "The Searchle puzzle for December 4, 2026 (#132) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek.",
+    "2026-12-05": "The Searchle puzzle for December 5, 2026 (#133) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with S — see the letter hints above before you peek."
   }
 }
