@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-03T16:34:23.529Z",
+  "generatedAt": "2026-12-04T22:04:51.603Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -736,6 +736,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-05": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -798,6 +810,7 @@
     "2026-12-01": "The Betweenle puzzle for December 1, 2026 (#1356) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with K — see the letter hints above before you peek.",
     "2026-12-02": "The Betweenle puzzle for December 2, 2026 (#1357) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with F — see the letter hints above before you peek.",
     "2026-12-03": "The Betweenle puzzle for December 3, 2026 (#1358) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with H — see the letter hints above before you peek.",
-    "2026-12-04": "The Betweenle puzzle for December 4, 2026 (#1359) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with Y — see the letter hints above before you peek."
+    "2026-12-04": "The Betweenle puzzle for December 4, 2026 (#1359) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with Y — see the letter hints above before you peek.",
+    "2026-12-05": "The Betweenle puzzle for December 5, 2026 (#1360) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with D — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-03T16:32:55.821Z",
+  "generatedAt": "2026-12-04T22:04:49.873Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -736,6 +736,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2026-12-05": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "J",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 9,
+      "difficulty_label": "Very Hard",
+      "difficulty_reason": "Very Hard because of rare letter J; K rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters; it opens with J, an uncommon first letter."
     }
   },
   "prose": {
@@ -798,6 +810,7 @@
     "2026-12-01": "The Quordle puzzle for December 1, 2026 (#1772) is live with today's answer confirmed. The answer runs 20 characters, starting with R and ending with A — see the letter hints above before you peek.",
     "2026-12-02": "The Quordle puzzle for December 2, 2026 (#1773) is live with today's answer confirmed. The answer runs 20 characters, starting with V and ending with C — see the letter hints above before you peek.",
     "2026-12-03": "The Quordle puzzle for December 3, 2026 (#1774) is live with today's answer confirmed. The answer runs 20 characters, starting with E and ending with T — see the letter hints above before you peek.",
-    "2026-12-04": "The Quordle puzzle for December 4, 2026 (#1775) is live with today's answer confirmed. The answer runs 20 characters, starting with S and ending with E — see the letter hints above before you peek."
+    "2026-12-04": "The Quordle puzzle for December 4, 2026 (#1775) is live with today's answer confirmed. The answer runs 20 characters, starting with S and ending with E — see the letter hints above before you peek.",
+    "2026-12-05": "The Quordle puzzle for December 5, 2026 (#1776) is live with today's answer confirmed. The answer runs 20 characters, starting with J and ending with E — see the letter hints above before you peek."
   }
 }
