@@ -1401,5 +1401,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/13/744f524d-7aad6bd4-f8041064-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-03",
     "fetchedAt": "2026-12-03T05:29:34.469Z"
+  },
+  "2026-12-04": {
+    "date": "2026-12-04",
+    "gameNumber": 1020,
+    "player": {
+      "player_name": "Ceddanne Rafaela",
+      "player_id": "4987382",
+      "team_name": "Red Sox",
+      "born": "CUR",
+      "birth_date": "2000-09-18",
+      "position": [
+        "CF"
+      ],
+      "debut": 2023,
+      "jersey_number": 3
+    },
+    "videoDescription": "[07/27/26 : BOS 4 - 2 ATH] Ceddanne Rafaela belts hits first career grand slam to left-center field, giving the Red Sox a 4-1 lead in the top of the 6th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/27/e05fb53e-ce50f54d-40db87bd-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-04",
+    "fetchedAt": "2026-12-04T06:17:09.220Z"
   }
 }
