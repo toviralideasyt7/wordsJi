@@ -148,6 +148,10 @@
 .site-main {
 	flex: 1 1 auto;
 }
+/* Every page headline uses the display serif, whatever component renders it. */
+.site-main h1 {
+	font-family: var(--font-display);
+}
 /* No code sets data-theme today; kept so a future toggle has a defined default. */
 body[data-theme='dark'],
 [data-theme='dark'] .site-shell {

@@ -301,7 +301,7 @@
         {@html `<script type="application/ld+json">${SCHEMAS}</script>`}
 </svelte:head>
 
-<section class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-teal-50 text-slate-900">
+<section class="min-h-screen text-slate-900">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
                 <header class="mb-8">
                         <h1 class="text-3xl sm:text-4xl font-black">Nerdle Archive</h1>

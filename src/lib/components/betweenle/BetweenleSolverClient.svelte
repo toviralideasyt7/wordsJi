@@ -247,7 +247,7 @@
               <input
                 id="betweenle-top-distance"
                 aria-label="Top bound percentage"
-                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:w-24 sm:flex-none"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-2 py-3 text-center outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:w-28 sm:flex-none"
                 placeholder="Top %"
                 type="number"
                 min="0"
@@ -276,7 +276,7 @@
               <input
                 id="betweenle-bottom-distance"
                 aria-label="Bottom bound percentage"
-                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:w-24 sm:flex-none"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-2 py-3 text-center outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:w-28 sm:flex-none"
                 placeholder="Bottom %"
                 type="number"
                 min="0"

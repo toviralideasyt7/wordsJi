@@ -14,6 +14,7 @@
     gameColor = 'emerald',
     gameIcon = '📅',
     startDate,
+    startNumber = 1,
     availableDates = [],
     basePath,
     selectedDate = null,
@@ -25,6 +26,7 @@
     gameColor?: string;
     gameIcon?: string;
     startDate: Date;
+    startNumber?: number;
     availableDates?: Date[];
     basePath: string;
     selectedDate?: string | null;
@@ -71,14 +73,14 @@
         result.push({
           date: new Date(date),
           dateKey,
-          dayNum: index + 1,
+          dayNum: startNumber + index,
           href: hrefResolver ? hrefResolver(dateKey) : `${basePath}?date=${dateKey}`,
           formatted: format(date, 'MMMM d, yyyy'),
         });
       });
     } else {
       let d = new Date(startDate);
-      let num = 1;
+      let num = startNumber;
       while (d <= today) {
         const dateKey = format(d, 'yyyy-MM-dd');
         result.push({

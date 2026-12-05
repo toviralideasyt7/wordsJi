@@ -81,7 +81,7 @@
 
 <!-- NOTE: the layout already renders <main id="main-content"> — this page must not
 	nest a second <main> (invalid HTML that confuses ad content extraction). -->
-<div class="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 font-sans">
+<div class="min-h-screen font-sans">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="mb-6">
       <UpdatedStamp stamp={data.updatedStamp} />

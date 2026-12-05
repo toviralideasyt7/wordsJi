@@ -132,6 +132,7 @@ import { getPuzzleDateForGame } from '$lib/puzzle-window';
   gameColor="teal"
   gameIcon="??"
   {startDate}
+  startNumber={0}
   basePath="/wordle-answer-archive"
   selectedDate={calendarData.selectedDateKey}
   description="Every NYT Wordle answer since the beginning. Find any past solution instantly."

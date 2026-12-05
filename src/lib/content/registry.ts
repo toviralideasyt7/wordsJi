@@ -5888,7 +5888,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         heading: 'Every Wordle answer from puzzle #1 to today',
         paragraphs: [
-          'The table below holds the complete run: 1,902 archived answers since June 19, 2021, in order, with the puzzle number and date on every row. It renders as a plain page, not hidden behind tabs or clicks, because an answer list you cannot actually read is not an answer list.',
+          'The table below holds the complete run: every archived answer since June 19, 2021, in order, with the puzzle number and date on every row. It renders as a plain page, not hidden behind tabs or clicks, because an answer list you cannot actually read is not an answer list.',
           'Each row carries three things: the puzzle number, the date, and the word. That is all a lookup needs, and all a study session needs too. If you missed a few days and want to reconstruct what happened to your streak, scroll. If you want to know what ran on your birthday, use the calendar.',
           'The list updates from the official source the moment each day\'s puzzle publishes, so the newest row is there before you think to check.'
         ],
@@ -5968,7 +5968,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: 'How far back does the Wordle answer archive go?',
         answer:
-          'To the beginning: June 19, 2021, puzzle #1. 1,902 archived answers covering every day the puzzle ran, with two historical skip dates preserved in the numbering so the sequence stays accurate, updated every day from the official source.'
+          'To the beginning: June 19, 2021, puzzle #0. Archived answers covering every day the puzzle ran, with the original numbering preserved so the sequence stays accurate, updated every day from the official source.'
       },
       {
         question: 'Can I search the archive by date or by word?',
