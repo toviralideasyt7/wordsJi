@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-04T05:14:24.996Z",
+  "generatedAt": "2026-12-05T05:13:56.093Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -737,6 +737,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-05": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -799,6 +811,7 @@
     "2026-12-01": "The Canuckle puzzle for December 1, 2026 (#1662) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with N — see the letter hints above before you peek.",
     "2026-12-02": "The Canuckle puzzle for December 2, 2026 (#1663) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with T — see the letter hints above before you peek.",
     "2026-12-03": "The Canuckle puzzle for December 3, 2026 (#1664) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with R — see the letter hints above before you peek.",
-    "2026-12-04": "The Canuckle puzzle for December 4, 2026 (#1665) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with Y — see the letter hints above before you peek."
+    "2026-12-04": "The Canuckle puzzle for December 4, 2026 (#1665) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with Y — see the letter hints above before you peek.",
+    "2026-12-05": "The Canuckle puzzle for December 5, 2026 (#1666) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek."
   }
 }
