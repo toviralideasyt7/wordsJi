@@ -201,7 +201,7 @@
 
 </script>
 
-<section class="relative overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(239,68,68,0.14),_transparent_36%),linear-gradient(180deg,#fff7f7_0%,#ffffff_42%,#fffafa_100%)] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+<section class="relative overflow-hidden bg-white px-4 pb-16 pt-6 sm:px-6 lg:px-8">
 
   <div class="relative mx-auto max-w-6xl space-y-8">
     <div class="rounded-[2rem] border border-red-100 bg-white/90 p-6 shadow-[0_24px_80px_rgba(239,68,68,0.1)] backdrop-blur sm:p-8">

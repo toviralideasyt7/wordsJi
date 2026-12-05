@@ -161,25 +161,15 @@
     opacity: 0.6;
     filter: blur(60px);
     pointer-events: none;
-    background: radial-gradient(
-      60% 60% at 50% 40%,
-      rgba(var(--yt-rgb), 0.35),
-      rgba(var(--yt-rgb), 0.18) 45%,
-      transparent 70%
-    );
+    background: transparent;
   }
   .yt-frame {
     position: relative;
     z-index: 1;
     border-radius: 1.6rem;
     padding: 1px;
-    background: linear-gradient(
-      to bottom right,
-      rgba(var(--yt-rgb), 0.45),
-      rgba(149, 142, 160, 0.15) 50%,
-      rgba(208, 188, 255, 0.35)
-    );
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    background: #e5e5e5;
+    box-shadow: none;
   }
   .yt-inner {
     position: relative;
@@ -228,12 +218,7 @@
   .yt-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(5, 5, 13, 0.75),
-      rgba(5, 5, 13, 0.1) 50%,
-      rgba(5, 5, 13, 0.3)
-    );
+    background: rgba(5, 5, 13, 0.35);
   }
   .yt-wrap {
     position: absolute;
@@ -322,11 +307,7 @@
     gap: 0.65rem;
     padding: 1.5rem;
     text-align: center;
-    background: radial-gradient(
-      60% 60% at 50% 40%,
-      rgba(var(--yt-rgb), 0.14),
-      transparent 70%
-    );
+    background: #f4f4f4;
   }
   .yt-soon-circle {
     display: flex;

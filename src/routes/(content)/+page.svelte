@@ -105,7 +105,7 @@
      HERO SECTION — Flat canvas, serif headline, search
      ═══════════════════════════════════════════════════════════ -->
 <section>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 lg:pt-20 lg:pb-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-8 pt-14 pb-12 lg:pt-20 lg:pb-16">
     <header>
       <!-- Live badge -->
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 mb-7">
@@ -138,20 +138,18 @@
       </div>
 
       <!-- Search bar -->
-      <form class="flex max-w-2xl overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" data-card-filter-form>
-        <div class="relative flex-1">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-          <input
-            type="search"
-            aria-label="Search games, solvers and answers"
-            placeholder="Search games, solvers, answers..."
-            class="w-full bg-transparent pl-12 pr-5 py-4 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
-            data-card-filter-input="home-search"
-          />
-        </div>
+      <form class="flex max-w-[720px] items-center gap-2 rounded-[14px] border-2 border-[#0038ff] bg-white p-2 pl-5 shadow-[0_0_0_4px_rgba(0,56,255,0.08)]" data-card-filter-form>
+        <svg class="size-5 shrink-0 text-[#767676]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        <input
+          type="search"
+          aria-label="Search games, solvers and answers"
+          placeholder="Search games, solvers, answers..."
+          class="h-12 min-w-0 flex-1 bg-transparent text-lg text-[#1a1a1a] outline-none placeholder:text-[#a8a8a8]"
+          data-card-filter-input="home-search"
+        />
         <button
           type="submit"
-          class="border-l border-slate-200 dark:border-slate-700 bg-teal-600 hover:bg-teal-500 dark:bg-teal-600 dark:hover:bg-teal-500 px-6 py-4 text-base font-semibold text-white transition-colors duration-200"
+          class="h-12 shrink-0 rounded-[10px] bg-[#0038ff] px-5 text-base font-semibold text-white transition hover:brightness-110 sm:px-7 sm:text-lg"
         >
           Search
         </button>
@@ -187,7 +185,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      TODAY'S ANSWERS SECTION
      ═══════════════════════════════════════════════════════════ -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+<section class="max-w-[1200px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
   <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300 mb-4">
@@ -243,7 +241,7 @@
      SOLVER TOOLS SECTION — Subtle grid background
      ═══════════════════════════════════════════════════════════ -->
 <section class="border-y border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/40">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
     <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300 mb-4">
@@ -300,7 +298,7 @@
      WHY WORDAUDITOR — Feature cards
      ═══════════════════════════════════════════════════════════ -->
 <section class="bg-slate-900 dark:bg-slate-950">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
   <header class="mb-12">
     <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400 mb-4">03 · Why WordAuditor</p>
     <h2 class="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight">Why WordAuditor?</h2>
@@ -341,7 +339,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      READ THE GUIDES — evergreen strategy articles
      ═══════════════════════════════════════════════════════════ -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+<section class="max-w-[1200px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
   <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 gap-4">
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300 mb-4">

@@ -109,7 +109,7 @@
   }
 </script>
 
-<section class="relative overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18),_transparent_32%),linear-gradient(180deg,#f8fffc_0%,#f6fbff_50%,#eef7ff_100%)] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+<section class="relative overflow-hidden bg-white px-4 pb-16 pt-6 sm:px-6 lg:px-8">
   <div class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-72 max-w-5xl rounded-full bg-teal-200/30 blur-3xl"></div>
 
   <div class="relative mx-auto max-w-6xl">

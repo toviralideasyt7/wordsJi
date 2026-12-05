@@ -76,10 +76,6 @@
     <!-- Decorative background. Radial gradients, not blurred divs: a 64px
          blur filter over two 384px circles is expensive paint work on
          mobile GPUs and delayed the hero image's first paint (LCP). -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-20 bg-[radial-gradient(closest-side,#5eead4,transparent)] dark:bg-[radial-gradient(closest-side,#115e59,transparent)]"></div>
-      <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-20 bg-[radial-gradient(closest-side,#fcd34d,transparent)] dark:bg-[radial-gradient(closest-side,#92400e,transparent)]"></div>
-    </div>
 
     <div class="relative z-10">
       <!-- 1. Image at Top -->

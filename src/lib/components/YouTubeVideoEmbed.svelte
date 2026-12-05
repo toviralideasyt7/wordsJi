@@ -65,17 +65,16 @@
 {#if videoUrl && videoId}
   <div bind:this={containerEl} class="mb-8 max-w-3xl mx-auto">
     <div
-      class="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-3xl shadow-2xl border-2 border-transparent bg-clip-padding overflow-hidden relative"
-      style="background-image: linear-gradient(white, white), linear-gradient(135deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%); background-origin: border-box; background-clip: padding-box, border-box;"
+      class="rounded-3xl border border-slate-200 bg-white overflow-hidden relative"
     >
       <!-- Header -->
-      <div class="p-6 pb-4 bg-gradient-to-r from-teal-50 to-teal-50 dark:from-teal-900/20 dark:to-teal-900/20 border-b border-slate-100 dark:border-slate-700">
+      <div class="p-6 pb-4 bg-slate-50 border-b border-slate-100">
         <div class="flex items-center gap-4">
-          <div class="flex-shrink-0 p-3 bg-gradient-to-br from-teal-500 to-teal-700 rounded-2xl shadow-lg">
+          <div class="flex-shrink-0 p-3 bg-teal-600 rounded-2xl">
             <FiVideo class="w-6 h-6 text-white" />
           </div>
           <div class="flex-1">
-            <h3 class="text-xl md:text-2xl font-bold bg-gradient-to-r from-teal-600 to-teal-600 bg-clip-text text-transparent">
+            <h3 class="text-xl md:text-2xl font-bold text-slate-900">
               {title}
             </h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">

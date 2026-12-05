@@ -141,7 +141,7 @@
   }
 </script>
 
-<section class="bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.18),_transparent_35%),linear-gradient(180deg,#fff7ed_0%,#ffffff_40%,#fffaf3_100%)] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+<section class="bg-white px-4 pb-16 pt-6 sm:px-6 lg:px-8">
   <div class="mx-auto max-w-6xl">
     <div class="rounded-[2rem] border border-orange-100 bg-white/90 p-6 shadow-[0_24px_80px_rgba(249,115,22,0.12)] backdrop-blur sm:p-8">
       <div class="flex flex-wrap items-start justify-between gap-6">
