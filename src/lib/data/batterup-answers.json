@@ -1421,5 +1421,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/27/e05fb53e-ce50f54d-40db87bd-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-04",
     "fetchedAt": "2026-12-04T06:17:09.220Z"
+  },
+  "2026-12-05": {
+    "date": "2026-12-05",
+    "gameNumber": 1021,
+    "player": {
+      "player_name": "JJ Bleday",
+      "player_id": "42410",
+      "team_name": "Reds",
+      "born": "USA",
+      "birth_date": "1997-11-10",
+      "position": [
+        "LF"
+      ],
+      "debut": 2022,
+      "jersey_number": 22
+    },
+    "videoDescription": "[08/22/26 : CIN 11 - 5 ARI] JJ Bleday crushes a solo homer deep to right field to hit for the cycle in the top of the 6th inning, making it 8-2 in the process.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/22/76c25938-e30b964f-e952e0ed-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-05",
+    "fetchedAt": "2026-12-05T14:38:37.199Z"
   }
 }
