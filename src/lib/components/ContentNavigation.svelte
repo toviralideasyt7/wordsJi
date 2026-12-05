@@ -30,7 +30,7 @@
 <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col overflow-y-auto border-r border-[#1a1a1a1a] bg-[#f4f4f4] lg:flex">
   <div class="px-4 pb-3 pt-5">
     <a href="/" class="flex items-center gap-2" aria-label="WordAuditor home">
-      <span class="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#1a1a1a]">
+      <span class="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-[#1a1a1a]">
         <span class="font-display text-base font-bold leading-none text-[#f4f4f4]">w</span>
       </span>
       <span class="font-display text-[25px] font-bold leading-none tracking-tight text-[#1a1a1a]">wordauditor</span>
@@ -117,7 +117,7 @@
 <!-- Mobile header: sticky bar, same geometry as the reference (h-14, bg/75, blur). -->
 <div class="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-[#1a1a1a1a] bg-[#f4f4f4]/75 px-4 backdrop-blur-xl lg:hidden">
   <a href="/" class="flex items-center gap-2" aria-label="WordAuditor home">
-    <span class="flex size-7 items-center justify-center rounded-lg bg-[#1a1a1a]">
+    <span class="flex size-7 items-center justify-center rounded-[6px] bg-[#1a1a1a]">
       <span class="font-display text-base font-bold leading-none text-[#f4f4f4]">w</span>
     </span>
     <span class="font-display text-[25px] font-bold leading-none tracking-tight text-[#1a1a1a]">wordauditor</span>
