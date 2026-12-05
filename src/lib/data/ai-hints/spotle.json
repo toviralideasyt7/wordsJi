@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-04T22:04:48.981Z",
+  "generatedAt": "2026-12-05T21:56:48.815Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -747,6 +747,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter Z; a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2026-12-06": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "G",
+      "ends_with": "I",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 11 letters."
     }
   },
   "prose": {
@@ -810,6 +822,7 @@
     "2026-12-02": "The Spotle puzzle for December 2, 2026 (Day 1720) is live with today's answer confirmed. The answer runs 4 characters, starting with K and ending with O — see the letter hints above before you peek.",
     "2026-12-03": "The Spotle puzzle for December 3, 2026 (Day 1721) is live with today's answer confirmed. The answer runs 7 characters, starting with D and ending with Y — see the letter hints above before you peek.",
     "2026-12-04": "The Spotle puzzle for December 4, 2026 (Day 1722) is live with today's answer confirmed. The answer runs 7 characters, starting with F and ending with A — see the letter hints above before you peek.",
-    "2026-12-05": "The Spotle puzzle for December 5, 2026 (Day 1723) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with A — see the letter hints above before you peek."
+    "2026-12-05": "The Spotle puzzle for December 5, 2026 (Day 1723) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with A — see the letter hints above before you peek.",
+    "2026-12-06": "The Spotle puzzle for December 6, 2026 (Day 1724) is live with today's answer confirmed. The answer runs 11 characters, starting with G and ending with I — see the letter hints above before you peek."
   }
 }

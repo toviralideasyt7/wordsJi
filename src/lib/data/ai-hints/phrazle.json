@@ -1,6 +1,6 @@
 {
   "game": "phrazle",
-  "generatedAt": "2026-12-04T22:06:18.376Z",
+  "generatedAt": "2026-12-05T21:58:18.181Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 13 vowels.",
@@ -747,6 +747,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 21 letters."
+    },
+    "2026-12-06": {
+      "vowel_hint": "It contains 10 vowels.",
+      "repeat_hint": "6 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "U",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 27 letters."
     }
   },
   "prose": {
@@ -810,6 +822,7 @@
     "2026-12-02": "The Phrazle puzzle for December 2, 2026 (2026-12-02) is live with today's answer confirmed. The answer runs 29 characters, starting with T and ending with S — see the letter hints above before you peek.",
     "2026-12-03": "The Phrazle puzzle for December 3, 2026 (2026-12-03) is live with today's answer confirmed. The answer runs 24 characters, starting with A and ending with R — see the letter hints above before you peek.",
     "2026-12-04": "The Phrazle puzzle for December 4, 2026 (2026-12-04) is live with today's answer confirmed. The answer runs 41 characters, starting with S and ending with E — see the letter hints above before you peek.",
-    "2026-12-05": "The Phrazle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 21 characters, starting with C and ending with E — see the letter hints above before you peek."
+    "2026-12-05": "The Phrazle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 21 characters, starting with C and ending with E — see the letter hints above before you peek.",
+    "2026-12-06": "The Phrazle puzzle for December 6, 2026 (2026-12-06) is live with today's answer confirmed. The answer runs 27 characters, starting with U and ending with R — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-04T22:06:17.520Z",
+  "generatedAt": "2026-12-05T21:58:17.690Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -749,6 +749,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter Z; a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-06": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "O",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -812,6 +824,7 @@
     "2026-12-02": "The Contexto puzzle for December 2, 2026 (#1536) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with R — see the letter hints above before you peek.",
     "2026-12-03": "The Contexto puzzle for December 3, 2026 (#1537) is live with today's answer confirmed. The answer runs 8 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-04": "The Contexto puzzle for December 4, 2026 (#1538) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with D — see the letter hints above before you peek.",
-    "2026-12-05": "The Contexto puzzle for December 5, 2026 (#1539) is live with today's answer confirmed. The answer runs 12 characters, starting with O and ending with N — see the letter hints above before you peek."
+    "2026-12-05": "The Contexto puzzle for December 5, 2026 (#1539) is live with today's answer confirmed. The answer runs 12 characters, starting with O and ending with N — see the letter hints above before you peek.",
+    "2026-12-06": "The Contexto puzzle for December 6, 2026 (#1540) is live with today's answer confirmed. The answer runs 6 characters, starting with O and ending with N — see the letter hints above before you peek."
   }
 }
