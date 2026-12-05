@@ -1,12 +1,12 @@
 <script lang="ts">
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import {
-    PRESTON_HAYES_AUTHOR_NAME,
-    PRESTON_HAYES_AUTHOR_URL,
-    PRESTON_HAYES_AUTHOR_IMAGE_URL,
-    PRESTON_HAYES_AUTHOR_JOB_TITLE,
-    PRESTON_HAYES_AUTHOR_KNOWS_ABOUT,
-    PRESTON_HAYES_AUTHOR_SAME_AS
+    SATWIK_SAMANTA_AUTHOR_NAME,
+    SATWIK_SAMANTA_AUTHOR_URL,
+    SATWIK_SAMANTA_AUTHOR_IMAGE_URL,
+    SATWIK_SAMANTA_AUTHOR_JOB_TITLE,
+    SATWIK_SAMANTA_AUTHOR_KNOWS_ABOUT,
+    SATWIK_SAMANTA_AUTHOR_SAME_AS
   } from '$lib/authors';
   import { generateWebPageSchema } from '$lib/seo';
 
@@ -31,12 +31,12 @@
         dateModified: new Date().toISOString().split('T')[0],
         author: {
           '@type': 'Person',
-          name: PRESTON_HAYES_AUTHOR_NAME,
-          url: PRESTON_HAYES_AUTHOR_URL,
-          image: PRESTON_HAYES_AUTHOR_IMAGE_URL,
-          jobTitle: PRESTON_HAYES_AUTHOR_JOB_TITLE,
-          knowsAbout: PRESTON_HAYES_AUTHOR_KNOWS_ABOUT,
-          sameAs: PRESTON_HAYES_AUTHOR_SAME_AS
+          name: SATWIK_SAMANTA_AUTHOR_NAME,
+          url: SATWIK_SAMANTA_AUTHOR_URL,
+          image: SATWIK_SAMANTA_AUTHOR_IMAGE_URL,
+          jobTitle: SATWIK_SAMANTA_AUTHOR_JOB_TITLE,
+          knowsAbout: SATWIK_SAMANTA_AUTHOR_KNOWS_ABOUT,
+          sameAs: SATWIK_SAMANTA_AUTHOR_SAME_AS
         },
         publisher: {
           '@type': 'Organization',
@@ -92,7 +92,7 @@
 
   <div class="mt-10 prose prose-slate dark:prose-invert max-w-none">
     <p class="font-semibold">
-      AI disclosure: Some supporting article copy on WordAuditor is drafted with model assistance, then reviewed and approved by the human reviewer, <strong>Preston Hayes</strong>, the credited editor for WordAuditor, before publication. Preston Hayes is responsible for every page that publishes under this byline, including verification of any model-assisted draft. The answer data itself always comes from verified puzzle sources, never from generated text.
+      AI disclosure: Some supporting article copy on WordAuditor is drafted with model assistance, then reviewed and approved by the human reviewer, <strong>Satwik Samanta</strong>, the credited editor for WordAuditor, before publication. Satwik Samanta is responsible for every page that publishes under this byline, including verification of any model-assisted draft. The answer data itself always comes from verified puzzle sources, never from generated text.
     </p>
 
     <h2>1. Answer Data Comes First</h2>

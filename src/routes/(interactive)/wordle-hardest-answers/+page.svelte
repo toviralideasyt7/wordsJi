@@ -1,7 +1,7 @@
 <script lang="ts">
   import AuthorCard from '$lib/components/AuthorCard.svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import { PRESTON_HAYES_AUTHOR_NAME, PRESTON_HAYES_AUTHOR_IMAGE, PRESTON_HAYES_AUTHOR_DESCRIPTION } from '$lib/authors';
+  import { SATWIK_SAMANTA_AUTHOR_NAME, SATWIK_SAMANTA_AUTHOR_IMAGE, SATWIK_SAMANTA_AUTHOR_DESCRIPTION } from '$lib/authors';
   import { generateArticleSchema, generateFAQSchema } from '$lib/seo';
 
   let { data } = $props();
@@ -19,9 +19,9 @@
       image: 'https://wordauditor.com/images/wordle-answer-archive.webp',
       datePublished: data.publishedDate,
       dateModified: data.publishedDate,
-      authorName: 'Preston Hayes',
-      authorImage: 'https://wordauditor.com/author-wordauditor.webp',
-      authorJobTitle: 'Puzzle Content Editor',
+      authorName: 'Satwik Samanta',
+      authorImage: 'https://wordauditor.com/satwik-samanta.webp',
+      authorJobTitle: 'Founder, Builder and Editor',
       authorKnowsAbout: ['Wordle', 'Word Puzzles', 'Daily Puzzle Answers', 'Puzzle Solver Tools', 'Information Theory'],
       authorSameAs: ['https://www.pinterest.com/wordsolverx/', 'https://www.facebook.com/wordsolverx/', 'https://t.me/wordsolverx'],
       articleSection: 'Wordle Strategy',
@@ -289,8 +289,8 @@
 
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
   <AuthorCard
-    name={PRESTON_HAYES_AUTHOR_NAME}
-    image={PRESTON_HAYES_AUTHOR_IMAGE}
-    description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+    name={SATWIK_SAMANTA_AUTHOR_NAME}
+    image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+    description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
   />
 </div>

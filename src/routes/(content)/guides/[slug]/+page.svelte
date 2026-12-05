@@ -7,7 +7,7 @@
   import ReadingProgress from '$lib/components/article/ReadingProgress.svelte';
   import { articleHeadings } from '$lib/content/article-metrics';
   import { generateBreadcrumbSchema, generateHowToSchema } from '$lib/seo';
-  import { PRESTON_HAYES_AUTHOR_NAME } from '$lib/authors';
+  import { SATWIK_SAMANTA_AUTHOR_NAME } from '$lib/authors';
 
   let { data } = $props();
   const guide = $derived(data.guide);
@@ -98,11 +98,11 @@
           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-sm font-bold text-white"
           aria-hidden="true"
         >
-          {PRESTON_HAYES_AUTHOR_NAME.split(' ').map((n) => n[0]).join('')}
+          {SATWIK_SAMANTA_AUTHOR_NAME.split(' ').map((n) => n[0]).join('')}
         </div>
         <div class="text-sm">
-          <p class="font-semibold text-slate-800 dark:text-slate-200">{PRESTON_HAYES_AUTHOR_NAME}</p>
-          <p class="text-slate-500 dark:text-slate-400">Puzzle Content Editor</p>
+          <p class="font-semibold text-slate-800 dark:text-slate-200">{SATWIK_SAMANTA_AUTHOR_NAME}</p>
+          <p class="text-slate-500 dark:text-slate-400">Founder, Builder and Editor</p>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PRESTON_HAYES_AUTHOR_SAME_AS } from '$lib/authors';
+  import { SATWIK_SAMANTA_AUTHOR_SAME_AS } from '$lib/authors';
 
   let {
     name,
@@ -41,7 +41,7 @@
       </p>
       <!-- E-E-A-T: External profile links so readers and Google can verify the author's identity -->
       <div class="mt-3 flex flex-wrap justify-center gap-3 sm:justify-start">
-        {#each PRESTON_HAYES_AUTHOR_SAME_AS as profileUrl}
+        {#each SATWIK_SAMANTA_AUTHOR_SAME_AS as profileUrl}
           {@const label = profileUrl.includes('pinterest.com') ? 'Pinterest' : 'Profile'}
           <a
             href={profileUrl}

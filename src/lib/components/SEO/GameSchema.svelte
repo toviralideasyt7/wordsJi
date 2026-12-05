@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { getPrestonHayesAuthorSchema } from '$lib/authors';
+  import { getSatwikSamantaAuthorSchema } from '$lib/authors';
 
   let {
     name,
     description,
     url,
     image = 'https://wordauditor.com/wordauditor-logo.webp',
-    authorName = 'Preston Hayes',
+    authorName = 'Satwik Samanta',
     datePublished = '2026-01-01',
     genre = ['Puzzle', 'Word Game'],
   }: {
@@ -26,7 +26,7 @@
     "description": description,
     "url": url,
     "image": image,
-    "author": getPrestonHayesAuthorSchema(),
+    "author": getSatwikSamantaAuthorSchema(),
     "datePublished": datePublished,
     "genre": genre,
     "applicationCategory": "Game",

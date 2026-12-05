@@ -275,7 +275,7 @@ export function generateArticleSchema(config: {
         author: {
             '@context': 'https://schema.org',
             '@type': 'Person',
-            name: config.authorName || 'Preston Hayes',
+            name: config.authorName || 'Satwik Samanta',
             ...(config.authorUrl && { url: config.authorUrl }),
             ...(config.authorImage && { image: config.authorImage }),
             ...(config.authorJobTitle && { jobTitle: config.authorJobTitle }),

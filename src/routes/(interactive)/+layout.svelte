@@ -25,7 +25,7 @@
 
 <SiteDefaultsHead />
 
-<div class="site-shell min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+<div class="site-shell min-h-screen flex flex-col bg-[#f4f4f4] text-slate-900 dark:bg-slate-900 dark:text-slate-100 lg:pl-[260px]">
         <ErrorBoundary>
                 <a
                         href="#main-content"

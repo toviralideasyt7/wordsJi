@@ -1041,7 +1041,7 @@ const BANNED_PHRASE_LIST_LINES = [
   '- Show experience without fake first-person claims: describe what a careful daily player would notice from the answer card, clue widget, archive, or solver flow.',
   '- Make freshness visible. Anchor at least one observation to the supplied date or the current puzzle context instead of writing an evergreen article that could run any day.',
   '- Avoid repeating the same section rhythm across routes. Mix short paragraphs, one compact list when it helps, and direct FAQ answers only where they add value.',
-  '- Write in Preston Hayes\' editorial voice without pretending to narrate Preston\'s personal gameplay.',
+  '- Write in Satwik Samanta\'s editorial voice without pretending to narrate his personal gameplay.',
   '',
   'SEO STRUCTURE REQUIREMENTS:',
   '- Place a 40-60 word direct answer immediately after the first H2 — targets featured snippets',
@@ -1064,7 +1064,7 @@ function buildWordlePrompt(skillText, context, seoSkillText = '') {
   return [
     'You are writing a daily Wordle answer page for a real site. Return JSON only.',
     '',
-    'Write in Preston Hayes\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
+    'Write in Satwik Samanta\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
     '',
     'Human writing rules to follow:',
     skillText,
@@ -1135,7 +1135,7 @@ function buildColordlePrompt(skillText, context, seoSkillText = '') {
   return [
     'You are writing a daily Colordle answer page for a real site. Return JSON only.',
     '',
-    'Write in Preston Hayes\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
+    'Write in Satwik Samanta\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
     '',
     'Human writing rules to follow:',
     skillText,
@@ -1476,7 +1476,7 @@ function buildGenericPrompt(skillText, entry, targetDate, seoSkillText = '') {
   const lines = [
     'You are writing a daily answer-page article for a real puzzle website. Return JSON only.',
     '',
-    'Write in Preston Hayes\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
+    'Write in Satwik Samanta\' editorial voice for WordAuditor. Sound experienced and specific, but do not claim first-hand gameplay, private logs, or biography details that were not supplied.',
     '',
     'Human writing rules to follow:',
     skillText,

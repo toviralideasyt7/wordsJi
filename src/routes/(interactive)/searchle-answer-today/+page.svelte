@@ -17,9 +17,9 @@
   import type { AIHints } from '$lib/ai-hints';
   import type { SearchleDailyPuzzle } from '$lib/searchle/daily';
   import {
-    PRESTON_HAYES_AUTHOR_DESCRIPTION,
-    PRESTON_HAYES_AUTHOR_IMAGE,
-    PRESTON_HAYES_AUTHOR_NAME
+    SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
+    SATWIK_SAMANTA_AUTHOR_IMAGE,
+    SATWIK_SAMANTA_AUTHOR_NAME
   } from '$lib/authors';
   import {
     generatePersonAuthorSchema,
@@ -114,9 +114,9 @@
       'https://wordauditor.com/searchle-answer-today'
     ),
     author: generatePersonAuthorSchema(
-      'Preston Hayes',
-      'https://wordauditor.com/about#preston-hayes',
-      'https://wordauditor.com/author-wordauditor.webp'
+      'Satwik Samanta',
+      'https://wordauditor.com/about#satwik-samanta',
+      'https://wordauditor.com/satwik-samanta.webp'
     )
   });
 </script>
@@ -276,9 +276,9 @@
 
 
       <AuthorCard
-        name={PRESTON_HAYES_AUTHOR_NAME}
-        image={PRESTON_HAYES_AUTHOR_IMAGE}
-        description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+        name={SATWIK_SAMANTA_AUTHOR_NAME}
+        image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+        description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
       />
 
       <InternalLinkSection currentGame="Searchle" />

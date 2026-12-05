@@ -480,7 +480,7 @@
                                         >
                                                 Solver Tool
                                         </p>
-                                        <h1 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+                                        <h1 class="font-display mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
                                                 {config.name} Solver
                                         </h1>
                                         <p class="mt-2 text-slate-600 max-w-3xl">{config.description}</p>

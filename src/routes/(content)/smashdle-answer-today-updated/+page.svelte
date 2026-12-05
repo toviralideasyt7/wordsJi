@@ -49,7 +49,7 @@
       { '@type': 'Question', name: 'When does Smashdle reset?', acceptedAnswer: { '@type': 'Answer', text: 'Smashdle resets daily at midnight UTC.' } },
       { '@type': 'Question', name: 'Is Smashdle free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, Smashdle is completely free to play in your browser.' } },
     ]},
-    { '@type': 'Article', headline: 'Smashdle Answer Today', description: "Today's Smashdle character revealed — Classic, Final Smash, and Stage mode answers. Updated daily.", mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/smashdle-answer-today-updated' }, author: { '@type': 'Person', name: 'Preston Hayes', image: 'https://wordauditor.com/author-wordauditor.webp', url: 'https://wordauditor.com/about#preston-hayes' }, publisher: { '@type': 'Organization', name: 'WordAuditor', logo: { '@type': 'ImageObject', url: 'https://wordauditor.com/images/smashdle-answer-today.webp' } } },
+    { '@type': 'Article', headline: 'Smashdle Answer Today', description: "Today's Smashdle character revealed — Classic, Final Smash, and Stage mode answers. Updated daily.", mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/smashdle-answer-today-updated' }, author: { '@type': 'Person', name: 'Satwik Samanta', image: 'https://wordauditor.com/satwik-samanta.webp', url: 'https://wordauditor.com/about#satwik-samanta' }, publisher: { '@type': 'Organization', name: 'WordAuditor', logo: { '@type': 'ImageObject', url: 'https://wordauditor.com/images/smashdle-answer-today.webp' } } },
   ]};
   const articleDate = $derived(data.answers?.[0]?.date ?? '');
 </script>

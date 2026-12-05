@@ -1,14 +1,14 @@
 import { generatePersonAuthorSchema } from '$lib/seo';
 
-// All pages use Preston Hayes as the credited editor for consistency.
-export const PRESTON_HAYES_AUTHOR_NAME = 'Preston Hayes';
-export const PRESTON_HAYES_AUTHOR_URL = 'https://wordauditor.com/about#preston-hayes';
-export const PRESTON_HAYES_AUTHOR_IMAGE = '/author-wordauditor.webp';
-export const PRESTON_HAYES_AUTHOR_IMAGE_URL = 'https://wordauditor.com/author-wordauditor.webp';
-export const PRESTON_HAYES_AUTHOR_DESCRIPTION =
-	'Preston Hayes is the credited editor for WordAuditor answer pages and puzzle strategy content. His work focuses on clear answer presentation, source verification, solver guidance, and fast corrections when a game changes.';
-export const PRESTON_HAYES_AUTHOR_JOB_TITLE = 'Puzzle Content Editor';
-export const PRESTON_HAYES_AUTHOR_KNOWS_ABOUT = [
+// All pages use Satwik Samanta as the credited editor for consistency.
+export const SATWIK_SAMANTA_AUTHOR_NAME = 'Satwik Samanta';
+export const SATWIK_SAMANTA_AUTHOR_URL = 'https://wordauditor.com/about#satwik-samanta';
+export const SATWIK_SAMANTA_AUTHOR_IMAGE = '/satwik-samanta.webp';
+export const SATWIK_SAMANTA_AUTHOR_IMAGE_URL = 'https://wordauditor.com/satwik-samanta.webp';
+export const SATWIK_SAMANTA_AUTHOR_DESCRIPTION =
+	'Satwik Samanta is the founder, builder, and editor of WordAuditor. He maintains the answer pipelines and solver tools, and edits the answer pages and puzzle strategy content the site publishes. His work focuses on clear answer presentation, source verification, solver guidance, and fast corrections when a game changes.';
+export const SATWIK_SAMANTA_AUTHOR_JOB_TITLE = 'Founder, Builder and Editor';
+export const SATWIK_SAMANTA_AUTHOR_KNOWS_ABOUT = [
 	'Wordle',
 	'Word Puzzles',
 	'Daily Puzzle Answers',
@@ -16,27 +16,27 @@ export const PRESTON_HAYES_AUTHOR_KNOWS_ABOUT = [
 	'Information Theory'
 ];
 
-export const PRESTON_HAYES_AUTHOR_SAME_AS = [
+export const SATWIK_SAMANTA_AUTHOR_SAME_AS = [
 	'https://www.pinterest.com/wordsolverx/',
 	'https://www.facebook.com/wordsolverx/',
 	'https://t.me/wordsolverx'
 ];
 
 export function getAuthorForGame(_gameName: string): string {
-	return PRESTON_HAYES_AUTHOR_NAME;
+	return SATWIK_SAMANTA_AUTHOR_NAME;
 }
 
 export function getAuthorProfileUrl(_authorName?: string): string {
-	return PRESTON_HAYES_AUTHOR_URL;
+	return SATWIK_SAMANTA_AUTHOR_URL;
 }
 
-export function getPrestonHayesAuthorSchema() {
+export function getSatwikSamantaAuthorSchema() {
 	return generatePersonAuthorSchema(
-		PRESTON_HAYES_AUTHOR_NAME,
-		PRESTON_HAYES_AUTHOR_URL,
-		PRESTON_HAYES_AUTHOR_IMAGE_URL,
-		PRESTON_HAYES_AUTHOR_JOB_TITLE,
-		PRESTON_HAYES_AUTHOR_KNOWS_ABOUT,
-		PRESTON_HAYES_AUTHOR_SAME_AS
+		SATWIK_SAMANTA_AUTHOR_NAME,
+		SATWIK_SAMANTA_AUTHOR_URL,
+		SATWIK_SAMANTA_AUTHOR_IMAGE_URL,
+		SATWIK_SAMANTA_AUTHOR_JOB_TITLE,
+		SATWIK_SAMANTA_AUTHOR_KNOWS_ABOUT,
+		SATWIK_SAMANTA_AUTHOR_SAME_AS
 	);
 }

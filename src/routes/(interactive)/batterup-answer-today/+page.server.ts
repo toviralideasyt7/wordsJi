@@ -152,9 +152,9 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		dateModified: entry.fetchedAt,
 		author: {
 			'@type': 'Person',
-			name: 'Preston Hayes',
-			url: 'https://wordauditor.com/about#preston-hayes',
-			image: 'https://wordauditor.com/author-wordauditor.webp'
+			name: 'Satwik Samanta',
+			url: 'https://wordauditor.com/about#satwik-samanta',
+			image: 'https://wordauditor.com/satwik-samanta.webp'
 		},
 		publisher: { '@type': 'Organization', name: 'WordAuditor' },
 		mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL }

@@ -1,15 +1,13 @@
-<footer class="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+<footer class="border-t border-slate-200 dark:border-slate-800">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
 		<div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
 			<!-- Brand -->
 			<section class="col-span-2 md:col-span-1" aria-label="WordAuditor">
 				<a href="/" class="inline-flex items-center gap-2 mb-4">
-					<div class="w-7 h-7 rounded-md bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center">
-						<span class="text-white font-extrabold text-xs leading-none">W</span>
+					<div class="w-7 h-7 rounded-md bg-slate-900 dark:bg-white flex items-center justify-center">
+						<span class="text-white dark:text-slate-900 font-extrabold text-xs leading-none">W</span>
 					</div>
-					<span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
-						Word<span class="text-teal-600 dark:text-teal-400">Auditor</span>
-					</span>
+					<span class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">WordAuditor</span>
 				</a>
 				<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
 					Daily puzzle answers, solver tools, and strategy guides for word game enthusiasts who play every day.
@@ -35,7 +33,7 @@
 
 			<!-- Today's Answers -->
 			<nav aria-label="Today's answers footer links">
-				<h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-4">Today's Answers</h3>
+				<h3 class="font-mono text-[11px] text-slate-900 dark:text-slate-100 uppercase tracking-[0.16em] mb-4">Today's Answers</h3>
 				<ul class="space-y-2.5">
 					<li><a href="/wordle-answer-today" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Wordle Answer</a></li>
 					<li><a href="/quordle-answer-today" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Quordle Answer</a></li>
@@ -47,7 +45,7 @@
 
 			<!-- Solver Tools -->
 			<nav aria-label="Solver footer links">
-				<h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-4">Solver Tools</h3>
+				<h3 class="font-mono text-[11px] text-slate-900 dark:text-slate-100 uppercase tracking-[0.16em] mb-4">Solver Tools</h3>
 				<ul class="space-y-2.5">
 					<li><a href="/wordle-solver" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">5-Letter Wordle Solver</a></li>
 					<li><a href="/quordle-solver" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Quordle Solver</a></li>
@@ -58,7 +56,7 @@
 
 			<!-- Resources -->
 			<nav aria-label="Resource footer links">
-				<h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-4">Resources</h3>
+				<h3 class="font-mono text-[11px] text-slate-900 dark:text-slate-100 uppercase tracking-[0.16em] mb-4">Resources</h3>
 				<ul class="space-y-2.5">
 					<li><a href="/guides" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Guides & Tips</a></li>
 					<li><a href="/archive" class="text-sm text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Answer Archives</a></li>
@@ -75,7 +73,7 @@
 		<!-- Bottom bar -->
 		<div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
 			<p class="text-xs text-slate-400 dark:text-slate-500">
-				&copy; {new Date().getFullYear()} WordAuditor. All rights reserved.
+				&copy; {new Date().getFullYear()} WordAuditor. Built and edited by Satwik Samanta.
 			</p>
 			<p class="text-xs text-slate-400 dark:text-slate-500 text-center">
 				Wordle is a trademark of The New York Times Company. WordAuditor is not affiliated with NYT.

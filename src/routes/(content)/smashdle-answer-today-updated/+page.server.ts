@@ -132,9 +132,9 @@ export const load: PageServerLoad = async ({ fetch, setHeaders }) => {
                     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/smashdle-answer-today-updated' },
                     author: {
                         '@type': 'Person',
-                        name: 'Preston Hayes',
-                        url: 'https://wordauditor.com/about#preston-hayes',
-                        image: 'https://wordauditor.com/author-wordauditor.webp'
+                        name: 'Satwik Samanta',
+                        url: 'https://wordauditor.com/about#satwik-samanta',
+                        image: 'https://wordauditor.com/satwik-samanta.webp'
                     },
                     publisher: { '@type': 'Organization', name: 'WordAuditor' },
                     ...(latestDate ? { datePublished: `${latestDate}T00:00:00Z`, dateModified: `${latestDate}T00:00:00Z` } : {})

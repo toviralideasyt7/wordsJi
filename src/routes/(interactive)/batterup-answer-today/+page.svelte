@@ -7,9 +7,9 @@
   import InternalLinkSection from '$lib/components/InternalLinkSection.svelte';
   import KeepExploring from '$lib/components/KeepExploring.svelte';
   import {
-    PRESTON_HAYES_AUTHOR_DESCRIPTION,
-    PRESTON_HAYES_AUTHOR_IMAGE,
-    PRESTON_HAYES_AUTHOR_NAME
+    SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
+    SATWIK_SAMANTA_AUTHOR_IMAGE,
+    SATWIK_SAMANTA_AUTHOR_NAME
   } from '$lib/authors';
   import { PAGE_LEVEL_DUPLICATE_SCHEMA_TYPES, stripStructuredDataTypes } from '$lib/seo';
   import UpdatedStamp from '$lib/components/UpdatedStamp.svelte';
@@ -266,9 +266,9 @@
 
       <div class="mt-8">
         <AuthorCard
-          name={PRESTON_HAYES_AUTHOR_NAME}
-          image={PRESTON_HAYES_AUTHOR_IMAGE}
-          description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+          name={SATWIK_SAMANTA_AUTHOR_NAME}
+          image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+          description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
         />
       </div>
 

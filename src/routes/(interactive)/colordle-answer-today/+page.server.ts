@@ -529,9 +529,9 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
                         dateModified: `${todayData.actualDateKey}T12:00:00.000Z`,
                         author: {
                                 '@type': 'Person',
-                                name: 'Preston Hayes',
-                                image: 'https://wordauditor.com/author-wordauditor.webp',
-                                url: 'https://wordauditor.com/about#preston-hayes'
+                                name: 'Satwik Samanta',
+                                image: 'https://wordauditor.com/satwik-samanta.webp',
+                                url: 'https://wordauditor.com/about#satwik-samanta'
                         },
                         publisher: { '@type': 'Organization', name: 'WordAuditor' },
                         mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/colordle-answer-today' },

@@ -143,10 +143,10 @@ export const load: PageServerLoad = async ({ setHeaders, platform, fetch }) => {
                         mainEntityOfPage: 'https://wordauditor.com/nerdle-answer-today',
                         author: {
                                 '@type': 'Person',
-                                name: 'Preston Hayes',
-                                url: 'https://wordauditor.com/about#preston-hayes',
-                                image: 'https://wordauditor.com/author-wordauditor.webp',
-                                jobTitle: 'Word Puzzle Analyst',
+                                name: 'Satwik Samanta',
+                                url: 'https://wordauditor.com/about#satwik-samanta',
+                                image: 'https://wordauditor.com/satwik-samanta.webp',
+                                jobTitle: 'Founder, Builder and Editor',
                                 knowsAbout: ['Wordle', 'Word Puzzles', 'Daily Puzzle Answers', 'Puzzle Solver Tools', 'Information Theory'],
                                 sameAs: ['https://www.pinterest.com/wordsolverx/', 'https://www.facebook.com/wordsolverx/', 'https://t.me/wordsolverx']
                         },

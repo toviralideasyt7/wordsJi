@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { generateOrganizationSchema, generateArticleSchema } from '$lib/seo';
-  import { PRESTON_HAYES_AUTHOR_SAME_AS, PRESTON_HAYES_AUTHOR_URL } from '$lib/authors';
+  import { SATWIK_SAMANTA_AUTHOR_SAME_AS, SATWIK_SAMANTA_AUTHOR_URL } from '$lib/authors';
 
   const organizationSchema = generateOrganizationSchema();
   const currentUrl = $derived(`https://wordauditor.com${page.url.pathname}`);
@@ -35,12 +35,12 @@
             (page.data?.modifiedDate as string | undefined) ??
             (page.data?.publishedDate as string | undefined) ??
             new Date().toISOString().split('T')[0],
-          authorName: 'Preston Hayes',
-          authorImage: 'https://wordauditor.com/author-wordauditor.webp',
-          authorJobTitle: 'Puzzle Content Editor',
+          authorName: 'Satwik Samanta',
+          authorImage: 'https://wordauditor.com/satwik-samanta.webp',
+          authorJobTitle: 'Founder, Builder and Editor',
           authorKnowsAbout: ['Wordle', 'Word Puzzles', 'Daily Puzzle Answers', 'Puzzle Solver Tools', 'Information Theory'],
-          authorSameAs: PRESTON_HAYES_AUTHOR_SAME_AS,
-          authorUrl: PRESTON_HAYES_AUTHOR_URL,
+          authorSameAs: SATWIK_SAMANTA_AUTHOR_SAME_AS,
+          authorUrl: SATWIK_SAMANTA_AUTHOR_URL,
           // Optional enrichment: only routes that supply these emit them, so
           // every other page's Article JSON-LD is unchanged.
           wordCount: page.data?.wordCount as number | undefined,
@@ -65,7 +65,7 @@
   <link rel="apple-touch-icon" href="/wordauditor-icon.webp" />
   <link rel="alternate" hreflang="en" href={currentUrl} />
   <link rel="alternate" hreflang="x-default" href={currentUrl} />
-  <meta name="author" content="Preston Hayes" />
+  <meta name="author" content="Satwik Samanta" />
   {@html `<script type="application/ld+json">${JSON.stringify(organizationSchema)}</script>`}
   {#if articleSchema}
     {@html `<script type="application/ld+json">${JSON.stringify(articleSchema)}</script>`}

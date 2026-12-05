@@ -10,9 +10,9 @@
   import StrategyDeepDive from '$lib/components/StrategyDeepDive.svelte';
   import { ARTICLE_CONTENT } from '$lib/content/registry';
   import {
-    PRESTON_HAYES_AUTHOR_DESCRIPTION,
-    PRESTON_HAYES_AUTHOR_IMAGE,
-    PRESTON_HAYES_AUTHOR_NAME
+    SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
+    SATWIK_SAMANTA_AUTHOR_IMAGE,
+    SATWIK_SAMANTA_AUTHOR_NAME
   } from '$lib/authors';
   import { PAGE_LEVEL_DUPLICATE_SCHEMA_TYPES, stripStructuredDataTypes } from '$lib/seo';
   import UpdatedStamp from '$lib/components/UpdatedStamp.svelte';
@@ -181,7 +181,7 @@
             <svg class="h-4.5 w-4.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           </div>
           <div>
-            <p class="text-xs font-bold text-slate-900">{PRESTON_HAYES_AUTHOR_NAME}</p>
+            <p class="text-xs font-bold text-slate-900">{SATWIK_SAMANTA_AUTHOR_NAME}</p>
             <p class="text-[11px] text-slate-500">Word Puzzle Expert</p>
           </div>
         </div>
@@ -380,9 +380,9 @@
 </div>
 
 <AuthorCard
-        name={PRESTON_HAYES_AUTHOR_NAME}
-        image={PRESTON_HAYES_AUTHOR_IMAGE}
-        description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+        name={SATWIK_SAMANTA_AUTHOR_NAME}
+        image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+        description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
       />
 
       <InternalLinkSection currentGame="Canuckle" />

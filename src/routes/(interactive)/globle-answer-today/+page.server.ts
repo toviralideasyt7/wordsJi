@@ -33,7 +33,7 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
             headline: pageTitle,
             datePublished: new Date(data.date).toISOString(),
             dateModified: new Date(data.date).toISOString(),
-            author: { '@type': 'Person', name: 'Preston Hayes', image: 'https://wordauditor.com/author-wordauditor.webp', url: 'https://wordauditor.com/about#preston-hayes' },
+            author: { '@type': 'Person', name: 'Satwik Samanta', image: 'https://wordauditor.com/satwik-samanta.webp', url: 'https://wordauditor.com/about#satwik-samanta' },
             publisher: { '@type': 'Organization', name: 'WordAuditor' },
             description: pageDescription,
             image: [featuredImage],

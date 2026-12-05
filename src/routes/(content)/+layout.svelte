@@ -9,7 +9,7 @@
 
 <SiteDefaultsHead />
 
-<div class="site-shell min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+<div class="site-shell min-h-screen flex flex-col bg-[#f4f4f4] text-slate-900 dark:bg-slate-900 dark:text-slate-100 lg:pl-[260px]">
 	<a
 		href="#main-content"
 		class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900"

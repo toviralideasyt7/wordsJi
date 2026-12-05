@@ -9,9 +9,9 @@
   import type { AIHints } from '$lib/ai-hints';
   import type { KeepExploringSlug } from '$lib/keep-exploring';
   import {
-    PRESTON_HAYES_AUTHOR_DESCRIPTION,
-    PRESTON_HAYES_AUTHOR_IMAGE,
-    PRESTON_HAYES_AUTHOR_NAME
+    SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
+    SATWIK_SAMANTA_AUTHOR_IMAGE,
+    SATWIK_SAMANTA_AUTHOR_NAME
   } from '$lib/authors';
   import { generateBreadcrumbSchema, generatePersonAuthorSchema } from '$lib/seo';
 
@@ -265,9 +265,9 @@
       '@id': canonicalUrl
     },
     author: generatePersonAuthorSchema(
-      'Preston Hayes',
-      'https://wordauditor.com/about#preston-hayes',
-      'https://wordauditor.com/author-wordauditor.webp'
+      'Satwik Samanta',
+      'https://wordauditor.com/about#satwik-samanta',
+      'https://wordauditor.com/satwik-samanta.webp'
     ),
     publisher: {
       '@type': 'Organization',
@@ -337,7 +337,7 @@
   <header class="border-b border-slate-200 bg-slate-50/70">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-9 sm:py-11">
       <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">{gameTitle} daily answers</p>
-      <h1 class="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl text-balance">
+      <h1 class="font-display mt-3 max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl text-balance">
         {pageHeading}
       </h1>
       {#if dateStr}
@@ -448,9 +448,9 @@
 
       <section class="mb-12">
         <AuthorCard
-          name={PRESTON_HAYES_AUTHOR_NAME}
-          image={PRESTON_HAYES_AUTHOR_IMAGE}
-          description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+          name={SATWIK_SAMANTA_AUTHOR_NAME}
+          image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+          description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
         />
       </section>
 

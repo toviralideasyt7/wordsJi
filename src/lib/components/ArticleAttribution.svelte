@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PRESTON_HAYES_AUTHOR_NAME } from '$lib/authors';
+  import { SATWIK_SAMANTA_AUTHOR_NAME } from '$lib/authors';
 
   /**
    * The who-edited-this / how-to-dispute-it line that sits above an article.
@@ -41,8 +41,8 @@
 <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
   <span>
     Edited by
-    <a href="/about#preston-hayes" class="font-semibold text-slate-700 underline-offset-2 hover:text-teal-700 hover:underline dark:text-slate-200 dark:hover:text-teal-300"
-      >{PRESTON_HAYES_AUTHOR_NAME}</a
+    <a href="/about#satwik-samanta" class="font-semibold text-slate-700 underline-offset-2 hover:text-teal-700 hover:underline dark:text-slate-200 dark:hover:text-teal-300"
+      >{SATWIK_SAMANTA_AUTHOR_NAME}</a
     >
   </span>
   {#if verifiedLabel}

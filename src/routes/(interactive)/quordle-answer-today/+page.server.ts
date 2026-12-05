@@ -61,7 +61,7 @@ export const load: PageServerLoad = async () => {
                 headline: pageTitle,
                 datePublished: new Date(today).toISOString(),
                 dateModified: new Date(today).toISOString(),
-                author: generatePersonAuthorSchema('Preston Hayes', 'https://wordauditor.com/about#preston-hayes', 'https://wordauditor.com/author-wordauditor.webp'),
+                author: generatePersonAuthorSchema('Satwik Samanta', 'https://wordauditor.com/about#satwik-samanta', 'https://wordauditor.com/satwik-samanta.webp'),
                 publisher: { '@type': 'Organization', name: 'WordAuditor' },
                 description: pageDescription,
                 mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/quordle-answer-today' },

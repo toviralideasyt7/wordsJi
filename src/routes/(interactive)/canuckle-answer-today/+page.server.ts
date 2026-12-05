@@ -262,9 +262,9 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
                         dateModified: today.toISOString(),
                         author: {
                                 '@type': 'Person',
-                                name: 'Preston Hayes',
-                                image: 'https://wordauditor.com/author-wordauditor.webp',
-                                url: 'https://wordauditor.com/about#preston-hayes'
+                                name: 'Satwik Samanta',
+                                image: 'https://wordauditor.com/satwik-samanta.webp',
+                                url: 'https://wordauditor.com/about#satwik-samanta'
                         },
                         publisher: { '@type': 'Organization', name: 'WordAuditor' },
                         mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://wordauditor.com/canuckle-answer-today' },

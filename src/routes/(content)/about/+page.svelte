@@ -2,11 +2,11 @@
   import AuthorCard from '$lib/components/AuthorCard.svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import {
-    PRESTON_HAYES_AUTHOR_DESCRIPTION,
-    PRESTON_HAYES_AUTHOR_IMAGE,
-    PRESTON_HAYES_AUTHOR_NAME,
-    PRESTON_HAYES_AUTHOR_URL,
-    getPrestonHayesAuthorSchema
+    SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
+    SATWIK_SAMANTA_AUTHOR_IMAGE,
+    SATWIK_SAMANTA_AUTHOR_NAME,
+    SATWIK_SAMANTA_AUTHOR_URL,
+    getSatwikSamantaAuthorSchema
   } from '$lib/authors';
   import { generateOrganizationSchema, generateWebPageSchema } from '$lib/seo';
 
@@ -30,9 +30,9 @@
       foundingDate: '2024-01-01'
     },
     {
-      ...getPrestonHayesAuthorSchema(),
-      url: PRESTON_HAYES_AUTHOR_URL,
-      description: PRESTON_HAYES_AUTHOR_DESCRIPTION,
+      ...getSatwikSamantaAuthorSchema(),
+      url: SATWIK_SAMANTA_AUTHOR_URL,
+      description: SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
       worksFor: {
         '@type': 'Organization',
         name: 'WordAuditor',
@@ -139,10 +139,10 @@
       If an answer, archive entry, or solver result looks wrong, we want to know. The fastest report includes the page URL, game name, puzzle date, your time zone if it matters, and what you believe should be corrected. More about our verification and correction process is available in the <a href="/editorial-policy">Editorial Policy</a>.
     </p>
 
-    <section id="preston-hayes" class="scroll-mt-20">
-      <h2 class="text-slate-900 dark:text-slate-50">About Preston Hayes</h2>
+    <section id="satwik-samanta" class="scroll-mt-20">
+      <h2 class="text-slate-900 dark:text-slate-50">About Satwik Samanta</h2>
       <p>
-        Preston Hayes is the credited editorial byline for WordAuditor answer pages and puzzle content. The focus of that editorial role is practical accuracy: make the answer easy to verify, keep the page readable, and avoid padding the page with claims that cannot be supported by the puzzle data.
+        Satwik Samanta is the founder, builder, and editor of WordAuditor. He builds and maintains the site, its answer pipelines, and its solver tools, and he edits the answer pages and puzzle content it publishes. The focus of that work is practical accuracy: make the answer easy to verify, keep the page readable, and avoid padding the page with claims that cannot be supported by the puzzle data.
       </p>
       <p>
         The standard is straightforward. If a player can reach the page, confirm the answer quickly, and use the rest of the page only when it is genuinely helpful, the content is doing its job.
@@ -152,9 +152,9 @@
 
   <div class="mt-10">
     <AuthorCard
-      name={PRESTON_HAYES_AUTHOR_NAME}
-      image={PRESTON_HAYES_AUTHOR_IMAGE}
-      description={PRESTON_HAYES_AUTHOR_DESCRIPTION}
+      name={SATWIK_SAMANTA_AUTHOR_NAME}
+      image={SATWIK_SAMANTA_AUTHOR_IMAGE}
+      description={SATWIK_SAMANTA_AUTHOR_DESCRIPTION}
     />
   </div>
 </div>
