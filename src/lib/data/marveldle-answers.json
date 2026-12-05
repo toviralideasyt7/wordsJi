@@ -3952,5 +3952,55 @@
       ]
     },
     "solvedAt": "2026-12-04T15:25:14.870Z"
+  },
+  "2026-12-05": {
+    "date": "2026-12-05",
+    "dateId": "12/5/2026 12:00:00 AM",
+    "comics": {
+      "id": "overdrive",
+      "name": "Overdrive",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Technological",
+        "Shapeshifting"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2007,
+      "firstApparitionComicTitle": "Free Comic Book Day #1",
+      "keywords": [
+        "james beverley",
+        "beverley"
+      ]
+    },
+    "mcu": {
+      "id": "peggycarter",
+      "name": "Peggy Carter",
+      "gender": "Female",
+      "type": "Agent",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Gabriella Graves, Hayley Atwell",
+      "appearanceTypes": [
+        "Movie",
+        "Series"
+      ],
+      "affiliations": [
+        "SHIELD"
+      ],
+      "keywords": [
+        "carter"
+      ]
+    },
+    "solvedAt": "2026-12-05T06:06:16.202Z"
   }
 }
