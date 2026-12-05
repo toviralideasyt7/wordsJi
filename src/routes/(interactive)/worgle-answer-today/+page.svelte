@@ -125,7 +125,7 @@
         <div class="mx-auto max-w-5xl">
                 <Breadcrumbs />
 
-                <header class="rounded-[2rem] border border-slate-200 bg-[radial-gradient(circle_at_top_left,rgba(30,41,59,0.12),transparent_34%),linear-gradient(135deg,#ffffff_0%,#f8fafc_48%,#f1f5f9_100%)] p-8 sm:p-10">
+                <header class="rounded-[2rem] border border-slate-200 bg-white p-8 sm:p-10">
                         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-600">Daily Worgle</p>
                         <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">Worgle Answer Today</h1>
                         <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600">

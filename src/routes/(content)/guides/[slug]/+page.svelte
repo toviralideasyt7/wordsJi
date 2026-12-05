@@ -67,11 +67,6 @@
   <div
     class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 dark:border-slate-700 dark:from-slate-900 dark:via-slate-800 dark:to-teal-950"
   >
-    <div
-      class="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-transparent/25 to-emerald-400/10 blur-3xl"
-      aria-hidden="true"
-    ></div>
-
     <div class="relative">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
         <span

@@ -6,7 +6,7 @@
     { name: "Today's Answers", href: '/today', count: '27' },
     { name: 'Solvers', href: '/solver', count: '51' },
     { name: 'Archives', href: '/archive', count: '20' },
-    { name: 'Guides', href: '/guides', count: '22' },
+    { name: 'Guides', href: '/guides', count: '20' },
     { name: 'About', href: '/about', count: '' },
   ];
 
@@ -39,7 +39,7 @@
   <form action="/" method="get" class="mt-5">
     <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition-colors focus-within:border-slate-400">
       <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-      <input id="sidebar-search" type="search" name="q" placeholder="Search games & solvers" aria-label="Search games and solvers" class="w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400" />
+      <input id="sidebar-search" type="search" name="q" placeholder="Search games" aria-label="Search games and solvers" class="w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400" />
       <kbd class="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">Ctrl K</kbd>
     </div>
   </form>

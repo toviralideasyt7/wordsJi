@@ -104,9 +104,7 @@
         <div class="mx-auto max-w-6xl">
                 <Breadcrumbs hideSchema={true} />
 
-                <header class="relative overflow-hidden rounded-[2rem] border border-teal-100 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(20,184,166,0.16),transparent_30%),linear-gradient(135deg,#ffffff_0%,#ecfdf5_55%,#f0fdfa_100%)] p-8 shadow-[0_28px_80px_rgba(16,185,129,0.10)] sm:p-10">
-                        <div class="absolute -right-10 top-0 h-32 w-32 rounded-full bg-teal-200/40 blur-3xl"></div>
-                        <div class="absolute -left-10 bottom-0 h-28 w-28 rounded-full bg-teal-200/40 blur-3xl"></div>
+                <header class="relative overflow-hidden rounded-[2rem] border border-teal-100 bg-white p-8 shadow-[0_28px_80px_rgba(16,185,129,0.10)] sm:p-10">
                         <div class="relative">
                                 <p class="text-xs font-semibold uppercase tracking-[0.24em] text-teal-600">Daily Spotle</p>
                                 <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">

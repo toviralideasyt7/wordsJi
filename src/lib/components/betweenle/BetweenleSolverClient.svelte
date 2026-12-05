@@ -180,10 +180,6 @@
 
 <section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
   <section class="relative overflow-hidden bg-slate-900 px-6 py-12 text-white sm:px-8 sm:py-16">
-    <div class="absolute inset-0 opacity-20">
-      <div class="absolute left-10 top-10 h-40 w-40 rounded-full bg-cyan-400 blur-3xl"></div>
-      <div class="absolute bottom-0 right-8 h-48 w-48 rounded-full bg-fuchsia-500 blur-3xl"></div>
-    </div>
     <div class="relative mx-auto max-w-4xl text-center">
       <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-100">
         Betweenle Solver
