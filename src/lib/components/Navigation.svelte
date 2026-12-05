@@ -2,12 +2,12 @@
   import { page } from '$app/stores';
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: "Today's Answers", href: '/today' },
-    { name: 'Solvers', href: '/solver' },
-    { name: 'Archives', href: '/archive' },
-    { name: 'Guides', href: '/guides' },
-    { name: 'About', href: '/about' },
+    { name: 'Home', href: '/', count: '' },
+    { name: "Today's Answers", href: '/today', count: '27' },
+    { name: 'Solvers', href: '/solver', count: '51' },
+    { name: 'Archives', href: '/archive', count: '20' },
+    { name: 'Guides', href: '/guides', count: '22' },
+    { name: 'About', href: '/about', count: '' },
   ];
 
   const games = [
@@ -30,11 +30,19 @@
 <aside class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col overflow-y-auto border-r border-slate-200 bg-[#f4f4f4] px-5 py-6 lg:flex dark:border-slate-800 dark:bg-slate-900">
   <a href="/" class="flex items-center gap-2.5" aria-label="WordAuditor home">
     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-slate-900 dark:bg-white">
-      <span class="text-base font-extrabold leading-none text-white dark:text-slate-900">W</span>
+      <span class="font-display text-lg font-bold leading-none text-white dark:text-slate-900">w</span>
     </span>
     <span class="font-display text-[1.45rem] font-bold leading-none tracking-tight text-slate-900 dark:text-white">WordAuditor</span>
   </a>
   <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Daily answers · Solvers · Guides</p>
+
+  <form action="/" method="get" class="mt-5">
+    <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition-colors focus-within:border-slate-400">
+      <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      <input id="sidebar-search" type="search" name="q" placeholder="Search games & solvers" aria-label="Search games and solvers" class="w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400" />
+      <kbd class="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">Ctrl K</kbd>
+    </div>
+  </form>
 
   <nav aria-label="Primary" class="mt-8">
     <ul class="space-y-1">
@@ -48,8 +56,8 @@
               : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'}"
           >
             {link.name}
-            {#if link.href === '/today'}
-              <span class="font-mono text-[10px] {active ? 'text-slate-300 dark:text-slate-500' : 'text-slate-400'}">27</span>
+            {#if link.count}
+              <span class="font-mono text-[10px] {active ? 'text-slate-300 dark:text-slate-500' : 'text-slate-400'}">{link.count}</span>
             {/if}
           </a>
         </li>
@@ -90,7 +98,7 @@
   <div class="flex h-[58px] items-center justify-between px-4">
     <a href="/" class="flex items-center gap-2.5" aria-label="WordAuditor home">
       <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 dark:bg-white">
-        <span class="text-sm font-extrabold leading-none text-white dark:text-slate-900">W</span>
+        <span class="font-display text-base font-bold leading-none text-white dark:text-slate-900">w</span>
       </span>
       <span class="font-display text-xl font-bold leading-none tracking-tight text-slate-900 dark:text-white">WordAuditor</span>
     </a>
@@ -106,7 +114,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </summary>
-        <div class="absolute right-0 top-full mt-2 max-h-[calc(100vh-80px)] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-800">
+        <div class="absolute right-0 top-full mt-2 max-h-[calc(100vh-80px)] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-800">
           <nav aria-label="Mobile">
             <ul class="space-y-0.5">
               {#each navLinks as link}
@@ -119,8 +127,8 @@
                       : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}"
                   >
                     {link.name}
-                    {#if link.href === '/today'}
-                      <span class="font-mono text-[10px] text-slate-400">27</span>
+                    {#if link.count}
+                      <span class="font-mono text-[10px] text-slate-400">{link.count}</span>
                     {/if}
                   </a>
                 </li>

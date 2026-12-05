@@ -215,7 +215,7 @@
 
           <div class="mt-6 flex flex-wrap gap-3">
             <button
-              class="inline-flex h-12 items-center justify-center rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:translate-y-[-1px] disabled:opacity-60"
+              class="inline-flex h-12 items-center justify-center rounded-2xl bg-orange-600 px-6 text-sm font-bold text-white shadow-orange-500/20 transition hover:translate-y-[-1px] disabled:opacity-60"
               disabled={loading}
               type="submit"
             >
@@ -261,7 +261,7 @@
         {#if result}
           <div class="space-y-6">
             {#if result.topWord}
-              <section class="rounded-[2rem] bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 p-6 text-white shadow-[0_24px_80px_rgba(79,70,229,0.22)]">
+              <section class="rounded-[2rem] bg-slate-900 p-6 text-white shadow-[0_24px_80px_rgba(79,70,229,0.22)]">
                 <p class="text-sm font-semibold uppercase tracking-[0.18em] text-violet-100">Most likely answer</p>
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -282,7 +282,7 @@
             {/if}
 
             <section class="grid gap-6 md:grid-cols-2">
-              <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl">
+              <article class="rounded-[2rem] border border-slate-200 bg-white p-6">
                 <h3 class="text-lg font-bold text-slate-900">Best next guess</h3>
                 <div class="mt-4 flex items-center justify-between gap-4 rounded-3xl bg-orange-50 p-4">
                   <div>
@@ -296,7 +296,7 @@
                 </div>
               </article>
 
-              <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl">
+              <article class="rounded-[2rem] border border-slate-200 bg-white p-6">
                 <div class="flex items-center justify-between gap-3">
                   <h3 class="text-lg font-bold text-slate-900">Top answers</h3>
                   {#if result.possibleWords.length > 0}
@@ -331,7 +331,7 @@
               </article>
             </section>
 
-            <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl">
+            <section class="rounded-[2rem] border border-slate-200 bg-white p-6">
               <h3 class="text-lg font-bold text-slate-900">Entropy-ranked letter suggestions</h3>
               <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {#each result.letterProbabilities as entry}
@@ -349,7 +349,7 @@
       </div>
 
       <aside class="space-y-6">
-        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl">
+        <section class="rounded-[2rem] border border-slate-200 bg-white p-6">
           <h3 class="text-xl font-bold text-slate-900">How it works</h3>
           <div class="mt-5 space-y-4">
             <div class="rounded-2xl bg-orange-50 p-4">
@@ -368,7 +368,7 @@
         </section>
 
         {#if stats}
-          <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl">
+          <section class="rounded-[2rem] border border-slate-200 bg-white p-6">
             <h3 class="text-xl font-bold text-slate-900">Word lengths covered</h3>
             <div class="mt-4 flex flex-wrap gap-2">
               {#each stats.wordsByLength as entry}

@@ -8,33 +8,33 @@
   let todayKey = $derived(data.todayKey);
 
   const games = [
-    { name: 'Wordle', href: '/wordle-answer-today', description: "Hints first, answer when you're ready.", color: 'from-teal-500 to-teal-700', icon: 'W' },
-    { name: 'Canuckle', href: '/canuckle-answer-today', description: 'The daily answer, puzzle number, and the Canada fact.', color: 'from-rose-500 to-red-600', icon: 'Ca' },
-    { name: 'Worldle', href: '/worldle-answer-today', description: "Today's country plus a quick path into the archive.", color: 'from-sky-500 to-blue-700', icon: 'Wr' },
-    { name: 'Betweenle', href: '/betweenle-answer-today', description: 'The daily answer with archive dates that are easy to check.', color: 'from-indigo-500 to-fuchsia-700', icon: 'Bt' },
-    { name: 'Colorfle', href: '/colorfle-answer-today', description: "Today's blended color, without the extra hunting around.", color: 'from-fuchsia-500 to-pink-600', icon: 'Cf' },
-    { name: 'Nerdle', href: '/nerdle-answer-today', description: 'The current equation and a fast way to see older ones.', color: 'from-teal-500 to-teal-600', icon: 'Nd' },
-    { name: 'Phoodle', href: '/phoodle-answer-today', description: "Today's food word and the clue trail around it.", color: 'from-orange-500 to-red-500', icon: 'Ph' },
-    { name: 'Quordle', href: '/quordle-answer-today', description: 'All four answers in one stop.', color: 'from-blue-500 to-indigo-600', icon: 'Q' },
-    { name: 'Colordle', href: '/colordle-answer-today', description: 'The exact color, hex code, and a better daily write-up.', color: 'from-pink-500 to-purple-600', icon: 'Cd' },
-    { name: 'Countryle', href: '/countryle-answer-today', description: 'The daily country answer without the guesswork after the fact.', color: 'from-teal-500 to-teal-600', icon: 'Cy' },
-    { name: 'Framed', href: '/framed-answer-today', description: "Today's movie answer when the stills weren't enough.", color: 'from-amber-500 to-orange-600', icon: 'Fr' },
-    { name: 'Semantle', href: '/semantle-answer-today', description: 'The hidden word and a cleaner explanation of why it fits.', color: 'from-cyan-500 to-teal-600', icon: 'Se' },
-    { name: 'Waffle', href: '/waffle-answer-today', description: "The finished grid for today's puzzle.", color: 'from-amber-500 to-yellow-600', icon: 'Wf' },
-    { name: 'Globle', href: '/globle-answer-today', description: "Today's mystery country with the answer up front.", color: 'from-sky-500 to-blue-600', icon: 'Gb' },
-    { name: 'Narutodle', href: '/narutodle-answer-today-updated', description: "Today's Naruto character, minus the digging.", color: 'from-orange-600 to-red-600', icon: 'Na' },
-    { name: 'Dotadle', href: '/dotadle-answer-today-updated', description: 'The daily Dota hero and the page around it.', color: 'from-red-600 to-rose-700', icon: 'Do' },
-    { name: 'LoLdle', href: '/loldle-answer-today-updated', description: "Today's League champion answer in one click.", color: 'from-violet-500 to-purple-700', icon: 'Lo' },
-    { name: 'Pokedle', href: '/pokedle-answer-today-updated', description: 'The Pokemon answer for today, kept simple.', color: 'from-yellow-400 to-amber-500', icon: 'Pk' },
-    { name: 'Smashdle', href: '/smashdle-answer-today-updated', description: "Today's Smash fighter, ready when you need it.", color: 'from-red-500 to-pink-600', icon: 'Sm' },
-    { name: 'OnePiecedle', href: '/onepiecedle-answer-today-updated', description: "Today's One Piece character without the spoiler chase.", color: 'from-blue-600 to-cyan-600', icon: 'Op' },
-    { name: 'Contexto', href: '/contexto-answer-today', description: 'The answer and a faster way to confirm it.', color: 'from-violet-500 to-fuchsia-600', icon: 'Cx' },
-    { name: 'Searchle', href: '/searchle-answer-today', description: "Today's query answer, laid out clearly.", color: 'from-purple-500 to-pink-600', icon: 'Sr' },
-    { name: 'Phrazle', href: '/phrazle-answer-today', description: 'Both daily phrases, morning and afternoon.', color: 'from-teal-500 to-lime-600', icon: 'Pz' },
-    { name: 'Spotle', href: '/spotle-answer-today', description: "Today's artist answer and the key details around it.", color: 'from-teal-500 to-teal-600', icon: 'Sp' },
-    { name: 'Worgle', href: '/worgle-answer-today', description: 'The daily Worgle answer with the live puzzle number and archive link.', color: 'from-slate-700 to-slate-900', icon: 'Wo' },
-    { name: 'Batter Up', href: '/batterup-answer-today', description: "Today's MLB player answer, with the six clue columns explained.", color: 'from-blue-600 to-indigo-700', icon: 'Bu' },
-    { name: 'Marveldle', href: '/marveldle-answer-today', description: "Today's Marvel character in both Comics and MCU modes.", color: 'from-red-600 to-blue-700', icon: 'Mv' },
+    { name: 'Wordle', href: '/wordle-answer-today', description: "Hints first, answer when you're ready.", color: 'bg-teal-600', icon: 'W' },
+    { name: 'Canuckle', href: '/canuckle-answer-today', description: 'The daily answer, puzzle number, and the Canada fact.', color: 'bg-rose-600', icon: 'Ca' },
+    { name: 'Worldle', href: '/worldle-answer-today', description: "Today's country plus a quick path into the archive.", color: 'bg-sky-600', icon: 'Wr' },
+    { name: 'Betweenle', href: '/betweenle-answer-today', description: 'The daily answer with archive dates that are easy to check.', color: 'bg-indigo-600', icon: 'Bt' },
+    { name: 'Colorfle', href: '/colorfle-answer-today', description: "Today's blended color, without the extra hunting around.", color: 'bg-fuchsia-600', icon: 'Cf' },
+    { name: 'Nerdle', href: '/nerdle-answer-today', description: 'The current equation and a fast way to see older ones.', color: 'bg-teal-600', icon: 'Nd' },
+    { name: 'Phoodle', href: '/phoodle-answer-today', description: "Today's food word and the clue trail around it.", color: 'bg-orange-600', icon: 'Ph' },
+    { name: 'Quordle', href: '/quordle-answer-today', description: 'All four answers in one stop.', color: 'bg-blue-600', icon: 'Q' },
+    { name: 'Colordle', href: '/colordle-answer-today', description: 'The exact color, hex code, and a better daily write-up.', color: 'bg-pink-600', icon: 'Cd' },
+    { name: 'Countryle', href: '/countryle-answer-today', description: 'The daily country answer without the guesswork after the fact.', color: 'bg-teal-600', icon: 'Cy' },
+    { name: 'Framed', href: '/framed-answer-today', description: "Today's movie answer when the stills weren't enough.", color: 'bg-amber-600', icon: 'Fr' },
+    { name: 'Semantle', href: '/semantle-answer-today', description: 'The hidden word and a cleaner explanation of why it fits.', color: 'bg-cyan-600', icon: 'Se' },
+    { name: 'Waffle', href: '/waffle-answer-today', description: "The finished grid for today's puzzle.", color: 'bg-amber-600', icon: 'Wf' },
+    { name: 'Globle', href: '/globle-answer-today', description: "Today's mystery country with the answer up front.", color: 'bg-sky-600', icon: 'Gb' },
+    { name: 'Narutodle', href: '/narutodle-answer-today-updated', description: "Today's Naruto character, minus the digging.", color: 'bg-orange-600', icon: 'Na' },
+    { name: 'Dotadle', href: '/dotadle-answer-today-updated', description: 'The daily Dota hero and the page around it.', color: 'bg-red-600', icon: 'Do' },
+    { name: 'LoLdle', href: '/loldle-answer-today-updated', description: "Today's League champion answer in one click.", color: 'bg-violet-600', icon: 'Lo' },
+    { name: 'Pokedle', href: '/pokedle-answer-today-updated', description: 'The Pokemon answer for today, kept simple.', color: 'bg-yellow-600', icon: 'Pk' },
+    { name: 'Smashdle', href: '/smashdle-answer-today-updated', description: "Today's Smash fighter, ready when you need it.", color: 'bg-red-600', icon: 'Sm' },
+    { name: 'OnePiecedle', href: '/onepiecedle-answer-today-updated', description: "Today's One Piece character without the spoiler chase.", color: 'bg-blue-600', icon: 'Op' },
+    { name: 'Contexto', href: '/contexto-answer-today', description: 'The answer and a faster way to confirm it.', color: 'bg-violet-600', icon: 'Cx' },
+    { name: 'Searchle', href: '/searchle-answer-today', description: "Today's query answer, laid out clearly.", color: 'bg-purple-600', icon: 'Sr' },
+    { name: 'Phrazle', href: '/phrazle-answer-today', description: 'Both daily phrases, morning and afternoon.', color: 'bg-teal-600', icon: 'Pz' },
+    { name: 'Spotle', href: '/spotle-answer-today', description: "Today's artist answer and the key details around it.", color: 'bg-teal-600', icon: 'Sp' },
+    { name: 'Worgle', href: '/worgle-answer-today', description: 'The daily Worgle answer with the live puzzle number and archive link.', color: 'bg-slate-600', icon: 'Wo' },
+    { name: 'Batter Up', href: '/batterup-answer-today', description: "Today's MLB player answer, with the six clue columns explained.", color: 'bg-blue-600', icon: 'Bu' },
+    { name: 'Marveldle', href: '/marveldle-answer-today', description: "Today's Marvel character in both Comics and MCU modes.", color: 'bg-red-600', icon: 'Mv' },
   ];
 </script>
 
@@ -177,7 +177,7 @@
       <h2 class="text-slate-900 dark:text-slate-50">Wordle Answer Today</h2>
 
       <p>
-        Wordle is the reason most people end up here, so let's talk about it specifically. The Wordle answer today page shows the five-letter word, the puzzle number (which has been running since June 19, 2021 — puzzle #1 was "cigar"), and a progressive hint system if you want to try solving it yourself before seeing the full word.
+        Wordle is the reason most people end up here, so let's talk about it specifically. The Wordle answer today page shows the five-letter word, the puzzle number (which has been running since June 19, 2021 — puzzle #0 was "cigar"), and a progressive hint system if you want to try solving it yourself before seeing the full word.
       
       </p>
       <p>

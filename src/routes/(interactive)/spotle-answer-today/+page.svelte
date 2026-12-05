@@ -119,7 +119,7 @@
                                 <div class="mt-7 flex flex-wrap gap-3">
                                         <a
                                                 href="#spotle-answer-card"
-                                                class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+                                                class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-teal-500/20 transition hover:-translate-y-0.5 hover:shadow-xl"
                                         >
                                                 View Today's Artist
                                         </a>
@@ -159,7 +159,7 @@
                 {/if}
 
                 <section id="spotle-answer-card" class="mt-10 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-                        <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
+                        <div class="rounded-[2rem] border border-slate-200 bg-white p-8">
                                 <h2 class="text-2xl font-black text-slate-900">Today's Spotle artist</h2>
 
                                 {#if todayArtist && todayAnswer}
@@ -230,7 +230,7 @@
                         </div>
 
                         <div class="space-y-6">
-                                <div class="rounded-[2rem] bg-gradient-to-br from-teal-600 to-teal-700 p-6 text-white shadow-lg shadow-teal-500/25">
+                                <div class="rounded-[2rem] bg-slate-900 p-6 text-white shadow-teal-500/25">
                                         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-100">Data status</p>
                                         <div class="mt-5 space-y-3 text-sm">
                                                 <div class="flex items-center justify-between gap-4">

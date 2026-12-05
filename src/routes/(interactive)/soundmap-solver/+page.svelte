@@ -299,7 +299,7 @@
                 </div>
 
                 <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-                        <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-teal-500 via-teal-500 to-teal-500 px-6 py-8 shadow-2xl text-center space-y-4">
+                        <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
                                 <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Music Artist Puzzle</p>
                                 <h1 class="text-4xl font-black text-white sm:text-5xl">Soundmap Solver</h1>
                                 <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Search for an artist you guessed, set the feedback colors and arrows, and watch the candidate list narrow down in real time.</p>
@@ -386,7 +386,7 @@
                                         <div class="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3">
                                                 {#if guideActive === 'debut'}
                                                         <div class="absolute -top-2 right-3 flex items-center gap-1">
-                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center shadow-lg animate-pulse">
+                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center animate-pulse">
                                                                         Click
                                                                 </span>
                                                                 <span class="relative flex h-3 w-3">
@@ -416,7 +416,7 @@
                                         <div class="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3">
                                                 {#if guideActive === 'popularity'}
                                                         <div class="absolute -top-2 right-3 flex items-center gap-1">
-                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center shadow-lg animate-pulse">
+                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center animate-pulse">
                                                                         Click
                                                                 </span>
                                                                 <span class="relative flex h-3 w-3">
@@ -446,7 +446,7 @@
                                         <div class="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-3">
                                                 {#if guideActive === 'country'}
                                                         <div class="absolute -top-2 right-3 flex items-center gap-1">
-                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center shadow-lg animate-pulse">
+                                                                <span class="inline-flex h-5 px-2 rounded-full bg-teal-600 text-white text-[10px] items-center animate-pulse">
                                                                         Click
                                                                 </span>
                                                                 <span class="relative flex h-3 w-3">
@@ -483,7 +483,7 @@
                         </div>
 
                         {#if hasWon}
-                                <div class="rounded-2xl bg-gradient-to-r from-teal-500 to-teal-700 text-white p-6 text-center">
+                                <div class="rounded-2xl bg-slate-900 text-white p-6 text-center">
                                         <h2 class="text-2xl font-bold">Congratulations!</h2>
                                         <p class="text-lg mt-1">
                                                 The answer is <strong>{candidates[0].name}</strong>
@@ -552,7 +552,7 @@
                                                         class="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                                                 />
                                                 {#if showDropdown && filteredArtists.length > 0}
-                                                        <div class="absolute z-20 w-full mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden">
+                                                        <div class="absolute z-20 w-full mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
                                                                 {#each filteredArtists as artist}
                                                                         <button
                                                                                 type="button"

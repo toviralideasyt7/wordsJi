@@ -315,7 +315,7 @@
 
         <!-- Hero banner section -->
         <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-                <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-teal-700 to-teal-900 px-6 py-8 text-white shadow-2xl sm:px-10 sm:py-12">
+                <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-white sm:px-10 sm:py-12">
                         <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-4">
                                 Word Game Solver
                         </p>
@@ -429,7 +429,7 @@
                 <div class="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)]">
                         <div class="space-y-6" bind:this={boardSection}>
                                 {#if result}
-                                        <section class="rounded-[28px] border border-teal-100 bg-gradient-to-br from-teal-50 to-teal-50 p-5">
+                                        <section class="rounded-[28px] border border-teal-100 bg-white p-5">
                                                 <div class="grid grid-cols-3 gap-4 text-center">
                                                         <div>
                                                                 <p class="text-3xl font-extrabold text-teal-600">{result.stats.totalWords}</p>
@@ -448,7 +448,7 @@
                                 {/if}
 
                                 <section class="rounded-[30px] overflow-hidden border border-slate-200 shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
-                                        <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6">
+                                        <div class="bg-slate-900 p-6">
                                                 <div
                                                         class="grid gap-1.5 mx-auto"
                                                         style={`grid-template-columns: repeat(${boardSize}, ${cellSize}px); width: fit-content;`}
@@ -462,7 +462,7 @@
                                                                         type="button"
                                                                         onclick={() => toggleCellSelection(row, col)}
                                                                         title={result ? 'Click to filter words starting here' : 'Solve a board first'}
-                                                                        class={`${fontSizeClass} font-bold rounded-xl flex items-center justify-center transition-all duration-200 border-2 border-slate-600/30 shadow-lg ${getCellColor(row, col)} ${
+                                                                        class={`${fontSizeClass} font-bold rounded-xl flex items-center justify-center transition-all duration-200 border-2 border-slate-600/30 ${getCellColor(row, col)} ${
                                                                                 result ? 'hover:scale-105 cursor-pointer' : 'cursor-default'
                                                                         } ${isSelected ? 'ring-4 ring-teal-400 ring-offset-2 ring-offset-slate-800' : ''}`}
                                                                         style={`width:${cellSize}px;height:${cellSize}px;`}
@@ -478,7 +478,7 @@
                                 </section>
 
                                 {#if selectedWord}
-                                        <section class="rounded-[28px] border border-amber-100 bg-gradient-to-br from-amber-50 to-orange-50 p-5">
+                                        <section class="rounded-[28px] border border-amber-100 bg-white p-5">
                                                 <h2 class="text-lg font-bold text-slate-900">Selected Word</h2>
                                                 <div class="flex flex-wrap items-center gap-3 mt-3">
                                                         <span class="text-2xl font-extrabold text-amber-700">{selectedWord.word}</span>

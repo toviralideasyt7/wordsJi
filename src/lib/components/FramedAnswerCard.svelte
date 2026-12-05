@@ -15,7 +15,7 @@
 </script>
 
 <article class={`h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md ${featured ? 'shadow-md' : ''}`}>
-  <div class={`h-1.5 bg-gradient-to-r ${game.gradient}`}></div>
+  <div class={`h-1.5 ${game.gradient}`}></div>
   <div class={`flex h-full flex-col ${featured ? 'p-6 sm:p-7' : 'p-5'}`}>
     <div class="flex items-start justify-between gap-4">
       <div class="min-w-0 flex-1">

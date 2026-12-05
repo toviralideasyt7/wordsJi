@@ -188,7 +188,7 @@
           Phoodle is a delicious twist on the classic word-guessing game, featuring food-related terms every day.
         </p>
 
-        <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-6 border border-orange-100 mb-8 border-l-4 border-l-orange-500">
+        <div class="bg-white rounded-2xl p-6 border border-orange-100 mb-8 border-l-4 border-l-orange-500">
           <h3 class="text-lg font-bold text-orange-700 mb-2 flex items-center gap-2">Daily Hint</h3>
           <p class="text-slate-700">
             The word "<strong class="text-orange-800">{data.word}</strong>" has {data.word.length} letters, starts with "{data.word[0].toUpperCase()}",
@@ -234,21 +234,21 @@
 
       <!-- SEO Content Section -->
       <article class="mt-12 space-y-8">
-        <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+        <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
           <h2 class="text-3xl font-black tracking-tight text-slate-900">What Phoodle Actually Is</h2>
           <p class="mt-4 text-lg leading-8 text-slate-600">
             Five-letter food word, six guesses, same color-tile feedback as Wordle. The word pool is smaller — ingredients, cooking methods, dishes, kitchen tools, food descriptors. That smaller pool works in your favor: once you know the common terms, you solve faster. Resets at midnight JST.
           </p>
         </section>
 
-        <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+        <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
           <h2 class="text-3xl font-black tracking-tight text-slate-900">Today's Answer: {data.word.toUpperCase()}</h2>
           <p class="mt-4 text-lg leading-8 text-slate-600">
             Today's Phoodle is <strong class="text-slate-900">{data.word.toUpperCase()}</strong> — {data.word.length} letters, starts with "{data.word[0].toUpperCase()}", ends with "{data.word[data.word.length - 1].toUpperCase()}." The answer card at the top has the full reveal. Browse the archive to spot patterns in past answers.
           </p>
         </section>
 
-        <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+        <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
           <h2 class="text-3xl font-black tracking-tight text-slate-900">Getting Better at Phoodle</h2>
           <div class="mt-6 space-y-4">
             <div class="rounded-2xl bg-slate-50 p-5">

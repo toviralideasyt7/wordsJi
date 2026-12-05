@@ -73,7 +73,7 @@
   </div>
 
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-700 px-6 py-8 shadow-2xl">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/90">Word Game</p>
       <h1 class="mt-4 text-4xl font-black text-white">Betweenle Solver</h1>
       <p class="mt-4 max-w-3xl text-lg text-white/80">

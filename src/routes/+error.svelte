@@ -7,10 +7,10 @@
 	let message = $derived(page.error?.message || 'Page not found');
 	
 	const gameLinks = [
-		{ name: '5-Letter Wordle Solver', url: '/wordle-solver', icon: '📝', color: 'from-teal-500 to-teal-700' },
-		{ name: 'Quordle Solver', url: '/quordle-solver', icon: '🔢', color: 'from-blue-500 to-indigo-600' },
-		{ name: 'Phoodle Answer', url: '/phoodle-answer-today', icon: '🍳', color: 'from-orange-400 to-red-500' },
-		{ name: 'Semantle Answer', url: '/semantle-answer-today', icon: '🧠', color: 'from-purple-500 to-fuchsia-600' }
+		{ name: '5-Letter Wordle Solver', url: '/wordle-solver', icon: '📝', color: 'bg-teal-600' },
+		{ name: 'Quordle Solver', url: '/quordle-solver', icon: '🔢', color: 'bg-blue-600' },
+		{ name: 'Phoodle Answer', url: '/phoodle-answer-today', icon: '🍳', color: 'bg-orange-600' },
+		{ name: 'Semantle Answer', url: '/semantle-answer-today', icon: '🧠', color: 'bg-purple-600' }
 	];
 </script>
 
@@ -31,14 +31,14 @@
 		in:fly={{ y: 50, duration: 800, delay: 200 }} 
 		class="relative z-10 w-full max-w-2xl"
 	>
-		<div class="glass-card rounded-3xl p-8 sm:p-12 text-center border border-white/10 shadow-2xl backdrop-blur-xl bg-slate-900/60 overflow-hidden relative">
+		<div class="glass-card rounded-3xl p-8 sm:p-12 text-center border border-white/10 backdrop-blur-xl bg-slate-900/60 overflow-hidden relative">
 			
 			<!-- Decorative Top Border Glow -->
-			<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-teal-500 via-blue-500 to-purple-500 opacity-80"></div>
+			<div class="absolute top-0 left-0 w-full h-1 bg-slate-900 opacity-80"></div>
 
 			<!-- Error Status Code -->
 			<div class="relative inline-block mb-6">
-				<h1 class="text-8xl sm:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-500 tracking-tighter drop-shadow-xl select-none">
+				<h1 class="text-8xl sm:text-9xl font-black text-slate-900 tracking-tighter drop-shadow-xl select-none">
 					{status}
 				</h1>
 				<!-- Floating glitch effect behind number -->
@@ -69,7 +69,7 @@
 						in:fade={{ delay: 400 + (i * 100), duration: 500 }}
 					>
 						<!-- Colorful Icon Container -->
-						<div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br {link.color} shadow-inner text-xl">
+						<div class="w-12 h-12 flex items-center justify-center rounded-xl {link.color} shadow-inner text-xl">
 							{link.icon}
 						</div>
 						

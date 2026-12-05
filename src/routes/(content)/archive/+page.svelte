@@ -3,26 +3,26 @@
   import { generateWebPageSchema } from '$lib/seo';
 
   const archives = [
-    { name: 'Wordle', href: '/wordle-answer-archive', description: 'Every NYT Wordle answer since June 2021', color: 'from-teal-500 to-teal-600', icon: 'Wd' },
-    { name: 'Canuckle', href: '/canuckle-archive', description: 'Canuckle answer history with puzzle numbers, dates, and facts', color: 'from-rose-500 to-red-600', icon: 'Ca' },
-    { name: 'Quordle', href: '/quordle-archive', description: 'All four-word puzzle solutions', color: 'from-blue-500 to-indigo-600', icon: 'Qd' },
-    { name: 'Colorfle', href: '/colorfle-archive', description: 'Daily mixed color answer history', color: 'from-fuchsia-500 to-pink-600', icon: 'Cf' },
-    { name: 'Colordle', href: '/colordle-archive', description: 'Complete daily color answer history', color: 'from-indigo-500 to-purple-600', icon: 'Cd' },
-    { name: 'Countryle', href: '/countryle-archive', description: 'Past country answers with saved stats', color: 'from-teal-500 to-teal-600', icon: 'Cy' },
-    { name: 'Framed', href: '/framed-archive', description: 'Past Framed movie titles by date', color: 'from-amber-500 to-orange-600', icon: 'Fr' },
-    { name: 'Semantle', href: '/semantle-archive', description: 'Every secret word since launch', color: 'from-purple-500 to-violet-600', icon: 'Sm' },
-    { name: 'Phoodle', href: '/phoodle-archive', description: 'All food word puzzle solutions', color: 'from-orange-500 to-amber-600', icon: 'Ph' },
-    { name: 'Globle', href: '/globle-archive', description: 'Daily country answers since 2022', color: 'from-sky-500 to-cyan-600', icon: 'Gb' },
-    { name: 'Waffle', href: '/waffle-archive', description: 'Complete waffle grid puzzle history', color: 'from-amber-500 to-orange-600', icon: 'Wf' },
-    { name: 'Worldle', href: '/worldle-archive', description: 'Country silhouette answers by date', color: 'from-sky-600 to-blue-700', icon: 'WL' },
-    { name: 'Nerdle', href: '/nerdle-archive', description: 'Math equation answer history and puzzle dates', color: 'from-teal-500 to-teal-600', icon: 'Nd' },
-    { name: 'Searchle', href: '/searchle-archive', description: 'Autocomplete puzzle answers and prompts', color: 'from-purple-500 to-pink-600', icon: 'Sr' },
-    { name: 'Contexto', href: '/contexto-archive', description: 'Semantic answer words and game dates', color: 'from-violet-500 to-fuchsia-600', icon: 'Cx' },
-    { name: 'Phrazle', href: '/phrazle-archive', description: 'Morning and afternoon phrase archive', color: 'from-teal-500 to-lime-600', icon: 'Pz' },
-    { name: 'Spotle', href: '/spotle-archive', description: 'Spotify artist answer history', color: 'from-teal-600 to-teal-600', icon: 'Sp' },
-    { name: 'Worgle', href: '/worgle-archive', description: 'Deterministic daily answer history with puzzle numbers', color: 'from-slate-700 to-slate-900', icon: 'Wo' },
-    { name: 'Batter Up', href: '/batterup-archive', description: 'Every Batter Up answer: game number, date, player, team and position', color: 'from-blue-600 to-indigo-700', icon: 'Bu' },
-    { name: 'Marveldle', href: '/marveldle-archive', description: 'Every Marveldle answer in Comics and MCU modes', color: 'from-red-600 to-blue-700', icon: 'Mv' },
+    { name: 'Wordle', href: '/wordle-answer-archive', description: 'Every NYT Wordle answer since June 2021', color: 'bg-teal-600', icon: 'Wd' },
+    { name: 'Canuckle', href: '/canuckle-archive', description: 'Canuckle answer history with puzzle numbers, dates, and facts', color: 'bg-rose-600', icon: 'Ca' },
+    { name: 'Quordle', href: '/quordle-archive', description: 'All four-word puzzle solutions', color: 'bg-blue-600', icon: 'Qd' },
+    { name: 'Colorfle', href: '/colorfle-archive', description: 'Daily mixed color answer history', color: 'bg-fuchsia-600', icon: 'Cf' },
+    { name: 'Colordle', href: '/colordle-archive', description: 'Complete daily color answer history', color: 'bg-indigo-600', icon: 'Cd' },
+    { name: 'Countryle', href: '/countryle-archive', description: 'Past country answers with saved stats', color: 'bg-teal-600', icon: 'Cy' },
+    { name: 'Framed', href: '/framed-archive', description: 'Past Framed movie titles by date', color: 'bg-amber-600', icon: 'Fr' },
+    { name: 'Semantle', href: '/semantle-archive', description: 'Every secret word since launch', color: 'bg-purple-600', icon: 'Sm' },
+    { name: 'Phoodle', href: '/phoodle-archive', description: 'All food word puzzle solutions', color: 'bg-orange-600', icon: 'Ph' },
+    { name: 'Globle', href: '/globle-archive', description: 'Daily country answers since 2022', color: 'bg-sky-600', icon: 'Gb' },
+    { name: 'Waffle', href: '/waffle-archive', description: 'Complete waffle grid puzzle history', color: 'bg-amber-600', icon: 'Wf' },
+    { name: 'Worldle', href: '/worldle-archive', description: 'Country silhouette answers by date', color: 'bg-sky-600', icon: 'WL' },
+    { name: 'Nerdle', href: '/nerdle-archive', description: 'Math equation answer history and puzzle dates', color: 'bg-teal-600', icon: 'Nd' },
+    { name: 'Searchle', href: '/searchle-archive', description: 'Autocomplete puzzle answers and prompts', color: 'bg-purple-600', icon: 'Sr' },
+    { name: 'Contexto', href: '/contexto-archive', description: 'Semantic answer words and game dates', color: 'bg-violet-600', icon: 'Cx' },
+    { name: 'Phrazle', href: '/phrazle-archive', description: 'Morning and afternoon phrase archive', color: 'bg-teal-600', icon: 'Pz' },
+    { name: 'Spotle', href: '/spotle-archive', description: 'Spotify artist answer history', color: 'bg-teal-600', icon: 'Sp' },
+    { name: 'Worgle', href: '/worgle-archive', description: 'Deterministic daily answer history with puzzle numbers', color: 'bg-slate-600', icon: 'Wo' },
+    { name: 'Batter Up', href: '/batterup-archive', description: 'Every Batter Up answer: game number, date, player, team and position', color: 'bg-blue-600', icon: 'Bu' },
+    { name: 'Marveldle', href: '/marveldle-archive', description: 'Every Marveldle answer in Comics and MCU modes', color: 'bg-red-600', icon: 'Mv' },
   ];
 
   const archiveItemList = archives.map((archive, index) => ({
@@ -98,10 +98,10 @@
             href={archive.href}
             class="group relative block h-full bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-600"
           >
-            <div class="h-1 bg-gradient-to-r {archive.color}"></div>
+            <div class="h-1 {archive.color}"></div>
             <div class="p-5">
               <div class="flex items-start gap-4">
-                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br {archive.color} flex items-center justify-center text-white text-lg font-bold shadow-md group-hover:scale-105 transition-transform duration-200">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl {archive.color} flex items-center justify-center text-white text-lg font-bold shadow-md group-hover:scale-105 transition-transform duration-200">
                   {archive.icon}
                 </div>
                 <div class="flex-1 min-w-0">
@@ -156,7 +156,7 @@
       
       </p>
       <p>
-        For Wordle specifically, the archive goes all the way back to puzzle #1 on June 19, 2021 (answer: "CIGAR"). The original Wordle answer list contains 2,315 words, and every one of them is indexed by both date and puzzle number. So if you know the puzzle number — maybe you screenshotted your result grid — you can jump directly to that answer without needing to figure out the date.
+        For Wordle specifically, the archive goes all the way back to puzzle #0 on June 19, 2021 (answer: "CIGAR"). The original Wordle answer list contains 2,315 words, and every one of them is indexed by both date and puzzle number. So if you know the puzzle number — maybe you screenshotted your result grid — you can jump directly to that answer without needing to figure out the date.
       
       </p>
       <p>

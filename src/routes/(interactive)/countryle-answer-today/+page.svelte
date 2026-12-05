@@ -96,7 +96,7 @@
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-3">
-            <a href="/countryle-solver" class="inline-flex items-center rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-500 hover:shadow-xl">Open Solver</a>
+            <a href="/countryle-solver" class="inline-flex items-center rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-500 hover:shadow-xl">Open Solver</a>
             <a href="/countryle-archive" class="inline-flex items-center rounded-full border border-teal-200 bg-white px-6 py-3 text-sm font-bold text-teal-700 transition hover:border-teal-300 hover:bg-teal-50">Browse Archive</a>
           </div>
         </div>
@@ -143,27 +143,27 @@
           </summary>
 
           <div class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Continent</p>
               <p class="mt-2 text-lg font-bold text-slate-900">{data.today.country.continent}</p>
             </div>
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Hemisphere</p>
               <p class="mt-2 text-lg font-bold text-slate-900">{data.today.country.hemisphere}</p>
             </div>
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Population</p>
               <p class="mt-2 text-lg font-bold text-slate-900">{formatPopulation(data.today.country.population)}</p>
             </div>
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Surface Area</p>
               <p class="mt-2 text-lg font-bold text-slate-900">{data.today.country.surface.toLocaleString()} km&sup2;</p>
             </div>
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Avg. Temp</p>
               <p class="mt-2 text-lg font-bold text-slate-900">{formatTemperature(data.today.country.avgTemperature)}</p>
             </div>
-            <div class="rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/60 p-5 text-center">
+            <div class="rounded-2xl border border-slate-100 bg-white/60 p-5 text-center">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Coordinates</p>
               <p class="mt-2 text-sm font-bold text-slate-900">{data.today.country.coordinates}</p>
             </div>

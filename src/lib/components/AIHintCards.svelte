@@ -21,12 +21,12 @@
 
   // Tailwind-safe accent map (full class names only — no dynamic interpolation).
   const ACCENTS: Record<string, string> = {
-    teal: 'from-teal-400 to-teal-600',
-    blue: 'from-blue-400 to-blue-600',
-    purple: 'from-purple-400 to-purple-600',
-    amber: 'from-amber-400 to-amber-600',
-    emerald: 'from-emerald-400 to-emerald-600',
-    rose: 'from-rose-400 to-rose-600'
+    teal: 'bg-teal-600',
+    blue: 'bg-blue-600',
+    purple: 'bg-purple-600',
+    amber: 'bg-amber-600',
+    emerald: 'bg-emerald-600',
+    rose: 'bg-rose-600'
   };
   let accentGradient = $derived(ACCENTS[accent] ?? ACCENTS['teal']);
 
@@ -63,7 +63,7 @@
 {#if answer}
   <section class="w-full max-w-2xl mx-auto" aria-label="Today's {gameName} hints">
     <div class="text-center mb-6">
-      <div class="inline-flex items-center justify-center p-3 bg-gradient-to-br {accentGradient} rounded-2xl shadow-lg mb-4 text-white">
+      <div class="inline-flex items-center justify-center p-3 {accentGradient} rounded-2xl mb-4 text-white">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -176,7 +176,7 @@
           <span class="text-sm font-bold text-slate-600 dark:text-slate-300">{hh.difficulty}/10{hh.difficulty_label ? ` — ${hh.difficulty_label}` : ''}</span>
         </div>
         <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden mb-3">
-          <div class="h-full rounded-full bg-gradient-to-r {accentGradient}" style="width: {difficultyPct}%"></div>
+          <div class="h-full rounded-full {accentGradient}" style="width: {difficultyPct}%"></div>
         </div>
         {#if hh.difficulty_reason}
           <p class="text-sm text-slate-600 dark:text-slate-400">{hh.difficulty_reason}</p>
@@ -246,15 +246,6 @@
   .hint-card[open] .hint-pill {
     background-color: #0f172a;
     color: #fff;
-  }
-  @media (prefers-color-scheme: dark) {
-    .hint-card[open] {
-      border-color: #334155;
-    }
-    .hint-card[open] .hint-pill {
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
   }
   .hint-card .hint-chevron {
     transition: transform 0.3s ease;

@@ -467,7 +467,7 @@
 
         <!-- Hero banner section -->
         <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-                <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-teal-700 to-teal-900 px-6 py-8 text-white shadow-2xl sm:px-10 sm:py-12">
+                <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-white sm:px-10 sm:py-12">
                         <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-4">
                                 Math Puzzle Solver
                         </p>
@@ -509,7 +509,7 @@
                         {/if}
 
                         {#if isLoading}
-                                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 text-center">
+                                <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center">
                                         <div class="w-10 h-10 mx-auto border-4 border-teal-200 border-t-teal-600 rounded-full animate-spin"></div>
                                         <p class="mt-4 text-lg font-semibold text-slate-800">Loading {currentMode.name} mode...</p>
                                         <p class="mt-1 text-slate-600">Getting the opening suggestions from the solver worker.</p>
@@ -517,7 +517,7 @@
                         {:else}
                                 {#if guesses.length === 0}
                                         <div class="mb-8">
-                                                <div class="bg-gradient-to-br from-white to-slate-50 p-6 rounded-2xl shadow-lg border border-slate-200">
+                                                <div class="bg-white p-6 rounded-2xl border border-slate-200">
                                                         <div class="block text-sm font-bold text-teal-800 uppercase tracking-wider mb-4">
                                                                 Puzzle Mode
                                                         </div>
@@ -565,7 +565,7 @@
                                         </div>
                                 {/if}
 
-                                <div class="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
+                                <div class="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
                                         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
                                                 <div>
                                                         <div class="block text-sm font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -594,7 +594,7 @@
                                                         value={currentInput}
                                                         oninput={handleEquationTextInput}
                                                         placeholder={currentMode.example}
-                                                        class="w-full px-6 py-4 text-center text-3xl font-black tracking-widest bg-gradient-to-br from-white to-slate-50 rounded-2xl border-[3px] border-slate-300 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-200 transition-all shadow-lg hover:shadow-xl text-slate-900 font-mono"
+                                                        class="w-full px-6 py-4 text-center text-3xl font-black tracking-widest bg-white rounded-2xl border-[3px] border-slate-300 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-200 transition-all hover:shadow-xl text-slate-900 font-mono"
                                                         maxlength={targetLength}
                                                         autocomplete="off"
                                                         autocorrect="off"
@@ -671,7 +671,7 @@
                                 </div>
 
                                 {#if guesses.length > 0}
-                                        <div class="mb-8 rounded-2xl border border-amber-200 bg-gradient-to-br from-white to-amber-50 p-6 shadow-lg">
+                                        <div class="mb-8 rounded-2xl border border-amber-200 bg-white p-6">
                                                 <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
                                                         <div>
                                                                 <div class="block text-sm font-bold text-amber-800 uppercase tracking-wider mb-1">
@@ -717,7 +717,7 @@
                                         <button
                                                 onclick={refreshSolver}
                                                 disabled={isCalculating}
-                                                class="w-full max-w-md mx-auto flex items-center justify-center gap-3 py-5 px-8 bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-700 hover:via-teal-700 hover:to-teal-700 text-white font-black text-2xl rounded-2xl shadow-2xl transition-all transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                                                class="w-full max-w-md mx-auto flex items-center justify-center gap-3 py-5 px-8 bg-slate-900 hover:from-teal-700 hover:via-teal-700 hover:to-teal-700 text-white font-black text-2xl rounded-2xl transition-all transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                                         >
                                                 {#if isCalculating}
                                                         <div class="w-7 h-7 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -727,7 +727,7 @@
                                         </button>
                                 </div>
 
-                                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
+                                <div class="bg-white p-6 rounded-2xl border border-slate-200">
                                         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                                                 <div>
                                                         <h3 class="text-2xl font-black text-slate-900">Solver Suggestions</h3>
@@ -752,7 +752,7 @@
                                                         <p class="mt-1 text-sm text-slate-500">Ranking next guesses from the solver worker.</p>
                                                 </div>
                                         {:else if topSuggestion}
-                                                <div class="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-5 mb-4">
+                                                <div class="rounded-2xl border border-teal-200 bg-white p-5 mb-4">
                                                         <div class="flex items-center justify-between gap-3 mb-4">
                                                                 <div>
                                                                         <p class="text-sm font-bold uppercase tracking-wide text-teal-700">Top Pick</p>
@@ -834,7 +834,7 @@
         <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
                 
 
-                <div class="rounded-3xl border border-slate-200 bg-white p-2 shadow-xl">
+                <div class="rounded-3xl border border-slate-200 bg-white p-2">
                 </div>
 
                 <section class="rounded-3xl bg-slate-100 p-8 text-center space-y-6">

@@ -137,14 +137,14 @@
 
 {#if data.error || !data.color}
   <div class="min-h-screen bg-slate-50 px-4 py-10">
-    <div class="mx-auto max-w-2xl rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-lg">
+    <div class="mx-auto max-w-2xl rounded-[2rem] border border-slate-200 bg-white p-8 text-center">
       <p class="text-xs font-bold uppercase tracking-[0.3em] text-indigo-500">Colordle</p>
       <h1 class="mt-3 text-3xl font-black text-slate-900">Latest Colordle data is temporarily unavailable</h1>
       <p class="mt-4 text-base leading-8 text-slate-600">
         We could not load a verified Colordle answer for {requestedDateLabel} right now. You can still browse the archive or use the solver while the latest answer refreshes.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/colordle-archive" class="inline-flex items-center rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-500">
+        <a href="/colordle-archive" class="inline-flex items-center rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-indigo-500/20 transition hover:bg-indigo-500">
           Browse Archive
         </a>
         <a href="/colordle-solver" class="inline-flex items-center rounded-full border border-indigo-200 bg-white px-6 py-3 text-sm font-bold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-50">
@@ -167,7 +167,7 @@
           The worker API now feeds this page directly, so the color name, hex code, and recent history all come from the same verified source.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/colordle-solver" class="inline-flex items-center rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-xl">
+          <a href="/colordle-solver" class="inline-flex items-center rounded-full bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-xl">
             Open Solver
           </a>
           <a href="/colordle-archive" class="inline-flex items-center rounded-full border border-indigo-200 bg-white px-6 py-3 text-sm font-bold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-50">

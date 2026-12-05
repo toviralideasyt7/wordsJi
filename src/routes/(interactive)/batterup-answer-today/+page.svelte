@@ -67,7 +67,7 @@
   <!-- Staleness state (Canuckle pattern): the payload date did not match the
        expected window date, so we show "updating" instead of a wrong answer. -->
   <div class="min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-lg">
+    <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center">
       <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
         <svg class="h-7 w-7 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       </div>
@@ -92,7 +92,7 @@
       <Breadcrumbs hideSchema={true} />
 
       <!-- Hero -->
-      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-sky-700 via-blue-800 to-slate-900 p-8 sm:p-10 shadow-xl mt-6">
+      <section class="relative overflow-hidden rounded-2xl bg-slate-900 p-8 sm:p-10 mt-6">
         <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/5"></div>
         <div class="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-amber-400/10"></div>
         <div class="relative z-10">

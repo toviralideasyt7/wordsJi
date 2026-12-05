@@ -72,7 +72,7 @@
 {#if word}
 <div class="w-full max-w-2xl mx-auto dark:text-slate-100">
   <div class="text-center mb-8">
-    <div class="inline-flex items-center justify-center p-3 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl shadow-lg mb-4 text-white">
+    <div class="inline-flex items-center justify-center p-3 bg-slate-900 rounded-2xl mb-4 text-white">
       <FiHelpCircle class="w-6 h-6" />
     </div>
     <h2 class="text-2xl font-black text-slate-900 dark:text-slate-50 mb-2">Wordle Hints</h2>

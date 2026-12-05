@@ -123,7 +123,7 @@
 
 <section id="archive-answer" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 scroll-mt-28">
   {#if data.selectedColorfle}
-    <div class="rounded-3xl border border-orange-100 bg-white p-6 shadow-lg sm:p-8">
+    <div class="rounded-3xl border border-orange-100 bg-white p-6 sm:p-8">
       <div class="mb-8 text-center">
         <p class="text-sm font-semibold uppercase tracking-[0.24em] text-orange-600">Selected archive date</p>
         <h2 class="mt-3 text-3xl font-black text-slate-900">
@@ -185,7 +185,7 @@
               <div class="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
                 <div class="flex items-center gap-4">
                   <div
-                    class="h-20 w-20 rounded-full border-4 border-white shadow-lg"
+                    class="h-20 w-20 rounded-full border-4 border-white"
                     style={`background:${modeAnswer.targetColor.hex}`}
                   ></div>
                   <div>

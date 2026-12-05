@@ -131,8 +131,8 @@
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-8">
-      <div class="bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
-        <div class="h-2 bg-gradient-to-r from-amber-400 to-orange-400"></div>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="h-2 bg-slate-900"></div>
         <div class="p-6 text-center">
           <div class="text-xs uppercase tracking-wide text-amber-600 mb-2">Morning Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>
@@ -160,8 +160,8 @@
         </div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
-        <div class="h-2 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="h-2 bg-slate-900"></div>
         <div class="p-6 text-center">
           <div class="text-xs uppercase tracking-wide text-indigo-600 mb-2">Afternoon Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>

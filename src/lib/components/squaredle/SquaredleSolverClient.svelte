@@ -263,7 +263,7 @@
             </select>
           </div>
 
-          <div class="mt-6 rounded-[1.75rem] bg-gradient-to-br from-red-600 to-rose-700 p-3 shadow-[0_20px_40px_rgba(127,29,29,0.25)]" on:paste={handlePaste}>
+          <div class="mt-6 rounded-[1.75rem] bg-slate-900 p-3 shadow-[0_20px_40px_rgba(127,29,29,0.25)]" on:paste={handlePaste}>
             <div class="grid gap-1.5" style={gridTemplate(gridSize)}>
               {#each grid as row, rowIndex}
                 {#each row as cell, colIndex}
@@ -272,7 +272,7 @@
                   <div class="relative aspect-square">
                     <input
                       value={cell}
-                      class={`h-full w-full rounded-2xl border-2 text-center text-lg font-black uppercase outline-none transition ${highlighted ? 'border-yellow-400 bg-yellow-300 text-slate-900 shadow-lg' : 'border-white/50 bg-white text-slate-900 focus:border-yellow-300'}`}
+                      class={`h-full w-full rounded-2xl border-2 text-center text-lg font-black uppercase outline-none transition ${highlighted ? 'border-yellow-400 bg-yellow-300 text-slate-900' : 'border-white/50 bg-white text-slate-900 focus:border-yellow-300'}`}
                       maxlength="1"
                       on:input={(event) => handleCellInput(rowIndex, colIndex, (event.currentTarget as HTMLInputElement).value)}
                       spellcheck="false"
@@ -289,7 +289,7 @@
           </div>
 
           <div class="mt-6 grid gap-3 sm:grid-cols-2">
-            <button class="inline-flex h-12 items-center justify-center rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 px-5 text-sm font-bold text-white shadow-lg shadow-red-500/20 transition hover:translate-y-[-1px] disabled:opacity-60" disabled={isSolving || isLoadingDict} on:click={() => solveBoard(false)} type="button">
+            <button class="inline-flex h-12 items-center justify-center rounded-2xl bg-red-600 px-5 text-sm font-bold text-white shadow-red-500/20 transition hover:translate-y-[-1px] disabled:opacity-60" disabled={isSolving || isLoadingDict} on:click={() => solveBoard(false)} type="button">
               {#if isSolving}Solving...{:else}Solve all words{/if}
             </button>
             <button class="inline-flex h-12 items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-red-200 hover:text-red-700 disabled:opacity-60" disabled={isSolving || isLoadingDict} on:click={() => solveBoard(true)} type="button">

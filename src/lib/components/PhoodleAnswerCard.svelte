@@ -18,7 +18,7 @@
 </script>
 
 <div class="mb-12">
-  <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg mb-8">
+  <div class="bg-white rounded-3xl p-8 border border-slate-100 mb-8">
     <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
       <span class="w-2 h-8 bg-orange-500 rounded-full inline-block"></span>
       Phoodle clues for {dayText}
@@ -41,7 +41,7 @@
   </div>
 
   <details class="phoodle-answer-details transition-all duration-700 transform">
-    <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3 text-base font-bold text-white shadow-lg shadow-orange-100 transition-all active:scale-95 hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 hover:shadow-orange-200 focus-visible:outline-3 focus-visible:outline-orange-300 focus-visible:outline-offset-2">
+    <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-base font-bold text-white shadow-orange-100 transition-all active:scale-95 hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 hover:shadow-orange-200 focus-visible:outline-3 focus-visible:outline-orange-300 focus-visible:outline-offset-2">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -50,7 +50,7 @@
       <span class="label-open">Hide Answer</span>
     </summary>
 
-    <div class="bg-orange-50 rounded-3xl p-8 border border-orange-100 shadow-xl text-center relative overflow-hidden phoodle-answer-panel mt-8">
+    <div class="bg-orange-50 rounded-3xl p-8 border border-orange-100 text-center relative overflow-hidden phoodle-answer-panel mt-8">
       <div class="absolute top-0 right-0 p-4 opacity-10">
         <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24">
           <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />

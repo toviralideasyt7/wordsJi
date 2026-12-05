@@ -272,7 +272,7 @@
               placeholder="CRISP"
               spellcheck="false"
             />
-            <button class="inline-flex h-12 items-center justify-center rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:translate-y-[-1px] disabled:opacity-60" disabled={!isReady} on:click={() => addGuess()} type="button">
+            <button class="inline-flex h-12 items-center justify-center rounded-2xl bg-orange-600 px-6 text-sm font-bold text-white shadow-orange-500/20 transition hover:translate-y-[-1px] disabled:opacity-60" disabled={!isReady} on:click={() => addGuess()} type="button">
               Add guess
             </button>
           </div>
@@ -346,7 +346,7 @@
       </div>
 
       <div class="space-y-6">
-        <section class="rounded-[2rem] border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-6 shadow-[0_24px_70px_rgba(249,115,22,0.1)] sm:p-8">
+        <section class="rounded-[2rem] border border-orange-200 bg-white p-6 shadow-[0_24px_70px_rgba(249,115,22,0.1)] sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold text-slate-900">Best next guesses</h3>

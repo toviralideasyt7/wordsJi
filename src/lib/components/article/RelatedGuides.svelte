@@ -30,7 +30,7 @@
         class="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-teal-700"
       >
         <span
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br {guide.gradient} text-xl"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {guide.gradient} text-xl"
           aria-hidden="true">{guide.icon}</span
         >
         <span class="min-w-0">

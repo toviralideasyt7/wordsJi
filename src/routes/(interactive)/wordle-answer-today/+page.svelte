@@ -147,7 +147,7 @@
     <KeepExploring slug="wordle" puzzleDate={data.wordleData?.date} />
 
     {#if data.recentAnswers.length > 1}
-      <section class="mt-12 bg-white rounded-3xl p-8 shadow-xl border border-gray-100 overflow-hidden">
+      <section class="mt-12 bg-white rounded-3xl p-8 border border-gray-100 overflow-hidden">
         <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
           <span class="w-2 h-8 bg-green-500 rounded-full"></span>
           Recent Wordle Answers

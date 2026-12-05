@@ -77,8 +77,8 @@
 {:else if !solution || solution.length !== 21}
   <div class="text-red-500">Invalid Waffle Data</div>
 {:else}
-  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-700">
-    <div class="p-6 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border-b border-amber-100 dark:border-amber-900/30 text-center">
+  <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-700">
+    <div class="p-6 bg-white dark:from-amber-900/20 dark:to-orange-900/20 border-b border-amber-100 dark:border-amber-900/30 text-center">
       <h2 class="text-2xl font-bold text-amber-900 dark:text-amber-400">Waffle Puzzle Solution</h2>
       <p class="text-amber-700 dark:text-amber-300 opacity-80 text-sm">{format(date, 'MMMM d, yyyy')}</p>
     </div>

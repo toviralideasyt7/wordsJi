@@ -176,8 +176,8 @@
       <AIHintCards gameName="Searchle" answer={todayPuzzle.answer.toUpperCase()} hints={data.aiHints} showAnswerReveal={false} />
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden mb-8">
-      <div class="h-2 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden mb-8">
+      <div class="h-2 bg-slate-900"></div>
       <div class="p-6 text-center">
         <div class="flex items-center justify-center gap-2 mb-2">
           <span class="text-sm font-semibold">Today&apos;s Searchle</span>
@@ -246,7 +246,7 @@
       <PaaHints gameName="Searchle" hints={data.aiHints} />
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-lg p-6 mb-8">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 mb-8">
       <h2 class="text-xl font-bold text-slate-900">Need an older Searchle answer?</h2>
       <p class="mt-3 text-slate-600">
         Looking for an older Searchle answer? Head to the archive.

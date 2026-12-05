@@ -179,13 +179,13 @@
   }
 
   const colorMap: Record<string, { bg: string; text: string; border: string; ring: string; gradient: string; hover: string; badge: string }> = {
-    emerald: { bg: 'bg-teal-50 dark:bg-teal-950/30', text: 'text-teal-600 dark:text-teal-400', border: 'border-teal-200 dark:border-teal-800', ring: 'ring-teal-500', gradient: 'from-teal-500 to-teal-600', hover: 'hover:bg-teal-100 dark:hover:bg-teal-900/40', badge: 'bg-teal-500' },
-    blue: { bg: 'bg-blue-50 dark:bg-blue-950/30', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-200 dark:border-blue-800', ring: 'ring-blue-500', gradient: 'from-blue-500 to-indigo-600', hover: 'hover:bg-blue-100 dark:hover:bg-blue-900/40', badge: 'bg-blue-500' },
-    purple: { bg: 'bg-purple-50 dark:bg-purple-950/30', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-200 dark:border-purple-800', ring: 'ring-purple-500', gradient: 'from-purple-500 to-violet-600', hover: 'hover:bg-purple-100 dark:hover:bg-purple-900/40', badge: 'bg-purple-500' },
-    orange: { bg: 'bg-orange-50 dark:bg-orange-950/30', text: 'text-orange-600 dark:text-orange-400', border: 'border-orange-200 dark:border-orange-800', ring: 'ring-orange-500', gradient: 'from-orange-500 to-amber-600', hover: 'hover:bg-orange-100 dark:hover:bg-orange-900/40', badge: 'bg-orange-500' },
-    indigo: { bg: 'bg-indigo-50 dark:bg-indigo-950/30', text: 'text-indigo-600 dark:text-indigo-400', border: 'border-indigo-200 dark:border-indigo-800', ring: 'ring-indigo-500', gradient: 'from-indigo-500 to-purple-600', hover: 'hover:bg-indigo-100 dark:hover:bg-indigo-900/40', badge: 'bg-indigo-500' },
-    amber: { bg: 'bg-amber-50 dark:bg-amber-950/30', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-200 dark:border-amber-800', ring: 'ring-amber-500', gradient: 'from-amber-500 to-orange-600', hover: 'hover:bg-amber-100 dark:hover:bg-amber-900/40', badge: 'bg-amber-500' },
-    sky: { bg: 'bg-sky-50 dark:bg-sky-950/30', text: 'text-sky-600 dark:text-sky-400', border: 'border-sky-200 dark:border-sky-800', ring: 'ring-sky-500', gradient: 'from-sky-500 to-cyan-600', hover: 'hover:bg-sky-100 dark:hover:bg-sky-900/40', badge: 'bg-sky-500' },
+    emerald: { bg: 'bg-teal-50 dark:bg-teal-950/30', text: 'text-teal-600 dark:text-teal-400', border: 'border-teal-200 dark:border-teal-800', ring: 'ring-teal-500', gradient: 'bg-teal-600', hover: 'hover:bg-teal-100 dark:hover:bg-teal-900/40', badge: 'bg-teal-500' },
+    blue: { bg: 'bg-blue-50 dark:bg-blue-950/30', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-200 dark:border-blue-800', ring: 'ring-blue-500', gradient: 'bg-blue-600', hover: 'hover:bg-blue-100 dark:hover:bg-blue-900/40', badge: 'bg-blue-500' },
+    purple: { bg: 'bg-purple-50 dark:bg-purple-950/30', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-200 dark:border-purple-800', ring: 'ring-purple-500', gradient: 'bg-purple-600', hover: 'hover:bg-purple-100 dark:hover:bg-purple-900/40', badge: 'bg-purple-500' },
+    orange: { bg: 'bg-orange-50 dark:bg-orange-950/30', text: 'text-orange-600 dark:text-orange-400', border: 'border-orange-200 dark:border-orange-800', ring: 'ring-orange-500', gradient: 'bg-orange-600', hover: 'hover:bg-orange-100 dark:hover:bg-orange-900/40', badge: 'bg-orange-500' },
+    indigo: { bg: 'bg-indigo-50 dark:bg-indigo-950/30', text: 'text-indigo-600 dark:text-indigo-400', border: 'border-indigo-200 dark:border-indigo-800', ring: 'ring-indigo-500', gradient: 'bg-indigo-600', hover: 'hover:bg-indigo-100 dark:hover:bg-indigo-900/40', badge: 'bg-indigo-500' },
+    amber: { bg: 'bg-amber-50 dark:bg-amber-950/30', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-200 dark:border-amber-800', ring: 'ring-amber-500', gradient: 'bg-amber-600', hover: 'hover:bg-amber-100 dark:hover:bg-amber-900/40', badge: 'bg-amber-500' },
+    sky: { bg: 'bg-sky-50 dark:bg-sky-950/30', text: 'text-sky-600 dark:text-sky-400', border: 'border-sky-200 dark:border-sky-800', ring: 'ring-sky-500', gradient: 'bg-sky-600', hover: 'hover:bg-sky-100 dark:hover:bg-sky-900/40', badge: 'bg-sky-500' },
   };
 
   let colors = $derived(colorMap[gameColor] || colorMap.emerald);
@@ -223,14 +223,14 @@
   {@html `<script type="application/ld+json">${archiveSchemaJson}</script>`}
 </svelte:head>
 
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+<div class="min-h-screen dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <!-- Hero Header -->
     <header class="text-center mb-10">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br {colors.gradient} text-white text-3xl mb-4 shadow-lg shadow-{gameColor}-500/20">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl {colors.gradient} text-white text-3xl mb-4 shadow-{gameColor}-500/20">
         {gameIcon}
       </div>
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black bg-gradient-to-r {colors.gradient} bg-clip-text text-transparent mb-3 tracking-tight">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-50 mb-3 tracking-tight">
         {gameName} Archive
       </h1>
       <p class="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
@@ -248,13 +248,13 @@
       <div class="inline-flex bg-white dark:bg-slate-800 rounded-xl p-1 shadow-sm border border-slate-200 dark:border-slate-700">
         <button
           onclick={() => viewMode = 'calendar'}
-          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'calendar' ? `bg-gradient-to-r ${colors.gradient} text-white shadow-md` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'calendar' ? `${colors.gradient} text-white` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
         >
           📅 Calendar
         </button>
         <button
           onclick={() => viewMode = 'list'}
-          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'list' ? `bg-gradient-to-r ${colors.gradient} text-white shadow-md` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'list' ? `${colors.gradient} text-white` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
         >
           📋 List
         </button>
@@ -276,9 +276,9 @@
 
     <!-- Calendar View -->
     {#if viewMode === 'calendar' && !searchQuery.trim()}
-      <div class="max-w-[40rem] mx-auto bg-white dark:bg-slate-800/80 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden backdrop-blur-sm">
+      <div class="max-w-[40rem] mx-auto bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden backdrop-blur-sm">
         <!-- Month Navigation -->
-        <div class="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100 dark:border-slate-700 bg-gradient-to-r {colors.bg}">
+        <div class="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100 dark:border-slate-700 {colors.bg}">
           <button
             aria-label="Previous Month"
             onclick={prevMonth}
@@ -308,7 +308,7 @@
                 onclick={() => goToMonth(m.date)}
                 class="px-3 py-1.5 text-xs font-medium rounded-lg transition-all {
                   m.date.getMonth() === currentMonth.getMonth() && m.date.getFullYear() === currentMonth.getFullYear()
-                    ? `bg-gradient-to-r ${colors.gradient} text-white shadow-sm`
+                    ? `${colors.gradient} text-white`
                     : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }"
               >
@@ -380,8 +380,8 @@
 
     <!-- List View / Search Results -->
     {:else}
-      <div class="max-w-[40rem] mx-auto bg-white dark:bg-slate-800/80 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden backdrop-blur-sm">
-        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 bg-gradient-to-r {colors.bg}">
+      <div class="max-w-[40rem] mx-auto bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden backdrop-blur-sm">
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 {colors.bg}">
           <h2 class="font-bold text-slate-900 dark:text-slate-50">
             {#if searchQuery.trim()}
               Search Results ({filteredPuzzles.length}{filteredPuzzles.length === 50 ? '+' : ''})

@@ -25,7 +25,7 @@
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50">
         Wordle answer for {date}
       </h2>
-      <div class="absolute -bottom-1 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-teal-500 to-blue-500 rounded-full"></div>
+      <div class="absolute -bottom-1 left-0 right-0 h-1 bg-slate-900 rounded-full"></div>
     </div>
     {#if days_since_launch}
       <p class="text-slate-500 dark:text-slate-400 mt-2">

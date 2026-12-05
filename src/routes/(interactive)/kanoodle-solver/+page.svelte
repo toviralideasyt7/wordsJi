@@ -78,7 +78,7 @@
   </div>
 
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] bg-gradient-to-br from-teal-600 via-sky-600 to-fuchsia-700 px-6 py-8 text-white shadow-2xl shadow-teal-500/20 sm:px-8 sm:py-10">
+    <div class="rounded-[2rem] bg-slate-900 px-6 py-8 text-white shadow-teal-500/20 sm:px-8 sm:py-10">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-50">
         Online puzzle tool
       </p>

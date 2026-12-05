@@ -337,7 +337,7 @@
   <header class="border-b border-slate-200 bg-slate-50/70">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-9 sm:py-11">
       <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700">{gameTitle} daily answers</p>
-      <h1 class="font-display mt-3 max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl text-balance">
+      <h1 class="mt-3 max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl text-balance">
         {pageHeading}
       </h1>
       {#if dateStr}

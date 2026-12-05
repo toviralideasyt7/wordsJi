@@ -5875,18 +5875,18 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
     key: 'wordle-answer-archive',
     eyebrow: 'Every Wordle answer, archived',
     intro:
-      "This wordle answer list covers every Wordle answer to date, from puzzle #1 on June 19, 2021 through today. Need all Wordle answers 2025 or one word from last April? The table below is the complete record, verified against the official source and updated when each puzzle publishes.",
+      "This wordle answer list covers every Wordle answer to date, from puzzle #0 on June 19, 2021 through today. Need all Wordle answers 2025 or one word from last April? The table below is the complete record, verified against the official source and updated when each puzzle publishes.",
     sections: [
       {
         heading: 'The wordle answer list 2025 problem: why most lists disagree',
         paragraphs: [
           'Most third-party answer lists disagree with each other, and some disagree with themselves. Gaps appear where a maintainer missed a week; wrong words appear where someone typed from memory. If you have ever tried to settle whether a specific word has been the answer twice, you have run into this.',
-          'This archive is pulled from the official Wordle source, one row per day. The puzzle numbers run sequentially from #1 on June 19, 2021, with two historical dates in 2022 that never received a puzzle and so leave two missing numbers in the sequence; the table makes the skip visible rather than papering over it. That is the whole design goal. It is useful for three things: looking up a single date, reconstructing a streak you lost track of, and studying how the word list actually behaves over a full year.',
+          'This archive is pulled from the official Wordle source, one row per day. The puzzle numbers run sequentially from #0 on June 19, 2021, one puzzle per day. That is the whole design goal. It is useful for three things: looking up a single date, reconstructing a streak you lost track of, and studying how the word list actually behaves over a full year.',
           'One thing this list never does is editorialize. Every row is the answer that actually ran that day. No fan additions, no corrections of the puzzle\'s own choices, no placeholder words standing in while confirmation is pending. If a row is in the table, it was the real answer.'
         ]
       },
       {
-        heading: 'Every Wordle answer from puzzle #1 to today',
+        heading: 'Every Wordle answer from puzzle #0 to today',
         paragraphs: [
           'The table below holds the complete run: every archived answer since June 19, 2021, in order, with the puzzle number and date on every row. It renders as a plain page, not hidden behind tabs or clicks, because an answer list you cannot actually read is not an answer list.',
           'Each row carries three things: the puzzle number, the date, and the word. That is all a lookup needs, and all a study session needs too. If you missed a few days and want to reconstruct what happened to your streak, scroll. If you want to know what ran on your birthday, use the calendar.',
@@ -5895,7 +5895,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         list: {
           title: 'What is in the table',
           items: [
-            'Every daily answer since June 19, 2021, puzzle #1 onward',
+            'Every daily answer since June 19, 2021, puzzle #0 onward',
             'Date and puzzle number on every row',
             'Full years: 2021, 2022, 2023, 2024, 2025, and 2026 as they happen',
             'A search box that filters by word, date, or puzzle number',

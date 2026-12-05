@@ -53,7 +53,7 @@
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
     <Breadcrumbs hideSchema={true} />
 
-    <section class="mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-700 via-blue-800 to-indigo-900 px-6 py-8 text-white shadow-2xl shadow-sky-500/20 sm:px-8 sm:py-10">
+    <section class="mt-6 overflow-hidden rounded-[2rem] bg-slate-900 px-6 py-8 text-white shadow-sky-500/20 sm:px-8 sm:py-10">
       <div class="max-w-4xl">
         <p class="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-100">
           Worldle Answer Today
@@ -164,7 +164,7 @@
 
     <KeepExploring slug="worldle" puzzleDate={data.todayDate} />
 
-    <section class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
+    <section class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-slate-200/60">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">More Worldle tools</p>
@@ -190,13 +190,13 @@
       </div>
     </section>
 
-    <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/60">
+    <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-2 shadow-slate-200/60">
       <FAQSection faqs={data.faqEntries} title="Worldle Answers For The Last 10 Days" />
     </div>
 
     {#if false}
     <article class="mt-10 space-y-8">
-      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-xl shadow-slate-200/60">
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-slate-200/60">
         <h2 class="text-3xl font-black tracking-tight text-slate-900">Reading the shape today</h2>
         <p class="mt-4 text-lg leading-8 text-slate-600">
           Worldle shows you one country silhouette and six guesses to name it. After each wrong answer you get the distance, a direction arrow, and a percentage. Those three numbers are enough to narrow 190+ countries down to one — if you use them right.
@@ -206,7 +206,7 @@
         </p>
       </section>
 
-      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-xl shadow-slate-200/60">
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-slate-200/60">
         <h2 class="text-3xl font-black tracking-tight text-slate-900">How to narrow it down fast</h2>
         <p class="mt-4 text-lg leading-8 text-slate-600">
           Your first guess should be a large country in the region you think the shape belongs to — Brazil, Russia, China, DR Congo, Australia. Big countries give you better distance data because they cover more ground. A tiny island nation as your first guess tells you almost nothing if you're wrong.
@@ -219,7 +219,7 @@
         </p>
       </section>
 
-      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-xl shadow-slate-200/60">
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-slate-200/60">
         <h2 class="text-3xl font-black tracking-tight text-slate-900">The shapes that trip people up</h2>
         <p class="mt-4 text-lg leading-8 text-slate-600">
           Small West African nations — Benin, Togo, Guinea, Sierra Leone — all look vaguely similar on a silhouette. Central Asian countries like Kyrgyzstan and Uzbekistan can be hard to tell apart. Caribbean islands are notoriously difficult because many share a rough teardrop shape.
@@ -229,7 +229,7 @@
         </p>
       </section>
 
-      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-xl shadow-slate-200/60">
+      <section class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-slate-200/60">
         <h2 class="text-3xl font-black tracking-tight text-slate-900">Questions players keep asking</h2>
         <div class="mt-6 space-y-6">
           <div>

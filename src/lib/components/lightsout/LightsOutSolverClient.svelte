@@ -186,21 +186,21 @@
 
               <div class="flex flex-wrap justify-center gap-3">
                 <button
-                  class={`inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition ${!editMode ? 'bg-teal-600 text-white shadow-lg shadow-teal-500/25' : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-200 hover:text-teal-700'}`}
+                  class={`inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition ${!editMode ? 'bg-teal-600 text-white shadow-teal-500/25' : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-200 hover:text-teal-700'}`}
                   onclick={() => (editMode = false)}
                   type="button"
                 >
                   Linked toggle
                 </button>
                 <button
-                  class={`inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition ${editMode ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/25' : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-200 hover:text-amber-700'}`}
+                  class={`inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition ${editMode ? 'bg-amber-500 text-white shadow-amber-500/25' : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-200 hover:text-amber-700'}`}
                   onclick={() => (editMode = true)}
                   type="button"
                 >
                   Edit puzzle
                 </button>
                 <button
-                  class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-teal-600 via-teal-600 to-cyan-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition hover:translate-y-[-1px]"
+                  class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-teal-500/20 transition hover:translate-y-[-1px]"
                   onclick={handleSolve}
                   type="button"
                 >

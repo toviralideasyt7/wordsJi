@@ -8,7 +8,7 @@
   {#each visual.steps as step, i}
     <li class="flex gap-4">
       <span
-        class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 text-sm font-bold text-white"
+        class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white"
         aria-hidden="true">{i + 1}</span
       >
       <div class="min-w-0">

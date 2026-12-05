@@ -87,7 +87,7 @@
                                         </div>
                                         <a
                                                 href="/nerdle-solver"
-                                                class="inline-flex items-center rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/20 transition-colors hover:bg-teal-500"
+                                                class="inline-flex items-center rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-teal-500/20 transition-colors hover:bg-teal-500"
                                         >
                                                 Use Nerdle Solver
                                         </a>

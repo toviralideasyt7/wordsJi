@@ -345,7 +345,7 @@
 
   <!-- Hero Banner -->
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-500 px-6 py-8 shadow-2xl text-center space-y-4">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Daily Word Game</p>
       <h1 class="text-4xl font-black text-white sm:text-5xl">Searchle Solver</h1>
       <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Enter the partial Google search prompt and get entropy-ranked autocomplete guesses. Mark feedback colors to narrow down the answer.</p>
@@ -374,7 +374,7 @@
 
   <div class="max-w-4xl mx-auto px-4 py-4">
     {#if dailyPuzzle && !useDaily}
-      <div class="mb-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white border-0 shadow-lg rounded-2xl">
+      <div class="mb-6 bg-slate-900 text-white border-0 rounded-2xl">
         <div class="p-4 flex items-center justify-between flex-wrap gap-3">
           <div>
             <div class="flex items-center gap-2 mb-1">
@@ -394,7 +394,7 @@
       </div>
     {/if}
 
-    <div class="mb-6 bg-white border border-slate-200 shadow-lg rounded-2xl">
+    <div class="mb-6 bg-white border border-slate-200 rounded-2xl">
       <div class="p-6">
         <label for="searchle-prompt-input" class="block text-sm font-medium text-slate-700 mb-2">
           Enter the search prompt (with ... for the missing word)
@@ -417,7 +417,7 @@
               class="w-full pl-4 pr-4 py-4 text-lg rounded-xl border-2 border-slate-200 bg-slate-50 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400/20 transition-all"
             />
             {#if showPromptSuggestions}
-              <div class="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+              <div class="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div class="border-b border-slate-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
                   Searchle Queries
                 </div>
@@ -459,7 +459,7 @@
     {/if}
 
     {#if isSolved && guesses.length > 0}
-      <div class="mb-6 bg-gradient-to-r from-teal-500 to-teal-700 text-white border-0 shadow-xl rounded-2xl">
+      <div class="mb-6 bg-slate-900 text-white border-0 rounded-2xl">
         <div class="py-8 text-center">
           <h2 class="text-xl font-bold mb-2">Solved</h2>
           <p class="font-mono text-4xl uppercase tracking-[0.2em] font-bold mb-2">
@@ -573,7 +573,7 @@
 
     
 
-    <div class="rounded-3xl border border-slate-200 bg-white p-2 shadow-xl mt-12">
+    <div class="rounded-3xl border border-slate-200 bg-white p-2 mt-12">
     </div>
 
     <div class="mt-8 bg-slate-100 rounded-2xl p-6 sm:p-8 text-center space-y-6">

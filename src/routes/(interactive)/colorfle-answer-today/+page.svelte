@@ -93,14 +93,14 @@
 
 {#if data.error || !answer}
   <div class="min-h-screen bg-slate-50 px-4 py-10">
-    <div class="mx-auto max-w-2xl rounded-[2rem] border border-rose-200 bg-white p-8 text-center shadow-lg">
+    <div class="mx-auto max-w-2xl rounded-[2rem] border border-rose-200 bg-white p-8 text-center">
       <p class="text-xs font-bold uppercase tracking-[0.3em] text-rose-500">Colorfle</p>
       <h1 class="mt-3 text-3xl font-black text-slate-900">Today's Colorfle answers are temporarily unavailable</h1>
       <p class="mt-4 text-base leading-8 text-slate-600">
         We could not load the verified normal and hard mode answers from the worker API right now.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/colorfle-archive" class="inline-flex items-center rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition hover:bg-pink-500">
+        <a href="/colorfle-archive" class="inline-flex items-center rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white shadow-pink-500/20 transition hover:bg-pink-500">
           Browse Archive
         </a>
         <a href="/colorfle-solver" class="inline-flex items-center rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-bold text-pink-700 transition hover:border-pink-300 hover:bg-pink-50">
@@ -124,7 +124,7 @@
           the normal three-color mix and the hard four-color mix in one place.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/colorfle-solver" class="inline-flex items-center rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition hover:-translate-y-0.5 hover:bg-pink-500 hover:shadow-xl">
+          <a href="/colorfle-solver" class="inline-flex items-center rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white shadow-pink-500/20 transition hover:-translate-y-0.5 hover:bg-pink-500 hover:shadow-xl">
             Open Solver
           </a>
           <a href="/colorfle-archive" class="inline-flex items-center rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-bold text-pink-700 transition hover:border-pink-300 hover:bg-pink-50">
@@ -160,7 +160,7 @@
               </p>
             </div>
             <span
-              class="inline-flex items-center justify-center rounded-full bg-pink-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition hover:bg-pink-500"
+              class="inline-flex items-center justify-center rounded-full bg-pink-600 px-5 py-3 text-sm font-bold text-white shadow-pink-500/20 transition hover:bg-pink-500"
               aria-label="Reveal Colorfle answers"
             >
               <span class="label-closed">Reveal answers</span>
@@ -188,7 +188,7 @@
               <div class="relative mx-auto mt-8 flex justify-center">
                 <div class="relative h-56 w-56 sm:h-64 sm:w-64">
                   <div
-                    class="h-full w-full rounded-full ring-4 ring-white shadow-2xl transition-all duration-500"
+                    class="h-full w-full rounded-full ring-4 ring-white transition-all duration-500"
                     style={`background:${buildConicGradient(modeAnswer)}; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);`}
                   ></div>
                 </div>
@@ -223,7 +223,7 @@
                   <div class="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
                     <div class="flex items-center gap-4">
                       <div
-                        class="h-16 w-16 rounded-full border-4 border-white shadow-lg"
+                        class="h-16 w-16 rounded-full border-4 border-white"
                         style={`background:${modeAnswer.targetColor.hex}`}
                       ></div>
                       <div>
@@ -284,7 +284,7 @@
 
         <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {#each recentEntries as entry}
-            <a href={`/colorfle-archive?date=${entry.date}`} class="group block rounded-2xl border border-slate-100 bg-gradient-to-b from-white to-slate-50/50 p-5 transition hover:border-pink-200 hover:shadow-lg hover:shadow-pink-100/40">
+            <a href={`/colorfle-archive?date=${entry.date}`} class="group block rounded-2xl border border-slate-100 bg-white/50 p-5 transition hover:border-pink-200 hover:shadow-lg hover:shadow-pink-100/40">
               <div class="flex items-center justify-between gap-4">
                 <div>
                   <p class="text-sm font-bold text-slate-800">#{entry.puzzleNumber}</p>

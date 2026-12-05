@@ -285,7 +285,7 @@ const jsonLdSchema = JSON.stringify({
 
   <!-- Hero Banner -->
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-teal-700 to-teal-900 px-6 py-8 shadow-2xl text-center space-y-4">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Daily Color Puzzle</p>
       <h1 class="text-4xl font-black text-white sm:text-5xl">Colordle Solver</h1>
       <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Enter color guesses and their similarity percentages. The solver filters named colors by Delta E distance to find the exact daily answer.</p>
@@ -330,9 +330,9 @@ const jsonLdSchema = JSON.stringify({
         <!-- Left Panel: Input + History -->
         <div class="lg:col-span-5 space-y-5">
           <!-- Input Card -->
-          <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
             <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 flex items-center justify-center text-white">
+              <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white">
                 🔍
               </div>
               <div>
@@ -367,7 +367,7 @@ const jsonLdSchema = JSON.stringify({
 
                 <!-- Suggestions Dropdown -->
                 {#if suggestions.length > 0}
-                  <div class="absolute z-30 w-full mt-2 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-60 overflow-y-auto">
+                  <div class="absolute z-30 w-full mt-2 bg-white border border-slate-200 rounded-xl max-h-60 overflow-y-auto">
                     {#each suggestions as s}
                       <button
                         onclick={() => handleSelectFromSuggestion(s)}
@@ -407,7 +407,7 @@ const jsonLdSchema = JSON.stringify({
                 onclick={handleAddStep}
                 disabled={processing}
                 class="w-full font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 {selectedGuess && percentageInput && !processing
-                  ? 'bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30'
+                  ? 'bg-slate-900 hover:from-teal-700 hover:to-teal-800 text-white shadow-teal-500/20 hover:shadow-teal-500/30'
                   : 'bg-slate-200 text-slate-500 hover:bg-slate-300 shadow-none cursor-pointer'}"
                 aria-describedby={filterHint ? "filter-hint" : undefined}
               >
@@ -427,7 +427,7 @@ const jsonLdSchema = JSON.stringify({
 
           <!-- Guess History -->
           {#if history.length > 0}
-            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
                   📚 Guess History
@@ -467,10 +467,10 @@ const jsonLdSchema = JSON.stringify({
 
         <!-- Right Panel: Candidates -->
         <div class="lg:col-span-7">
-          <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 h-full flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 h-full flex flex-col">
             <div class="flex items-center justify-between mb-6">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 flex items-center justify-center text-white">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white">
                   ✓
                 </div>
                 <div>

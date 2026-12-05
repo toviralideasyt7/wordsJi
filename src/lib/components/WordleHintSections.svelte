@@ -39,7 +39,7 @@
      Values come from the deterministic buildHintContent builders, computed in
      the page's server load from the same word the page reveals, so a hint can
      never contradict the answer above it. -->
-<section aria-label="Wordle hints" class="bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8">
+<section aria-label="Wordle hints" class="bg-white rounded-3xl border border-emerald-100 p-6 sm:p-8">
   <h2 class="text-2xl font-bold text-gray-900 mb-2">Wordle Hints for {formattedDate}</h2>
   <p class="text-gray-600 leading-relaxed mb-6">
     Twelve hints for Wordle #{wordleNumber}, ordered from gentlest to strongest. The early ones only

@@ -159,7 +159,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
         </div>
 
         <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-                <div class="rounded-[2rem] border border-teal-200/60 bg-gradient-to-br from-teal-600 via-teal-500 to-teal-500 px-6 py-8 sm:px-10 sm:py-10 shadow-2xl">
+                <div class="rounded-[2rem] border border-teal-200/60 bg-slate-900 px-6 py-8 sm:px-10 sm:py-10">
                         <p class="inline-flex rounded-full bg-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-50">Spotify Daily Game</p>
                         <div class="mt-4 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                                 <div>
@@ -201,13 +201,13 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
         <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
 
                 {#if !dataLoaded}
-                        <div class="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg">
+                        <div class="rounded-3xl border border-slate-200 bg-white p-8 text-center">
                                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-teal-600">Loading</p>
                                 <h2 class="mt-3 text-2xl font-black text-slate-900">Spotle solver database</h2>
                                 <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">
                                         The artist pool is loading automatically so the solver can render as soon as it is ready.
                                 </p>
-                                <div class="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal-600/20">
+                                <div class="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-teal-600/20">
                                         Loading Spotle data...
                                 </div>
                         </div>
@@ -219,7 +219,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                         {/if}
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                                 <section class="lg:col-span-4 space-y-6">
-                                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-lg">
+                                        <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Make a Guess</h2>
                                                 <div class="relative mb-3">
                                                         <input
@@ -235,7 +235,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                 class="w-full h-11 rounded-xl bg-slate-50 border border-slate-300 px-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                                                         />
                                                         {#if showDropdown && searchResults.length > 0}
-                                                                <div class="absolute z-20 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                                                                <div class="absolute z-20 w-full mt-2 bg-white border border-slate-200 rounded-2xl overflow-hidden">
                                                                         {#each searchResults as artist}
                                                                                 <button
                                                                                         type="button"
@@ -344,7 +344,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                 </div>
                                         </div>
 
-                                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-lg">
+                                        <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h3 class="text-sm font-semibold text-slate-600 mb-3">Quick Picks</h3>
                                                 <div class="flex flex-wrap gap-2 text-xs">
                                                         {#each ['Drake', 'Taylor Swift', 'Bad Bunny', 'The Weeknd', 'Ed Sheeran', 'Beyonce'] as name}
@@ -364,7 +364,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                 </section>
 
                                 <section class="lg:col-span-4 space-y-6">
-                                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-lg">
+                                        <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <div class="flex items-center justify-between mb-4">
                                                         <h2 class="text-lg font-semibold text-slate-800">Your Guesses</h2>
                                                         {#if guesses.length > 0}
@@ -420,7 +420,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                 </section>
 
                                 <section class="lg:col-span-4 space-y-6">
-                                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-lg">
+                                        <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Best Suggestions</h2>
                                                 {#if remainingCandidates.length === 0}
                                                         <p class="text-sm text-slate-400">No matches found.</p>
@@ -447,7 +447,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                 {/if}
                                         </div>
 
-                                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-lg">
+                                        <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h3 class="text-sm font-semibold text-slate-600 mb-3">Remaining Candidates</h3>
                                                 {#if remainingCandidates.length <= 15}
                                                         <div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">

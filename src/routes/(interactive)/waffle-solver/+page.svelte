@@ -173,8 +173,8 @@
 
   function getCellStatusClass(status: string, isInteractive: boolean): string {
     if (!isInteractive) return 'bg-teal-500 text-white border-teal-600 shadow-sm';
-    if (status === 'green') return 'bg-teal-500 text-white border-teal-600 shadow-lg shadow-teal-500/30';
-    if (status === 'yellow') return 'bg-amber-500 text-white border-amber-600 shadow-lg shadow-amber-500/30';
+    if (status === 'green') return 'bg-teal-500 text-white border-teal-600 shadow-teal-500/30';
+    if (status === 'yellow') return 'bg-amber-500 text-white border-amber-600 shadow-amber-500/30';
     return 'bg-white text-slate-900 border-2 border-slate-200 shadow-sm hover:border-amber-400';
   }
 
@@ -226,7 +226,7 @@
 
 <!-- Toast Notification -->
 {#if toastVisible}
-  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-xl shadow-lg font-bold text-sm transition-all {toastType === 'error' ? 'bg-red-600 text-white' : 'bg-teal-600 text-white'}">
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-xl font-bold text-sm transition-all {toastType === 'error' ? 'bg-red-600 text-white' : 'bg-teal-600 text-white'}">
     {toastMessage}
   </div>
 {/if}
@@ -238,7 +238,7 @@
 
   <!-- Hero Banner -->
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-teal-700 to-teal-900 px-6 py-8 shadow-2xl text-center space-y-4">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Daily Word Puzzle</p>
       <h1 class="text-4xl font-black text-white sm:text-5xl">Waffle Solver</h1>
       <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Enter your Waffle grid, mark the colors, and get every valid solution in milliseconds. Auto-fill today's puzzle with one click.</p>
@@ -247,7 +247,7 @@
 
   <!-- Interactive Component -->
   <div class="mx-auto max-w-4xl px-4 pb-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-14 border border-slate-100 relative overflow-hidden">
+    <div class="bg-white rounded-3xl p-6 sm:p-14 border border-slate-100 relative overflow-hidden">
 
       <!-- Input Grid Area -->
       <div class="flex flex-col items-center gap-6 relative z-10 w-full px-2">
@@ -325,7 +325,7 @@
         <button
           onclick={solve}
           disabled={solving || !wasmReady}
-          class="px-12 py-3 rounded-2xl text-xl font-black shadow-lg transition-all disabled:opacity-50 disabled:grayscale uppercase tracking-widest text-white {solving ? 'bg-slate-500 animate-pulse' : 'bg-teal-600 hover:bg-teal-700 hover:scale-105 active:scale-95 shadow-teal-600/30'}"
+          class="px-12 py-3 rounded-2xl text-xl font-black transition-all disabled:opacity-50 disabled:grayscale uppercase tracking-widest text-white {solving ? 'bg-slate-500 animate-pulse' : 'bg-teal-600 hover:bg-teal-700 hover:scale-105 active:scale-95 shadow-teal-600/30'}"
         >
           {solving ? 'Solving...' : 'Solve'}
         </button>

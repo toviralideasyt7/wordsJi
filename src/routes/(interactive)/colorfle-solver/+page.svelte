@@ -260,7 +260,7 @@
 
   <!-- Hero Banner -->
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-500 px-6 py-8 shadow-2xl text-center space-y-4">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Color Puzzle Solver</p>
       <h1 class="text-4xl font-black text-white sm:text-5xl">Colorfle Solver</h1>
       <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Paste your target hex or use the color picker to get matching three-color combinations. Refine with green, yellow, and gray feedback.</p>
@@ -471,7 +471,7 @@
 
 
 
-<div class="rounded-3xl border border-slate-200 bg-white p-2 shadow-xl">
+<div class="rounded-3xl border border-slate-200 bg-white p-2">
     </div>
 
     <section class="rounded-3xl bg-slate-100 p-8 text-center space-y-6">

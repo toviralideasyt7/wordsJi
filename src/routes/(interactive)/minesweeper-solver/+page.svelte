@@ -74,7 +74,7 @@
   </div>
 
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 px-6 py-8 text-white shadow-2xl shadow-indigo-500/10 sm:px-8 sm:py-10">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-white shadow-indigo-500/10 sm:px-8 sm:py-10">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-100">
         Puzzle solver tool
       </p>

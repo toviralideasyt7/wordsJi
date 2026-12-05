@@ -151,7 +151,7 @@
 
 <article class="{containerClass}" data-static-article>
   <!-- Intro block: direct, snippet-friendly opening -->
-  <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 shadow-sm sm:p-8">
+  <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
     {#if content.eyebrow}
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-600 mb-3">{content.eyebrow}</p>
     {/if}
@@ -184,7 +184,7 @@
     {@const rendered = applyVars(section)}
     <section class="{s.sectionSpacing}" data-section={i} use:reveal={motion}>
       <div class="mb-5 flex items-start gap-3">
-        <span class="mt-1.5 block h-8 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-teal-500 to-emerald-500" aria-hidden="true"></span>
+        <span class="mt-1.5 block h-8 w-1.5 shrink-0 rounded-full bg-teal-600" aria-hidden="true"></span>
         <h2 id={headings[i]?.id} class="{s.h2}">{rendered.heading}</h2>
       </div>
 
@@ -247,7 +247,7 @@
 
   <!-- Related tools: internal linking hub -->
   {#if content.relatedLinks.length > 0}
-    <section class="mt-10 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-6 shadow-lg sm:p-8">
+    <section class="mt-10 rounded-3xl border border-slate-200 bg-slate-900 p-6 sm:p-8">
       <h2 class="text-xl font-extrabold text-white mb-5 sm:text-2xl">More WordAuditor tools</h2>
       <div class="grid gap-3 sm:grid-cols-2">
         {#each content.relatedLinks as link}

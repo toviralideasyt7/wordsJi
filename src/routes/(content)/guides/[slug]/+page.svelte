@@ -65,17 +65,17 @@
 
 <header class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 pb-2">
   <div
-    class="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-teal-50 p-6 shadow-sm sm:p-9 dark:border-slate-700 dark:from-slate-900 dark:via-slate-800 dark:to-teal-950"
+    class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 dark:border-slate-700 dark:from-slate-900 dark:via-slate-800 dark:to-teal-950"
   >
     <div
-      class="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-gradient-to-br from-teal-400/25 to-emerald-400/10 blur-3xl"
+      class="pointer-events-none absolute -right-20 -top-24 h-60 w-60 rounded-full bg-transparent/25 to-emerald-400/10 blur-3xl"
       aria-hidden="true"
     ></div>
 
     <div class="relative">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
         <span
-          class="rounded-full bg-gradient-to-br {guide.gradient} px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
+          class="rounded-full {guide.gradient} px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
           >{guide.group}</span
         >
         <time datetime={guide.publishedDate}>{formattedDate}</time>
@@ -95,7 +95,7 @@
 
       <div class="mt-6 flex items-center gap-3">
         <div
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-sm font-bold text-white"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white"
           aria-hidden="true"
         >
           {SATWIK_SAMANTA_AUTHOR_NAME.split(' ').map((n) => n[0]).join('')}

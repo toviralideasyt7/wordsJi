@@ -142,9 +142,9 @@
 </script>
 
 <div class="space-y-10">
-  <section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl shadow-slate-200/70 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
+  <section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-slate-200/70 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-      <div class="bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 p-6 text-white sm:p-8">
+      <div class="bg-slate-900 p-6 text-white sm:p-8">
         <p class="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-100">
           Client-side Worldle helper
         </p>
@@ -178,7 +178,7 @@
               />
 
               {#if suggestions.length > 0}
-                <div class="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                <div class="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
                   {#each suggestions as country}
                     <button
                       class="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-slate-700 transition hover:bg-sky-50 hover:text-sky-700 dark:text-slate-200 dark:hover:bg-sky-900/20 dark:hover:text-sky-200"
@@ -275,7 +275,7 @@
   </section>
 
   <section class="grid gap-6 xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
-    <div bind:this={resultsPanel} class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
+    <div bind:this={resultsPanel} class="rounded-3xl border border-slate-200 bg-white p-6 shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
       <div class="flex items-center justify-between gap-4">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Active hints</p>
@@ -323,7 +323,7 @@
       {/if}
     </div>
 
-    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
       <div class="flex items-center justify-between gap-4">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Possible answers</p>
@@ -367,7 +367,7 @@
                 </div>
                 <div class="mt-2 h-2 rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
-                    class="h-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600"
+                    class="h-2 rounded-full bg-slate-900"
                     style={`width: ${Math.max(4, Math.min(100, result.matchScore))}%`}
                   ></div>
                 </div>

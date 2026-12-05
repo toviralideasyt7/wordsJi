@@ -27,7 +27,7 @@
 
 <div class="pointer-events-none fixed inset-x-0 top-0 z-50 h-1" aria-hidden="true">
   <div
-    class="h-full bg-gradient-to-r from-teal-500 to-emerald-500"
+    class="h-full bg-teal-600"
     style="width: {progress * 100}%;"
   ></div>
 </div>

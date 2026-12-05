@@ -115,7 +115,7 @@
           {#each group.items as guide}
             <article class="group border border-slate-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-800/50 overflow-hidden transition-all duration-200 hover:border-teal-300 dark:hover:border-teal-600 hover:shadow-lg">
               <a href={`/guides/${guide.slug}`} class="flex h-full flex-col sm:flex-row">
-                <div class="sm:w-44 shrink-0 bg-gradient-to-br {guide.gradient} flex items-center justify-center p-8 sm:p-6">
+                <div class="sm:w-44 shrink-0 {guide.gradient} flex items-center justify-center p-8 sm:p-6">
                   <span class="text-5xl">{guide.icon}</span>
                 </div>
                 <div class="flex-1 p-6 sm:p-7">

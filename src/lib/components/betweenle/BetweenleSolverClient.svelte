@@ -178,8 +178,8 @@
   }
 </script>
 
-<section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
-  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 px-6 py-12 text-white sm:px-8 sm:py-16">
+<section class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+  <section class="relative overflow-hidden bg-slate-900 px-6 py-12 text-white sm:px-8 sm:py-16">
     <div class="absolute inset-0 opacity-20">
       <div class="absolute left-10 top-10 h-40 w-40 rounded-full bg-cyan-400 blur-3xl"></div>
       <div class="absolute bottom-0 right-8 h-48 w-48 rounded-full bg-fuchsia-500 blur-3xl"></div>
@@ -226,7 +226,7 @@
         </p>
       </div>
 
-      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div class="border-b border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-700 dark:bg-slate-800/60">
           <h4 class="text-sm font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Enter Your Bounds</h4>
         </div>
@@ -356,7 +356,7 @@
           <div class="flex flex-wrap gap-3 pt-2">
             {#if !result.isSolved}
               <button
-                class="flex-1 rounded-2xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-5 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.01]"
+                class="flex-1 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-transform hover:scale-[1.01]"
                 onclick={() => void solve()}
                 type="button"
               >

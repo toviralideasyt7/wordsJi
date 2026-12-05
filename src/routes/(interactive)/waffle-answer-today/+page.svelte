@@ -108,7 +108,7 @@
     </p>
   </div>
 
-  <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 mb-8">
+  <div class="bg-white rounded-2xl border border-slate-100 p-6 mb-8">
     <WaffleAnswerCard puzzle={data.puzzle} solution={data.solution} date={data.date} />
 
     <div class="mt-8">
@@ -195,7 +195,7 @@
   {#if false}
   <!-- SEO Content Section -->
   <article class="space-y-8 mb-12">
-    <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+    <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
       <h2 class="text-3xl font-bold text-slate-900 mb-6">
         What is Waffle?
       </h2>
@@ -213,7 +213,7 @@
       </p>
     </section>
 
-    <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+    <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
       <h2 class="text-3xl font-bold text-slate-900 mb-6">
         How to Play Waffle
       </h2>
@@ -254,7 +254,7 @@
       </div>
     </section>
 
-    <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+    <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
       <h2 class="text-3xl font-bold text-slate-900 mb-6">
         Today's Waffle Answer — What You See on This Page
       </h2>
@@ -271,43 +271,43 @@
       </div>
     </section>
 
-    <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-100">
+    <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-100">
       <h2 class="text-3xl font-bold text-slate-900 mb-6">
         Strategy Tips for Solving Waffle Faster
       </h2>
       <div class="space-y-6 text-lg text-slate-600">
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Start with the Crossings</h3>
             <p class="text-slate-600">
               Letters that sit at intersection points — where an across word meets a down word — are the most powerful positions on the board. Getting a crossing letter right simultaneously locks in a position for two different words. Focus your attention on those shared cells before worrying about the edges. One correct crossing can cascade into solving two words at once.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Think Like a Crossword Solver</h3>
             <p class="text-slate-600">
               The words interlock the same way a mini crossword does. If you are stuck on one across word, look at the down words that cross it. Sometimes solving the down word first gives you enough letters to figure out the across word without making extra swaps. The crossword logic is your most powerful tool.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Never Swap a Teal Letter</h3>
             <p class="text-slate-600">
               This sounds obvious, but it happens more than you think. In the heat of solving, players sometimes click a teal letter by accident, wasting a swap and breaking a correct position. Double-check every move before you commit. If a letter is teal, leave it alone no matter what.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Plan Two or Three Moves Ahead</h3>
             <p class="text-slate-600">
               The best Waffle players do not swap and react — they plan a sequence of moves before clicking anything. Think about which letters need to move, where they need to go, and what the board will look like after each swap. If you can visualize two or three swaps in advance, you will consistently solve puzzles in under 10 moves.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Use Process of Elimination</h3>
             <p class="text-slate-600">
               Once you have solved one or two words, the remaining unsolved words have fewer possible letter combinations. Use the process of elimination — if you know that "A" and "T" are already placed, and a word needs five letters, you only need to figure out the remaining three positions. The puzzle gets easier as you solve more words, not harder.
             </p>
           </div>
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-100">
+          <div class="bg-white rounded-2xl p-6 border border-amber-100">
             <h3 class="text-xl font-bold text-slate-900 mb-3">Use the Waffle Solver When Stuck</h3>
             <p class="text-slate-600">
               If you are completely blocked and cannot see a path forward, the Waffle Solver on WordAuditor can show you the solution step by step. It is a learning tool as much as a shortcut — seeing how the solver sequences its swaps teaches you patterns you can apply to future puzzles.
@@ -318,7 +318,7 @@
     </section>
 
 
-    <section class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-3xl p-8 border border-amber-100">
+    <section class="bg-white rounded-3xl p-8 border border-amber-100">
       <h2 class="text-3xl font-bold text-slate-900 mb-6">
         Frequently Asked Questions About Waffle
       </h2>

@@ -108,7 +108,7 @@
           Searchle answer for {data.selectedDateKey}
         </h2>
       </div>
-      <div class="rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50 to-teal-100/50 p-8 text-center dark:border-teal-800/40 dark:from-teal-950/30 dark:to-teal-900/20">
+      <div class="rounded-xl border border-teal-200 bg-white/50 p-8 text-center dark:border-teal-800/40 dark:from-teal-950/30 dark:to-teal-900/20">
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400">Prompt</p>
         <p class="mt-4 text-xl italic text-slate-700 dark:text-slate-200">
           "{data.selectedPuzzle.prompt}"

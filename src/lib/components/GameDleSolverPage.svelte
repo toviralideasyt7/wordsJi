@@ -468,11 +468,11 @@
         })}</script>`}
 </svelte:head>
 
-<div class="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 py-8">
+<div class="min-h-screen py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <Breadcrumbs hideSchema={true} />
 
-                <section class="rounded-3xl bg-white border border-slate-200 shadow-lg p-6 md:p-8 mb-8">
+                <section class="rounded-3xl bg-white border border-slate-200 p-6 md:p-8 mb-8">
                         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                                 <div>
                                         <p
@@ -480,7 +480,7 @@
                                         >
                                                 Solver Tool
                                         </p>
-                                        <h1 class="font-display mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+                                        <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
                                                 {config.name} Solver
                                         </h1>
                                         <p class="mt-2 text-slate-600 max-w-3xl">{config.description}</p>
@@ -505,7 +505,7 @@
                         </div>
                 </section>
 
-                <section class="rounded-3xl border border-slate-200 bg-white shadow-lg p-5 md:p-6 mb-8" style="min-height: 580px;">
+                <section class="rounded-3xl border border-slate-200 bg-white p-5 md:p-6 mb-8" style="min-height: 580px;">
                         {#if loading}
                                 <div class="h-[540px] flex flex-col items-center justify-center gap-3">
                                         <div class="w-10 h-10 rounded-full border-4 border-slate-300 border-t-slate-700 animate-spin"></div>
@@ -546,7 +546,7 @@
                                                         />
                                                         {#if showSuggestions && suggestions.length > 0}
                                                                 <div
-                                                                        class="absolute left-0 right-0 top-full mt-1 rounded-xl border-2 border-blue-200 bg-white shadow-xl overflow-hidden z-30"
+                                                                        class="absolute left-0 right-0 top-full mt-1 rounded-xl border-2 border-blue-200 bg-white overflow-hidden z-30"
                                                                 >
                                                                         {#each suggestions.slice(0, 8) as suggestion, index}
                                                                                 <button
@@ -574,7 +574,7 @@
                                         </div>
 
                                         {#if showHowTo && guesses.length === 0}
-                                                <div class="rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-4">
+                                                <div class="rounded-2xl border-2 border-blue-200 bg-white p-4">
                                                         <h2 class="text-base font-bold text-blue-900 mb-3">How to Use This Solver</h2>
                                                         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm text-slate-700">
                                                                 <div class="rounded-xl bg-white/80 p-3 border border-blue-100">
@@ -598,14 +598,14 @@
                                         {/if}
 
                                         {#if guesses.length > 0}
-                                                <div class="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-3">
+                                                <div class="rounded-2xl border border-blue-200 bg-white p-3">
                                                         <div class="flex items-center justify-between text-sm mb-2">
                                                                 <span class="font-medium text-slate-700">Progress</span>
                                                                 <span class="font-bold text-blue-700">{progress}% eliminated</span>
                                                         </div>
                                                         <div class="h-2 rounded-full bg-slate-200 overflow-hidden">
                                                                 <div
-                                                                        class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300"
+                                                                        class="h-full bg-blue-600 transition-all duration-300"
                                                                         style={`width: ${progress}%`}
                                                                 ></div>
                                                         </div>
@@ -635,7 +635,7 @@
                                                                                                 toggleGuess(guessIndex);
                                                                                         }
                                                                                 }}
-                                                                                class="w-full px-3 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-between text-left cursor-pointer"
+                                                                                class="w-full px-3 py-3 bg-white flex items-center justify-between text-left cursor-pointer"
                                                                         >
                                                                                 <div>
                                                                                         <p class="font-bold text-slate-900">{getDisplayName(guess.character)}</p>
@@ -693,7 +693,7 @@
                                         {/if}
 
                                         {#if bestGuess}
-                                                <div class="rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 p-4">
+                                                <div class="rounded-2xl border-2 border-amber-300 bg-white p-4">
                                                         <div class="flex flex-wrap items-center justify-between gap-3">
                                                                 <div>
                                                                         <p class="text-xs uppercase font-bold tracking-wide text-amber-700">Suggested next guess</p>

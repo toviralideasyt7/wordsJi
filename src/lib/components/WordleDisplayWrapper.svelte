@@ -84,7 +84,7 @@
     <div class="relative z-10">
       <!-- 1. Image at Top -->
       {#if socialImage}
-        <div class="mb-8 max-w-3xl mx-auto rounded-3xl overflow-hidden shadow-xl relative isolate">
+        <div class="mb-8 max-w-3xl mx-auto rounded-3xl overflow-hidden relative isolate">
           <img
             src={socialImage}
             srcset={socialImageSrcset ?? undefined}

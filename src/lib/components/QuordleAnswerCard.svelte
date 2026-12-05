@@ -86,7 +86,7 @@
           </div>
 
           <details class="quordle-answer-details mt-8">
-            <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-slate-900 px-8 py-3 font-bold text-white shadow-lg transition-transform hover:scale-105 dark:bg-white dark:text-slate-900">
+            <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-slate-900 px-8 py-3 font-bold text-white transition-transform hover:scale-105 dark:bg-white dark:text-slate-900">
               <span class="label-closed">Show {mode.title} Answers</span>
               <span class="label-open">Hide Answers</span>
             </summary>
@@ -101,7 +101,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
                   {#each mode.words as word}
-                    <div class="{accentColor} text-white p-6 rounded-2xl text-center text-2xl font-black tracking-[0.2em] shadow-xl border-b-4 border-black/20 transform hover:-translate-y-1 transition-transform">
+                    <div class="{accentColor} text-white p-6 rounded-2xl text-center text-2xl font-black tracking-[0.2em] border-b-4 border-black/20 transform hover:-translate-y-1 transition-transform">
                       {word}
                     </div>
                   {/each}

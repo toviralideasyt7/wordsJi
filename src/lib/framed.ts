@@ -42,7 +42,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     emoji: '🎬',
     referencePuzzle: 1483,
     color: '#e50914',
-    gradient: 'from-red-600 to-red-900'
+    gradient: 'bg-red-600'
   },
   {
     key: 'one-frame',
@@ -51,7 +51,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     emoji: '📸',
     referencePuzzle: 486,
     color: '#6366f1',
-    gradient: 'from-violet-500 to-purple-700'
+    gradient: 'bg-violet-600'
   },
   {
     key: 'titleshot',
@@ -60,7 +60,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     emoji: '🔤',
     referencePuzzle: 302,
     color: '#f59e0b',
-    gradient: 'from-amber-500 to-orange-600'
+    gradient: 'bg-amber-600'
   },
   {
     key: 'poster',
@@ -69,7 +69,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     emoji: '🖼️',
     referencePuzzle: 252,
     color: '#10b981',
-    gradient: 'from-emerald-500 to-teal-700'
+    gradient: 'bg-emerald-600'
   }
 ];
 

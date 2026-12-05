@@ -61,7 +61,7 @@
     type="button"
     onclick={onSolve}
     disabled={solving || !canSolve}
-    class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-2.5 text-base font-bold text-white shadow-lg transition-all hover:from-amber-600 hover:to-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
+    class="rounded-xl bg-slate-900 px-6 py-2.5 text-base font-bold text-white transition-all hover:from-amber-600 hover:to-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
   >
     {solving ? 'Solving…' : 'Solve puzzle'}
   </button>

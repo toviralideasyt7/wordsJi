@@ -123,7 +123,7 @@
             {data.selectedContexto.answer}
           </p>
         </div>
-        <div class="rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 p-6 text-white">
+        <div class="rounded-xl bg-slate-900 p-6 text-white">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-100">Archive lookup</p>
           <p class="mt-4 text-lg font-bold">Semantic answer confirmed</p>
           <p class="mt-3 text-sm leading-6 text-teal-100">

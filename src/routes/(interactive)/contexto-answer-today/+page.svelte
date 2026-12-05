@@ -213,7 +213,7 @@
     </div>
 
     <section class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-[0_1px_3px_rgb(0_0_0/0.04)] overflow-hidden mb-10">
-      <div class="bg-gradient-to-r from-teal-600 to-teal-700 px-6 py-6 text-white">
+      <div class="bg-slate-900 px-6 py-6 text-white">
         <p class="text-sm uppercase tracking-[0.2em] text-teal-100 mb-2">Answer Today</p>
         <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 text-sm">
@@ -270,7 +270,7 @@
                 </a>
               </div>
 
-              <div class="rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white p-5">
+              <div class="rounded-2xl bg-slate-900 text-white p-5">
                 <p class="font-semibold mb-1">Play Contexto</p>
                 <p class="text-sm text-amber-100 mb-4">Open the official puzzle after checking the answer.</p>
                 <a

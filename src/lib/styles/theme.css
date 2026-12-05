@@ -4,6 +4,17 @@
    accent, serif display headings, mono micro-labels.
    ═══════════════════════════════════════════════ */
 
+/* The site ships one light design on every device. Tailwind's dark:
+   variant is bound to a .dark class that no code sets, so a phone in
+   system dark mode can no longer half-flip the site (white text on
+   light backgrounds, black cards). Browsers are also told the page
+   is light-only, which stops Android Chrome's forced auto-dark. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	color-scheme: light;
+}
+
 @theme {
 	--font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
 	--font-display: 'Playfair Display', 'Georgia', serif;
@@ -148,10 +159,7 @@
 .site-main {
 	flex: 1 1 auto;
 }
-/* Every page headline uses the display serif, whatever component renders it. */
-.site-main h1 {
-	font-family: var(--font-display);
-}
+
 /* No code sets data-theme today; kept so a future toggle has a defined default. */
 body[data-theme='dark'],
 [data-theme='dark'] .site-shell {

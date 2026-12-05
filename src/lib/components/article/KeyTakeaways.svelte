@@ -9,7 +9,7 @@
 </script>
 
 <!-- Scannable summary. Rendered as a plain list so the text is fully crawlable. -->
-<aside class="mt-8 rounded-3xl border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-50 p-6 sm:p-7 dark:border-teal-800 dark:from-teal-950/40 dark:to-emerald-950/40">
+<aside class="mt-8 rounded-3xl border border-teal-200 bg-white p-6 sm:p-7 dark:border-teal-800 dark:from-teal-950/40 dark:to-emerald-950/40">
   <h2 class="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 dark:text-teal-300">{heading}</h2>
   <ul class="mt-4 space-y-3">
     {#each items as item}

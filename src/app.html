@@ -4,6 +4,7 @@
 <head>
 
 	<meta charset="utf-8" />
+	<meta name="color-scheme" content="light" />
 	<script>
 		// First-party breadcrumb for opaque third-party failures.
 		// With crossorigin="anonymous" on the tag, real messages arrive here instead of "Script error."
@@ -279,6 +280,36 @@
                                 var target = event.target;
                                 if (target && target.matches && target.matches('[data-card-filter-form]')) {
                                         event.preventDefault();
+                                }
+                        });
+
+                        function initCardFilterFromQuery() {
+                                var q = '';
+                                try {
+                                        q = new URLSearchParams(window.location.search).get('q') || '';
+                                } catch (err) {
+                                        q = '';
+                                }
+                                if (!q) return;
+                                document.querySelectorAll('[data-card-filter-input]').forEach(function (input) {
+                                        input.value = q;
+                                        updateCardFilter(input);
+                                });
+                        }
+
+                        if (document.readyState === 'loading') {
+                                document.addEventListener('DOMContentLoaded', initCardFilterFromQuery, { once: true });
+                        } else {
+                                initCardFilterFromQuery();
+                        }
+
+                        document.addEventListener('keydown', function (event) {
+                                if ((event.ctrlKey || event.metaKey) && event.key && event.key.toLowerCase() === 'k') {
+                                        var el = document.getElementById('sidebar-search') || document.querySelector('[data-card-filter-input]');
+                                        if (el) {
+                                                event.preventDefault();
+                                                el.focus();
+                                        }
                                 }
                         });
 

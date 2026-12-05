@@ -22,7 +22,7 @@
   }: Props = $props();
 </script>
 
-<div class="rounded-3xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border border-slate-100 dark:border-slate-700 p-6">
+<div class="rounded-3xl bg-white dark:from-slate-800 dark:to-slate-900 border border-slate-100 dark:border-slate-700 p-6">
   <h2 class="text-lg font-black text-slate-900 dark:text-slate-50 mb-4">Puzzle facts</h2>
   <dl aria-label="Puzzle facts for {gameName}" class="grid grid-cols-2 gap-x-6 gap-y-4">
     <div>

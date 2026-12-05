@@ -20,7 +20,7 @@
   }
 </script>
 
-<section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
+<section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none">
   <div class="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-300">{headline}</p>
@@ -103,7 +103,7 @@
       </div>
     </div>
 
-    <div class="rounded-3xl bg-gradient-to-br from-sky-600 to-blue-700 p-6 text-white shadow-xl shadow-sky-500/20">
+    <div class="rounded-3xl bg-slate-900 p-6 text-white shadow-sky-500/20">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-100">Quick profile</p>
 
       {#if answer.details?.languages?.length}

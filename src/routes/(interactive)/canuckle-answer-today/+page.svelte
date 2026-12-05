@@ -77,7 +77,7 @@
 
 {#if data.error || !data.todayPuzzle}
   <div class="min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-lg">
+    <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center">
       <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
         <svg class="h-7 w-7 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
       </div>
@@ -103,7 +103,7 @@
       <Breadcrumbs hideSchema={true} />
 
       <!-- Hero Section — Light Teal Gradient -->
-      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 p-8 sm:p-10 shadow-xl">
+      <section class="relative overflow-hidden rounded-2xl bg-slate-900 p-8 sm:p-10">
         <!-- Decorative shapes -->
         <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/5"></div>
         <div class="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-amber-400/10"></div>
@@ -191,7 +191,7 @@
         <AIHintCards gameName="Canuckle" answer={data.todayPuzzle.answer} hints={data.aiHints} showAnswerReveal={false} />
       </div>
 
-      <section id="today-answer-reveal" class="overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-xl">
+      <section id="today-answer-reveal" class="overflow-hidden rounded-3xl border border-teal-100 bg-white">
         <div class="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
           <div class="p-6 sm:p-8">
             <p class="text-xs font-semibold uppercase tracking-[0.24em] text-teal-600">Today&apos;s verified answer</p>
@@ -253,7 +253,7 @@
 
       <!-- Yesterday's Answer — Light Info Card -->
       {#if data.yesterdayData}
-        <section class="rounded-xl bg-gradient-to-r from-amber-50 via-white to-teal-50 p-5 border border-amber-200/60">
+        <section class="rounded-xl bg-white p-5 border border-amber-200/60">
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Yesterday&apos;s Answer</span>
             <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">Puzzle #{data.yesterdayData.index}</span>
@@ -286,19 +286,19 @@
               Canuckle is Wordle with a Canadian twist — every answer has a connection to Canada. The answer card above shows today's word, puzzle number, and a Canadian fact. It resets at midnight Eastern Time.
             </p>
             <div class="grid gap-4 sm:grid-cols-3">
-              <div class="rounded-lg border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5">
+              <div class="rounded-lg border border-slate-100 bg-white p-5">
                 <h3 class="font-semibold text-slate-900 mb-2">Think Canadian first</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
                   Words like TOQUE, POUTINE, MAPLE, LOONIE, MOOSE, and SYRUP are all fair game. Once you have a few letters locked in, reach for Canadian vocabulary before generic English words.
                 </p>
               </div>
-              <div class="rounded-lg border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5">
+              <div class="rounded-lg border border-slate-100 bg-white p-5">
                 <h3 class="font-semibold text-slate-900 mb-2">Open with ABOUT</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
                   ABOUT tests four vowels plus B and T — letters that show up constantly in Canadian answers. It's the best single opener for this game specifically.
                 </p>
               </div>
-              <div class="rounded-lg border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5">
+              <div class="rounded-lg border border-slate-100 bg-white p-5">
                 <h3 class="font-semibold text-slate-900 mb-2">Check recent answers</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
                   Canuckle rarely repeats within a month. Scan the recent answers grid below before guessing to avoid wasting a try on a word that already came up.

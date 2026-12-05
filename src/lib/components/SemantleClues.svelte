@@ -87,7 +87,7 @@
 </script>
 
 <div class="bg-slate-50 dark:bg-slate-800 rounded-xl shadow-[0_1px_3px_rgb(0_0_0/0.04)] overflow-hidden border border-slate-200 dark:border-slate-700 max-w-lg mx-auto">
-  <div class="bg-gradient-to-r from-teal-600 to-teal-700 p-6 text-white">
+  <div class="bg-slate-900 p-6 text-white">
     <div class="flex items-center gap-3 mb-2"><FiEye class="text-2xl" /><h2 class="text-xl font-bold">Hints & Clues</h2></div>
     <p class="text-teal-100 text-sm">Use these clues to guess before revealing the answer!</p>
   </div>

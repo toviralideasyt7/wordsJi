@@ -32,7 +32,7 @@
 	<div class="p-5 h-full flex flex-col justify-between">
 		<div>
 			<div class="flex justify-between items-start mb-4">
-				<div class="bg-gradient-to-br {color} w-11 h-11 flex items-center justify-center rounded-xl text-white text-xl font-bold">
+				<div class="{color} w-11 h-11 flex items-center justify-center rounded-xl text-white text-xl font-bold">
 					{icon}
 				</div>
 				{#if isPopular}

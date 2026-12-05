@@ -189,7 +189,7 @@
                                         {/if}
                                 </div>
 
-                                <div class="rounded-xl bg-gradient-to-br from-teal-600 to-teal-700 p-6 text-white">
+                                <div class="rounded-xl bg-slate-900 p-6 text-white">
                                         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-100">Music profile</p>
                                         {#if data.selectedSpotle.soundcloudUrl}
                                                 <a

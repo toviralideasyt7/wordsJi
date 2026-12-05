@@ -250,7 +250,7 @@
 
         <!-- Hero banner section -->
         <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-                <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-purple-700 px-6 py-8 text-white shadow-2xl sm:px-10 sm:py-12">
+                <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-white sm:px-10 sm:py-12">
                         <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-4">
                                 Word Puzzle Solver
                         </p>
@@ -331,7 +331,7 @@
                                         class={`px-8 py-3 rounded-2xl font-bold text-white transition-colors ${
                                                 loading || !canSolve
                                                         ? 'bg-slate-300 cursor-not-allowed'
-                                                        : 'bg-gradient-to-r from-violet-500 to-fuchsia-600'
+                                                        : 'bg-violet-600'
                                         }`}
                                 >
                                         {loading ? 'Solving...' : 'Find Word Ladders'}

@@ -1,7 +1,7 @@
 import { format, subDays } from 'date-fns';
 import { applyDailyRolloverGrace } from '$lib/rollover-grace';
 
-// Wordle launched on June 19, 2021 as puzzle #1. Numbering continues sequentially
+// Wordle launched on June 19, 2021 as puzzle #0. Numbering continues sequentially
 // from that date, with the NYT adopting the same sequence when they acquired
 // the game. 2022-01-24 is puzzle #220 by this count (219 days after launch, +1).
 export const WORDLE_LAUNCH_DATE = new Date('2021-06-19');

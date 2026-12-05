@@ -110,9 +110,9 @@
                 srcset="https://flagcdn.com/w640/{data.country.code.toLowerCase()}.png 2x"
                 width="200"
                 alt="Flag of {data.country.name}"
-                class="rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+                class="rounded-lg hover:scale-105 transition-transform duration-300"
               />
-              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-slate-900/90 text-white px-4 py-2 rounded-lg text-sm backdrop-blur-sm shadow-lg">
+              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-slate-900/90 text-white px-4 py-2 rounded-lg text-sm backdrop-blur-sm">
                 {data.country.latitude.toFixed(2)}°, {data.country.longitude.toFixed(2)}°
               </div>
             </div>

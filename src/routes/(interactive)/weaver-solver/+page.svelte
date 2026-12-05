@@ -199,7 +199,7 @@
   </div>
 
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 px-6 py-8 shadow-2xl">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/90">Word Ladder Game</p>
       <h1 class="mt-4 text-4xl font-black text-white">Weaver Solver</h1>
       <p class="mt-4 max-w-3xl text-lg text-white/80">
@@ -217,15 +217,15 @@
     </div>
   {/if}
 
-  <div class="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl p-6 sm:p-8 w-full max-w-md sm:max-w-lg lg:max-w-3xl xl:max-w-5xl border border-slate-200 transition-all duration-300">
+  <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 w-full max-w-md sm:max-w-lg lg:max-w-3xl xl:max-w-5xl border border-slate-200 transition-all duration-300">
     <!-- Starting Word Section -->
     <div class="mb-6">
       <div class="flex items-center justify-center mb-3">
-        <div class="h-px bg-gradient-to-r from-transparent via-indigo-300 to-transparent w-1/4 mr-4"></div>
+        <div class="h-px bg-slate-300 dark:bg-slate-600 w-1/4 mr-4"></div>
         <h2 class="text-center text-lg font-medium text-indigo-700 px-4 py-1 rounded-full bg-indigo-50 border border-indigo-100">
           Starting Word
         </h2>
-        <div class="h-px bg-gradient-to-r from-transparent via-indigo-300 to-transparent w-1/4 ml-4"></div>
+        <div class="h-px bg-slate-300 dark:bg-slate-600 w-1/4 ml-4"></div>
       </div>
       <div class="flex justify-center">
         <input
@@ -312,11 +312,11 @@
     <!-- Destination Word Section -->
     <div class="mt-6">
       <div class="flex items-center justify-center mb-3">
-        <div class="h-px bg-gradient-to-r from-transparent via-teal-300 to-transparent w-1/4 mr-4"></div>
+        <div class="h-px bg-slate-300 dark:bg-slate-600 w-1/4 mr-4"></div>
         <h2 class="text-center text-lg font-medium text-teal-700 px-4 py-1 rounded-full bg-teal-50 border border-teal-100">
           Destination Word
         </h2>
-        <div class="h-px bg-gradient-to-r from-transparent via-teal-300 to-transparent w-1/4 ml-4"></div>
+        <div class="h-px bg-slate-300 dark:bg-slate-600 w-1/4 ml-4"></div>
       </div>
       <div class="flex justify-center">
         <input
