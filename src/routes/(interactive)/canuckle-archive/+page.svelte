@@ -13,6 +13,7 @@
     data: {
       config: import('$lib/wordlebot-wasm/types').WordlebotPageConfig;
       recentEntries: RecentCanuckleEntry[];
+      allEntries: RecentCanuckleEntry[];
       totalPuzzles: number;
       latestDateKey: string | null;
       latestIndex: number | null;
@@ -21,6 +22,28 @@
   } = $props();
 
   const recentEntries = $derived(data?.recentEntries ?? []);
+  const allEntries = $derived(data?.allEntries ?? []);
+
+  let selectedEntry = $state<RecentCanuckleEntry | null>(null);
+
+  function selectDate(dateKey: string, scroll = true): void {
+    selectedEntry = allEntries.find((e) => e.date === dateKey) ?? null;
+    if (!selectedEntry) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', dateKey);
+    window.history.pushState(window.history.state, '', url);
+    if (scroll) {
+      requestAnimationFrame(() => {
+        document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  import { onMount } from 'svelte';
+  onMount(() => {
+    const d = new URL(window.location.href).searchParams.get('date');
+    if (d) selectDate(d);
+  });
   const totalPuzzles = $derived(data?.totalPuzzles ?? 0);
   const latestDateKey = $derived(data?.latestDateKey ?? null);
   const latestIndex = $derived(data?.latestIndex ?? null);
@@ -46,6 +69,15 @@
       <h2 class="mt-2 text-2xl sm:text-3xl font-black text-slate-900">
         Recent Canuckle Answers
       </h2>
+      {#if selectedEntry}
+        <div id="archive-answer" class="mb-6 scroll-mt-28 rounded-2xl border-2 border-[#0038ff] bg-white p-6 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0038ff]">Selected archive date</p>
+          <h3 class="mt-1 text-2xl font-bold text-slate-900">Canuckle answer for {formatEntryDate(selectedEntry.date)}</h3>
+          <p class="mt-2 text-lg text-slate-700">
+            Puzzle <strong>#{selectedEntry.index}</strong> — the answer was <strong>{selectedEntry.answer.toUpperCase()}</strong>
+          </p>
+        </div>
+      {/if}
       <p class="mt-2 max-w-3xl text-sm text-slate-600">
         The most recent {recentCount} verified Canuckle puzzles, baked into this page so the list loads with the HTML and remains visible without JavaScript. The interactive search below covers the full archive of {totalPuzzles.toLocaleString('en-US')} puzzles.
       </p>
@@ -74,7 +106,7 @@
             {#each recentEntries as entry}
               <tr class="hover:bg-slate-50">
                 <td class="px-4 py-3 whitespace-nowrap text-sm font-bold text-slate-900">#{entry.index}</td>
-                <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600">{formatEntryDate(entry.date)}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600"><a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); selectDate(entry.date); }} class="font-medium text-[#0038ff] underline underline-offset-2">{formatEntryDate(entry.date)}</a></td>
                 <td class="px-4 py-3 whitespace-nowrap">
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 uppercase">
                     {entry.answer}

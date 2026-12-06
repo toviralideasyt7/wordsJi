@@ -4,9 +4,10 @@
     puzzleNumber?: string;
     dateLong?: string;
     answer?: string;
+    archiveHref?: string;
   }
 
-  let { gameName = 'Wordle', puzzleNumber = '', dateLong = '', answer = '' }: Props = $props();
+  let { gameName = 'Wordle', puzzleNumber = '', dateLong = '', answer = '', archiveHref = '' }: Props = $props();
 </script>
 
 {#if answer}
@@ -15,5 +16,10 @@
     <p class="text-slate-700 dark:text-slate-300">
       {gameName} #{puzzleNumber} ({dateLong}): <strong class="font-black text-slate-900 dark:text-slate-50">{answer}</strong>
     </p>
+    {#if archiveHref}
+      <p class="mt-3">
+        <a href={archiveHref} class="text-sm font-semibold text-[#0038ff] underline underline-offset-2">See this day in the archive →</a>
+      </p>
+    {/if}
   </div>
 {/if}

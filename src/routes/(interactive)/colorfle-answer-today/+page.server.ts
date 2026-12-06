@@ -75,6 +75,7 @@ export const load: PageServerLoad = async () => {
 		? {
 				number: yesterdayEntry.puzzleNumber,
 				dateLong: yesterdayEntry.formattedDate,
+				dateKey: yesterdayEntry.date,
 				answer: buildModeAnswerSummary(yesterdayEntry)
 			}
 		: null;

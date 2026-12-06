@@ -315,7 +315,7 @@
 
         <div id="colordle-history-results" class="mt-6 grid gap-3 md:grid-cols-2 scroll-mt-24">
           {#each filteredHistory as entry}
-            <div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60">
+            <a href="/colordle-archive?date={entry.dateKey}" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60">
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-slate-900">{entry.formattedDate}</p>
                 <p class="text-xs text-slate-500">Daily color</p>
@@ -324,7 +324,7 @@
                 <p class="font-semibold text-slate-900">{entry.color.name}</p>
                 <p class="font-mono text-sm text-indigo-600">{entry.color.hex}</p>
               </div>
-            </div>
+            </a>
           {/each}
         </div>
 

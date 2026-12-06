@@ -38,6 +38,12 @@ import { ARTICLE_CONTENT } from '$lib/content/registry';
   async function updateSelectedDate(date: string) {
     if (!date || date === selectedDate) return;
     selectedDate = date;
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', date);
+    window.history.pushState(window.history.state, '', url);
+    requestAnimationFrame(() => {
+      document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     archiveLoading = true;
     archiveError = null;
 
@@ -55,6 +61,14 @@ import { ARTICLE_CONTENT } from '$lib/content/registry';
       archiveLoading = false;
     }
   }
+
+  import { onMount } from 'svelte';
+  onMount(() => {
+    const d = new URL(window.location.href).searchParams.get('date');
+    if (d && d !== selectedDate && availableDates.includes(d)) {
+      void updateSelectedDate(d);
+    }
+  });
 
   function moveSelection(offset: number) {
     const index = availableDates.indexOf(selectedDate);
@@ -135,7 +149,7 @@ import { ARTICLE_CONTENT } from '$lib/content/registry';
       />
     </section>
 
-    <section class="grid gap-5 sm:grid-cols-2">
+    <section id="archive-answer" class="grid gap-5 sm:grid-cols-2 scroll-mt-28">
       {#if archiveLoading}
         <div class="rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-600 sm:col-span-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
           Loading answers...

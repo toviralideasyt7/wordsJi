@@ -86,6 +86,7 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		? {
 				number: yesterdayEntry.gameNumber,
 				dateLong: formatDisplayDate(yesterdayEntry.date),
+				dateKey: yesterdayEntry.date,
 				answer: yesterdayEntry.country.country
 			}
 		: null;

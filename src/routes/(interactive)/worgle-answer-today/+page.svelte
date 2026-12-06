@@ -257,13 +257,13 @@
                         </p>
                         <div class="mt-6 grid gap-3 sm:grid-cols-2">
                                 {#each data.last30Entries as entry}
-                                        <div class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
+                                        <a href="/worgle-archive?date={entry.date}" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 transition-colors hover:border-[#0038ff]">
                                                 <div>
                                                         <p class="text-sm font-semibold text-slate-500">{entry.date}</p>
                                                         <p class="mt-1 text-xl font-black text-slate-900">{entry.word.toUpperCase()}</p>
                                                 </div>
                                                 <p class="text-sm font-semibold text-slate-600">#{entry.puzzle}</p>
-                                        </div>
+                                        </a>
                                 {/each}
                         </div>
                 </section>

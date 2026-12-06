@@ -14,7 +14,8 @@
     puzzleNumber = '',
     dateLong = '',
     summaryLabel = '',
-    id = 'answer-reveal'
+    id = 'answer-reveal',
+    open = false
   }: {
     gameName?: string;
     answer: string;
@@ -22,12 +23,13 @@
     dateLong?: string;
     summaryLabel?: string;
     id?: string;
+    open?: boolean;
   } = $props();
 
   let label = $derived(summaryLabel || 'Reveal');
 </script>
 
-<details class="answer-reveal" {id}>
+<details class="answer-reveal" {id} open={open || undefined}>
   <summary class="answer-reveal-summary">
     <span class="label-closed">{label}</span>
     <span class="label-open">Hide</span>
@@ -37,7 +39,7 @@
     <p class="answer-text">{answer}</p>
     {#if puzzleNumber || dateLong}
       <p class="answer-meta">
-        Today's {gameName} answer{#if puzzleNumber} <strong>#{puzzleNumber}</strong>{/if}{#if dateLong} for {dateLong}{/if}.
+        {open ? 'The' : "Today's"} {gameName} answer{#if puzzleNumber} <strong>#{puzzleNumber}</strong>{/if}{#if dateLong} for {dateLong}{/if}.
       </p>
     {/if}
   </div>

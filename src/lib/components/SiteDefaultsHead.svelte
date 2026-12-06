@@ -52,13 +52,14 @@
 </script>
 
 <svelte:head>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/webp" href="/wordauditor-icon.webp" />
   <meta name="theme-color" content="#10b981" />
   <meta property="og:site_name" content="WordAuditor" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:image" content="https://wordauditor.com/wordauditor-logo.webp" />
-  <meta property="og:image:width" content="1408" />
-  <meta property="og:image:height" content="768" />
+  <meta property="og:image:width" content="1069" />
+  <meta property="og:image:height" content="310" />
   <meta property="og:image:alt" content="WordAuditor - Daily Puzzle Answers and Solver Tools" />
   <meta name="twitter:site" content="@WordAuditor" />
   <meta name="twitter:image" content="https://wordauditor.com/wordauditor-logo.webp" />

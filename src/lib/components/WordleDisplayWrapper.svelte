@@ -137,6 +137,7 @@
         number={wordleNumber}
         date={formattedDate}
         days_since_launch={wordleData?.days_since_launch}
+        startOpen={pageContext === 'archive'}
       />
 
       <!-- Social Share Bar -->

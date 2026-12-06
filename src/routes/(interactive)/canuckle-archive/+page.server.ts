@@ -41,6 +41,11 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 			date: puzzle.date,
 			answer: puzzle.answer
 		})),
+		allEntries: sortedPuzzles.map((puzzle) => ({
+			index: puzzle.index,
+			date: puzzle.date,
+			answer: puzzle.answer
+		})),
 		totalPuzzles,
 		latestDateKey,
 		latestIndex,

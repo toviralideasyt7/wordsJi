@@ -11,6 +11,23 @@
   const archive = getCountryleArchive();
   const availableDates = getCountryleArchiveDates();
   let selectedDate = $state(availableDates[0] ?? '');
+
+  function pickDate(dateKey: string): void {
+    if (!dateKey || !archive[dateKey]) return;
+    selectedDate = dateKey;
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', dateKey);
+    window.history.pushState(window.history.state, '', url);
+    requestAnimationFrame(() => {
+      document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  import { onMount } from 'svelte';
+  onMount(() => {
+    const d = new URL(window.location.href).searchParams.get('date');
+    if (d && d !== selectedDate) pickDate(d);
+  });
   const selectedEntry = $derived((selectedDate && archive[selectedDate]) || null);
   const schemaJson = JSON.stringify([
     generateCollectionPageSchema(
@@ -68,7 +85,7 @@
           value={selectedDate}
           min={availableDates[availableDates.length - 1]}
           max={availableDates[0]}
-          onchange={(event) => (selectedDate = (event.currentTarget as HTMLInputElement).value)}
+          onchange={(event) => pickDate((event.currentTarget as HTMLInputElement).value)}
         />
 
         <div class="mt-4 rounded-lg bg-slate-50 p-4 text-sm text-slate-600 dark:bg-slate-900 dark:text-slate-400">
@@ -81,7 +98,7 @@
             <button
               type="button"
               class={`w-full rounded-lg border p-4 text-left transition-colors ${selectedDate === dateKey ? 'border-teal-500 bg-teal-50 dark:border-teal-600 dark:bg-teal-950/30' : 'border-slate-200 hover:border-teal-300 dark:border-slate-700 dark:hover:border-teal-700'}`}
-              onclick={() => (selectedDate = dateKey)}
+              onclick={() => pickDate(dateKey)}
             >
               <div class="flex items-center justify-between gap-4">
                 <div>
@@ -95,7 +112,7 @@
         </div>
       </article>
 
-      <article class="rounded-xl border border-slate-200 bg-white shadow-sm p-6 sm:p-8 dark:border-slate-700 dark:bg-slate-800">
+      <article id="archive-answer" class="rounded-xl border border-slate-200 bg-white shadow-sm p-6 sm:p-8 dark:border-slate-700 dark:bg-slate-800 scroll-mt-28">
         {#if selectedEntry}
           <p class="text-sm font-semibold uppercase tracking-[0.24em] text-teal-600 dark:text-teal-400">Selected puzzle</p>
           <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-50">{selectedEntry.country.country}</h2>

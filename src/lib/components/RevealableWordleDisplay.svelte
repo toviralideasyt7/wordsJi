@@ -10,11 +10,13 @@
     number,
     date,
     days_since_launch,
+    startOpen = false,
   }: {
     word: string;
     number: number;
     date: string;
     days_since_launch?: number;
+    startOpen?: boolean;
     onReveal?: () => void;
   } = $props();
 </script>
@@ -40,5 +42,6 @@
     puzzleNumber={number}
     dateLong={date}
     id="wordle-answer-reveal"
+    open={startOpen}
   />
 </div>

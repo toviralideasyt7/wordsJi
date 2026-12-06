@@ -208,7 +208,13 @@
                 }
 
                 selectedDate = date;
+                const url = new URL(window.location.href);
+                url.searchParams.set('date', formatDateKey(date));
+                window.history.pushState(window.history.state, '', url);
                 await fetchAnswer(date);
+                requestAnimationFrame(() => {
+                        document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
         }
 
         async function goToPrev(): Promise<void> {
@@ -273,9 +279,6 @@
                 const fromUrl = parseDateKey(dateParam);
                 const safeDate = fromUrl && isNerdleDate(fromUrl) && !isFutureDate(fromUrl) ? fromUrl : todayDate;
 
-                if (window.location.search || window.location.hash) {
-                        window.history.replaceState(window.history.state, '', window.location.pathname);
-                }
 
                 selectedDate = safeDate;
                 currentMonth = new Date(safeDate.getFullYear(), safeDate.getMonth(), 1);
@@ -352,7 +355,7 @@
                                                                                 #{entry.puzzleNumber ?? '—'}
                                                                         </td>
                                                                         <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
-                                                                                {entry.date}
+                                                                                <a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); const d = parseDateKey(entry.date); if (d) void handleSelectDate(d); }} class="font-medium text-[#0038ff] underline underline-offset-2">{entry.date}</a>
                                                                         </td>
                                                                         <td class="px-4 py-3 whitespace-nowrap">
                                                                                 {#if entry.classicAnswer}
@@ -377,7 +380,7 @@
                         {/if}
                 </section>
 
-                <div class="grid lg:grid-cols-3 gap-8">
+                <div id="archive-answer" class="grid lg:grid-cols-3 gap-8 scroll-mt-28">
                         <div class="lg:col-span-1">
                                 <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                                         <div class="flex items-center justify-between mb-4">

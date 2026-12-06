@@ -4,7 +4,6 @@
   import { ARTICLE_CONTENT } from '$lib/content/registry';
   import { SATWIK_SAMANTA_AUTHOR_NAME, SATWIK_SAMANTA_AUTHOR_IMAGE, SATWIK_SAMANTA_AUTHOR_DESCRIPTION } from '$lib/authors';
   import { browser } from '$app/environment';
-  import { onMount } from 'svelte';
   import { fetchArchivePayload } from '$lib/archive-client';
   import ArchiveCalendar from '$lib/components/ArchiveCalendar.svelte';
   import WordleDisplayWrapper from '$lib/components/WordleDisplayWrapper.svelte';
@@ -55,14 +54,13 @@ import { getPuzzleDateForGame } from '$lib/puzzle-window';
     })
   );
 
-  onMount(() => {
-    if (window.location.search || window.location.hash) {
-      window.history.replaceState(window.history.state, '', window.location.pathname);
-    }
-  });
-
   function handleDateSelect(dateKey: string): void {
     selectedDateParam = dateKey;
+    if (browser) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('date', dateKey);
+      window.history.pushState(window.history.state, '', url);
+    }
   }
 
   async function loadArchive(dateKey: string | null): Promise<void> {
@@ -109,6 +107,16 @@ import { getPuzzleDateForGame } from '$lib/puzzle-window';
 
     void loadArchive(selectedDateParam);
   });
+
+  let didScrollToAnswer = $state(false);
+  $effect(() => {
+    if (browser && selectedDateParam && !isLoading && !didScrollToAnswer) {
+      didScrollToAnswer = true;
+      requestAnimationFrame(() => {
+        document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  });
 </script>
 
 <svelte:head>
@@ -137,6 +145,7 @@ import { getPuzzleDateForGame } from '$lib/puzzle-window';
   selectedDate={calendarData.selectedDateKey}
   description="Every NYT Wordle answer since the beginning. Find any past solution instantly."
   hrefResolver={datedLink}
+  onSelectDate={handleDateSelect}
 />
 
 <!-- Selected date answer block -->

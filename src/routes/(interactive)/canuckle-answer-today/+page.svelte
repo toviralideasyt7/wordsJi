@@ -357,13 +357,13 @@
             <p class="text-sm text-slate-500 mb-5">Last {data.last30.length} days of verified Canuckle answers.</p>
             <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {#each data.last30 as entry}
-                <div class="group flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/60 px-4 py-3 transition-colors hover:bg-teal-50/50 hover:border-teal-200/60">
+                <a href="/canuckle-archive?date={entry.date}" class="group flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/60 px-4 py-3 transition-colors hover:bg-teal-50/50 hover:border-teal-200/60">
                   <div>
                     <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700 transition-colors">{entry.answer.toUpperCase()}</p>
                     <p class="text-xs text-slate-500">{entry.date}</p>
                   </div>
                   <span class="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-500 border border-slate-200">#{entry.index}</span>
-                </div>
+                </a>
               {/each}
             </div>
           </section>

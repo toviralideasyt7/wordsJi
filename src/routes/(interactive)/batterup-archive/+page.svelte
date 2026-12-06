@@ -1,9 +1,30 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import InternalLinkSection from '$lib/components/InternalLinkSection.svelte';
   import { PAGE_LEVEL_DUPLICATE_SCHEMA_TYPES, stripStructuredDataTypes } from '$lib/seo';
 
   let { data } = $props();
+
+  let selectedEntry = $state<(typeof data.entries)[number] | null>(null);
+
+  function selectDate(dateKey: string, scroll = true): void {
+    selectedEntry = data.entries.find((e) => e.date === dateKey) ?? null;
+    if (!selectedEntry) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', dateKey);
+    window.history.pushState(window.history.state, '', url);
+    if (scroll) {
+      requestAnimationFrame(() => {
+        document.getElementById('archive-answer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  onMount(() => {
+    const d = new URL(window.location.href).searchParams.get('date');
+    if (d) selectDate(d);
+  });
 
   let query = $state('');
   const filtered = $derived(
@@ -56,6 +77,17 @@
       />
     </div>
 
+    {#if selectedEntry}
+      <section id="archive-answer" class="mt-6 scroll-mt-28 rounded-2xl border-2 border-[#0038ff] bg-white p-6 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#0038ff]">Selected archive date</p>
+        <h2 class="mt-1 text-2xl font-bold text-slate-900">Batter Up answer for {selectedEntry.date}</h2>
+        <p class="mt-2 text-lg text-slate-700">
+          Game <strong>#{selectedEntry.gameNumber}</strong> — <strong>{selectedEntry.name}</strong>
+          ({selectedEntry.team} · {selectedEntry.position}{#if selectedEntry.jersey} · #{selectedEntry.jersey}{/if})
+        </p>
+      </section>
+    {/if}
+
     <div class="mt-6 rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
       <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200">
@@ -73,7 +105,7 @@
             {#each filtered as e}
               <tr class="hover:bg-gray-50">
                 <td class="px-4 py-3 whitespace-nowrap text-sm font-bold text-gray-900">#{e.gameNumber}</td>
-                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600">{e.date}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600"><a href="?date={e.date}" onclick={(ev) => { ev.preventDefault(); selectDate(e.date); }} class="font-medium text-[#0038ff] underline underline-offset-2">{e.date}</a></td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold text-gray-900">{e.name}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600">{e.team}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600">{e.position}</td>

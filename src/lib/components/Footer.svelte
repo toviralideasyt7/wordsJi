@@ -4,9 +4,7 @@
 			<!-- Brand -->
 			<section class="col-span-2 md:col-span-1" aria-label="WordAuditor">
 				<a href="/" class="inline-flex items-center gap-2 mb-4">
-					<div class="w-7 h-7 rounded-md bg-slate-900 dark:bg-white flex items-center justify-center">
-						<span class="text-white dark:text-slate-900 font-extrabold text-xs leading-none">W</span>
-					</div>
+					<img src="/wordauditor-tile.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-md" />
 					<span class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">WordAuditor</span>
 				</a>
 				<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">

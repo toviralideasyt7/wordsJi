@@ -183,6 +183,7 @@
             puzzleNumber={String(data.yesterday.number)}
             dateLong={data.yesterday.dateLong}
             answer={data.yesterday.answer}
+            archiveHref={data.yesterday.dateKey ? `/countryle-archive?date=${data.yesterday.dateKey}` : ''}
           />
         </div>
       {/if}
