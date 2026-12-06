@@ -4002,5 +4002,59 @@
       ]
     },
     "solvedAt": "2026-12-05T15:57:38.754Z"
+  },
+  "2026-12-06": {
+    "date": "2026-12-06",
+    "dateId": "12/6/2026 12:00:00 AM",
+    "comics": {
+      "id": "redharpy",
+      "name": "Red Harpy",
+      "gender": "Female",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "Resistance",
+        "Regeneration",
+        "Flight"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1962,
+      "firstApparitionComicTitle": "Incredible Hulk #1",
+      "keywords": [
+        "betty ross",
+        "ross",
+        "harpy"
+      ]
+    },
+    "mcu": {
+      "id": "tildajohnson",
+      "name": "Tilda Johnson",
+      "gender": "Female",
+      "type": "Supporting",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Gabrielle Dennis",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "Matilda Maybelline Dillard",
+        "Dillard"
+      ]
+    },
+    "solvedAt": "2026-12-06T06:06:28.114Z"
   }
 }
