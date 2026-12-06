@@ -239,9 +239,9 @@
                   <p class="text-4xl md:text-6xl font-black tracking-tight text-teal-700 dark:text-teal-300 capitalize contexto-answer-word">
                     {data.initialAnswer.answer}
                   </p>
-                  <p class="contexto-answer-note mt-3 text-sm text-slate-500 dark:text-slate-400">
-                    <span class="note-closed">Click reveal when you want the answer.</span>
-                    <span class="note-open">Answer revealed. Use the archive for older days.</span>
+                  <p class="contexto-answer-note mt-5">
+                    <span class="note-closed inline-flex items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">Reveal</span>
+                    <span class="note-open inline-flex items-center justify-center rounded-full bg-[#1a1a1a] px-7 py-2.5 text-sm font-semibold text-white">Hide</span>
                   </p>
                 </div>
               </summary>

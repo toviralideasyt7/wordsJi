@@ -64,7 +64,7 @@
     if (!id) return;
     var iframe = document.createElement('iframe');
     iframe.src =
-      'https://www.youtube-nocookie.com/embed/' +
+      'https://www.youtube.com/embed/' +
       id +
       '?autoplay=1&rel=0&modestbranding=1&enablejsapi=1&playsinline=1';
     iframe.title = button.getAttribute('data-video-title') || 'Video';
@@ -82,6 +82,10 @@
       sendPlay();
       setTimeout(sendPlay, 600);
       setTimeout(sendPlay, 1500);
+<<<<<<< Updated upstream
+=======
+      setTimeout(sendPlay, 3000);
+>>>>>>> Stashed changes
     });
     button.replaceWith(iframe);
   });
