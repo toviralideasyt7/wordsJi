@@ -55,10 +55,6 @@ export function formatTerminusCode(codes: TerminusCodes): string {
   return `${codes.code1} ${codes.code2} ${codes.code3}`;
 }
 
-/** Guard: all three inputs must be single digits. */
-export function isValidTerminusInput(x: number, y: number, z: number): boolean {
-  return [x, y, z].every((n) => Number.isInteger(n) && n >= 0 && n <= 9);
-}
 
 /** Per-code formula strings with the player's digits substituted in. */
 export function terminusFormulaLabels(x: number, y: number, z: number): [string, string, string] {

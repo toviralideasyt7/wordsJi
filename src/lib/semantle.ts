@@ -63,45 +63,7 @@ export function getSemantleDataForDate(date: Date): SemantleData | null {
     };
 }
 
-/**
- * Parse a slug like "january-29-2022" into a UTC Date
- */
-export function parseSemantleSlugDate(slug: string): Date | null {
-    try {
-        // Handle format: month-day-year (e.g., january-29-2022)
-        const parts = slug.toLowerCase().split('-');
-        if (parts.length < 3) return null;
 
-        const monthName = parts[0];
-        const day = parseInt(parts[1], 10);
-        const year = parseInt(parts[parts.length - 1], 10);
-
-        if (isNaN(day) || isNaN(year)) return null;
-
-        const months: Record<string, number> = {
-            january: 0, february: 1, march: 2, april: 3,
-            may: 4, june: 5, july: 6, august: 7,
-            september: 8, october: 9, november: 10, december: 11
-        };
-
-        const month = months[monthName];
-        if (month === undefined) return null;
-
-        // Return as UTC date to ensure consistent puzzle number calculation
-        return new Date(Date.UTC(year, month, day));
-    } catch {
-        return null;
-    }
-}
-
-/**
- * Format a date for use in URL slugs (january-29-2022)
- * Ensures consistency by using UTC components
- */
-export function formatSemantleDateForSlug(date: Date): string {
-    const utcDate = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-    return format(utcDate, 'MMMM-d-yyyy').toLowerCase();
-}
 
 /**
  * Get today's Semantle data based on UTC time
@@ -111,25 +73,5 @@ export function getTodaySemantleData(): SemantleData | null {
     return getSemantleDataForDate(today);
 }
 
-/**
- * Get yesterday's Semantle data based on UTC time
- */
-export function getYesterdaySemantleData(): SemantleData | null {
-    const today = getPuzzleDateForGame('semantle');
-    const yesterday = subDays(today, 1);
-    return getSemantleDataForDate(yesterday);
-}
 
-/**
- * Get the start date of Semantle
- */
-export function getSemantleStartDate(): Date {
-    return new Date(SEMANTLE_EPOCH);
-}
 
-/**
- * Get total number of available puzzles
- */
-export function getTotalSemantlePuzzles(): number {
-    return SECRET_WORDS.length;
-}

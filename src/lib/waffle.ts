@@ -61,22 +61,4 @@ export async function getWaffleDataForDate(date: Date): Promise<WaffleDayData | 
     return null;
 }
 
-export const parseWaffleSlugDate = (slug: string): Date | null => {
-    try {
-        const parts = slug.split('-');
-        if (parts.length !== 3) return null;
-        const monthStr = parts[0];
-        const dayStr = parts[1];
-        const yearStr = parts[2];
-        const dateStr = `${monthStr} ${dayStr}, ${yearStr}`;
-        const date = new Date(dateStr);
-        if (isNaN(date.getTime())) return null;
-        return date;
-    } catch (e) {
-        return null;
-    }
-};
 
-export const formatWaffleDateForSlug = (date: Date): string => {
-    return format(date, 'MMMM-dd-yyyy').toLowerCase();
-};

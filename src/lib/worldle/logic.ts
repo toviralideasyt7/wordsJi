@@ -88,15 +88,7 @@ export function getDisplayDateLabel(dateStr: string): string {
   return format(dateStringToLocalDate(dateStr), 'MMMM d, yyyy');
 }
 
-export function getMonthKey(dateStr: string): string {
-  const { year, month } = parseDateParts(dateStr);
-  return `${year}-${String(month).padStart(2, '0')}`;
-}
 
-export function getMonthDate(monthKey: string): Date {
-  const [year, month] = monthKey.split('-').map(Number);
-  return new Date(year, month - 1, 1);
-}
 
 export function getDailyWorldleAnswer(
   countries: WorldleCountry[],

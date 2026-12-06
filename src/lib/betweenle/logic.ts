@@ -27,9 +27,6 @@ export function sanitizeBetweenleWord(word: string): string {
   return word.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5);
 }
 
-export function isBetweenleWord(word: string): boolean {
-  return getWordIndex(word) >= 0;
-}
 
 export function getBetweenleWordPosition(word: string): number {
   const normalizedWord = sanitizeBetweenleWord(word);
@@ -55,16 +52,6 @@ export function getBetweenleWordPosition(word: string): number {
   return Math.max(0, low);
 }
 
-export function formatBetweenleDistance(wordDistance: number, totalWords: number): string {
-  if (wordDistance === 0) return '0.0';
-
-  const rawPercent = (wordDistance / totalWords) * 100;
-  if (rawPercent < 0.1) {
-    return rawPercent.toFixed(2);
-  }
-
-  return (Math.round(rawPercent * 10) / 10).toFixed(1);
-}
 
 export function computeBetweenleSuggestion(
   topWord: string,
@@ -217,41 +204,6 @@ export function getRandomBetweenleWord(randomFn: () => number = Math.random): st
   return source[index] ?? source[0] ?? '';
 }
 
-export function createBetweenleGameSetup(
-  mode: BetweenleGameMode,
-  options: { date?: Date; customWord?: string; randomFn?: () => number } = {}
-): BetweenleGameSetup {
-  if (mode === 'daily') {
-    const answer = getBetweenleAnswerForDate(options.date ?? new Date());
-    return {
-      mode,
-      word: answer.word,
-      secretPosition: getBetweenleWordPosition(answer.word),
-      puzzleNumber: answer.puzzleNumber,
-      date: answer.date,
-    };
-  }
-
-  if (mode === 'custom') {
-    const word = sanitizeBetweenleWord(options.customWord ?? '');
-    return {
-      mode,
-      word,
-      secretPosition: getBetweenleWordPosition(word),
-      puzzleNumber: null,
-      date: null,
-    };
-  }
-
-  const word = getRandomBetweenleWord(options.randomFn);
-  return {
-    mode,
-    word,
-    secretPosition: getBetweenleWordPosition(word),
-    puzzleNumber: null,
-    date: null,
-  };
-}
 
 export function getBetweenleTodayAnswer(): BetweenleDailyAnswer {
   return getBetweenleAnswerForDate(getPuzzleDateForGame('betweenle'));

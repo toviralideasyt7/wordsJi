@@ -80,14 +80,6 @@ function daysSinceEpochUtc(dateKey, epochY, epochM, epochD) {
 
 // ---------------------------------------------------------------- Lazy data loaders
 const cache = {};
-function loadBatterup() {
-	if (!cache.batterup) cache.batterup = readJson(path.join(ROOT, 'src/lib/data/batterup-answers.json'));
-	return cache.batterup;
-}
-function loadMarveldle() {
-	if (!cache.marveldle) cache.marveldle = readJson(path.join(ROOT, 'src/lib/data/marveldle-answers.json'));
-	return cache.marveldle;
-}
 function loadCanuckle() {
 	if (!cache.canuckle) cache.canuckle = readJson(path.join(ROOT, 'src/lib/wordlebot-wasm/assets/generated/canuckle-data.json'));
 	return cache.canuckle;
@@ -125,10 +117,6 @@ function loadBetweenleWords() {
 			.trim().split('\n').map((w) => w.trim().toLowerCase()).filter(Boolean);
 	}
 	return cache.betweenle;
-}
-function loadFramed() {
-	if (!cache.framed) cache.framed = readJson(path.join(ROOT, 'static/framed_data.json'));
-	return cache.framed;
 }
 function loadGlobleCountries() {
 	if (!cache.globle) cache.globle = readJson(path.join(ROOT, 'src/lib/data/globle-countries.json'));

@@ -116,6 +116,3 @@ export function getQuordleToday(): QuordleData | null {
     return getQuordleDataForDate(getPuzzleDateForGame('quordle'));
 }
 
-export function getQuordleYesterday(): QuordleData | null {
-    return getQuordleDataForDate(subDays(getPuzzleDateForGame('quordle'), 1));
-}

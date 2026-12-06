@@ -2,7 +2,6 @@ import { format } from 'date-fns';
 import { getPuzzleDateForGame, getPuzzleWindow } from '$lib/puzzle-window';
 
 const PHOODLE_API = 'https://phoodle-worker.pinpoints.workers.dev';
-const PHOODLE_PAGE_SIZE = 20;
 const PHOODLE_DATES_TTL_MS = 60 * 60 * 1000;
 
 // Start date for Phoodle (earliest available data)
@@ -140,20 +139,6 @@ export async function getNearestPhoodleDate(
     return match ? parseApiDate(match) : null;
 }
 
-export async function getPhoodleAdjacentDates(currentDate: Date): Promise<{ previous: Date | null; next: Date | null }> {
-    const targetKey = format(currentDate, 'yyyy-MM-dd');
-    const dates = await getAllPhoodleDates();
-    const index = dates.findIndex((dateStr) => dateStr === targetKey);
-
-    if (index === -1) {
-        return { previous: null, next: null };
-    }
-
-    return {
-        previous: dates[index + 1] ? parseApiDate(dates[index + 1]) : null,
-        next: dates[index - 1] ? parseApiDate(dates[index - 1]) : null
-    };
-}
 
 export async function getRecentPhoodleHistory(beforeDate: Date, count: number): Promise<PhoodleDayData[]> {
     const targetKey = format(beforeDate, 'yyyy-MM-dd');
@@ -202,55 +187,9 @@ export async function getPhoodleToday(): Promise<PhoodleDayData | null> {
     return getPhoodleDataForDate(closestDate);
 }
 
-/**
- * Get yesterday's Phoodle data in JST
- */
-export async function getPhoodleYesterday(): Promise<PhoodleDayData | null> {
-    const workerYesterday = await getPhoodleRelativeDay('yesterday');
-    if (workerYesterday) return workerYesterday;
 
-    const previousDate = await getNearestPhoodleDate(getPuzzleDateForGame('phoodle'), 'before');
-    if (!previousDate) return null;
-    return getPhoodleDataForDate(previousDate);
-}
 
-/**
- * Fetch paginated list of available dates from the API.
- */
-export async function getPhoodleDatesPage(page: number): Promise<string[]> {
-    const data = await fetchPhoodleJson(`list/page/${page}`);
-    return data?.success && Array.isArray(data.data) ? data.data : [];
-}
 
-/**
- * Parse a slug-formatted date string like "january-07-2026" into a Date object.
- */
-export function parsePhoodleSlugDate(slug: string): Date | null {
-    try {
-        const parts = slug.split('-');
-        if (parts.length !== 3) return null;
-
-        const monthStr = parts[0];
-        const dayStr = parts[1];
-        const yearStr = parts[2];
-
-        const dateStr = `${monthStr} ${dayStr}, ${yearStr}`;
-        const date = new Date(dateStr);
-
-        if (isNaN(date.getTime())) return null;
-
-        return date;
-    } catch {
-        return null;
-    }
-}
-
-/**
- * Format a Date object into a slug-friendly string like "january-07-2026".
- */
-export function formatPhoodleDateForSlug(date: Date): string {
-    return format(date, 'MMMM-dd-yyyy').toLowerCase();
-}
 
 /**
  * Convert YYYY-MM-DD string to Date object.

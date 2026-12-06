@@ -107,18 +107,6 @@ export async function fetchRecentCanucklePuzzles(): Promise<LiveCanucklePuzzle[]
 		.sort((left, right) => left.index - right.index);
 }
 
-export async function fetchLiveCanucklePuzzle(dateKey: string): Promise<LiveCanucklePuzzle | null> {
-	const recentPuzzles = await fetchRecentCanucklePuzzles();
-
-	for (let index = recentPuzzles.length - 1; index >= 0; index -= 1) {
-		const puzzle = recentPuzzles[index];
-		if (puzzle.date <= dateKey) {
-			return puzzle;
-		}
-	}
-
-	return null;
-}
 
 function formatCountryleApiDate(dateKey: string): string {
 	const [year, month, day] = dateKey.split('-');

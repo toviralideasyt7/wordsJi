@@ -30,14 +30,6 @@ const DEFAULT_CONTACT_EMAIL = 'blog@wordauditor.com';
 const DEFAULT_ORGANIZATION_DESCRIPTION =
     'WordAuditor publishes daily puzzle answers, solver tools, archives, and strategy guides for Wordle and other popular puzzle games.';
 
-/**
- * Site-wide title and description budget for indexable pages. `scripts/seo/check-meta-lengths.mjs`
- * asserts both ranges against the prerendered HTML, so anything generated through the helpers
- * below is checked at build time rather than by eye.
- */
-export const META_TITLE_MIN_LENGTH = 30;
-export const META_TITLE_MAX_LENGTH = 60;
-export const META_DESCRIPTION_MIN_LENGTH = 140;
 export const META_DESCRIPTION_MAX_LENGTH = 158;
 
 /**
@@ -489,91 +481,6 @@ export function generatePersonAuthorSchema(
 }
 
 // Keyword sets for different pages
-export const SEO_KEYWORDS = {
-    homepage: [
-        'wordle helper',
-        'wordle solver',
-        'wordle answers',
-        'daily wordle',
-        'wordle hints',
-        'wordle today',
-        'wordle game solver',
-        'word puzzle solver',
-        'five letter word finder',
-        'wordle answer today',
-        'wordle solver online',
-        'free wordle helper',
-    ],
-    solver: [
-        'wordle solver',
-        'wordle solver tool',
-        'wordle answer finder',
-        'wordle cheat',
-        'wordle helper tool',
-        'solve wordle puzzle',
-        'wordle word finder',
-        'best wordle solver',
-        'wordle solver free',
-        'all wordle solver',
-    ],
-    allWordleSolver: [
-        'all wordle solver',
-        'solve any letter wordle within seconds',
-        'multi-length wordle solver',
-        'wordle variations solver',
-        'quordle solver',
-        'octordle solver',
-        'custom length wordle',
-        'wordle hard mode solver',
-        '4-12 letter wordle solver',
-    ],
-    binanceWOTD: [
-        'binance word of the day solver',
-        'binance wotd solver',
-        'binance word of the day answer',
-        'solve binance word of the day',
-        'binance daily word game',
-        'binance wotd cheat',
-        'binance word game solver',
-        'how to solve binance word of the day',
-        'what is binance word of the day',
-        'binance word puzzle',
-        'binance crypto word game',
-        'binance wotd helper',
-        'binance word of the day tips',
-        'binance word game answer',
-        'binance wotd strategy',
-    ],
-    today: [
-        'wordle today',
-        'today wordle answer',
-        'wordle answer today',
-        'daily wordle answer',
-        'wordle solution today',
-        'todays wordle',
-        'wordle answer for today',
-        'wordle #',
-        'wordle hints today',
-    ],
-    yesterday: [
-        'yesterday wordle',
-        'wordle yesterday',
-        'wordle answer yesterday',
-        'yesterday wordle answer',
-        'previous wordle answer',
-        'last wordle answer',
-    ],
-    archive: [
-        'wordle archive',
-        'past wordle answers',
-        'wordle answer history',
-        'all wordle answers',
-        'wordle answers list',
-        'previous wordle solutions',
-        'wordle database',
-        'historical wordle answers',
-    ],
-};
 
 // Generate comprehensive meta tags
 export interface MetaTagsConfig {
@@ -585,31 +492,6 @@ export interface MetaTagsConfig {
     twitterCard?: 'summary' | 'summary_large_image';
 }
 
-export function generateMetaTags(config: MetaTagsConfig): Record<string, string> {
-    const {
-        title,
-        description,
-        keywords = [],
-        canonicalUrl,
-        ogImage = 'https://wordauditor.com/wordauditor-logo.webp',
-        twitterCard = 'summary_large_image',
-    } = config;
-
-    return {
-        title,
-        description,
-        keywords: keywords.join(', '),
-        'og:title': title,
-        'og:description': description,
-        'og:image': ogImage,
-        'og:type': 'website',
-        ...(canonicalUrl && { 'og:url': canonicalUrl }),
-        'twitter:card': twitterCard,
-        'twitter:title': title,
-        'twitter:description': description,
-        'twitter:image': ogImage,
-    };
-}
 
 /**
  * Node types a page loader or route should drop before rendering `data.schemas`.

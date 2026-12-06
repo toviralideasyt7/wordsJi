@@ -99,9 +99,6 @@ export function formatFramedDate(date: Date): string {
   });
 }
 
-export function getFramedMode(gameType: FramedGameType): FramedModeDataset {
-  return dataset.modes[gameType];
-}
 
 export function getFramedEntry(gameType: FramedGameType, dateKey: string): FramedEntry | null {
   return dataset.modes[gameType]?.entries.find((entry) => entry.date === dateKey) ?? null;

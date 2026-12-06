@@ -1348,13 +1348,6 @@ export function getPhraseIndex(date: Date): number {
   return ((gameNumber % TOTAL_PHRASES) + TOTAL_PHRASES) % TOTAL_PHRASES; // Handle negative modulo
 }
 
-/**
- * Get the phrase for a given date and time
- */
-export function getPhrase(date: Date): string {
-  const index = getPhraseIndex(date);
-  return PHRASES[index];
-}
 
 /**
  * Get the answer for a specific date and session (morning/afternoon)
@@ -1380,24 +1373,3 @@ export function getAnswerForDate(date: Date, session: 'morning' | 'afternoon'): 
   };
 }
 
-/**
- * Get date info for display
- */
-export function formatDateInfo(date: Date): { 
-  dateStr: string; 
-  morningPhrase: string; 
-  afternoonPhrase: string;
-  morningIndex: number;
-  afternoonIndex: number;
-} {
-  const morning = getAnswerForDate(date, 'morning');
-  const afternoon = getAnswerForDate(date, 'afternoon');
-  
-  return {
-    dateStr: date.toISOString().split('T')[0],
-    morningPhrase: morning.phrase,
-    afternoonPhrase: afternoon.phrase,
-    morningIndex: morning.index,
-    afternoonIndex: afternoon.index
-  };
-}

@@ -74,9 +74,6 @@ const getColorLookup = (): Map<string, ColorData> => {
     return colorLookupCache;
 };
 
-export const getBundledTargetColorNames = (): string[] => {
-    return targetColorNames.colors;
-};
 
 export const resolveTargetColors = (targetNames: string[]): ColorData[] => {
     const colorMap = getColorLookup();

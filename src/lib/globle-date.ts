@@ -77,13 +77,7 @@ export async function getGlobleDataForDate(date: Date): Promise<GlobleDayData | 
     }
 }
 
-export async function getGlobleToday(): Promise<GlobleDayData | null> {
-    return getGlobleDataForDate(getPuzzleDateForGame('globle'));
-}
 
-export async function getGlobleYesterday(): Promise<GlobleDayData | null> {
-    return getGlobleDataForDate(subDays(getPuzzleDateForGame('globle'), 1));
-}
 
 export interface PublishableGlobleData {
     data: GlobleDayData;
@@ -141,26 +135,4 @@ export async function resolveGlobleDataForWindow(
 }
 
 // Helper to parse the verbose url format: "january-27-2026"
-export const parseGlobleSlugDate = (slug: string): Date | null => {
-    try {
-        const parts = slug.split('-');
-        if (parts.length !== 3) return null;
 
-        const monthStr = parts[0];
-        const dayStr = parts[1];
-        const yearStr = parts[2];
-
-        const dateStr = `${monthStr} ${dayStr}, ${yearStr}`;
-        const date = new Date(dateStr);
-
-        if (isNaN(date.getTime())) return null;
-
-        return date;
-    } catch (e) {
-        return null;
-    }
-};
-
-export const formatGlobleDateForSlug = (date: Date): string => {
-    return format(date, 'MMMM-dd-yyyy').toLowerCase();
-};

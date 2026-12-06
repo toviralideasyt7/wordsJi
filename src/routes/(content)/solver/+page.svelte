@@ -15,9 +15,9 @@
 
   const wordleLengthSolvers: SolverCard[] = [3, 4, 5, 6, 7, 8, 9, 10, 11].map((length) => ({
     name: `${length}-Letter Wordle Solver`,
-    href: `/${length}-letter-wordle-solver`,
+    href: length === 5 ? '/wordle-solver' : `/${length}-letter-wordle-solver`,
     description: `Solve ${length}-letter Wordle boards with clue filtering, ranked next guesses, and quick switching between Wordle lengths.`,
-    color: length <= 5 ? 'bg-teal-600' : length <= 8 ? 'bg-teal-600' : 'bg-teal-600',
+    color: 'bg-teal-600',
     icon: `${length}`,
     isPopular: length === 5
   }));

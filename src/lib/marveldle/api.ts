@@ -37,12 +37,6 @@ async function call<T>(path: string, sessionId: string, timeoutMs = 30000): Prom
 	return (await res.json()) as T;
 }
 
-/** Open a server session; returns the server-issued id (or our fallback uuid). */
-export async function getSession(): Promise<{ id: string } & Record<string, unknown>> {
-	const sid = createSessionId();
-	const data = await call<Record<string, unknown>>('/session', sid);
-	return { id: (data.id as string) || sid, ...data };
-}
 
 /** Current daily pick-id, e.g. "9/25/2026 12:00:00 AM" — US-midnight release. */
 export async function getLastPickId(sessionId: string): Promise<string> {
@@ -54,9 +48,6 @@ export async function getLastPickId(sessionId: string): Promise<string> {
 	return (await res.text()).trim();
 }
 
-export async function getPickDates(sessionId: string): Promise<string[]> {
-	return call<string[]>('/config/pick-dates', sessionId);
-}
 
 export interface UpstreamGuessFeedback {
 	id: string;
@@ -73,24 +64,7 @@ export interface UpstreamGuessFeedback {
 	actorName?: string;
 }
 
-/** Submit a guess for a pick-id and get the attribute feedback grid. */
-export async function guessCharacter(
-	mode: MarveldleMode,
-	characterId: string,
-	dateId: string,
-	sessionId: string
-): Promise<UpstreamGuessFeedback> {
-	const url = `/characters/${UPSTREAM_MODE[mode]}/guess/${characterId}?dateId=${encodeURIComponent(dateId)}`;
-	return call<UpstreamGuessFeedback>(url, sessionId);
-}
 
-/** Cheap, reliable: yesterday's character per mode, one call each. */
-export async function getYesterdayCharacter(
-	mode: MarveldleMode,
-	sessionId: string
-): Promise<CharacterData> {
-	return call<CharacterData>(`/characters/${UPSTREAM_MODE[mode]}/yesterday`, sessionId);
-}
 
 /** Full candidate list for a mode (458 comics / 338 MCU at last check). */
 export async function getAllCharacters(

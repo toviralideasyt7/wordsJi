@@ -64,13 +64,6 @@ export function getCountryById(id: number): CountryData | null {
   return countriesData.countries.find((country) => country.id === id) ?? null;
 }
 
-export function getCountryByName(name: string): CountryData | null {
-  return (
-    countriesData.countries.find(
-      (country) => country.country.toLowerCase() === name.trim().toLowerCase()
-    ) ?? null
-  );
-}
 
 export function getTemperatureDiff(guessedTemp: number, targetTemp: number): DiffType {
   const diff = guessedTemp - targetTemp;

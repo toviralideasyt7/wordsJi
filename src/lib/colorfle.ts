@@ -210,10 +210,6 @@ export function getPuzzleAnswer(date: Date = new Date(), mode = 0): PuzzleAnswer
   };
 }
 
-export function getPuzzleAnswerByNumber(puzzleNumber: number, mode = 0): PuzzleAnswer {
-  const date = new Date(LAUNCH_DATE.getTime() + puzzleNumber * 86400000);
-  return getPuzzleAnswer(date, mode);
-}
 
 export function colorSimilarityYCC(color1: RGB, color2: RGB): number {
   const ycc1 = rgbToYcc(color1);
@@ -225,16 +221,6 @@ export function colorSimilarityYCC(color1: RGB, color2: RGB): number {
   return Math.round((1 - distance / maxDistance) * 1000) / 10;
 }
 
-export function getNextResetTime(date: Date = new Date()): number {
-  // Colorfle resets at midnight JST = 15:00 UTC
-  const utcMs = date.getTime() + date.getTimezoneOffset() * 60000;
-  const utc = new Date(utcMs);
-  const next = new Date(Date.UTC(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate(), 15));
-  if (utcMs >= next.getTime()) {
-    next.setUTCDate(next.getUTCDate() + 1);
-  }
-  return next.getTime() - date.getTimezoneOffset() * 60000;
-}
 
 export function generateAllCombinations(mode = 0): number[][] {
   const results: number[][] = [];
@@ -331,23 +317,6 @@ function getSolveTable(): SolveResult[] {
   return solveTable;
 }
 
-export function solveFromHex(hex: string): SolveResult {
-  const inputRgb = hexToRgb(hex);
-  const table = getSolveTable();
-  let bestResult = table[0];
-  let bestScore = -1;
-
-  for (const entry of table) {
-    const score = colorSimilarityYCC(inputRgb, entry.targetColor);
-    entry.similarity = score;
-    if (score > bestScore) {
-      bestScore = score;
-      bestResult = entry;
-    }
-  }
-
-  return bestResult;
-}
 
 export function solveFromHexTopN(hex: string, limit = 5): SolveResult[] {
   const inputRgb = hexToRgb(hex);
@@ -400,10 +369,3 @@ export function buildColorfleAnswerPayload(date: Date = new Date(), mode = 0): C
   };
 }
 
-export function getColorfleArchiveEntries(days: number, date: Date = new Date()): ColorfleAnswerPayload[] {
-  return Array.from({ length: days }, (_, index) => {
-    const entryDate = new Date(date);
-    entryDate.setDate(entryDate.getDate() - index);
-    return buildColorfleAnswerPayload(entryDate, 0);
-  });
-}

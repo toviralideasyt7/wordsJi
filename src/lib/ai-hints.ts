@@ -60,16 +60,6 @@ export function getAIHints(game: string, dateKey: string): AIHints | null {
 	return null;
 }
 
-/** Stored two-sentence prose for a dated archive page, or null. */
-export function getDatedProse(game: string, dateKey: string): string | null {
-	for (const mod of Object.values(AI_HINT_FILES)) {
-		const file = mod as unknown as AIHintsFile;
-		if (file?.game === game && typeof file.prose?.[dateKey] === 'string') {
-			return file.prose[dateKey];
-		}
-	}
-	return null;
-}
 
 function analyzeLetters(text: string) {
 	// Letters-only analysis; equations (nerdle) and other digit answers fall back

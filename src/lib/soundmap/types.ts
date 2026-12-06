@@ -97,7 +97,6 @@ export const CONTINENTS: ContinentMap = {
 };
 
 export const GENRES = ['Pop', 'Hip Hop', 'R&B', 'Indie', 'Rock'] as const;
-export const MEMBERS_TYPES = ['Solo', 'Group'] as const;
 export const GENDERS = ['Male', 'Female', 'Mixed'] as const;
 
 export const DEBUT_CLOSE_THRESHOLD = 5;

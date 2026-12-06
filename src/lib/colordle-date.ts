@@ -100,13 +100,7 @@ export const getColordleDayNum = (date: Date): number => {
 	return differenceInDays(startOfDay(date), START_DATE) + DAY_OFFSET;
 };
 
-export const getColordleAvailableDates = (): Date[] => {
-	return generatedEntries.map((entry) => entry.parsedDate);
-};
 
-export const getColordleAvailableDateKeys = (): string[] => {
-	return [...generatedDataset.availableDateStrings];
-};
 
 export const getColordleDataForDate = (date: Date): ColordleDayData | null => {
 	const entry = entryByDateKey.get(toDateKey(date));
@@ -170,13 +164,7 @@ export const resolveColordleDataForDate = (date: Date): ResolvedColordleDayData 
 	};
 };
 
-export const getColordleToday = (): ColordleDayData | null => {
-	return getColordleDataForDate(getPuzzleDateForGame('colordle'));
-};
 
-export const getColordleYesterday = (): ColordleDayData | null => {
-	return getColordleDataForDate(subDays(getPuzzleDateForGame('colordle'), 1));
-};
 
 export const getColordleTodayPayload = (
 	requestedDate: Date = getPuzzleDateForGame('colordle')
@@ -209,13 +197,7 @@ export const getColordleTodayPayload = (
 	};
 };
 
-export async function getLiveColordleTargetColors(): Promise<ColorData[]> {
-	return generatedEntries.map((entry) => entry.color);
-}
 
-export async function getColordleDataForDateLive(date: Date): Promise<ColordleDayData | null> {
-	return getColordleDataForDate(date);
-}
 
 export async function getLatestAvailableColordleDataLive(): Promise<ColordleDayData | null> {
 	return getLatestAvailableColordleData();
@@ -227,24 +209,4 @@ export async function resolveColordleDataForDateLive(
 	return resolveColordleDataForDate(date);
 }
 
-export const parseSlugDate = (slug: string): Date | null => {
-	try {
-		const parts = slug.split('-');
-		if (parts.length !== 3) return null;
 
-		const [monthStr, dayStr, yearStr] = parts;
-		const date = new Date(`${monthStr} ${dayStr}, ${yearStr}`);
-
-		if (Number.isNaN(date.getTime())) {
-			return null;
-		}
-
-		return date;
-	} catch {
-		return null;
-	}
-};
-
-export const formatDateForSlug = (date: Date): string => {
-	return format(date, 'MMMM-dd-yyyy').toLowerCase();
-};

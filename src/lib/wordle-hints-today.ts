@@ -28,31 +28,6 @@ interface TodayApiResponse extends WordleAnswer {
 	recent_answers?: WordleAnswer[];
 }
 
-export async function resolveWordleToday(): Promise<WordleHintToday> {
-	const today = getPuzzleDateForGame('wordle');
-	const todayKey = format(today, 'yyyy-MM-dd');
-	const fallbackNumber = getWordleNumber(today);
-
-	let payload: TodayApiResponse | null = null;
-	try {
-		payload = await getWordleDataWithFallback(todayKey, fallbackNumber);
-	} catch (error) {
-		console.error("Error resolving today's Wordle for hint pages:", error);
-	}
-
-	const word = payload?.solution ? payload.solution.toUpperCase() : '';
-	// Bug #1 fix pattern (SEO audit): days_since_launch is the real NYT puzzle number.
-	const wordleNumber = payload?.days_since_launch || fallbackNumber;
-	const formattedDate = payload?.date ? formatDate(new Date(payload.date)) : formatDate(today);
-
-	return {
-		word,
-		wordleNumber,
-		todayKey,
-		formattedDate,
-		hasAnswer: word.length > 0
-	};
-}
 
 async function getWordleDataWithFallback(todayKey: string, fallbackNumber: number): Promise<TodayApiResponse | null> {
 	const todayResponse = await fetch(TODAY_API_URL);

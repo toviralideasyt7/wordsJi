@@ -390,37 +390,3 @@ export function getBestGuesses(
 // Backtest Engine (used to sanity-check the solver against real games)
 // ============================
 
-export function runBacktestForGame(
-	answer: Player,
-	allEligible: Player[]
-): { guessesNeeded: number; poolSizes: number[]; success: boolean } {
-	let remaining = allEligible.filter((p) => p.player_id !== answer.player_id);
-	const poolSizes: number[] = [remaining.length + 1];
-	const maxGuesses = 6; // Hard cap
-
-	for (let i = 0; i < maxGuesses; i++) {
-		if (remaining.length === 0) {
-			return { guessesNeeded: i, poolSizes, success: true };
-		}
-
-		// Use the improved solver: search all eligible for best guess
-		const best = getBestGuesses(remaining, allEligible, 5);
-		if (best.length === 0) break;
-
-		const guessPlayer = best[0].player;
-
-		// Compute colors against the actual answer
-		const result = compareGuess(guessPlayer, answer);
-
-		// Filter using the fixed filterPlayers function (includes ALL color filters)
-		remaining = filterPlayers(remaining, guessPlayer, result);
-
-		poolSizes.push(remaining.length + 1);
-
-		if (remaining.length <= 1) {
-			return { guessesNeeded: i + 1, poolSizes, success: true };
-		}
-	}
-
-	return { guessesNeeded: maxGuesses, poolSizes, success: remaining.length <= 1 };
-}

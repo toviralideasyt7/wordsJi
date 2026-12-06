@@ -22,13 +22,7 @@ export const SATWIK_SAMANTA_AUTHOR_SAME_AS = [
 	'https://t.me/wordsolverx'
 ];
 
-export function getAuthorForGame(_gameName: string): string {
-	return SATWIK_SAMANTA_AUTHOR_NAME;
-}
 
-export function getAuthorProfileUrl(_authorName?: string): string {
-	return SATWIK_SAMANTA_AUTHOR_URL;
-}
 
 export function getSatwikSamantaAuthorSchema() {
 	return generatePersonAuthorSchema(

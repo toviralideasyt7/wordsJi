@@ -137,39 +137,6 @@ export function getSuggestions(
 		.slice(0, maxResults);
 }
 
-export function getMatchInfo(
-	candidates: CharacterData[],
-	tile: TileState,
-	guessValue: string | number | string[]
-): { match: number; total: number } {
-	let match = 0;
-	const total = candidates.length;
-
-	for (const c of candidates) {
-		const cVal = tile.isArray
-			? ((c as unknown as Record<string, unknown>)[tile.key] as string[])
-			: ((c as unknown as Record<string, unknown>)[tile.key] as string | number);
-
-		if (tile.isArray) {
-			const cArr = (cVal as string[]) || [];
-			const gArr = (guessValue as string[]) || [];
-			const overlap = arrayOverlap(cArr, gArr);
-			if (tile.color === 'exact' && arrayMatch(cArr, gArr)) match++;
-			else if (tile.color === 'partial' && overlap > 0) match++;
-			else if (tile.color === 'none' && overlap === 0) match++;
-		} else if (tile.isNumeric) {
-			const cNum = (cVal as number) || 0;
-			const gNum = (guessValue as number) || 0;
-			if (tile.color === 'exact' && cNum === gNum) match++;
-			else if (tile.color === 'upper' && cNum > gNum) match++;
-			else if (tile.color === 'lower' && cNum < gNum) match++;
-		} else {
-			if (tile.color === 'exact' && cVal === guessValue) match++;
-		}
-	}
-
-	return { match, total };
-}
 
 // ============================
 // Upstream feedback constraint (same rule scripts/marveldle-solve.mjs uses)
@@ -238,14 +205,3 @@ export function matchesConstraint(
 	return true;
 }
 
-/** Narrow the pool given one upstream guess result (used by future live-solve UI). */
-export function applyUpstreamFeedback(
-	candidates: CharacterData[],
-	gr: UpstreamGuessResult,
-	guessed: CharacterData,
-	mode: MarveldleMode
-): CharacterData[] {
-	return candidates.filter(
-		(c) => c.id !== guessed.id && matchesConstraint(c, gr, guessed, mode)
-	);
-}

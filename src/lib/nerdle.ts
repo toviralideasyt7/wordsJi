@@ -121,55 +121,5 @@ export async function fetchNerdleAnswerByPuzzleNumber(puzzleNumber: number): Pro
 	}
 }
 
-export async function getNerdleAnswerForDateKey(dateKey: string): Promise<NerdleAnswerData | null> {
-	if (!isValidNerdleDateKey(dateKey)) {
-		return null;
-	}
 
-	const puzzleNumber = getNerdlePuzzleNumber(dateKey);
-	if (!Number.isFinite(puzzleNumber) || puzzleNumber < 1) {
-		return null;
-	}
 
-	const answer = await fetchNerdleAnswerByPuzzleNumber(puzzleNumber);
-	return {
-		date: dateKey,
-		puzzleNumber,
-		answer
-	};
-}
-
-export async function getNerdleAnswerForToday(now: Date = new Date()): Promise<NerdleAnswerData> {
-	const dateKey = getNerdleTodayDateKey(now);
-	const puzzleNumber = getNerdlePuzzleNumber(dateKey);
-	const answer = await fetchNerdleAnswerByPuzzleNumber(puzzleNumber);
-
-	return {
-		date: dateKey,
-		puzzleNumber,
-		answer
-	};
-}
-
-export async function getNerdleAnswerRange(days: number, startDateKey?: string): Promise<NerdleAnswerData[]> {
-	const totalDays = Math.max(1, Math.min(days, 30));
-	const baseDateKey = startDateKey ?? getNerdleTodayDateKey();
-	const basePuzzleNumber = getNerdlePuzzleNumber(baseDateKey);
-
-	if (!Number.isFinite(basePuzzleNumber) || basePuzzleNumber < 1) {
-		return [];
-	}
-
-	const results: NerdleAnswerData[] = [];
-	for (let offset = 0; offset < totalDays; offset++) {
-		const puzzleNumber = basePuzzleNumber + offset;
-		const answer = await fetchNerdleAnswerByPuzzleNumber(puzzleNumber);
-		results.push({
-			date: getNerdleDateKeyFromPuzzleNumber(puzzleNumber),
-			puzzleNumber,
-			answer
-		});
-	}
-
-	return results;
-}

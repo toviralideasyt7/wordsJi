@@ -1,13 +1,5 @@
 import type { SolverGameKey } from './types';
 
-export const gameDisplayNames: Record<SolverGameKey, string> = {
-  loldle: 'Loldle',
-  dotadle: 'Dotadle',
-  pokedle: 'Pokedle',
-  smashdle: 'Smashdle',
-  narutodle: 'Narutodle',
-  onepiecedle: 'Onepiecedle',
-};
 
 export interface GameSEOContent {
   title: string;

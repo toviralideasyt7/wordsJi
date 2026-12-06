@@ -12,28 +12,7 @@ export interface PieceInfo {
   shape: number[][]; // Base shape as 2D array
 }
 
-export interface PlacedPiece {
-  id: string;
-  cells: { row: number; col: number }[];
-}
 
-export interface GameState {
-  board: Board;
-  placedPieces: Set<string>;
-  message: string;
-  isSolving: boolean;
-  challengeMode: boolean;
-  timeRemaining: number;
-  gameStarted: boolean;
-  gameWon: boolean;
-  sidebarOpen: boolean;
-  darkMode: boolean;
-  selectedTimeOption: number;
-  solutions: Board[];
-  currentSolutionIndex: number;
-  selectedPiece: string | null;
-  pieces: PieceInfo[];
-}
 
 // Board dimensions - 5 rows × 11 columns
 export const BOARD_ROWS = 5;
@@ -43,7 +22,6 @@ export const BOARD_COLS = 11;
 export const TIME_OPTIONS = [60, 120, 180, 300, 600]; // 1, 2, 3, 5, 10 minutes
 
 // Piece count options for random games
-export const PIECE_COUNT_OPTIONS = [1, 2, 3, 4, 5, 6];
 
 // All 12 pieces with their properties and shapes
 export const PIECES: PieceInfo[] = [
@@ -62,18 +40,7 @@ export const PIECES: PieceInfo[] = [
 ];
 
 // Get piece color by ID
-export function getPieceColor(pieceId: string): string {
-  const piece = PIECES.find(p => p.id === pieceId);
-  return piece?.color || '#ccc';
-}
 
 // Get piece name by ID
-export function getPieceName(pieceId: string): string {
-  const piece = PIECES.find(p => p.id === pieceId);
-  return piece?.name || 'Unknown';
-}
 
 // Get piece info by ID
-export function getPieceInfo(pieceId: string): PieceInfo | undefined {
-  return PIECES.find(p => p.id === pieceId);
-}
