@@ -268,9 +268,11 @@
                         </div>
                 {/if}
 
-                <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-2 shadow-sm">
-                        <FAQSection class="py-0" title={config.faqTitle} faqs={config.faqs} />
-                </div>
+                {#if !solverArticleContent || solverArticleContent.faqs.length === 0}
+                        <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-2 shadow-sm">
+                                <FAQSection class="py-0" title={config.faqTitle} faqs={config.faqs} />
+                        </div>
+                {/if}
 
                 <div class="mt-10">
                         <AuthorCard

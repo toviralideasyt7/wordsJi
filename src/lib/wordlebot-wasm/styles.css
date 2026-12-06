@@ -82,7 +82,7 @@ select:focus-visible,
 }
 
 .landing-shell {
-  width: min(960px, calc(100vw - 24px));
+  width: min(960px, 100%);
   padding: 24px 0 48px;
 }
 
@@ -151,19 +151,19 @@ select:focus-visible,
 }
 
 .solver-container {
-  width: min(470px, calc(100vw - 12px));
+  width: min(470px, 100%);
   padding: 16px 0 36px;
   min-height: 600px;
 }
 
 .wordle-solver-container {
-  width: min(560px, calc(100vw - 12px));
+  width: min(560px, 100%);
 }
 
 /* Canuckle Solver: same compact width as other solvers, but with Canuckle red accent.
    This replaces the old canuckle-daily-container which forced width:100% (full-screen bug). */
 .canuckle-solver-container {
-  width: min(520px, calc(100vw - 12px));
+  width: min(520px, 100%);
   --correct-color: rgb(220, 38, 38);
 }
 
@@ -179,7 +179,7 @@ select:focus-visible,
 }
 
 .canuckle-daily-container {
-  width: min(760px, calc(100vw - 12px));
+  width: min(760px, 100%);
   --correct-color: rgb(220, 38, 38);
 }
 
@@ -274,7 +274,7 @@ select:focus-visible,
 
 
 .canuckle-archive-container {
-  width: min(920px, calc(100vw - 12px));
+  width: min(920px, 100%);
   --correct-color: rgb(220, 38, 38);
 }
 
@@ -1262,7 +1262,7 @@ select:focus-visible,
 
 @media (max-width: 520px) {
   .solver-container {
-    width: calc(100vw - 8px);
+    width: 100%;
     padding-top: 8px;
   }
 
@@ -1281,8 +1281,8 @@ select:focus-visible,
   }
 
   .tile {
-    width: min(calc((100vw - 28px) / (var(--word-length, 5) + 0.8)), 54px);
-    height: min(calc((100vw - 28px) / (var(--word-length, 5) + 0.8)), 54px);
+    width: min(calc((100vw - 96px) / (var(--word-length, 5) + 0.8)), 54px);
+    height: min(calc((100vw - 96px) / (var(--word-length, 5) + 0.8)), 54px);
     font-size: clamp(0.75rem, calc(1.55rem - (var(--word-length, 5) - 5) * 0.1rem), 1.55rem);
     border-radius: 10px;
   }

@@ -7,7 +7,6 @@
   import InternalLinkSection from '$lib/components/InternalLinkSection.svelte';
   import KeepExploring from '$lib/components/KeepExploring.svelte';
   import AnswerArticle from '$lib/components/AnswerArticle.svelte';
-  import StrategyDeepDive from '$lib/components/StrategyDeepDive.svelte';
   import { ARTICLE_CONTENT } from '$lib/content/registry';
   import {
     SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
@@ -376,7 +375,6 @@
 </div>
 
 <div class="mt-12">
-  <StrategyDeepDive slug="canuckle-answer-today" />
 </div>
 
 <AuthorCard

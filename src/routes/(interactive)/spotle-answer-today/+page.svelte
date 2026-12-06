@@ -4,7 +4,6 @@
         import InternalLinkSection from '$lib/components/InternalLinkSection.svelte';
         import KeepExploring from '$lib/components/KeepExploring.svelte';
   import AnswerArticle from '$lib/components/AnswerArticle.svelte';
-  import StrategyDeepDive from '$lib/components/StrategyDeepDive.svelte';
   import { ARTICLE_CONTENT } from '$lib/content/registry';
   import AuthorCard from '$lib/components/AuthorCard.svelte';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
@@ -394,7 +393,6 @@
 </div>
 
 <div class="mt-12">
-  <StrategyDeepDive slug="spotle-answer-today" />
 </div>
 
 <AuthorCard

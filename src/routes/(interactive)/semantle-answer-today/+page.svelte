@@ -7,7 +7,6 @@
   import InternalLinkSection from '$lib/components/InternalLinkSection.svelte';
   import KeepExploring from '$lib/components/KeepExploring.svelte';
   import AnswerArticle from '$lib/components/AnswerArticle.svelte';
-  import StrategyDeepDive from '$lib/components/StrategyDeepDive.svelte';
   import { ARTICLE_CONTENT } from '$lib/content/registry';
   import FiChevronDown from '$lib/components/icons/FiChevronDown.svelte';
   import UpdatedStamp from '$lib/components/UpdatedStamp.svelte';
@@ -258,7 +257,6 @@
 </div>
 
 <div class="mt-12">
-  <StrategyDeepDive slug="semantle-answer-today" />
 </div>
 
 <AuthorCard

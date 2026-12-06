@@ -7,17 +7,12 @@
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import { generateBreadcrumbSchema, generateHowToSchema, generateSoftwareApplicationSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
 
-  interface CellConstraint {
-    index: number;
-    letter: string;
-    status: 'green' | 'yellow' | 'none' | 'grey';
-  }
-
-  let wasmReady = $state(false);
-  let solveFunc = $state<any>(null);
+  let engineReady = $state(false);
+  let worker: Worker | null = null;
+  let solveTimer: ReturnType<typeof setTimeout> | null = null;
   let board = $state<string[]>(Array(21).fill(''));
   let statuses = $state<('green' | 'yellow' | 'none')[]>(Array(21).fill('none'));
-  let solutions = $state<string[][]>([]);
+  let solutions = $state<string[]>([]);
   let loading = $state(false);
   let solving = $state(false);
   let selectedDate = $state('');
@@ -33,15 +28,46 @@
     setTimeout(() => (toastVisible = false), 3000);
   }
 
-  onMount(async () => {
+  function getWorker(): Worker {
+    if (!worker) {
+      worker = new Worker(new URL('$lib/waffle-solver/waffle.worker.ts', import.meta.url), {
+        type: 'module'
+      });
+      worker.onmessage = (event: MessageEvent<{ solutions?: string[]; error?: string }>) => {
+        if (solveTimer) clearTimeout(solveTimer);
+        solving = false;
+        if (event.data.error) {
+          console.error(event.data.error);
+          showToast('An error occurred during solving.', 'error');
+          return;
+        }
+        const found = event.data.solutions ?? [];
+        if (found.length === 0) {
+          showToast('No solution found.', 'error');
+        } else {
+          solutions = found;
+          showToast(`Found ${found.length} valid arrangement(s)`);
+          setTimeout(() => {
+            solutionsRef?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
+      };
+      worker.onerror = () => {
+        if (solveTimer) clearTimeout(solveTimer);
+        solving = false;
+        showToast('An error occurred during solving.', 'error');
+      };
+    }
+    return worker;
+  }
+
+  onMount(() => {
     selectedDate = new Date().toISOString().split('T')[0];
     try {
-      const wasm = await import('$lib/waffle-wasm/waffle_wasm');
-      await wasm.default();
-      solveFunc = wasm.solve_waffle_wasm;
-      wasmReady = true;
+      getWorker();
+      engineReady = true;
     } catch (err) {
-      console.error('WASM Init Error:', err);
+      console.error('Worker Init Error:', err);
       showToast('Failed to load Waffle engine.', 'error');
     }
   });
@@ -132,8 +158,8 @@
     }
   }
 
-  async function solve() {
-    if (!wasmReady || !solveFunc) return;
+  function solve() {
+    if (!engineReady) return;
     const anyEmpty = board.some((c) => !c);
     if (anyEmpty) {
       showToast('Please fill all letters first!', 'error');
@@ -141,33 +167,18 @@
     }
 
     solving = true;
-    await new Promise((r) => setTimeout(r, 100));
-
     try {
-      const puzzleStr = board.join('').toLowerCase();
-      const constraints: CellConstraint[] = statuses.map((s, i) => ({
-        index: i,
-        letter: board[i],
-        status: s,
-      }));
-
-      const result = solveFunc(puzzleStr, JSON.stringify(constraints));
-
-      if (result === 'NOT_FOUND') {
-        showToast('No solution found.', 'error');
-      } else {
-        const found = JSON.parse(result);
-        solutions = found;
-        showToast(`Found ${found.length} valid arrangement(s)`);
-        setTimeout(() => {
-          solutionsRef?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-      }
+      const w = getWorker();
+      if (solveTimer) clearTimeout(solveTimer);
+      solveTimer = setTimeout(() => {
+        solving = false;
+        showToast('Solving timed out. Please try again.', 'error');
+      }, 20000);
+      w.postMessage({ board: [...board], statuses: [...statuses] });
     } catch (err) {
       console.error(err);
-      showToast('An error occurred during solving.', 'error');
-    } finally {
       solving = false;
+      showToast('An error occurred during solving.', 'error');
     }
   }
 
@@ -182,7 +193,7 @@
   const jsonLdSchema = JSON.stringify([
     generateWebPageSchema(
       'Waffle Solver - Solve Any Waffle Puzzle Instantly',
-      "Solve today's Waffle puzzle with a high-performance WASM solver. Auto-fill the grid or enter it by hand, then get the swap sequence that solves it.",
+      "Solve today's Waffle puzzle in your browser. Auto-fill the grid or enter it by hand, then get the arrangement that solves it.",
       'https://wordauditor.com/waffle-solver',
       { image: 'https://wordauditor.com/images/waffle-solver.webp' }
     ),
@@ -190,7 +201,7 @@
     generateHowToSchema('How to use the Waffle Solver', [
       { name: 'Fill the board', text: "Type the letters from your current Waffle grid into the input cells, or click 'Auto Fill Today' to load them automatically." },
       { name: 'Set the colors', text: 'Click each cell to cycle through white, yellow, and green to match what the Waffle game shows you.' },
-      { name: 'Click Solve', text: 'The WASM engine evaluates every valid arrangement and returns all dictionary-valid solutions.' },
+      { name: 'Click Solve', text: 'The solver checks every valid arrangement in a background worker and returns all dictionary-valid solutions.' },
       { name: 'Use the result', text: 'Pick a solution and plan your swaps to reach it in as few moves as possible — ideally 10 for a perfect score.' },
     ]),
     generateBreadcrumbSchema([
@@ -209,7 +220,7 @@
 
 <svelte:head>
   <title>Waffle Solver - Solve Any Waffle Puzzle Instantly</title>
-  <meta name="description" content="Solve today's Waffle puzzle with a high-performance WASM solver. Auto-fill the grid or enter it by hand, then get the swap sequence that solves it." />
+  <meta name="description" content="Solve today's Waffle puzzle in your browser. Auto-fill the grid or enter it by hand, then get the arrangement that solves it." />
   <meta name="keywords" content="Waffle Solver, Waffle Answer, Waffle Puzzle, Waffle Game Helper, Waffle Cheat" />
   <link rel="canonical" href="https://wordauditor.com/waffle-solver" />
   <meta property="og:title" content="Waffle Solver - Instant Puzzle Solutions" />
@@ -324,13 +335,13 @@
       <div class="w-full flex flex-col items-center gap-4 pt-8 relative z-10">
         <button
           onclick={solve}
-          disabled={solving || !wasmReady}
+          disabled={solving || !engineReady}
           class="px-12 py-3 rounded-2xl text-xl font-black transition-all disabled:opacity-50 disabled:grayscale uppercase tracking-widest text-white {solving ? 'bg-slate-500 animate-pulse' : 'bg-teal-600 hover:bg-teal-700 hover:scale-105 active:scale-95 shadow-teal-600/30'}"
         >
           {solving ? 'Solving...' : 'Solve'}
         </button>
         <p class="text-sm font-bold text-slate-400 uppercase tracking-tighter">
-          {wasmReady ? 'Engine Standby • Client Side Execution' : 'Loading Neural Engine...'}
+          {engineReady ? 'Engine ready • Runs in a background worker' : 'Loading engine...'}
         </p>
       </div>
 

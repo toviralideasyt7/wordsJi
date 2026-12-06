@@ -1,6 +1,5 @@
 <script lang="ts">
   import GameDleAnswerPage from '$lib/components/GameDleAnswerPage.svelte';
-  import StrategyDeepDive from '$lib/components/StrategyDeepDive.svelte';
   import UpdatedStamp from '$lib/components/UpdatedStamp.svelte';
   import FactBlock from '$lib/components/FactBlock.svelte';
   import type { AIHints } from '$lib/ai-hints';
@@ -231,7 +230,6 @@
         </div>
       </section>
     </article>
-    <StrategyDeepDive slug="narutodle-answer-today" />
   {/snippet}
 </GameDleAnswerPage>
 

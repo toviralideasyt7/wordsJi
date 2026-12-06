@@ -788,21 +788,6 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
           ]
         }
       },
-      {
-        heading: 'Common ways Wordle is misspelled',
-        paragraphs: [
-          "Wordle gets typed in a hurry, so a few misspellings show up in search every day. If one of them brought you here, you are in the right place: the solver above works with the real Wordle, whatever you called it on the way in."
-        ],
-        list: {
-          title: 'The four spellings that land here',
-          items: [
-            "Typed 'worlde'? You mean Wordle — the daily five-letter word game — and this solver filters its answer list for you.",
-            "If you typed 'wordel', you swapped the last two letters of Wordle; the game and the solver above are exactly what you were looking for.",
-            "If you typed 'wordlw', your finger slipped onto W instead of E at the end of Wordle; same game, same solver.",
-            "If you typed 'wrodle', you transposed the first two letters of Wordle; the daily puzzle and this helper work the same either way."
-          ]
-        }
-      }
     ],
     faqHeading: 'Wordle solver FAQ',
     faqs: [
@@ -1380,26 +1365,6 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
           title: "The three-probe rule",
           body: "When the lane is unclear, probe three different word types: an object, an action, and a feeling. The three ranks triangulate the answer faster than ten guesses down one lane."
         }
-      },
-      {
-        heading: "How the model turns words into coordinates",
-        paragraphs: [
-          "Behind the rank number sits a vector: a list of a few hundred numbers that summarize where a word sits in the model's learned space. Every word in the dictionary gets one of these vectors, and the list is built by training a neural network on a huge slice of ordinary text. The training task is simple to describe and brutal to scale: given a word, predict the words that tend to appear near it. The list of numbers is the side effect, not the goal, but it turns out the side effect is exactly what Contexto needs.",
-          "Two vectors that point in similar directions belong to words that show up in similar contexts. King and queen sit near each other because they share neighbors like royal, throne, crown, and reign. Walk and run sit near each other because they share neighbors like fast, slow, race, and distance. The model never sees a dictionary, and it never reads a thesaurus. The neighborhoods come from raw text, which is why some pairs feel obvious and some feel strange: the model is following statistical co-occurrence, not editorial definitions.",
-          "Dimensionality is the part that surprises people. The vectors are not three-dimensional points on a graph. They are points in a high-dimensional space, typically a few hundred axes, where each axis captures some latent feature the model invented during training. Nobody named those features. They are not \"nounness\" or \"verbness\" or \"kitchen-ness.\" They are statistical patterns the network found useful for the prediction task, and the only honest description of any one axis is a fuzzy label like \"this dimension helps separate indoor nouns from outdoor nouns.\" You cannot read a vector by hand, but you can read the distances between vectors, and Contexto does that for every guess.",
-          "Contexto also adds one trick on top of the raw vectors: it does not use raw cosine similarity. It uses a game-tuned similarity function that reweights the dimensions, which is why some pairs land much closer than a vanilla embedding model would put them. The exact recipe is the developer's, but the effect is visible to anyone who plays a few rounds. Words that are not synonyms still get pulled into the same neighborhood when they share a topic, a domain, or a usage pattern. The space is not a thesaurus, and it is not a Wikipedia category tree. It is a learned geometry that has been tweaked for the puzzle.",
-          "The practical takeaway: the rank you see is the model's opinion of how close your guess sits to the answer in this tuned space, and the model's opinion is shaped entirely by what the training text looked like. That is why some neighborhoods feel intuitive and others feel arbitrary. You are reading the geometry of a large text corpus, not a definition."
-        ]
-      },
-      {
-        heading: "What surprises the model, and why",
-        paragraphs: [
-          "Polysemy is the first thing that breaks player intuition. A word like bank has two clean senses: a place for money, and the side of a river. The model has to pick one vector, and it picks the average, weighted by how often each sense appears in the training text. The money sense usually wins, because financial writing dominates, and that is why bank, money, and account sit close together while bank, river, and water sit farther apart. The same effect hits words like bat, match, set, light, and almost any common noun that has shifted meanings over time.",
-          "Topic contamination is the second surprise. Two words that share a topic can rank as close neighbors even when they are not synonyms at all, because the model picks up on shared context. Doctor and hospital are not synonyms, but they share a topic, so they sit near each other. Cat and dog are not synonyms either, but they share a topic, so the model groups them. That is the reason Contexto answers often belong to a topic the player can name, even when the player cannot name a synonym. The answer is not the same word as your guess. It is a word from the same neighborhood the model has decided is the right one.",
-          "Frequency warps the geometry in a quieter way. Common words have stable, well-trained vectors, because the model has seen them in thousands of contexts. Rare words have noisy vectors, because the model has only seen them a few hundred times. The consequence is that a rare-word guess gets a rank that is partly a measurement and partly noise. A rank of 350 for a common word is a real 350. A rank of 350 for a rare word is a 350 with a margin of error that might be a hundred in either direction. Guess rare words only when the surrounding ranks tell you the answer is itself a rare word.",
-          "Negation is the third quirk worth knowing. The model has no concept of not, no, or without as operators. Anton and antonym are not the opposite of cat and dog in the vector space. The model knows that not and cat appear in similar contexts to no and cat, which is not the same thing. If the answer is a negative of a common word, the only way to find it is to guess the positive and then walk the neighborhood by meaning, not by negation. There is no shortcut the model offers here, and players who try to guess with not stuck on the front waste turns.",
-          "Morphology helps more than people expect. The model treats walks, walked, walking, and walk as neighbors, because the surrounding text overlaps heavily. That is why verb tense barely matters in Contexto: guess the base form when you can, because the model will forgive the mismatch. The same applies to plurals. Guesses and guess land close, and so do cat and cats. The opposite is true of truly different words that share a stem. Help and helpful are not synonyms, and the model knows it. The overlap is real but shallow, and ranks reflect that."
-        ]
       },
       {
         heading: 'How to check the Contexto answer today',
