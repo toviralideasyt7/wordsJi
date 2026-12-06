@@ -122,7 +122,7 @@
   how-to steps, the article, the FAQ, and the author/corrections block.
 -->
 <div class="bg-slate-50 dark:bg-slate-900/40">
-        <div class="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-5xl px-2 pb-16 pt-6 sm:px-6 lg:px-8">
                 <Breadcrumbs />
 
                 {#if isCanuckleFamilyPage}
@@ -213,7 +213,7 @@
                                 </p>
                         </div>
 
-                        <div class="bg-slate-50/60 px-3 py-4 sm:px-5 sm:py-6">
+                        <div class="bg-slate-50/60 px-1 py-3 sm:px-5 sm:py-6">
                                 <WordlebotWasmClient config={config.appConfig} />
                         </div>
 
