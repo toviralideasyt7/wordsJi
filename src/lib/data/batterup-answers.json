@@ -1441,5 +1441,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/22/76c25938-e30b964f-e952e0ed-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-05",
     "fetchedAt": "2026-12-05T14:38:37.199Z"
+  },
+  "2026-12-06": {
+    "date": "2026-12-06",
+    "gameNumber": 1022,
+    "player": {
+      "player_name": "Nick Allen",
+      "player_id": "40338",
+      "team_name": "Astros",
+      "born": "USA",
+      "birth_date": "1998-10-08",
+      "position": [
+        "2B"
+      ],
+      "debut": 2022,
+      "jersey_number": 20
+    },
+    "videoDescription": "[09/13/26 : HOU 4 - 14 TB] Nick Allen supplies the third run of the game for the Astros as he smacks a solo home run to left field in the to of the 8th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-10/01/57549727-30005cbb-322054cb-csvm-diamondgcp-asset-4000K.mp4",
+    "sourceDate": "2026-12-06",
+    "fetchedAt": "2026-12-06T14:38:34.661Z"
   }
 }
