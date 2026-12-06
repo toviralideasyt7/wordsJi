@@ -66,10 +66,23 @@
     iframe.src =
       'https://www.youtube-nocookie.com/embed/' +
       id +
-      '?autoplay=1&rel=0&modestbranding=1';
+      '?autoplay=1&rel=0&modestbranding=1&enablejsapi=1&playsinline=1';
     iframe.title = button.getAttribute('data-video-title') || 'Video';
     iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
     iframe.setAttribute('allowfullscreen', '');
+    iframe.addEventListener('load', function () {
+      var sendPlay = function () {
+        try {
+          iframe.contentWindow.postMessage(
+            '{"event":"command","func":"playVideo","args":""}',
+            '*'
+          );
+        } catch (e) {}
+      };
+      sendPlay();
+      setTimeout(sendPlay, 600);
+      setTimeout(sendPlay, 1500);
+    });
     button.replaceWith(iframe);
   });
   document.addEventListener(

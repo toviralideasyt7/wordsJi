@@ -190,11 +190,11 @@
           </ul>
           <details class="marveldle-answer-details mt-5">
             <summary
-              class="w-full rounded-xl bg-red-700 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-red-800 transition-colors cursor-pointer text-center list-none"
+              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
               aria-label="Reveal today's Marveldle Comics answer"
             >
-              <span class="label-closed">Reveal the Comics answer</span>
-              <span class="label-open">Hide the Comics answer</span>
+              <span class="label-closed">Reveal</span>
+              <span class="label-open">Hide</span>
             </summary>
             <div class="mt-4 rounded-xl border-2 border-red-200 bg-red-50/60 p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-red-700">Comics answer</p>
@@ -218,11 +218,11 @@
           </ul>
           <details class="marveldle-answer-details mt-5">
             <summary
-              class="w-full rounded-xl bg-indigo-700 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-indigo-800 transition-colors cursor-pointer text-center list-none"
+              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
               aria-label="Reveal today's Marveldle MCU answer"
             >
-              <span class="label-closed">Reveal the MCU answer</span>
-              <span class="label-open">Hide the MCU answer</span>
+              <span class="label-closed">Reveal</span>
+              <span class="label-open">Hide</span>
             </summary>
             <div class="mt-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/60 p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700">MCU answer</p>

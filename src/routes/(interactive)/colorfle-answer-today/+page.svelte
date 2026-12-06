@@ -160,11 +160,11 @@
               </p>
             </div>
             <span
-              class="inline-flex items-center justify-center rounded-full bg-pink-600 px-5 py-3 text-sm font-bold text-white shadow-pink-500/20 transition hover:bg-pink-500"
+              class="inline-flex items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0030d9]"
               aria-label="Reveal Colorfle answers"
             >
-              <span class="label-closed">Reveal answers</span>
-              <span class="label-open">Hide answers</span>
+              <span class="label-closed">Reveal</span>
+              <span class="label-open">Hide</span>
             </span>
           </div>
         </summary>

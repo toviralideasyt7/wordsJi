@@ -163,11 +163,11 @@
         <h2 class="text-2xl font-bold text-slate-900 mb-5">Today's answer</h2>
         <details class="batterup-answer-details">
           <summary
-            class="w-full rounded-xl bg-sky-700 px-6 py-4 text-base font-semibold text-white shadow hover:bg-sky-800 transition-colors cursor-pointer text-center list-none"
+            class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
             aria-label="Reveal today's Batter Up answer"
           >
-            <span class="label-closed">Reveal the answer</span>
-            <span class="label-open">Hide the answer</span>
+            <span class="label-closed">Reveal</span>
+            <span class="label-open">Hide</span>
           </summary>
           <div class="mt-5 rounded-xl border-2 border-sky-200 bg-sky-50/60 p-6">
             <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Batter Up #{data.entry.gameNumber} · {data.formattedDate}</p>

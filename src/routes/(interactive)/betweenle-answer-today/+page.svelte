@@ -210,9 +210,9 @@
         </p>
 
       <details class="betweenle-answer-details mt-5">
-        <summary class="inline-flex items-center justify-center rounded-2xl bg-teal-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-500 cursor-pointer">
-          <span class="label-closed">Reveal Today&apos;s Answer</span>
-          <span class="label-open">Hide answer</span>
+        <summary class="inline-flex items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9] cursor-pointer">
+          <span class="label-closed">Reveal</span>
+          <span class="label-open">Hide</span>
         </summary>
 
         <div class="mt-5 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-6">

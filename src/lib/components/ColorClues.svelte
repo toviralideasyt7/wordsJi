@@ -106,12 +106,11 @@
     {#if showAnswerReveal}
       <details class="color-answer-details">
         <summary
-          class="w-full bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 hover:from-purple-700 hover:via-indigo-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+          class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
           style="list-style: none;"
         >
-          <FiChevronDown class="text-xl" />
-          <span class="label-closed">Reveal Answer</span>
-          <span class="label-open">Hide Answer</span>
+          <span class="label-closed">Reveal</span>
+          <span class="label-open">Hide</span>
         </summary>
 
         <div class="answer-reveal-area mt-4">

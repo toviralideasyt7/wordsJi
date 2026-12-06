@@ -186,9 +186,9 @@
 
     {#if showAnswerReveal}
     <details class="hint-answer-details mt-4 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-5 text-center">
-      <summary class="inline-block px-6 py-3 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors cursor-pointer">
-        <span class="label-closed">Reveal today's {gameName} answer</span>
-        <span class="label-open">Hide answer</span>
+      <summary class="inline-block px-7 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0038ff] hover:bg-[#0030d9] transition-colors cursor-pointer">
+        <span class="label-closed">Reveal</span>
+        <span class="label-open">Hide</span>
       </summary>
       <p class="mt-4 text-lg text-slate-800 dark:text-slate-200">
         Today's {gameName} answer: <strong class="font-black">{answer}</strong>

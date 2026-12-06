@@ -137,9 +137,9 @@
           <div class="text-xs uppercase tracking-wide text-amber-600 mb-2">Morning Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>
           <details class="phrazle-answer-details">
-            <summary class="cursor-pointer list-none rounded-lg bg-amber-500 px-3 py-2 text-sm text-white hover:bg-amber-600">
-              <span class="label-closed">Reveal Answer</span>
-              <span class="label-open">Hide Answer</span>
+            <summary class="cursor-pointer list-none rounded-full bg-[#0038ff] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0030d9]">
+              <span class="label-closed">Reveal</span>
+              <span class="label-open">Hide</span>
             </summary>
             <div class="phrazle-answer-content mt-4">
               <div class="font-mono text-3xl font-bold text-amber-600 uppercase mb-2">
@@ -166,9 +166,9 @@
           <div class="text-xs uppercase tracking-wide text-indigo-600 mb-2">Afternoon Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>
           <details class="phrazle-answer-details">
-            <summary class="cursor-pointer list-none rounded-lg bg-indigo-500 px-3 py-2 text-sm text-white hover:bg-indigo-600">
-              <span class="label-closed">Reveal Answer</span>
-              <span class="label-open">Hide Answer</span>
+            <summary class="cursor-pointer list-none rounded-full bg-[#0038ff] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0030d9]">
+              <span class="label-closed">Reveal</span>
+              <span class="label-open">Hide</span>
             </summary>
             <div class="phrazle-answer-content mt-4">
               <div class="font-mono text-3xl font-bold text-indigo-600 uppercase mb-2">

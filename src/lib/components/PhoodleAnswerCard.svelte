@@ -41,13 +41,13 @@
   </div>
 
   <details class="phoodle-answer-details transition-all duration-700 transform">
-    <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-base font-bold text-white shadow-orange-100 transition-all active:scale-95 hover:-translate-y-0.5 hover:from-orange-600 hover:to-orange-700 hover:shadow-orange-200 focus-visible:outline-3 focus-visible:outline-orange-300 focus-visible:outline-offset-2">
+    <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
       </svg>
-      <span class="label-closed">Reveal {isYesterday ? "Yesterday's" : "Today's"} Answer</span>
-      <span class="label-open">Hide Answer</span>
+      <span class="label-closed">Reveal</span>
+      <span class="label-open">Hide</span>
     </summary>
 
     <div class="bg-orange-50 rounded-3xl p-8 border border-orange-100 text-center relative overflow-hidden phoodle-answer-panel mt-8">

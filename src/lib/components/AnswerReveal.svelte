@@ -24,17 +24,13 @@
     id?: string;
   } = $props();
 
-  let label = $derived(summaryLabel || `Reveal today's ${gameName} answer`);
+  let label = $derived(summaryLabel || 'Reveal');
 </script>
 
 <details class="answer-reveal" {id}>
   <summary class="answer-reveal-summary">
-    <svg class="reveal-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-      <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-    </svg>
     <span class="label-closed">{label}</span>
-    <span class="label-open">Hide answer</span>
+    <span class="label-open">Hide</span>
   </summary>
 
   <div class="answer-reveal-panel">
@@ -51,6 +47,7 @@
   .answer-reveal {
     max-width: 42rem;
     margin: 0 auto;
+    text-align: center;
   }
   .answer-reveal summary {
     list-style: none;
@@ -67,29 +64,23 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.625rem 1.25rem;
+    padding: 0.625rem 1.75rem;
     border-radius: 9999px;
-    font-weight: 700;
-    font-size: 0.9375rem;
+    font-weight: 600;
+    font-size: 0.875rem;
     line-height: 1.25;
     color: #fff;
-    background-color: #0f766e;
-    box-shadow: 0 4px 14px rgb(15 118 110 / 0.25);
+    background-color: #0038ff;
     transition: background-color 0.2s ease, transform 0.15s ease;
   }
-  .answer-reveal-summary .reveal-icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-  }
   .answer-reveal-summary:hover {
-    background-color: #115e59;
+    background-color: #0030d9;
   }
   .answer-reveal-summary:active {
     transform: scale(0.97);
   }
   .answer-reveal-summary:focus-visible {
-    outline: 3px solid #99f6e4;
+    outline: 3px solid rgb(0 56 255 / 0.4);
     outline-offset: 2px;
   }
   .label-open {
@@ -102,7 +93,7 @@
     display: inline;
   }
   .answer-reveal[open] .answer-reveal-summary {
-    background-color: #334155;
+    background-color: #1a1a1a;
   }
   /* No card box: the answer reads as normal large text on the page. */
   .answer-reveal-panel {

@@ -128,11 +128,7 @@
           <summary class="list-none">
             <div class="group relative rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/50 px-12 py-8 text-center transition hover:border-teal-400 hover:bg-teal-50">
               <div class="flex flex-col items-center gap-3">
-                <svg class="h-10 w-10 text-teal-400 transition group-hover:text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <span class="countryle-answer-label text-sm font-bold text-teal-700">Click to Reveal Answer</span>
+                <span class="countryle-answer-label inline-flex items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">Reveal</span>
                 <div class="countryle-answer-reveal flex flex-col items-center gap-2">
                   <span class="text-4xl">{continentEmoji[data.today.country.continent] ?? '\u{1F30D}'}</span>
                   <h3 class="text-4xl font-black tracking-tight text-teal-700 sm:text-5xl countryle-answer-word">{data.today.country.country}</h3>
@@ -269,7 +265,7 @@
               What is the Countryle answer for {data.formattedDate}?
               <svg class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">The Countryle answer for {data.formattedDate} is <strong>{data.today.country.country}</strong>, located in {data.today.country.continent} ({data.today.country.hemisphere} hemisphere). Click "Reveal Answer" above to see the full country details including population, surface area, and coordinates.</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">The Countryle answer for {data.formattedDate} is <strong>{data.today.country.country}</strong>, located in {data.today.country.continent} ({data.today.country.hemisphere} hemisphere). Tap "Reveal" above to see the full country details including population, surface area, and coordinates.</p>
           </details>
           <details class="group py-5 first:pt-0 last:pb-0">
             <summary class="flex cursor-pointer items-center justify-between font-bold text-slate-900">

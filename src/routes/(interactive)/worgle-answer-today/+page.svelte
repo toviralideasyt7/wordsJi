@@ -174,7 +174,7 @@
 
                                 <details class="worgle-answer-details mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-6">
                                         <summary class="list-none">
-                                                <span class="label-closed inline-block cursor-pointer rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500">Reveal answer</span>
+                                                <span class="label-closed inline-block cursor-pointer rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0030d9]">Reveal</span>
                                                 <span class="label-open inline-block cursor-pointer rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500">Hide answer</span>
                                         </summary>
                                         <div class="mt-5 flex flex-wrap gap-2">
