@@ -78,8 +78,8 @@
   <div class="text-red-500">Invalid Waffle Data</div>
 {:else}
   <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-700">
-    <div class="p-6 bg-white dark:from-amber-900/20 dark:to-orange-900/20 border-b border-amber-100 dark:border-amber-900/30 text-center">
-      <h2 class="text-2xl font-bold text-amber-900 dark:text-amber-400">Waffle Puzzle Solution</h2>
+    <div class="p-6 bg-white border-b border-[#1a1a1a1a] text-center">
+      <h2 class="text-2xl font-bold text-[#1a1a1a]">Waffle Puzzle Solution</h2>
       <p class="text-amber-700 dark:text-amber-300 opacity-80 text-sm">{format(date, 'MMMM d, yyyy')}</p>
     </div>
 
@@ -88,7 +88,7 @@
         {@const puzzleGrid = buildGrid(puzzle)}
         <div class="flex flex-col items-center">
           <h3 class="text-lg font-bold mb-4 text-amber-800 dark:text-amber-400">Starting Puzzle Grid</h3>
-          <div class="grid grid-cols-5 gap-2 sm:gap-3 p-4 bg-amber-100 dark:bg-slate-900 rounded-xl border-4 border-amber-200 dark:border-amber-900/50">
+          <div class="grid grid-cols-5 gap-2 sm:gap-3 p-4 bg-[#f4f4f4] rounded-[10px] border border-[#1a1a1a1a]">
             {#each puzzleGrid as row, rIdx}
               {#each row as cell, cIdx}
                 {@const globalIdx = getGlobalIdx(rIdx, cIdx)}
@@ -108,7 +108,7 @@
 
       <div class="flex flex-col items-center">
         <h3 class="text-lg font-bold mb-4 text-amber-800 dark:text-amber-400">Solved Grid (The Answer)</h3>
-        <div class="grid grid-cols-5 gap-2 sm:gap-3 p-4 bg-amber-100 dark:bg-slate-900 rounded-xl border-4 border-amber-200 dark:border-amber-900/50">
+        <div class="grid grid-cols-5 gap-2 sm:gap-3 p-4 bg-[#f4f4f4] rounded-[10px] border border-[#1a1a1a1a]">
           {#each solutionGrid as row, rIdx}
             {#each row as cell, cIdx}
               {#if cell !== ''}

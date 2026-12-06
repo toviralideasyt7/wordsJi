@@ -104,7 +104,7 @@
   <div class="mb-8">
     <AIHintCards gameName="Waffle" answer={data.words?.join(', ') ?? ''} hints={data.aiHints} showAnswerReveal={false} />
     <p class="mt-4 text-center text-sm text-slate-600">
-      Need help solving? <a href="/waffle-solver" class="font-semibold text-amber-700 hover:text-amber-800 underline">Try the free Waffle Solver &rarr;</a>
+      Need help solving? <a href="/waffle-solver" class="font-semibold text-[#0038ff] hover:text-[#0030d9] underline">Try the free Waffle Solver &rarr;</a>
     </p>
   </div>
 
@@ -113,14 +113,14 @@
 
     <div class="mt-8">
       <h3 class="text-xl font-bold text-slate-900 border-b-2 border-amber-200 pb-2 mb-6 flex items-center gap-2">
-        <FiHash class="text-amber-500" />
+        <FiHash class="text-[#767676]" />
         Word Definitions
       </h3>
 
       <div class="grid md:grid-cols-2 gap-8">
         <!-- Across Section -->
         <div>
-          <h4 class="flex items-center gap-2 text-sm font-black text-amber-600 uppercase tracking-widest mb-4">
+          <h4 class="flex items-center gap-2 text-sm font-black text-[#1a1a1a] uppercase tracking-widest mb-4">
             <FiArrowRight class="w-4 h-4" /> Across
           </h4>
           <div class="space-y-4">
@@ -130,7 +130,7 @@
                 <div class="flex items-baseline gap-2 mb-1">
                   <span class="text-lg font-black text-slate-900 uppercase tracking-tight">{word}</span>
                   {#if def?.type}
-                    <span class="text-[10px] font-bold text-amber-500 italic">({def.type})</span>
+                    <span class="text-[10px] font-bold text-[#767676] italic">({def.type})</span>
                   {/if}
                 </div>
                 <p class="text-slate-600 text-sm leading-snug">{def?.definition || 'No definition available.'}</p>
@@ -141,7 +141,7 @@
 
         <!-- Down Section -->
         <div>
-          <h4 class="flex items-center gap-2 text-sm font-black text-amber-600 uppercase tracking-widest mb-4">
+          <h4 class="flex items-center gap-2 text-sm font-black text-[#1a1a1a] uppercase tracking-widest mb-4">
             <FiArrowRight class="rotate-90 w-4 h-4" /> Down
           </h4>
           <div class="space-y-4">
@@ -151,7 +151,7 @@
                 <div class="flex items-baseline gap-2 mb-1">
                   <span class="text-lg font-black text-slate-900 uppercase tracking-tight">{word}</span>
                   {#if def?.type}
-                    <span class="text-[10px] font-bold text-amber-500 italic">({def.type})</span>
+                    <span class="text-[10px] font-bold text-[#767676] italic">({def.type})</span>
                   {/if}
                 </div>
                 <p class="text-slate-600 text-sm leading-snug">{def?.definition || 'No definition available.'}</p>

@@ -118,15 +118,15 @@
   const showTodayStrip = $derived(!cards.some((card) => card.href === '/today'));
 </script>
 
-<section aria-label="Keep exploring" class="mt-10">
+<section aria-label="Keep exploring" class="mt-12">
   <h2 class="mb-4 font-display text-xl font-semibold tracking-tight text-[#1a1a1a]">Keep exploring</h2>
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
     {#each cards as card}
       <a
         href={card.href}
-        class="group flex items-start gap-3 rounded-[10px] border border-[#1a1a1a1a] bg-white p-4 transition-colors hover:border-[#0038ff]"
+        class="group flex items-start gap-4 rounded-[10px] border border-[#1a1a1a1a] bg-white p-5 transition-colors hover:border-[#0038ff]"
       >
-        <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-[#1a1a1a] text-white">
+        <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-[#f4f4f4] text-[#1a1a1a]">
           {#if card.icon === 'calendar'}
             <svg class="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
           {:else if card.icon === 'solver'}
@@ -138,8 +138,8 @@
           {/if}
         </span>
         <span>
-          <span class="block font-semibold text-[#1a1a1a] group-hover:text-[#0038ff]">{card.title}</span>
-          <span class="block text-sm text-[#767676]">{card.sub}</span>
+          <span class="block text-[15px] font-semibold leading-snug text-[#1a1a1a] group-hover:text-[#0038ff]">{card.title}</span>
+          <span class="mt-1 block text-sm leading-relaxed text-[#767676]">{card.sub}</span>
         </span>
       </a>
     {/each}

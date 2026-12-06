@@ -101,7 +101,7 @@
         data-card-filter-input="today-search"
       />
     </div>
-    <button type="submit" class="border-l border-slate-200 dark:border-slate-700 bg-teal-600 hover:bg-teal-500 px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
+    <button type="submit" class="border-l border-[#1a1a1a1a] bg-[#0038ff] hover:bg-[#0030d9] px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
   </form>
 
   <!-- Game card grid -->
@@ -285,10 +285,10 @@
 
     <!-- Quick links -->
     <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-xl shadow-md shadow-teal-500/20 hover:-translate-y-0.5 transition-all text-sm">
+      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0038ff] hover:bg-[#0030d9] text-white font-bold rounded-full transition-colors text-sm">
         Try a Solver Tool
       </a>
-      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-sm">
+      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#1a1a1a] font-bold rounded-full border border-[#1a1a1a33] hover:border-[#1a1a1a] transition-colors text-sm">
         Browse Archives
       </a>
     </div>

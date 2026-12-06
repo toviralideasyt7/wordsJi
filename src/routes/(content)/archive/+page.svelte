@@ -79,7 +79,7 @@
       <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center">
         <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
       </div>
-      <span class="text-sm font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider">{archives.length} game archives</span>
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{archives.length} game archives</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Puzzle Answer Archives - Every Daily Game — Wordle, Quordle, Nerdle &amp; More
@@ -98,14 +98,13 @@
             href={archive.href}
             class="group relative block h-full bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-600"
           >
-            <div class="h-1 {archive.color}"></div>
             <div class="p-5">
               <div class="flex items-start gap-4">
-                <div class="flex-shrink-0 w-12 h-12 rounded-xl {archive.color} flex items-center justify-center text-white text-lg font-bold shadow-md group-hover:scale-105 transition-transform duration-200">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center text-white text-lg font-bold">
                   {archive.icon}
                 </div>
                 <div class="flex-1 min-w-0">
-                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-50 group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-50 group-hover:text-[#0038ff] transition-colors">
                     {archive.name} Archive
                   </h3>
                   <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">

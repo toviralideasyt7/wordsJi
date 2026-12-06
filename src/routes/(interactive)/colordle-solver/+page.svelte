@@ -285,10 +285,10 @@ const jsonLdSchema = JSON.stringify({
 
   <!-- Hero Banner -->
   <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-    <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
-      <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Daily Color Puzzle</p>
-      <h1 class="text-4xl font-black text-white sm:text-5xl">Colordle Solver</h1>
-      <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Enter color guesses and their similarity percentages. The solver filters named colors by Delta E distance to find the exact daily answer.</p>
+    <div class="rounded-[10px] border border-[#1a1a1a1a] bg-white px-6 py-10 text-center space-y-4">
+      <p class="inline-flex rounded-full bg-[#f4f4f4] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">Daily Color Puzzle</p>
+      <h1 class="text-4xl font-black text-[#1a1a1a] sm:text-5xl">Colordle Solver</h1>
+      <p class="text-lg text-[#474747] max-w-2xl mx-auto leading-relaxed">Enter color guesses and their similarity percentages. The solver filters named colors by Delta E distance to find the exact daily answer.</p>
     </div>
   </section>
 

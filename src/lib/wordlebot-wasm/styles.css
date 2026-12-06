@@ -511,8 +511,8 @@ select:focus-visible,
   min-height: 42px;
   padding: 0 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(83, 141, 78, 0.4);
-  background: var(--correct-color);
+  border: 1px solid #1a1a1a;
+  background: #1a1a1a;
   color: var(--button-text);
   font-weight: 700;
   font-size: 0.95rem;
@@ -522,7 +522,7 @@ select:focus-visible,
 
 .main-action:hover {
   transform: translateY(-1px);
-  background: var(--correct-color);
+  background: #1a1a1a;
   box-shadow: none;
 }
 
@@ -749,7 +749,7 @@ select:focus-visible,
 }
 
 #reset-button {
-  color: #8a3d30;
+  color: #474747;
 }
 
 .results-panel {
