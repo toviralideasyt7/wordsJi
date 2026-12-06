@@ -5049,7 +5049,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         }
       },
       {
-        heading: "The three errors that end Smashdle runs",
+        heading: "The three errors that end Wordle runs",
         paragraphs: [
           "Locking a yellow letter too early wastes a guess. Yellow means 'in the word, wrong place,' so leaving that letter parked in the same slot on the next guess chases a pattern that can never resolve. A strong solver never does this, it relocates yellows on every single pass.",
           "Repeating a gray letter is the other classic. Once a letter is banned, any guess that uses it wastes a whole slot for zero information, and the solver simply never suggests a word that contains a banned letter.",
@@ -5070,14 +5070,6 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
           body: "Green locks, yellow relocates, gray bans, at five letters, six letters, or ten. Learn the feedback once and every Wordle variant opens up."
         }
       },
-      {
-        heading: "Why this wordle solver hub is worth bookmarking",
-        paragraphs: [
-          "People search for 'all wordle solver', 'wordle variants', and 'wordle like games solver' thousands of times a day, and most of those searches are the same person in three moods: stuck on today's board, bored of the original, or trying to remember which clone they liked last week. This page answers all three, because the solver runs on every variant and the strategy above travels with it.",
-          "The solver is not about skipping the game. It is about not losing to a gap in vocabulary. On the days a seven-letter answer refuses to surface, learning what the word was beats burning a streak over a word you simply did not know. That is the honest trade, and it is a reasonable one to accept.",
-          "One honest limitation worth stating: the solver can't read your screen. You still have to type in the colors actually shown, and if a yellow is misread as a green, the filter quietly heads in the wrong direction. The tool is only ever as good as the feedback it receives, which is true of every solver on this site."
-        ]
-      }
     ],
     faqHeading: "Wordle solver hub questions",
     faqs: [

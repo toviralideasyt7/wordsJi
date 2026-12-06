@@ -39,7 +39,11 @@
         let isCanuckleTodayPage = $derived(config.appConfig.pageType === 'canuckle-daily');
         let solverArticleKey = $derived(
                 config.appConfig.pageType === 'solver'
-                        ? SOLVER_ARTICLE_KEYS[config.appConfig.game] ?? 'wordle-solver'
+                        ? config.appConfig.game === 'wordle' &&
+                          config.appConfig.wordLength &&
+                          config.appConfig.wordLength !== 5
+                                ? 'all-wordle-solver'
+                                : (SOLVER_ARTICLE_KEYS[config.appConfig.game] ?? 'wordle-solver')
                         : null
         );
         let isCanuckleArchivePage = $derived(config.appConfig.pageType === 'canuckle-archive');
