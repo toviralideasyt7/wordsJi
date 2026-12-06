@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-05T06:04:21.951Z",
+  "generatedAt": "2026-12-06T06:12:45.409Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -756,6 +756,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-06": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "3 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "M",
+      "ends_with": "O",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -819,6 +831,7 @@
     "2026-12-02": "The Globle puzzle for December 2, 2026 (2026-12-02) is live with today's answer confirmed. The answer runs 4 characters, starting with M and ending with I — see the letter hints above before you peek.",
     "2026-12-03": "The Globle puzzle for December 3, 2026 (2026-12-03) is live with today's answer confirmed. The answer runs 9 characters, starting with C and ending with E — see the letter hints above before you peek.",
     "2026-12-04": "The Globle puzzle for December 4, 2026 (2026-12-04) is live with today's answer confirmed. The answer runs 11 characters, starting with S and ending with A — see the letter hints above before you peek.",
-    "2026-12-05": "The Globle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with I — see the letter hints above before you peek."
+    "2026-12-05": "The Globle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with I — see the letter hints above before you peek.",
+    "2026-12-06": "The Globle puzzle for December 6, 2026 (2026-12-06) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with O — see the letter hints above before you peek."
   }
 }
