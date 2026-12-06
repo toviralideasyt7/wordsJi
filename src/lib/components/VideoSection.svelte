@@ -82,10 +82,7 @@
       sendPlay();
       setTimeout(sendPlay, 600);
       setTimeout(sendPlay, 1500);
-<<<<<<< Updated upstream
-=======
       setTimeout(sendPlay, 3000);
->>>>>>> Stashed changes
     });
     button.replaceWith(iframe);
   });
