@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-05T05:13:56.093Z",
+  "generatedAt": "2026-12-06T05:14:22.214Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -749,6 +749,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-06": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -812,6 +824,7 @@
     "2026-12-02": "The Canuckle puzzle for December 2, 2026 (#1663) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with T — see the letter hints above before you peek.",
     "2026-12-03": "The Canuckle puzzle for December 3, 2026 (#1664) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with R — see the letter hints above before you peek.",
     "2026-12-04": "The Canuckle puzzle for December 4, 2026 (#1665) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with Y — see the letter hints above before you peek.",
-    "2026-12-05": "The Canuckle puzzle for December 5, 2026 (#1666) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-05": "The Canuckle puzzle for December 5, 2026 (#1666) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-06": "The Canuckle puzzle for December 6, 2026 (#1667) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with Y — see the letter hints above before you peek."
   }
 }
