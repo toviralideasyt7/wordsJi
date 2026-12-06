@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-05T21:56:48.761Z",
+  "generatedAt": "2026-12-06T22:04:28.349Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -732,6 +732,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-07": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "K",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -794,6 +806,7 @@
     "2026-12-03": "The Searchle puzzle for December 3, 2026 (#310) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek.",
     "2026-12-04": "The Searchle puzzle for December 4, 2026 (#132) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek.",
     "2026-12-05": "The Searchle puzzle for December 5, 2026 (#133) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with S — see the letter hints above before you peek.",
-    "2026-12-06": "The Searchle puzzle for December 6, 2026 (#134) is live with today's answer confirmed. The answer runs 7 characters, starting with D and ending with D — see the letter hints above before you peek."
+    "2026-12-06": "The Searchle puzzle for December 6, 2026 (#134) is live with today's answer confirmed. The answer runs 7 characters, starting with D and ending with D — see the letter hints above before you peek.",
+    "2026-12-07": "The Searchle puzzle for December 7, 2026 (#135) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with K — see the letter hints above before you peek."
   }
 }

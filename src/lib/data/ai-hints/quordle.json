@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-05T21:56:49.785Z",
+  "generatedAt": "2026-12-06T22:04:29.285Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -760,6 +760,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V and K rarely show up; a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2026-12-07": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "4 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters."
     }
   },
   "prose": {
@@ -824,6 +836,7 @@
     "2026-12-03": "The Quordle puzzle for December 3, 2026 (#1774) is live with today's answer confirmed. The answer runs 20 characters, starting with E and ending with T — see the letter hints above before you peek.",
     "2026-12-04": "The Quordle puzzle for December 4, 2026 (#1775) is live with today's answer confirmed. The answer runs 20 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-05": "The Quordle puzzle for December 5, 2026 (#1776) is live with today's answer confirmed. The answer runs 20 characters, starting with J and ending with E — see the letter hints above before you peek.",
-    "2026-12-06": "The Quordle puzzle for December 6, 2026 (#1777) is live with today's answer confirmed. The answer runs 20 characters, starting with W and ending with G — see the letter hints above before you peek."
+    "2026-12-06": "The Quordle puzzle for December 6, 2026 (#1777) is live with today's answer confirmed. The answer runs 20 characters, starting with W and ending with G — see the letter hints above before you peek.",
+    "2026-12-07": "The Quordle puzzle for December 7, 2026 (#1778) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with L — see the letter hints above before you peek."
   }
 }
