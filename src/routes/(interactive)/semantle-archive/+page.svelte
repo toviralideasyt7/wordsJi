@@ -100,7 +100,7 @@
 <ArchiveCalendar
   gameName="Semantle"
   gameColor="teal"
-  gameIcon="??"
+  gameIcon="Se"
   {startDate}
   basePath="/semantle-archive"
   selectedDate={data.selectedDateKey}

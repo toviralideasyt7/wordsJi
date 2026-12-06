@@ -245,7 +245,7 @@ const jsonLdSchema = JSON.stringify({
     { label: 'Step 3', text: 'Find the answer from filtered results' },
   ];
 
-  const stepIcons = ['🔍', '⚡', '✓'];
+  const stepIcons = ['1', '2', '3'];
 
   const howToSteps = [
     { num: '1', text: 'Type a color name in the search box — "Sky Blue", "Coral", whatever you guessed in Colordle' },
@@ -294,9 +294,9 @@ const jsonLdSchema = JSON.stringify({
 
   <!-- Intent split: answer-seekers go to the daily page, solvers stay -->
   <section class="mx-auto max-w-5xl px-4 pb-6 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-slate-700">
+    <div class="rounded-[10px] border border-[#1a1a1a1a] bg-white px-5 py-4 text-sm leading-relaxed text-[#474747]">
       Looking for today's answer instead? For today's hints and the confirmed answer, see
-      <a href="/colordle-answer-today" class="font-bold text-teal-700 underline-offset-4 hover:underline">Today's Colordle Answer →</a>
+      <a href="/colordle-answer-today" class="font-bold text-[#0038ff] underline-offset-4 hover:underline">Today's Colordle Answer →</a>
     </div>
   </section>
 
@@ -332,8 +332,8 @@ const jsonLdSchema = JSON.stringify({
           <!-- Input Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6">
             <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white">
-                🔍
+              <div class="w-10 h-10 rounded-xl bg-[#1a1a1a] flex items-center justify-center text-white">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" /></svg>
               </div>
               <div>
                 <h2 class="text-lg font-bold text-slate-900">Enter Guess Data</h2>
@@ -430,7 +430,7 @@ const jsonLdSchema = JSON.stringify({
             <div class="bg-white rounded-2xl border border-slate-200 p-6">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-                  📚 Guess History
+                  Guess History
                 </h3>
                 <button onclick={handleReset} class="text-xs text-red-500 hover:text-red-600 flex items-center gap-1 font-semibold px-2.5 py-1 rounded-lg hover:bg-red-50 transition-colors">
                   ↻ Reset All
@@ -488,7 +488,7 @@ const jsonLdSchema = JSON.stringify({
             <div class="flex-1 overflow-y-auto max-h-[700px] pr-1">
               {#if candidates.length === 0}
                 <div class="h-48 flex flex-col items-center justify-center text-center">
-                  <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl mb-4">🎨</div>
+                  <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4"><span class="w-8 h-8 rounded-full border-2 border-slate-300 block"></span></div>
                   <p class="text-slate-500 font-medium">No matching colors found</p>
                   <p class="text-sm text-slate-400 mt-1">Double-check your percentages or reset to start over</p>
                   <button onclick={handleReset} class="mt-4 text-sm font-semibold text-teal-600 hover:text-pink-700 flex items-center gap-1">

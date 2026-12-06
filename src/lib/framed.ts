@@ -6,7 +6,7 @@ export interface FramedGameConfig {
   key: FramedGameType;
   label: string;
   description: string;
-  emoji: string;
+  code: string;
   referencePuzzle: number;
   color: string;
   gradient: string;
@@ -39,7 +39,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     key: 'daily',
     label: 'Framed Classic',
     description: 'Guess the movie from 6 frames, one revealed at a time.',
-    emoji: '🎬',
+    code: 'CL',
     referencePuzzle: 1483,
     color: '#e50914',
     gradient: 'bg-red-600'
@@ -48,7 +48,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     key: 'one-frame',
     label: 'One Frame',
     description: 'Guess the movie from just a single frame.',
-    emoji: '📸',
+    code: 'OF',
     referencePuzzle: 486,
     color: '#6366f1',
     gradient: 'bg-violet-600'
@@ -57,7 +57,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     key: 'titleshot',
     label: 'Titleshot',
     description: 'Guess the movie from a title card screenshot.',
-    emoji: '🔤',
+    code: 'TI',
     referencePuzzle: 302,
     color: '#f59e0b',
     gradient: 'bg-amber-600'
@@ -66,7 +66,7 @@ export const GAME_TYPES: FramedGameConfig[] = [
     key: 'poster',
     label: 'Poster',
     description: 'Guess the movie from its poster art.',
-    emoji: '🖼️',
+    code: 'PO',
     referencePuzzle: 252,
     color: '#10b981',
     gradient: 'bg-emerald-600'

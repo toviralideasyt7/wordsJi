@@ -78,9 +78,9 @@
       <span>{data.formattedDate}</span>
     </div>
 
-    <div class="flex items-center gap-3 mb-2">
+    <div class="mb-2">
       <h1 class="text-4xl font-bold text-slate-900">Waffle Answer Today ({data.formattedDate})</h1>
-      <div class="flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-amber-800 rounded-lg font-bold text-sm">
+      <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-[#1a1a1a] text-white rounded-full font-mono font-bold text-xs">
         <FiHash class="w-3.5 h-3.5" />
         <span>#{data.number}</span>
       </div>

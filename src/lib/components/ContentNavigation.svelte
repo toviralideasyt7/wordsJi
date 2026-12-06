@@ -88,7 +88,7 @@
       {#each games as game}
         <li>
           <a href={game.href} class="group flex h-9 items-center gap-2.5 rounded-[9px] px-2 text-[13.5px] font-medium text-[#474747] transition hover:bg-[#1a1a1a0f] hover:text-[#1a1a1a]">
-            <span class="flex size-6 shrink-0 items-center justify-center rounded-md {game.color} text-[10px] font-bold text-white">{game.letter}</span>
+            <span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#1a1a1a] text-[10px] font-bold text-white">{game.letter}</span>
             <span class="flex-1 truncate">{game.name} answer</span>
           </a>
         </li>
@@ -156,7 +156,7 @@
           {#each games as game}
             <li>
               <a href={game.href} class="flex h-9 items-center gap-2.5 rounded-[9px] px-2 text-[13.5px] font-medium text-[#474747] transition hover:bg-[#1a1a1a0f] hover:text-[#1a1a1a]">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-md {game.color} text-[10px] font-bold text-white">{game.letter}</span>
+                <span class="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#1a1a1a] text-[10px] font-bold text-white">{game.letter}</span>
                 <span class="flex-1 truncate">{game.name} answer</span>
               </a>
             </li>

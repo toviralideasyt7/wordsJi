@@ -250,13 +250,13 @@
           onclick={() => viewMode = 'calendar'}
           class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'calendar' ? `${colors.gradient} text-white` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
         >
-          📅 Calendar
+          Calendar
         </button>
         <button
           onclick={() => viewMode = 'list'}
           class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {viewMode === 'list' ? `${colors.gradient} text-white` : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'}"
         >
-          📋 List
+          List
         </button>
       </div>
 
@@ -301,8 +301,8 @@
         </div>
 
         <!-- Quick Month Jump -->
-        <div class="px-4 py-3 sm:px-5 border-b border-slate-100 dark:border-slate-700 overflow-x-auto">
-          <div class="flex gap-1.5 min-w-max">
+        <div class="px-4 py-3 sm:px-5 border-b border-slate-100 dark:border-slate-700">
+          <div class="flex flex-wrap gap-1.5">
             {#each availableMonths.slice(0, 12) as m}
               <button
                 onclick={() => goToMonth(m.date)}

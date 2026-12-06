@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { fade, fly } from 'svelte/transition';
-	
-	// Default values if page status/error aren't available
+
 	let status = $derived(page.status || 404);
 	let message = $derived(page.error?.message || 'Page not found');
-	
+
 	const gameLinks = [
-		{ name: '5-Letter Wordle Solver', url: '/wordle-solver', icon: '📝', color: 'bg-teal-600' },
-		{ name: 'Quordle Solver', url: '/quordle-solver', icon: '🔢', color: 'bg-blue-600' },
-		{ name: 'Phoodle Answer', url: '/phoodle-answer-today', icon: '🍳', color: 'bg-orange-600' },
-		{ name: 'Semantle Answer', url: '/semantle-answer-today', icon: '🧠', color: 'bg-purple-600' }
+		{ name: '5-Letter Wordle Solver', url: '/wordle-solver' },
+		{ name: 'Quordle Solver', url: '/quordle-solver' },
+		{ name: 'Phoodle Answer', url: '/phoodle-answer-today' },
+		{ name: 'Semantle Answer', url: '/semantle-answer-today' }
 	];
 </script>
 
@@ -20,100 +18,39 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<div class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-slate-950">
-	<!-- Animated Background Elements -->
+<div class="flex min-h-[70vh] items-center justify-center p-4">
+	<div class="w-full max-w-2xl rounded-[10px] border border-[#1a1a1a1a] bg-white p-8 text-center sm:p-12">
+		<p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#767676]">Error {status}</p>
+		<h1 class="mt-3 font-display text-7xl font-semibold tracking-tight text-[#1a1a1a] sm:text-8xl">{status}</h1>
+		<h2 class="mt-4 font-display text-2xl font-semibold tracking-tight text-[#1a1a1a] sm:text-3xl">
+			{status === 404 ? "We couldn't find that word..." : 'Oops! Something went wrong.'}
+		</h2>
+		<p class="mx-auto mb-10 mt-3 max-w-md text-lg leading-relaxed text-[#474747]">
+			{status === 404
+				? "Looks like you searched for a term that isn't in our dictionary. Don't worry, let's get you back to solving puzzles!"
+				: message}
+		</p>
 
-	<!-- Main Card Content -->
-	<div 
-		in:fly={{ y: 50, duration: 800, delay: 200 }} 
-		class="relative z-10 w-full max-w-2xl"
-	>
-		<div class="glass-card rounded-3xl p-8 sm:p-12 text-center border border-white/10 backdrop-blur-xl bg-slate-900/60 overflow-hidden relative">
-			
-			<!-- Decorative Top Border Glow -->
-			<div class="absolute top-0 left-0 w-full h-1 bg-slate-900 opacity-80"></div>
-
-			<!-- Error Status Code -->
-			<div class="relative inline-block mb-6">
-				<h1 class="text-8xl sm:text-9xl font-black text-slate-900 tracking-tighter drop-shadow-xl select-none">
-					{status}
-				</h1>
-				<!-- Floating glitch effect behind number -->
-				<div class="absolute inset-0 text-8xl sm:text-9xl font-black text-teal-500/30 blur-sm mix-blend-screen transform -translate-x-1 translate-y-1 select-none pointer-events-none" aria-hidden="true">
-					{status}
-				</div>
-				<div class="absolute inset-0 text-8xl sm:text-9xl font-black text-purple-500/30 blur-sm mix-blend-screen transform translate-x-1 -translate-y-1 select-none pointer-events-none" aria-hidden="true">
-					{status}
-				</div>
-			</div>
-
-			<h2 class="text-2xl sm:text-3xl font-bold text-white mb-4 tracking-tight">
-				{status === 404 ? "We couldn't find that word..." : "Oops! Something went wrong."}
-			</h2>
-			
-			<p class="text-slate-300 mb-10 max-w-md mx-auto text-lg leading-relaxed">
-				{status === 404 
-					? "Looks like you searched for a term that isn't in our dictionary. Don't worry, let's get you back to solving puzzles!" 
-					: message}
-			</p>
-
-			<!-- Quick Navigation Grid -->
-			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left">
-				{#each gameLinks as link, i}
-					<a 
-						href={link.url}
-						class="group relative flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl hover:shadow-{link.color.split('-')[1]}/20"
-						in:fade={{ delay: 400 + (i * 100), duration: 500 }}
-					>
-						<!-- Colorful Icon Container -->
-						<div class="w-12 h-12 flex items-center justify-center rounded-xl {link.color} shadow-inner text-xl">
-							{link.icon}
-						</div>
-						
-						<div class="flex-1">
-							<span class="block font-semibold text-slate-100 group-hover:text-white transition-colors">{link.name}</span>
-							<span class="block text-sm text-slate-400">Play now &rarr;</span>
-						</div>
-					</a>
-				{/each}
-			</div>
-
-			<!-- Back to Home Button -->
-			<a 
-				href="/"
-				class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-white bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all duration-300 hover:shadow-lg hover:shadow-slate-900/50 hover:scale-105 group"
-			>
-				<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-				</svg>
-				Return Home
-			</a>
+		<div class="mb-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-2">
+			{#each gameLinks as link}
+				<a
+					href={link.url}
+					class="group flex items-center justify-between gap-4 rounded-[10px] border border-[#1a1a1a1a] bg-white p-4 transition-colors hover:border-[#0038ff]"
+				>
+					<span class="font-semibold text-[#1a1a1a] group-hover:text-[#0038ff]">{link.name}</span>
+					<span class="text-sm font-semibold text-[#0038ff]">Open →</span>
+				</a>
+			{/each}
 		</div>
+
+		<a
+			href="/"
+			class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1a1a1a] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0038ff]"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+			</svg>
+			Return Home
+		</a>
 	</div>
 </div>
-
-<style>
-	/* Background blobs animation */
-	@keyframes blob {
-		0% { transform: translate(0px, 0px) scale(1); }
-		33% { transform: translate(30px, -50px) scale(1.1); }
-		66% { transform: translate(-20px, 20px) scale(0.9); }
-		100% { transform: translate(0px, 0px) scale(1); }
-	}
-	
-	.animate-blob {
-		animation: blob 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-	}
-	
-	.animation-delay-2000 {
-		animation-delay: 2s;
-	}
-	
-	.animation-delay-4000 {
-		animation-delay: 4s;
-	}
-
-	.glass-card {
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-	}
-</style>

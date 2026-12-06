@@ -25,8 +25,8 @@
           {game.description}
         </p>
       </div>
-      <span class="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-xl">
-        {game.emoji}
+      <span class="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 font-mono text-sm font-bold text-slate-700">
+        {game.code}
       </span>
     </div>
 

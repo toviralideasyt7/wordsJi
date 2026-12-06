@@ -100,7 +100,7 @@
 <ArchiveCalendar
   gameName="Quordle"
   gameColor="teal"
-  gameIcon="4??"
+  gameIcon="Qu"
   {startDate}
   basePath="/quordle-archive"
   selectedDate={data.selectedDateKey}

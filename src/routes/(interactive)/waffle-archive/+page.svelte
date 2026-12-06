@@ -100,7 +100,7 @@
 <ArchiveCalendar
   gameName="Waffle"
   gameColor="teal"
-  gameIcon="??"
+  gameIcon="Wa"
   {startDate}
   basePath="/waffle-archive"
   selectedDate={data.selectedDateKey}

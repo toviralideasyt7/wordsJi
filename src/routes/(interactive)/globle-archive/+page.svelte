@@ -100,7 +100,7 @@
 <ArchiveCalendar
   gameName="Globle"
   gameColor="teal"
-  gameIcon="??"
+  gameIcon="Gl"
   {startDate}
   basePath="/globle-archive"
   selectedDate={data.selectedDateKey}

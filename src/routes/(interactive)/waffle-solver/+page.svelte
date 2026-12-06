@@ -303,7 +303,7 @@
             disabled={loading}
             class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white rounded-xl font-bold text-sm shadow-md shadow-teal-600/20 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
           >
-            {loading ? 'Fetching...' : 'Auto Fill Today'} {!loading ? '🚀' : ''}
+            {loading ? 'Fetching...' : 'Auto Fill Today'}
           </button>
 
           <div class="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
@@ -326,7 +326,7 @@
             onclick={clearGrid}
             class="px-4 py-2.5 bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-500 rounded-xl font-bold text-sm transition-all flex items-center gap-2"
           >
-            🗑️ Reset
+            Reset
           </button>
         </div>
       </div>

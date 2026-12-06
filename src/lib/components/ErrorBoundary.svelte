@@ -36,7 +36,7 @@
             <!-- Default Fallback UI -->
             <div class="min-h-[50vh] flex flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-900 rounded-2xl border border-red-100 dark:border-red-900/30 shadow-sm m-4">
                 <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-4">
-                    <span class="text-3xl">⚠️</span>
+                    <span class="font-mono text-sm font-bold text-red-600">!</span>
                 </div>
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">Something went wrong</h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-md">

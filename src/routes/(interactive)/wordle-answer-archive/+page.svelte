@@ -138,7 +138,7 @@ import { getPuzzleDateForGame } from '$lib/puzzle-window';
 <ArchiveCalendar
   gameName="Wordle"
   gameColor="teal"
-  gameIcon="??"
+  gameIcon="W"
   {startDate}
   startNumber={0}
   basePath="/wordle-answer-archive"
