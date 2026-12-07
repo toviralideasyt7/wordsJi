@@ -1,6 +1,6 @@
 {
   "game": "colorfle",
-  "generatedAt": "2026-12-06T15:47:00.219Z",
+  "generatedAt": "2026-12-07T16:34:23.683Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -772,6 +772,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 13 letters."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "O",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K and V rarely show up; a repeated letter hides one of the slots; it runs long at 15 letters."
     }
   },
   "prose": {
@@ -837,6 +849,7 @@
     "2026-12-04": "The Colorfle puzzle for December 4, 2026 (#1684) is live with today's answer confirmed. The answer runs 15 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-05": "The Colorfle puzzle for December 5, 2026 (#1685) is live with today's answer confirmed. The answer runs 22 characters, starting with P and ending with A — see the letter hints above before you peek.",
     "2026-12-06": "The Colorfle puzzle for December 6, 2026 (#1686) is live with today's answer confirmed. The answer runs 19 characters, starting with B and ending with R — see the letter hints above before you peek.",
-    "2026-12-07": "The Colorfle puzzle for December 7, 2026 (#1687) is live with today's answer confirmed. The answer runs 13 characters, starting with B and ending with E — see the letter hints above before you peek."
+    "2026-12-07": "The Colorfle puzzle for December 7, 2026 (#1687) is live with today's answer confirmed. The answer runs 13 characters, starting with B and ending with E — see the letter hints above before you peek.",
+    "2026-12-08": "The Colorfle puzzle for December 8, 2026 (#1688) is live with today's answer confirmed. The answer runs 15 characters, starting with O and ending with Y — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-06T22:04:28.436Z",
+  "generatedAt": "2026-12-07T16:32:55.095Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -771,6 +771,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "I",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -836,6 +848,7 @@
     "2026-12-04": "The Semantle puzzle for December 4, 2026 (#1770) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with D — see the letter hints above before you peek.",
     "2026-12-05": "The Semantle puzzle for December 5, 2026 (#1771) is live with today's answer confirmed. The answer runs 7 characters, starting with T and ending with E — see the letter hints above before you peek.",
     "2026-12-06": "The Semantle puzzle for December 6, 2026 (#1772) is live with today's answer confirmed. The answer runs 10 characters, starting with A and ending with E — see the letter hints above before you peek.",
-    "2026-12-07": "The Semantle puzzle for December 7, 2026 (#1773) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with N — see the letter hints above before you peek."
+    "2026-12-07": "The Semantle puzzle for December 7, 2026 (#1773) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with N — see the letter hints above before you peek.",
+    "2026-12-08": "The Semantle puzzle for December 8, 2026 (#1774) is live with today's answer confirmed. The answer runs 4 characters, starting with I and ending with A — see the letter hints above before you peek."
   }
 }

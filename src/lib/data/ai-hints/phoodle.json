@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-06T15:46:59.973Z",
+  "generatedAt": "2026-12-07T16:34:22.514Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -777,6 +777,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "D",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -842,6 +854,7 @@
     "2026-12-04": "The Phoodle puzzle for December 4, 2026 (2026-12-04) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with H — see the letter hints above before you peek.",
     "2026-12-05": "The Phoodle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with E — see the letter hints above before you peek.",
     "2026-12-06": "The Phoodle puzzle for December 6, 2026 (2026-12-06) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek.",
-    "2026-12-07": "The Phoodle puzzle for December 7, 2026 (2026-12-07) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with E — see the letter hints above before you peek."
+    "2026-12-07": "The Phoodle puzzle for December 7, 2026 (2026-12-07) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with E — see the letter hints above before you peek.",
+    "2026-12-08": "The Phoodle puzzle for December 8, 2026 (2026-12-08) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with R — see the letter hints above before you peek."
   }
 }

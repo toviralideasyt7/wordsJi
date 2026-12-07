@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-06T22:05:55.968Z",
+  "generatedAt": "2026-12-07T16:34:22.522Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -772,6 +772,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Z."
     }
   },
   "prose": {
@@ -837,6 +849,7 @@
     "2026-12-04": "The Betweenle puzzle for December 4, 2026 (#1359) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with Y — see the letter hints above before you peek.",
     "2026-12-05": "The Betweenle puzzle for December 5, 2026 (#1360) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with D — see the letter hints above before you peek.",
     "2026-12-06": "The Betweenle puzzle for December 6, 2026 (#1361) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with T — see the letter hints above before you peek.",
-    "2026-12-07": "The Betweenle puzzle for December 7, 2026 (#1362) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with E — see the letter hints above before you peek."
+    "2026-12-07": "The Betweenle puzzle for December 7, 2026 (#1362) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with E — see the letter hints above before you peek.",
+    "2026-12-08": "The Betweenle puzzle for December 8, 2026 (#1363) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with E — see the letter hints above before you peek."
   }
 }

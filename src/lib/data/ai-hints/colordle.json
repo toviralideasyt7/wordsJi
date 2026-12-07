@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-06T15:47:00.477Z",
+  "generatedAt": "2026-12-07T16:32:55.843Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -775,6 +775,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of V rarely shows up."
     }
   },
   "prose": {
@@ -840,6 +852,7 @@
     "2026-12-04": "The Colordle puzzle for December 4, 2026 (#1715) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with L — see the letter hints above before you peek.",
     "2026-12-05": "The Colordle puzzle for December 5, 2026 (#1716) is live with today's answer confirmed. The answer runs 8 characters, starting with I and ending with F — see the letter hints above before you peek.",
     "2026-12-06": "The Colordle puzzle for December 6, 2026 (#1717) is live with today's answer confirmed. The answer runs 8 characters, starting with H and ending with B — see the letter hints above before you peek.",
-    "2026-12-07": "The Colordle puzzle for December 7, 2026 (#1718) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-07": "The Colordle puzzle for December 7, 2026 (#1718) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-08": "The Colordle puzzle for December 8, 2026 (#1719) is live with today's answer confirmed. The answer runs 8 characters, starting with N and ending with E — see the letter hints above before you peek."
   }
 }
