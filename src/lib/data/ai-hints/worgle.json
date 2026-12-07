@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-06T22:04:28.471Z",
+  "generatedAt": "2026-12-07T19:56:37.304Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -771,6 +771,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-08": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "C",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -836,6 +848,7 @@
     "2026-12-04": "The Worgle puzzle for December 4, 2026 (#1787) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with N — see the letter hints above before you peek.",
     "2026-12-05": "The Worgle puzzle for December 5, 2026 (#1788) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
     "2026-12-06": "The Worgle puzzle for December 6, 2026 (#1789) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
-    "2026-12-07": "The Worgle puzzle for December 7, 2026 (#1790) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with E — see the letter hints above before you peek."
+    "2026-12-07": "The Worgle puzzle for December 7, 2026 (#1790) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with E — see the letter hints above before you peek.",
+    "2026-12-08": "The Worgle puzzle for December 8, 2026 (#1791) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with C — see the letter hints above before you peek."
   }
 }
