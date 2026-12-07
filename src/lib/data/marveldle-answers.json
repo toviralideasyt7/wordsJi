@@ -4056,5 +4056,59 @@
       ]
     },
     "solvedAt": "2026-12-06T15:59:10.504Z"
+  },
+  "2026-12-07": {
+    "date": "2026-12-07",
+    "dateId": "12/7/2026 12:00:00 AM",
+    "comics": {
+      "id": "whiplash",
+      "name": "Whiplash",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Energy",
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1967,
+      "firstApparitionComicTitle": "Tales of Suspense #97",
+      "keywords": [
+        "marco scalotti",
+        "scalotti"
+      ]
+    },
+    "mcu": {
+      "id": "kangtheconqueror",
+      "name": "Kang the Conqueror",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Energy",
+        "Technological",
+        "ForceFields"
+      ],
+      "origin": "Earth",
+      "actorName": "Jonathan Majors",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "KangsEmpire"
+      ],
+      "keywords": [
+        "conqueror",
+        "victor",
+        "timely",
+        "victor timely",
+        "the conqueror"
+      ]
+    },
+    "solvedAt": "2026-12-07T06:05:55.993Z"
   }
 }
