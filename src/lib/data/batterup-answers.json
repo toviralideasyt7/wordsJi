@@ -1461,5 +1461,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-10/01/57549727-30005cbb-322054cb-csvm-diamondgcp-asset-4000K.mp4",
     "sourceDate": "2026-12-06",
     "fetchedAt": "2026-12-06T14:38:34.661Z"
+  },
+  "2026-12-07": {
+    "date": "2026-12-07",
+    "gameNumber": 1023,
+    "player": {
+      "player_name": "Samuel Basallo",
+      "player_id": "4917646",
+      "team_name": "Orioles",
+      "born": "D.R.",
+      "birth_date": "2004-08-13",
+      "position": [
+        "C"
+      ],
+      "debut": 2025,
+      "jersey_number": 29
+    },
+    "videoDescription": "[07/03/26 : BAL 3 - 0 CIN] Samuel Basallo increases the Orioles' lead with a two-run home run to left field in the top of the 3rd inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/03/c28acac5-3fc8c531-13a890ec-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-07",
+    "fetchedAt": "2026-12-07T17:26:57.414Z"
   }
 }
