@@ -101,11 +101,20 @@
     }
   ];
 
+  const usedSolvers = new Set<SolverCard>();
   const groupedSolvers = solverGroups
-    .map((g) => ({ ...g, items: g.hrefs.map((h) => solvers.find((s) => s.href === h)).filter((s) => s !== undefined) }))
+    .map((g) => ({
+      ...g,
+      items: g.hrefs
+        .map((h) => {
+          const found = solvers.find((s) => s.href === h && !usedSolvers.has(s));
+          if (found) usedSolvers.add(found);
+          return found;
+        })
+        .filter((s) => s !== undefined)
+    }))
     .filter((g) => g.items.length > 0);
-  const groupedHrefs = new Set(groupedSolvers.flatMap((g) => g.hrefs));
-  const otherSolvers = solvers.filter((s) => !groupedHrefs.has(s.href));
+  const otherSolvers = solvers.filter((s) => !usedSolvers.has(s));
 
   const faqs = [
     {

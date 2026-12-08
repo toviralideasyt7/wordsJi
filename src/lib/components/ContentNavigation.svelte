@@ -4,7 +4,7 @@
   const navLinks = [
     { name: 'Home', href: '/', count: '', icon: 'home' },
     { name: "Today's Answers", href: '/today', count: '27', icon: 'calendar' },
-    { name: 'Solvers', href: '/solver', count: '51', icon: 'wrench' },
+    { name: 'Solvers', href: '/solver', count: '50', icon: 'wrench' },
     { name: 'Archives', href: '/archive', count: '20', icon: 'archive' },
     { name: 'Guides', href: '/guides', count: '20', icon: 'book' },
     { name: 'About', href: '/about', count: '', icon: 'info' },
@@ -22,7 +22,11 @@
   ];
 
   function isActive(pathname: string, href: string) {
-    return pathname === href || (href !== '/' && pathname.startsWith(href));
+    if (pathname === href || (href !== '/' && pathname.startsWith(href))) return true;
+    if (href === '/today') return pathname.includes('-answer-today');
+    if (href === '/solver') return pathname.endsWith('-solver');
+    if (href === '/archive') return pathname.endsWith('-archive');
+    return false;
   }
 </script>
 
