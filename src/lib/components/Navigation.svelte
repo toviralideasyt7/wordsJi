@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores';
+  import { tileGradient } from '$lib/tile';
 
   const navLinks = [
     { name: 'Home', href: '/', count: '', icon: 'home' },
@@ -41,7 +42,7 @@
 
   <div class="px-3 pb-2">
     <form action="/" method="get">
-      <div class="flex h-10 w-full items-center gap-2.5 rounded-full border border-[#d4d4d4] bg-white px-3 text-[13.5px] text-[#767676] shadow-[inset_0_-2px_0_rgba(26,26,26,0.1)] transition-colors focus-within:border-[#a8a8a8]">
+      <div class="flex h-10 w-full items-center gap-2.5 rounded-[10px] border border-[#d4d4d4] bg-white px-3 text-[13.5px] text-[#767676] shadow-[inset_0_-2px_0_rgba(26,26,26,0.1)] transition-colors focus-within:border-[#a8a8a8]">
         <svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
         <input id="sidebar-search" type="search" name="q" placeholder="Search games" aria-label="Search games and solvers" class="w-full min-w-0 flex-1 bg-transparent text-[#1a1a1a] outline-none placeholder:text-[#a8a8a8]" />
         <span class="flex shrink-0 gap-0.5">
@@ -92,7 +93,7 @@
       {#each games as game}
         <li>
           <a href={game.href} class="group flex h-10 items-center gap-2.5 rounded-[9px] px-2 text-sm font-medium text-[#474747] transition hover:bg-[#1a1a1a0d] hover:text-[#1a1a1a]">
-            <span class="flex size-6 shrink-0 items-center justify-center rounded-md {game.color} text-[10px] font-bold text-white">{game.letter}</span>
+            <span class="flex size-6 shrink-0 items-center justify-center rounded-md {tileGradient(game.color)} text-[10px] font-bold text-white">{game.letter}</span>
             <span class="flex-1 truncate">{game.name} answer</span>
           </a>
         </li>
@@ -160,7 +161,7 @@
           {#each games as game}
             <li>
               <a href={game.href} class="flex h-10 items-center gap-2.5 rounded-[9px] px-2 text-sm font-medium text-[#474747] transition hover:bg-[#1a1a1a0d] hover:text-[#1a1a1a]">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-md {game.color} text-[10px] font-bold text-white">{game.letter}</span>
+                <span class="flex size-6 shrink-0 items-center justify-center rounded-md {tileGradient(game.color)} text-[10px] font-bold text-white">{game.letter}</span>
                 <span class="flex-1 truncate">{game.name} answer</span>
               </a>
             </li>

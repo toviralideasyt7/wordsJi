@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tileGradient } from '$lib/tile';
 	let {
 		name,
 		href,
@@ -31,7 +32,7 @@
 >
 	<div class="flex h-full flex-col">
 		<div class="mb-4 flex items-start justify-between">
-			<div class="flex size-11 items-center justify-center rounded-[10px] text-lg font-bold text-white {color} {color.includes('from-') ? 'bg-gradient-to-br' : ''}">
+			<div class="flex size-12 items-center justify-center rounded-xl text-lg font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] {tileGradient(color)}">
 				{icon}
 			</div>
 			{#if isPopular}
@@ -45,11 +46,8 @@
 		</p>
 
 		{#if !disabled}
-			<div class="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#474747] transition-colors group-hover:text-[#0038ff]">
+			<div class="mt-5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#a8a8a8] transition-colors group-hover:text-[#0038ff]">
 				{actionText}
-				<svg class="h-3.5 w-3.5 transform transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-				</svg>
 			</div>
 		{:else}
 			<div class="mt-5 inline-block self-start rounded-md bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[#767676]">

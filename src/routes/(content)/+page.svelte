@@ -4,7 +4,8 @@
     generateWebPageSchema
   } from '$lib/seo';
   import { GUIDES } from '$lib/content/guides';
-  import AdSlot from '$lib/components/AdSlot.svelte';
+  import { tileGradient } from '$lib/tile';
+  import SponsorCard from '$lib/components/SponsorCard.svelte';
 
   // Most useful evergreen guides for the homepage internal-link cluster.
   const popularGuides = GUIDES.filter((g) =>
@@ -142,6 +143,10 @@
   </div>
 </div>
 
+<div class="pt-10">
+  <SponsorCard />
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════
      TODAY'S ANSWERS SECTION
      ═══════════════════════════════════════════════════════════ -->
@@ -153,14 +158,16 @@
         01 · Updated for {todayStr}
       </div>
       <h2 class="font-display text-5xl sm:text-6xl font-normal text-[#1a1a1a] tracking-[-0.02em]">Today's Answers</h2>
-      <p class="mt-3 text-slate-500 dark:text-slate-400 max-w-xl">Verified answers for every daily puzzle, refreshed on each game&apos;s reset.</p>
     </div>
-    <a href="/today" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition-colors shrink-0">
-      View all answers
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-    </a>
+    <div class="max-w-[320px] shrink-0">
+      <p class="text-[15px] leading-relaxed text-[#767676]">Verified answers for every daily puzzle, refreshed on each game&apos;s reset.</p>
+      <a href="/today" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a1a1a] hover:text-[#0038ff] transition-colors">
+        View all answers
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </a>
+    </div>
   </header>
-  <ul class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" aria-label="Today's answer pages">
+  <ul class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" aria-label="Today's answer pages">
     {#each answerTodayGames as game}
       <li
         data-card-filter-item="home-search"
@@ -173,7 +180,7 @@
             class="group block h-full rounded-2xl border border-[#e5e5e5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(26,26,26,0.04),0_12px_32px_-16px_rgba(26,26,26,0.18)] sm:p-6 dark:border-slate-700 dark:bg-slate-800"
           >
             <div class="flex items-start justify-between mb-4">
-              <div class="flex size-11 items-center justify-center rounded-[10px] text-lg font-bold text-white sm:size-12 sm:text-xl {game.color}">
+              <div class="flex size-11 items-center justify-center rounded-xl text-lg font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:text-xl {tileGradient(game.color)}">
                 {game.icon}
               </div>
               {#if game.isPopular}
@@ -183,7 +190,7 @@
               {/if}
             </div>
             <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50 leading-tight">{game.name}</h3>
-            <div class="mt-4 flex items-center gap-1.5 text-[13px] font-medium text-[#474747] group-hover:text-[#0038ff] transition-colors">
+            <div class="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#a8a8a8] group-hover:text-[#0038ff] transition-colors">
               Answer
               <svg class="w-3 h-3 ml-1.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -197,9 +204,6 @@
   <p class="mt-6 text-center text-slate-500" hidden data-card-filter-empty="home-search" data-empty-scope="answers">No answer pages matched your search.</p>
 </section>
 
-<div class="py-10">
-  <AdSlot name="homeAfterAnswers" />
-</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      SOLVER TOOLS SECTION — Subtle grid background
@@ -213,14 +217,16 @@
           02 · Smart Tools
         </div>
         <h2 class="font-display text-5xl sm:text-6xl font-normal text-[#1a1a1a] tracking-[-0.02em]">Solver Tools</h2>
-        <p class="mt-3 text-slate-500 dark:text-slate-400 max-w-xl">Stuck? Enter your clues and let the solver narrow it down.</p>
       </div>
-      <a href="/solver" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition-colors shrink-0">
-        View all solvers
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-      </a>
+      <div class="max-w-[320px] shrink-0">
+        <p class="text-[15px] leading-relaxed text-[#767676]">Stuck? Enter your clues and let the solver narrow it down.</p>
+        <a href="/solver" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a1a1a] hover:text-[#0038ff] transition-colors">
+          View all solvers
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
     </header>
-    <ul class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" aria-label="Solver tools">
+    <ul class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" aria-label="Solver tools">
       {#each solverTools as tool}
         <li
           data-card-filter-item="home-search"
@@ -233,7 +239,7 @@
               class="group block h-full rounded-2xl border border-[#e5e5e5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(26,26,26,0.04),0_12px_32px_-16px_rgba(26,26,26,0.18)] sm:p-6 dark:border-slate-700 dark:bg-slate-800"
             >
               <div class="flex items-start justify-between mb-4">
-                <div class="flex size-11 items-center justify-center rounded-[10px] text-lg font-bold text-white sm:size-12 sm:text-xl {tool.color}">
+                <div class="flex size-11 items-center justify-center rounded-xl text-lg font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:text-xl {tileGradient(tool.color)}">
                   {tool.icon}
                 </div>
                 {#if tool.isPopular}
@@ -243,7 +249,7 @@
                 {/if}
               </div>
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50 leading-tight">{tool.name}</h3>
-              <div class="mt-4 flex items-center gap-1.5 text-[13px] font-medium text-[#474747] group-hover:text-[#0038ff] transition-colors">
+              <div class="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#a8a8a8] group-hover:text-[#0038ff] transition-colors">
                 Solver
                 <svg class="w-3 h-3 ml-1.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -258,9 +264,6 @@
   </div>
 </section>
 
-<div class="py-10">
-  <AdSlot name="homeAfterSolvers" />
-</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      WHY WORDAUDITOR — Feature cards

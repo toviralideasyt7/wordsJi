@@ -78,6 +78,16 @@
     </p>
   </div>
 
+  <div class="mb-8 rounded-2xl border border-[#e5e5e5] bg-[#fdf6e0] p-6">
+    <h2 class="text-xl font-bold text-[#1a1a1a] mb-2">Sponsor a slot</h2>
+    <p class="text-sm leading-relaxed text-[#474747] max-w-2xl">
+      WordAuditor runs sponsor slots on the homepage — a logo tile, your name and one line about your product, seen by puzzle players every day. Want one? Email us with your product and the line you'd like to run.
+    </p>
+    <a href="mailto:blog@wordauditor.com?subject=Sponsor%20slot%20on%20WordAuditor" class="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-[#1a1a1a] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0038ff]">
+      Email about sponsoring →
+    </a>
+  </div>
+
   <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
     <div class="lg:col-span-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800/50 p-6">
       <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50 mb-3">Email Us Directly</h2>
