@@ -88,10 +88,10 @@
   <!-- Page header -->
   <header class="mb-12">
     <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-xl bg-[#14161c] flex items-center justify-center">
+      <div class="w-10 h-10 rounded-xl bg-[#1a1a1a] flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
       </div>
-      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7b7f8a]">{todayStr}</span>
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{todayStr}</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Today's Puzzle Answers — Wordle, Quordle, Nerdle, Colordle &amp; More
@@ -113,18 +113,18 @@
         data-card-filter-input="today-search"
       />
     </div>
-    <button type="submit" class="border-l border-[#e6e7ea] bg-[#2b8bf2] hover:bg-[#1f78dc] px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
+    <button type="submit" class="border-l border-[#e5e5e5] bg-[#0038ff] hover:bg-[#0030d9] px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
   </form>
 
   <!-- Answer groups, Toffeekit /tools pattern -->
   {#each groupedToday as group}
     <section class="mb-12" aria-label={group.title}>
       <header class="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c]">{group.title}</h2>
-        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{group.items.length} games</span>
-        <p class="w-full text-[15px] text-[#7b7f8a]">{group.blurb}</p>
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#1a1a1a]">{group.title}</h2>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#767676]">{group.items.length} games</span>
+        <p class="w-full text-[15px] text-[#767676]">{group.blurb}</p>
       </header>
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-5">
         {#each group.items as game}
           <li data-card-filter-item="today-search" data-filter-section="answers" data-search-text={`${game.name} ${game.description} ${game.href}`}>
             <article class="h-full">
@@ -136,7 +136,7 @@
     </section>
   {/each}
   {#if otherToday.length > 0}
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" aria-label="More answer pages">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-5" aria-label="More answer pages">
       {#each otherToday as game}
         <li data-card-filter-item="today-search" data-filter-section="answers" data-search-text={`${game.name} ${game.description} ${game.href}`}>
           <article class="h-full">
@@ -317,10 +317,10 @@
 
     <!-- Quick links -->
     <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-[#2b8bf2] hover:bg-[#1f78dc] text-white font-bold rounded-full transition-colors text-sm">
+      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0038ff] hover:bg-[#0030d9] text-white font-bold rounded-full transition-colors text-sm">
         Try a Solver Tool
       </a>
-      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#14161c] font-bold rounded-full border border-[#d8dade] hover:border-[#14161c] transition-colors text-sm">
+      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#1a1a1a] font-bold rounded-full border border-[#d4d4d4] hover:border-[#1a1a1a] transition-colors text-sm">
         Browse Archives
       </a>
     </div>

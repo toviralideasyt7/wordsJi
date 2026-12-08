@@ -76,8 +76,8 @@
     </div>
 
     {#if selectedEntry}
-      <section id="archive-answer" class="mt-6 scroll-mt-28 rounded-2xl border-2 border-[#2b8bf2] bg-white p-6 shadow-sm">
-        <p class="text-xs font-bold uppercase tracking-widest text-[#2b8bf2]">Selected archive date</p>
+      <section id="archive-answer" class="mt-6 scroll-mt-28 rounded-2xl border-2 border-[#0038ff] bg-white p-6 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#0038ff]">Selected archive date</p>
         <h2 class="mt-1 text-2xl font-bold text-slate-900">Marveldle answers for {selectedEntry.date}</h2>
         <p class="mt-2 text-lg text-slate-700">
           Comics: <strong>{selectedEntry.comics}</strong>{#if selectedEntry.comicsType} ({selectedEntry.comicsType}){/if}
@@ -99,7 +99,7 @@
           <tbody class="bg-white divide-y divide-gray-200">
             {#each filtered as e}
               <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600"><a href="?date={e.date}" onclick={(ev) => { ev.preventDefault(); selectDate(e.date); }} class="font-medium text-[#2b8bf2] underline underline-offset-2">{e.date}</a></td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-600"><a href="?date={e.date}" onclick={(ev) => { ev.preventDefault(); selectDate(e.date); }} class="font-medium text-[#0038ff] underline underline-offset-2">{e.date}</a></td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm">
                   <span class="font-semibold text-gray-900">{e.comics}</span>
                   {#if e.comicsType}<span class="text-gray-500"> · {e.comicsType}</span>{/if}

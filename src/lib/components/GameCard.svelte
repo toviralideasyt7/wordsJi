@@ -26,41 +26,35 @@
 
 <a
 	{href}
-	class="group block h-full w-full rounded-xl border border-[#e6e7ea] bg-white transition-colors duration-200 hover:border-[#2b8bf2] {disabled ? 'opacity-60 cursor-default' : ''}"
+	class="group block h-full w-full rounded-2xl border border-[#e5e5e5] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(26,26,26,0.04),0_12px_32px_-16px_rgba(26,26,26,0.18)] md:p-6 {disabled ? 'opacity-60 cursor-default' : ''}"
 	onclick={handleClick}
 >
-	<div class="p-5 h-full flex flex-col justify-between">
-		<div>
-			<div class="flex justify-between items-start mb-4">
-				<div class="bg-[#14161c] w-11 h-11 flex items-center justify-center rounded-xl text-white text-xl font-bold">
-					{icon}
-				</div>
-				{#if isPopular}
-					<span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-						Popular
-					</span>
-				{/if}
+	<div class="flex h-full flex-col">
+		<div class="mb-4 flex items-start justify-between">
+			<div class="flex size-11 items-center justify-center rounded-[10px] text-lg font-bold text-white {color} {color.includes('from-') ? 'bg-gradient-to-br' : ''}">
+				{icon}
 			</div>
-
-			<h3 class="text-lg font-bold text-slate-900 dark:text-slate-50 mb-1.5 tracking-tight">{name}</h3>
-			<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-				{description}
-			</p>
-		</div>
-
-		<div class="mt-5">
-			{#if !disabled}
-				<div class="inline-flex items-center font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-					{actionText}
-					<svg class="w-3.5 h-3.5 ml-1.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-					</svg>
-				</div>
-			{:else}
-				<div class="inline-block bg-slate-100 dark:bg-slate-700 rounded-md px-2.5 py-1 font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-					Coming Soon
-				</div>
+			{#if isPopular}
+				<span class="rounded-full bg-[#0038ff] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Popular</span>
 			{/if}
 		</div>
+
+		<h3 class="mb-1.5 text-[17px] font-semibold tracking-[-0.01em] text-[#1a1a1a]">{name}</h3>
+		<p class="flex-1 text-sm leading-relaxed text-[#767676]">
+			{description}
+		</p>
+
+		{#if !disabled}
+			<div class="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#474747] transition-colors group-hover:text-[#0038ff]">
+				{actionText}
+				<svg class="h-3.5 w-3.5 transform transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+				</svg>
+			</div>
+		{:else}
+			<div class="mt-5 inline-block self-start rounded-md bg-[#f4f4f4] px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[#767676]">
+				Coming soon
+			</div>
+		{/if}
 	</div>
 </a>

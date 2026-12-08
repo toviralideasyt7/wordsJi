@@ -9,6 +9,29 @@
    system dark mode can no longer half-flip the site (white text on
    light backgrounds, black cards). Browsers are also told the page
    is light-only, which stops Android Chrome's forced auto-dark. */
+
+@font-face {
+	font-family: 'Redaction 35';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('/fonts/redaction-35-latin-400-normal-Q19lkiSl.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Redaction 35';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url('/fonts/redaction-35-latin-700-normal-w5-nmZEv.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Redaction 20';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('/fonts/redaction-20-latin-400-normal-eGDjeFuJ.woff2') format('woff2');
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -17,55 +40,55 @@
 
 @theme {
 	--font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-	--font-display: 'Fraunces', 'Georgia', serif;
+	--font-display: 'Redaction 35', 'Redaction 20', 'Times New Roman', Georgia, serif;
 	--font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
 	/* Royal blue, mapped onto the old teal scale so every existing
 	   teal utility across the site recolors without markup changes. */
-	--color-teal-50:  #eef6fe;
-	--color-teal-100: #d9ebfd;
-	--color-teal-200: #b3d7fb;
-	--color-teal-300: #84bcf7;
-	--color-teal-400: #4f9ef4;
-	--color-teal-500: #2b8bf2;
-	--color-teal-600: #2b8bf2;
-	--color-teal-700: #1f78dc;
-	--color-teal-800: #1a63b8;
-	--color-teal-900: #174f8f;
-	--color-teal-950: #0d2a4d;
+	--color-teal-50:  #eef3ff;
+	--color-teal-100: #dfe9ff;
+	--color-teal-200: #c5d6ff;
+	--color-teal-300: #a3bcff;
+	--color-teal-400: #5b7cff;
+	--color-teal-500: #2f5bff;
+	--color-teal-600: #0038ff;
+	--color-teal-700: #0030d9;
+	--color-teal-800: #0029b3;
+	--color-teal-900: #122a6b;
+	--color-teal-950: #0a1a45;
 
 	/* Cyan follows the same blue family (legacy gradient stops). */
-	--color-cyan-300: #84bcf7;
-	--color-cyan-400: #4f9ef4;
-	--color-cyan-500: #2b8bf2;
-	--color-cyan-600: #2b8bf2;
+	--color-cyan-300: #a3bcff;
+	--color-cyan-400: #5b7cff;
+	--color-cyan-500: #2f5bff;
+	--color-cyan-600: #0038ff;
 
 	/* True neutral greys, mapped onto the slate scale. */
-	--color-slate-50:  #fafbfc;
-	--color-slate-100: #f6f6f7;
-	--color-slate-200: #e6e7ea;
-	--color-slate-300: #d8dade;
-	--color-slate-400: #b9bcc4;
-	--color-slate-500: #7b7f8a;
-	--color-slate-600: #5f636e;
-	--color-slate-700: #43464e;
-	--color-slate-800: #26282e;
-	--color-slate-900: #14161c;
-	--color-slate-950: #0e0f13;
+	--color-slate-50:  #fafafa;
+	--color-slate-100: #f4f4f4;
+	--color-slate-200: #e5e5e5;
+	--color-slate-300: #d4d4d4;
+	--color-slate-400: #a3a3a3;
+	--color-slate-500: #737373;
+	--color-slate-600: #525252;
+	--color-slate-700: #404040;
+	--color-slate-800: #262626;
+	--color-slate-900: #171717;
+	--color-slate-950: #0a0a0a;
 }
 
 :root {
 	/* ── Primary: Royal Blue ── */
-	--color-primary-50:  #eef6fe;
-	--color-primary-100: #d9ebfd;
-	--color-primary-200: #b3d7fb;
-	--color-primary-300: #84bcf7;
-	--color-primary-400: #4f9ef4;
-	--color-primary-500: #2b8bf2;
-	--color-primary-600: #2b8bf2;
-	--color-primary-700: #1f78dc;
-	--color-primary-800: #1a63b8;
-	--color-primary-900: #174f8f;
+	--color-primary-50:  #eef3ff;
+	--color-primary-100: #dfe9ff;
+	--color-primary-200: #c5d6ff;
+	--color-primary-300: #a3bcff;
+	--color-primary-400: #5b7cff;
+	--color-primary-500: #2f5bff;
+	--color-primary-600: #0038ff;
+	--color-primary-700: #0030d9;
+	--color-primary-800: #0029b3;
+	--color-primary-900: #122a6b;
 
 	/* ── Accent: Warm Amber ── */
 	--color-accent-50:  #fffbeb;
@@ -169,16 +192,16 @@ body[data-theme='dark'],
 
 /* ── Dark Theme ── */
 [data-theme='dark'] {
-	--color-primary-50:  #eef6fe;
-	--color-primary-100: #d9ebfd;
-	--color-primary-200: #b3d7fb;
-	--color-primary-300: #84bcf7;
-	--color-primary-400: #4f9ef4;
-	--color-primary-500: #2b8bf2;
-	--color-primary-600: #2b8bf2;
-	--color-primary-700: #1f78dc;
-	--color-primary-800: #1a63b8;
-	--color-primary-900: #174f8f;
+	--color-primary-50:  #eef3ff;
+	--color-primary-100: #dfe9ff;
+	--color-primary-200: #c5d6ff;
+	--color-primary-300: #a3bcff;
+	--color-primary-400: #5b7cff;
+	--color-primary-500: #2f5bff;
+	--color-primary-600: #0038ff;
+	--color-primary-700: #0030d9;
+	--color-primary-800: #0029b3;
+	--color-primary-900: #122a6b;
 
 	--color-accent-50:  #451a03;
 	--color-accent-100: #451a03;

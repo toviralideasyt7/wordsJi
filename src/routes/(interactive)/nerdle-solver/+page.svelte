@@ -480,9 +480,9 @@
 
         <!-- Intent split: answer-seekers go to the daily page, solvers stay -->
         <section class="mx-auto max-w-5xl px-4 pb-6 sm:px-6 lg:px-8">
-                <div class="rounded-[10px] border border-[#e6e7ea] bg-white px-5 py-4 text-sm leading-relaxed text-[#43464e]">
+                <div class="rounded-[10px] border border-[#e5e5e5] bg-white px-5 py-4 text-sm leading-relaxed text-[#474747]">
                         Looking for today's answer instead? For today's hints and the confirmed answer, see
-                        <a href="/nerdle-answer-today" class="font-bold text-[#2b8bf2] underline-offset-4 hover:underline">Today's Nerdle Answer →</a>
+                        <a href="/nerdle-answer-today" class="font-bold text-[#0038ff] underline-offset-4 hover:underline">Today's Nerdle Answer →</a>
                 </div>
         </section>
 

@@ -106,7 +106,7 @@
     {#if showAnswerReveal}
       <details class="color-answer-details">
         <summary
-          class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]"
+          class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
           style="list-style: none;"
         >
           <span class="label-closed">Reveal</span>

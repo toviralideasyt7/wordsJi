@@ -70,8 +70,8 @@
         Recent Canuckle Answers
       </h2>
       {#if selectedEntry}
-        <div id="archive-answer" class="mb-6 scroll-mt-28 rounded-2xl border-2 border-[#2b8bf2] bg-white p-6 shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-widest text-[#2b8bf2]">Selected archive date</p>
+        <div id="archive-answer" class="mb-6 scroll-mt-28 rounded-2xl border-2 border-[#0038ff] bg-white p-6 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#0038ff]">Selected archive date</p>
           <h3 class="mt-1 text-2xl font-bold text-slate-900">Canuckle answer for {formatEntryDate(selectedEntry.date)}</h3>
           <p class="mt-2 text-lg text-slate-700">
             Puzzle <strong>#{selectedEntry.index}</strong> — the answer was <strong>{selectedEntry.answer.toUpperCase()}</strong>
@@ -106,7 +106,7 @@
             {#each recentEntries as entry}
               <tr class="hover:bg-slate-50">
                 <td class="px-4 py-3 whitespace-nowrap text-sm font-bold text-slate-900">#{entry.index}</td>
-                <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600"><a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); selectDate(entry.date); }} class="font-medium text-[#2b8bf2] underline underline-offset-2">{formatEntryDate(entry.date)}</a></td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600"><a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); selectDate(entry.date); }} class="font-medium text-[#0038ff] underline underline-offset-2">{formatEntryDate(entry.date)}</a></td>
                 <td class="px-4 py-3 whitespace-nowrap">
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 uppercase">
                     {entry.answer}

@@ -8,8 +8,8 @@
 
 {#if slotId}
   <section aria-label="Advertisement" class="mx-auto w-full max-w-[1200px] px-4 sm:px-8">
-    <div class="overflow-hidden rounded-xl border border-[#e6e7ea] bg-white px-4 py-3">
-      <p class="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#b9bcc4]">Advertisement</p>
+    <div class="overflow-hidden rounded-xl border border-[#e5e5e5] bg-white px-4 py-3">
+      <p class="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#a8a8a8]">Advertisement</p>
       <ins
         class="adsbygoogle"
         style="display:block"

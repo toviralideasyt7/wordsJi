@@ -119,14 +119,14 @@
 </script>
 
 <section aria-label="Keep exploring" class="mt-12">
-  <h2 class="mb-4 font-display text-xl font-semibold tracking-tight text-[#14161c]">Keep exploring</h2>
+  <h2 class="mb-4 font-display text-xl font-semibold tracking-tight text-[#1a1a1a]">Keep exploring</h2>
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
     {#each cards as card}
       <a
         href={card.href}
-        class="group flex items-start gap-4 rounded-xl border border-[#e6e7ea] bg-white p-5 transition-colors hover:border-[#2b8bf2]"
+        class="group flex items-start gap-4 rounded-xl border border-[#e5e5e5] bg-white p-5 transition-colors hover:border-[#0038ff]"
       >
-        <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-[#f6f6f7] text-[#14161c]">
+        <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-[#f6f6f7] text-[#1a1a1a]">
           {#if card.icon === 'calendar'}
             <svg class="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
           {:else if card.icon === 'solver'}
@@ -138,16 +138,16 @@
           {/if}
         </span>
         <span>
-          <span class="block text-[15px] font-semibold leading-snug text-[#14161c] group-hover:text-[#2b8bf2]">{card.title}</span>
-          <span class="mt-1 block text-sm leading-relaxed text-[#7b7f8a]">{card.sub}</span>
+          <span class="block text-[15px] font-semibold leading-snug text-[#1a1a1a] group-hover:text-[#0038ff]">{card.title}</span>
+          <span class="mt-1 block text-sm leading-relaxed text-[#767676]">{card.sub}</span>
         </span>
       </a>
     {/each}
   </div>
   {#if showTodayStrip}
-    <p class="mt-4 text-sm text-[#43464e]">
+    <p class="mt-4 text-sm text-[#474747]">
       Playing more than one game?
-      <a href="/today" class="font-semibold text-[#2b8bf2] hover:underline">See all of today's answers →</a>
+      <a href="/today" class="font-semibold text-[#0038ff] hover:underline">See all of today's answers →</a>
     </p>
   {/if}
 </section>

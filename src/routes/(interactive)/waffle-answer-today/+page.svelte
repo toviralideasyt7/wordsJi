@@ -80,7 +80,7 @@
 
     <div class="mb-2">
       <h1 class="text-4xl font-bold text-slate-900">Waffle Answer Today ({data.formattedDate})</h1>
-      <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-[#14161c] text-white rounded-full font-mono font-bold text-xs">
+      <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-[#1a1a1a] text-white rounded-full font-mono font-bold text-xs">
         <FiHash class="w-3.5 h-3.5" />
         <span>#{data.number}</span>
       </div>
@@ -104,7 +104,7 @@
   <div class="mb-8">
     <AIHintCards gameName="Waffle" answer={data.words?.join(', ') ?? ''} hints={data.aiHints} showAnswerReveal={false} />
     <p class="mt-4 text-center text-sm text-slate-600">
-      Need help solving? <a href="/waffle-solver" class="font-semibold text-[#2b8bf2] hover:text-[#1f78dc] underline">Try the free Waffle Solver &rarr;</a>
+      Need help solving? <a href="/waffle-solver" class="font-semibold text-[#0038ff] hover:text-[#0030d9] underline">Try the free Waffle Solver &rarr;</a>
     </p>
   </div>
 
@@ -113,14 +113,14 @@
 
     <div class="mt-8">
       <h3 class="text-xl font-bold text-slate-900 border-b-2 border-amber-200 pb-2 mb-6 flex items-center gap-2">
-        <FiHash class="text-[#7b7f8a]" />
+        <FiHash class="text-[#767676]" />
         Word Definitions
       </h3>
 
       <div class="grid md:grid-cols-2 gap-8">
         <!-- Across Section -->
         <div>
-          <h4 class="flex items-center gap-2 text-sm font-black text-[#14161c] uppercase tracking-widest mb-4">
+          <h4 class="flex items-center gap-2 text-sm font-black text-[#1a1a1a] uppercase tracking-widest mb-4">
             <FiArrowRight class="w-4 h-4" /> Across
           </h4>
           <div class="space-y-4">
@@ -130,7 +130,7 @@
                 <div class="flex items-baseline gap-2 mb-1">
                   <span class="text-lg font-black text-slate-900 uppercase tracking-tight">{word}</span>
                   {#if def?.type}
-                    <span class="text-[10px] font-bold text-[#7b7f8a] italic">({def.type})</span>
+                    <span class="text-[10px] font-bold text-[#767676] italic">({def.type})</span>
                   {/if}
                 </div>
                 <p class="text-slate-600 text-sm leading-snug">{def?.definition || 'No definition available.'}</p>
@@ -141,7 +141,7 @@
 
         <!-- Down Section -->
         <div>
-          <h4 class="flex items-center gap-2 text-sm font-black text-[#14161c] uppercase tracking-widest mb-4">
+          <h4 class="flex items-center gap-2 text-sm font-black text-[#1a1a1a] uppercase tracking-widest mb-4">
             <FiArrowRight class="rotate-90 w-4 h-4" /> Down
           </h4>
           <div class="space-y-4">
@@ -151,7 +151,7 @@
                 <div class="flex items-baseline gap-2 mb-1">
                   <span class="text-lg font-black text-slate-900 uppercase tracking-tight">{word}</span>
                   {#if def?.type}
-                    <span class="text-[10px] font-bold text-[#7b7f8a] italic">({def.type})</span>
+                    <span class="text-[10px] font-bold text-[#767676] italic">({def.type})</span>
                   {/if}
                 </div>
                 <p class="text-slate-600 text-sm leading-snug">{def?.definition || 'No definition available.'}</p>
