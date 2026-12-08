@@ -4110,5 +4110,53 @@
       ]
     },
     "solvedAt": "2026-12-07T20:16:46.208Z"
+  },
+  "2026-12-08": {
+    "date": "2026-12-08",
+    "dateId": "12/8/2026 12:00:00 AM",
+    "comics": {
+      "id": "trask",
+      "name": "Bolivar Trask",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Cyborg"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1965,
+      "firstApparitionComicTitle": "X-Men #14",
+      "keywords": [
+        "trask"
+      ]
+    },
+    "mcu": {
+      "id": "vanessafisk",
+      "name": "Vanessa Fisk",
+      "gender": "Female",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Ayelet Zurer",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "fisk",
+        "vanessa marianna fisk"
+      ]
+    },
+    "solvedAt": "2026-12-08T06:05:51.179Z"
   }
 }
