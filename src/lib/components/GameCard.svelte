@@ -26,13 +26,13 @@
 
 <a
 	{href}
-	class="group block h-full w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-colors duration-200 hover:bg-[#eff2ff] dark:hover:bg-slate-700/60 {disabled ? 'opacity-60 cursor-default' : ''}"
+	class="group block h-full w-full rounded-xl border border-[#e6e7ea] bg-white transition-colors duration-200 hover:border-[#2b8bf2] {disabled ? 'opacity-60 cursor-default' : ''}"
 	onclick={handleClick}
 >
 	<div class="p-5 h-full flex flex-col justify-between">
 		<div>
 			<div class="flex justify-between items-start mb-4">
-				<div class="bg-[#1a1a1a] w-11 h-11 flex items-center justify-center rounded-xl text-white text-xl font-bold">
+				<div class="bg-[#14161c] w-11 h-11 flex items-center justify-center rounded-xl text-white text-xl font-bold">
 					{icon}
 				</div>
 				{#if isPopular}

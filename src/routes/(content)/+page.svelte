@@ -4,6 +4,7 @@
     generateWebPageSchema
   } from '$lib/seo';
   import { GUIDES } from '$lib/content/guides';
+  import AdSlot from '$lib/components/AdSlot.svelte';
 
   // Most useful evergreen guides for the homepage internal-link cluster.
   const popularGuides = GUIDES.filter((g) =>
@@ -128,28 +129,28 @@
 
       <!-- CTA buttons -->
       <div class="flex flex-col sm:flex-row gap-3 mb-10">
-        <a href="/today" class="group px-7 py-3.5 rounded-full bg-[#0038ff] text-white font-semibold text-base hover:bg-[#0030d9] transition-colors duration-200 text-center">
+        <a href="/today" class="group px-7 py-3.5 rounded-full bg-[#2b8bf2] text-white font-semibold text-base hover:bg-[#1f78dc] transition-colors duration-200 text-center">
           Today's Answers
           <span class="inline-block ml-2 group-hover:translate-x-0.5 transition-transform duration-200">&rarr;</span>
         </a>
-        <a href="/solver" class="px-7 py-3.5 rounded-full bg-white text-[#1a1a1a] font-semibold text-base border border-[#1a1a1a33] hover:border-[#1a1a1a] transition-colors duration-200 text-center">
+        <a href="/solver" class="px-7 py-3.5 rounded-full bg-white text-[#14161c] font-semibold text-base border border-[#d8dade] hover:border-[#14161c] transition-colors duration-200 text-center">
           Browse Solvers
         </a>
       </div>
 
       <!-- Search bar -->
-      <form class="flex max-w-[720px] items-center gap-2 rounded-[14px] border-2 border-[#0038ff] bg-white p-2 pl-5 shadow-[0_0_0_4px_rgba(0,56,255,0.08)]" data-card-filter-form>
-        <svg class="size-5 shrink-0 text-[#767676]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      <form class="flex max-w-[720px] items-center gap-2 rounded-[14px] border-2 border-[#2b8bf2] bg-white p-2 pl-5 shadow-[0_0_0_4px_rgba(43,139,242,0.10)]" data-card-filter-form>
+        <svg class="size-5 shrink-0 text-[#7b7f8a]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
         <input
           type="search"
           aria-label="Search games, solvers and answers"
           placeholder="Search games, solvers, answers..."
-          class="h-12 min-w-0 flex-1 bg-transparent text-lg text-[#1a1a1a] outline-none placeholder:text-[#a8a8a8]"
+          class="h-12 min-w-0 flex-1 bg-transparent text-lg text-[#14161c] outline-none placeholder:text-[#b9bcc4]"
           data-card-filter-input="home-search"
         />
         <button
           type="submit"
-          class="h-12 shrink-0 rounded-[10px] bg-[#0038ff] px-5 text-base font-semibold text-white transition hover:brightness-110 sm:px-7 sm:text-lg"
+          class="h-12 shrink-0 rounded-[10px] bg-[#2b8bf2] px-5 text-base font-semibold text-white transition hover:brightness-110 sm:px-7 sm:text-lg"
         >
           Search
         </button>
@@ -213,7 +214,7 @@
             class="group block h-full rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-colors duration-200 hover:bg-[#eff2ff] dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700/60"
           >
             <div class="flex items-start justify-between mb-4">
-              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center text-white text-lg sm:text-xl font-bold">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#14161c] flex items-center justify-center text-white text-lg sm:text-xl font-bold">
                 {game.icon}
               </div>
               {#if game.isPopular}
@@ -236,6 +237,10 @@
   </ul>
   <p class="mt-6 text-center text-slate-500" hidden data-card-filter-empty="home-search" data-empty-scope="answers">No answer pages matched your search.</p>
 </section>
+
+<div class="py-10">
+  <AdSlot name="homeAfterAnswers" />
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      SOLVER TOOLS SECTION — Subtle grid background
@@ -269,7 +274,7 @@
               class="group block h-full rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-colors duration-200 hover:bg-[#eff2ff] dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700/60"
             >
               <div class="flex items-start justify-between mb-4">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center text-white text-lg sm:text-xl font-bold">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#14161c] flex items-center justify-center text-white text-lg sm:text-xl font-bold">
                   {tool.icon}
                 </div>
                 {#if tool.isPopular}
@@ -294,42 +299,46 @@
   </div>
 </section>
 
+<div class="py-10">
+  <AdSlot name="homeAfterSolvers" />
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════
      WHY WORDAUDITOR — Feature cards
      ═══════════════════════════════════════════════════════════ -->
-<section class="border-y border-[#1a1a1a1a] bg-white">
+<section class="border-y border-[#e6e7ea] bg-white">
   <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
   <header class="mb-12">
-    <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#a8a8a8] mb-4">03 · Why WordAuditor</p>
-    <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#1a1a1a] tracking-tight">Why WordAuditor?</h2>
-    <p class="mt-3 text-[#767676] max-w-xl">Built by puzzle players who got tired of bouncing between ten different sites.</p>
+    <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#b9bcc4] mb-4">03 · Why WordAuditor</p>
+    <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#14161c] tracking-tight">Why WordAuditor?</h2>
+    <p class="mt-3 text-[#7b7f8a] max-w-xl">Built by puzzle players who got tired of bouncing between ten different sites.</p>
   </header>
   <ul class="grid grid-cols-1 md:grid-cols-3 gap-5" aria-label="Why WordAuditor">
-    <li class="rounded-[10px] border border-[#1a1a1a1a] bg-white p-6">
+    <li class="rounded-[10px] border border-[#e6e7ea] bg-white p-6">
       <article>
-        <div class="w-12 h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-[#14161c] flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
         </div>
-        <h3 class="text-lg font-bold text-[#1a1a1a] mb-2">Lightning Fast</h3>
-        <p class="text-[#767676] text-sm leading-relaxed">Answers are verified and published as each puzzle rolls over. No unnecessary waiting.</p>
+        <h3 class="text-lg font-bold text-[#14161c] mb-2">Lightning Fast</h3>
+        <p class="text-[#7b7f8a] text-sm leading-relaxed">Answers are verified and published as each puzzle rolls over. No unnecessary waiting.</p>
       </article>
     </li>
-    <li class="rounded-[10px] border border-[#1a1a1a1a] bg-white p-6">
+    <li class="rounded-[10px] border border-[#e6e7ea] bg-white p-6">
       <article>
-        <div class="w-12 h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-[#14161c] flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         </div>
-        <h3 class="text-lg font-bold text-[#1a1a1a] mb-2">Verified Accurate</h3>
-        <p class="text-[#767676] text-sm leading-relaxed">Every answer is pulled straight from each game's source data. When we say it's right, it's right.</p>
+        <h3 class="text-lg font-bold text-[#14161c] mb-2">Verified Accurate</h3>
+        <p class="text-[#7b7f8a] text-sm leading-relaxed">Every answer is pulled straight from each game's source data. When we say it's right, it's right.</p>
       </article>
     </li>
-    <li class="rounded-[10px] border border-[#1a1a1a1a] bg-white p-6">
+    <li class="rounded-[10px] border border-[#e6e7ea] bg-white p-6">
       <article>
-        <div class="w-12 h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-[#14161c] flex items-center justify-center mb-4">
           <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
         </div>
-        <h3 class="text-lg font-bold text-[#1a1a1a] mb-2">40+ Solvers</h3>
-        <p class="text-[#767676] text-sm leading-relaxed">Wordle, Quordle, Phoodle, Nerdle, Waffle, Boggle, Hangman — if it's a puzzle, we probably have a solver for it.</p>
+        <h3 class="text-lg font-bold text-[#14161c] mb-2">40+ Solvers</h3>
+        <p class="text-[#7b7f8a] text-sm leading-relaxed">Wordle, Quordle, Phoodle, Nerdle, Waffle, Boggle, Hangman — if it's a puzzle, we probably have a solver for it.</p>
       </article>
     </li>
   </ul>

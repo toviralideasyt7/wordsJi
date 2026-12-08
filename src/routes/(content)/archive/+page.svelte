@@ -25,6 +25,18 @@
     { name: 'Marveldle', href: '/marveldle-archive', description: 'Every Marveldle answer in Comics and MCU modes', color: 'bg-red-600', icon: 'Mv' },
   ];
 
+  const archiveGroups: { title: string; blurb: string; names: string[] }[] = [
+    { title: 'Word & Letter Games', blurb: 'Word, phrase and meaning archives.', names: ['Wordle', 'Canuckle', 'Quordle', 'Semantle', 'Phoodle', 'Contexto', 'Searchle', 'Phrazle', 'Worgle'] },
+    { title: 'Colours, Numbers & Grids', blurb: 'Colour, equation and grid archives.', names: ['Colorfle', 'Colordle', 'Nerdle', 'Waffle'] },
+    { title: 'World & Screen', blurb: 'Country, film and artist archives.', names: ['Countryle', 'Globle', 'Worldle', 'Framed', 'Spotle'] },
+    { title: 'Character Games', blurb: 'Player and character archives.', names: ['Batter Up', 'Marveldle'] }
+  ];
+  const groupedArchives = archiveGroups
+    .map((g) => ({ ...g, items: g.names.map((n) => archives.find((x) => x.name === n)).filter((x) => x !== undefined) }))
+    .filter((g) => g.items.length > 0);
+  const groupedArchiveNames = new Set(groupedArchives.flatMap((g) => g.names));
+  const otherArchives = archives.filter((x) => !groupedArchiveNames.has(x.name));
+
   const archiveItemList = archives.map((archive, index) => ({
     '@type': 'ListItem',
     position: index + 1,
@@ -79,7 +91,7 @@
       <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center">
         <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
       </div>
-      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{archives.length} game archives</span>
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7b7f8a]">{archives.length} game archives</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Puzzle Answer Archives - Every Daily Game — Wordle, Quordle, Nerdle &amp; More
@@ -89,9 +101,16 @@
     </p>
   </header>
 
-  <!-- Archive card grid -->
-  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Archive pages">
-    {#each archives as archive}
+  <!-- Archive groups, Toffeekit /tools pattern -->
+  {#each groupedArchives as group}
+    <section class="mb-12" aria-label={group.title}>
+      <header class="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c]">{group.title}</h2>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{group.items.length} archives</span>
+        <p class="w-full text-[15px] text-[#7b7f8a]">{group.blurb}</p>
+      </header>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {#each group.items as archive}
       <li>
         <article class="h-full">
           <a
@@ -100,11 +119,11 @@
           >
             <div class="p-5">
               <div class="flex items-start gap-4">
-                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#1a1a1a] flex items-center justify-center text-white text-lg font-bold">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#14161c] flex items-center justify-center text-white text-lg font-bold">
                   {archive.icon}
                 </div>
                 <div class="flex-1 min-w-0">
-                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-50 group-hover:text-[#0038ff] transition-colors">
+                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-50 group-hover:text-[#2b8bf2] transition-colors">
                     {archive.name} Archive
                   </h3>
                   <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
@@ -124,8 +143,48 @@
           </a>
         </article>
       </li>
-    {/each}
-  </ul>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+  {#if otherArchives.length > 0}
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="More archive pages">
+      {#each otherArchives as archive}
+      <li>
+        <article class="h-full">
+          <a
+            href={archive.href}
+            class="group relative block h-full bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-600"
+          >
+            <div class="p-5">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#14161c] flex items-center justify-center text-white text-lg font-bold">
+                  {archive.icon}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-base font-bold text-slate-900 dark:text-slate-50 group-hover:text-[#2b8bf2] transition-colors">
+                    {archive.name} Archive
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    {archive.description}
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-end">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                  Browse the full {archive.name} archive
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </li>
+      {/each}
+    </ul>
+  {/if}
 
   <!-- ═══════════════════════════════════════════════════
        SEO ARTICLE CONTENT — 1500+ words

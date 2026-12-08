@@ -18,7 +18,7 @@
     </p>
     {#if archiveHref}
       <p class="mt-3">
-        <a href={archiveHref} class="text-sm font-semibold text-[#0038ff] underline underline-offset-2">See this day in the archive →</a>
+        <a href={archiveHref} class="text-sm font-semibold text-[#2b8bf2] underline underline-offset-2">See this day in the archive →</a>
       </p>
     {/if}
   </div>

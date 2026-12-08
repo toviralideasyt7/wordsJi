@@ -91,26 +91,26 @@
 
   <!-- Page header -->
   <div class="mb-10">
-    <p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#767676]">
+    <p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">
       Guides · {GUIDES.length} articles
     </p>
-    <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[#1a1a1a] sm:text-5xl">
+    <h1 class="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[#14161c] sm:text-5xl">
       Puzzle Guides &amp; Strategy
     </h1>
-    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#474747]">
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[#43464e]">
       Practical strategy breakdowns for the games you actually play — starting words, elimination
       logic, and the habits that turn near-misses into streaks. No filler, no generic advice.
     </p>
 
     <!-- Group jump links -->
     <nav class="mt-7 flex flex-wrap gap-2" aria-label="Guide groups">
-      <a href="#all-guides" class="rounded-full bg-[#1a1a1a] px-4 py-2 text-[13px] font-semibold text-white">
+      <a href="#all-guides" class="rounded-full bg-[#14161c] px-4 py-2 text-[13px] font-semibold text-white">
         All guides · {GUIDES.length}
       </a>
       {#each guideGroups as group}
         <a
           href={`#group-${group.title.toLowerCase().replaceAll(' ', '-')}`}
-          class="rounded-full border border-[#1a1a1a1a] bg-white px-4 py-2 text-[13px] font-semibold text-[#1a1a1a] transition-colors hover:border-[#0038ff] hover:text-[#0038ff]"
+          class="rounded-full border border-[#e6e7ea] bg-white px-4 py-2 text-[13px] font-semibold text-[#14161c] transition-colors hover:border-[#2b8bf2] hover:text-[#2b8bf2]"
         >
           {group.title} · {group.items.length}
         </a>
@@ -123,26 +123,26 @@
     {#each guideGroups as group}
       <section id={`group-${group.title.toLowerCase().replaceAll(' ', '-')}`} class="scroll-mt-28">
         <div class="mb-5 flex items-baseline gap-3">
-          <h2 class="font-display text-2xl font-semibold tracking-tight text-[#1a1a1a] sm:text-3xl">{group.title}</h2>
-          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#767676]">{group.items.length} guides</span>
+          <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c] sm:text-3xl">{group.title}</h2>
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7b7f8a]">{group.items.length} guides</span>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {#each group.items as guide}
             <a
               href={`/guides/${guide.slug}`}
-              class="group flex flex-col rounded-[10px] border border-[#1a1a1a1a] bg-white p-5 transition-colors hover:border-[#0038ff]"
+              class="group flex flex-col rounded-xl border border-[#e6e7ea] bg-white p-5 transition-colors hover:border-[#2b8bf2]"
             >
               <div class="mb-3 flex items-center justify-between gap-3">
-                <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#767676]">{group.title}</span>
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#767676]">{guideReadingMinutes(guide.slug)} min</span>
+                <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{group.title}</span>
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#7b7f8a]">{guideReadingMinutes(guide.slug)} min</span>
               </div>
-              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight text-[#1a1a1a] group-hover:text-[#0038ff]">
+              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight text-[#14161c] group-hover:text-[#2b8bf2]">
                 {guide.cardTitle}
               </h3>
-              <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#474747]">{guide.description}</p>
-              <div class="mt-4 flex items-center justify-between border-t border-[#1a1a1a1a] pt-3.5">
-                <span class="text-xs text-[#767676]">{formatGuideDate(guide.publishedDate)}</span>
-                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0038ff]">
+              <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#43464e]">{guide.description}</p>
+              <div class="mt-4 flex items-center justify-between border-t border-[#e6e7ea] pt-3.5">
+                <span class="text-xs text-[#7b7f8a]">{formatGuideDate(guide.publishedDate)}</span>
+                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2b8bf2]">
                   Read guide
                   <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

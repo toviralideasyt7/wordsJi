@@ -183,7 +183,7 @@
 
                 {#if config.intentSplit}
                         <!-- Intent split: answer-seekers go to the daily page, solvers stay. -->
-                        <div class="mt-6 rounded-2xl border border-[#1a1a1a1a] bg-white px-5 py-4">
+                        <div class="mt-6 rounded-2xl border border-[#e6e7ea] bg-white px-5 py-4">
                                 <p class="text-sm leading-relaxed text-slate-700">
                                         {config.intentSplit.label}
                                         <a
@@ -211,7 +211,7 @@
                                         <p class="mt-0.5 text-sm text-slate-500">{solverHint}</p>
                                 </div>
                                 <p
-                                        class="rounded-full border border-[#1a1a1a1a] bg-white px-3 py-1 text-xs font-semibold text-[#474747]"
+                                        class="rounded-full border border-[#e6e7ea] bg-white px-3 py-1 text-xs font-semibold text-[#43464e]"
                                 >
                                         Runs in your browser
                                 </p>
@@ -242,7 +242,7 @@
                                 {#each config.howToSteps as step, index}
                                         <li class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                                                 <p
-                                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#1a1a1a] text-sm font-bold text-white"
+                                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#14161c] text-sm font-bold text-white"
                                                         aria-hidden="true"
                                                 >
                                                         {index + 1}

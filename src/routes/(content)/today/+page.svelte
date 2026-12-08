@@ -36,6 +36,18 @@
     { name: 'Batter Up', href: '/batterup-answer-today', description: "Today's MLB player answer, with the six clue columns explained.", color: 'bg-blue-600', icon: 'Bu' },
     { name: 'Marveldle', href: '/marveldle-answer-today', description: "Today's Marvel character in both Comics and MCU modes.", color: 'bg-red-600', icon: 'Mv' },
   ];
+
+  const todayGroups: { title: string; blurb: string; names: string[] }[] = [
+    { title: 'Word & Letter Games', blurb: 'Daily word answers: guess the word, the phrase or the closest meaning.', names: ['Wordle', 'Canuckle', 'Quordle', 'Phoodle', 'Semantle', 'Contexto', 'Searchle', 'Phrazle', 'Worgle'] },
+    { title: 'Colours, Numbers & Grids', blurb: 'Colour blends, equations and swap grids.', names: ['Colorfle', 'Colordle', 'Nerdle', 'Waffle', 'Betweenle'] },
+    { title: 'World, Screen & Stage', blurb: 'Countries, films and artists.', names: ['Worldle', 'Countryle', 'Globle', 'Framed', 'Spotle'] },
+    { title: 'Character Games', blurb: 'Heroes, champions, fighters, players and characters.', names: ['Narutodle', 'Dotadle', 'LoLdle', 'Pokedle', 'Smashdle', 'OnePiecedle', 'Batter Up', 'Marveldle'] }
+  ];
+  const groupedToday = todayGroups
+    .map((g) => ({ ...g, items: g.names.map((n) => games.find((x) => x.name === n)).filter((x) => x !== undefined) }))
+    .filter((g) => g.items.length > 0);
+  const groupedTodayNames = new Set(groupedToday.flatMap((g) => g.names));
+  const otherToday = games.filter((x) => !groupedTodayNames.has(x.name));
 </script>
 
 <svelte:head>
@@ -76,10 +88,10 @@
   <!-- Page header -->
   <header class="mb-12">
     <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-xl bg-[#1a1a1a] flex items-center justify-center">
+      <div class="w-10 h-10 rounded-xl bg-[#14161c] flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
       </div>
-      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{todayStr}</span>
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7b7f8a]">{todayStr}</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Today's Puzzle Answers — Wordle, Quordle, Nerdle, Colordle &amp; More
@@ -101,19 +113,39 @@
         data-card-filter-input="today-search"
       />
     </div>
-    <button type="submit" class="border-l border-[#1a1a1a1a] bg-[#0038ff] hover:bg-[#0030d9] px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
+    <button type="submit" class="border-l border-[#e6e7ea] bg-[#2b8bf2] hover:bg-[#1f78dc] px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
   </form>
 
-  <!-- Game card grid -->
-  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" aria-label="Today's answer pages">
-    {#each games as game}
-      <li data-card-filter-item="today-search" data-filter-section="answers" data-search-text={`${game.name} ${game.description} ${game.href}`}>
-        <article class="h-full">
-          <GameCard name={game.name} href={game.href} description={game.description} color={game.color} icon={game.icon} actionText={`View today's ${game.name} answer`} />
-        </article>
-      </li>
-    {/each}
-  </ul>
+  <!-- Answer groups, Toffeekit /tools pattern -->
+  {#each groupedToday as group}
+    <section class="mb-12" aria-label={group.title}>
+      <header class="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c]">{group.title}</h2>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{group.items.length} games</span>
+        <p class="w-full text-[15px] text-[#7b7f8a]">{group.blurb}</p>
+      </header>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {#each group.items as game}
+          <li data-card-filter-item="today-search" data-filter-section="answers" data-search-text={`${game.name} ${game.description} ${game.href}`}>
+            <article class="h-full">
+              <GameCard name={game.name} href={game.href} description={game.description} color={game.color} icon={game.icon} actionText={`View today's ${game.name} answer`} />
+            </article>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+  {#if otherToday.length > 0}
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" aria-label="More answer pages">
+      {#each otherToday as game}
+        <li data-card-filter-item="today-search" data-filter-section="answers" data-search-text={`${game.name} ${game.description} ${game.href}`}>
+          <article class="h-full">
+            <GameCard name={game.name} href={game.href} description={game.description} color={game.color} icon={game.icon} actionText={`View today's ${game.name} answer`} />
+          </article>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   <p class="mt-6 text-center text-slate-500 dark:text-slate-400" hidden data-card-filter-empty="today-search" data-empty-scope="answers">No answer pages matched your search.</p>
 
   <!-- Related games & guides: surfaced above the fold-adjacent SEO article -->
@@ -285,10 +317,10 @@
 
     <!-- Quick links -->
     <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0038ff] hover:bg-[#0030d9] text-white font-bold rounded-full transition-colors text-sm">
+      <a href="/solver" class="inline-flex items-center gap-2 px-6 py-3 bg-[#2b8bf2] hover:bg-[#1f78dc] text-white font-bold rounded-full transition-colors text-sm">
         Try a Solver Tool
       </a>
-      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#1a1a1a] font-bold rounded-full border border-[#1a1a1a33] hover:border-[#1a1a1a] transition-colors text-sm">
+      <a href="/archive" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#14161c] font-bold rounded-full border border-[#d8dade] hover:border-[#14161c] transition-colors text-sm">
         Browse Archives
       </a>
     </div>

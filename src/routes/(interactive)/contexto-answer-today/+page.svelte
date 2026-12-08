@@ -239,8 +239,8 @@
                     {data.initialAnswer.answer}
                   </p>
                   <p class="contexto-answer-note mt-5">
-                    <span class="note-closed inline-flex items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">Reveal</span>
-                    <span class="note-open inline-flex items-center justify-center rounded-full bg-[#1a1a1a] px-7 py-2.5 text-sm font-semibold text-white">Hide</span>
+                    <span class="note-closed inline-flex items-center justify-center rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]">Reveal</span>
+                    <span class="note-open inline-flex items-center justify-center rounded-full bg-[#14161c] px-7 py-2.5 text-sm font-semibold text-white">Hide</span>
                   </p>
                 </div>
               </summary>

@@ -3,7 +3,7 @@
   --wrong-spot-color: rgb(181, 159, 59);
   --incorrect-color: rgb(120, 124, 126);
   --tile-border: #d3d6da;
-  --background: #f4f4f4;
+  --background: #f6f6f7;
   --panel: #ffffff;
   --panel-strong: #ffffff;
   --text-color: #1a1a1b;
@@ -13,7 +13,7 @@
   --shadow-soft: none;
   --shadow-hover: none;
   --shadow-tile: none;
-  --accent: #0038ff;
+  --accent: #2b8bf2;
   --accent-soft: #eff2ff;
   --button-text: #ffffff;
   --radius-tile: 12px;
@@ -31,7 +31,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: #f4f4f4;
+  background: #f6f6f7;
   color: var(--text-color);
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
@@ -511,8 +511,8 @@ select:focus-visible,
   min-height: 42px;
   padding: 0 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid #1a1a1a;
-  background: #1a1a1a;
+  border: 1px solid #14161c;
+  background: #14161c;
   color: var(--button-text);
   font-weight: 700;
   font-size: 0.95rem;
@@ -522,7 +522,7 @@ select:focus-visible,
 
 .main-action:hover {
   transform: translateY(-1px);
-  background: #1a1a1a;
+  background: #14161c;
   box-shadow: none;
 }
 
@@ -616,7 +616,7 @@ select:focus-visible,
 }
 
 .color-x {
-  background: #f4f4f4;
+  background: #f6f6f7;
   border-color: #d3d6da;
   color: #787c7e;
 }
@@ -730,8 +730,8 @@ select:focus-visible,
 }
 
 #solve-button {
-  border-color: #0038ff;
-  background: #0038ff;
+  border-color: #2b8bf2;
+  background: #2b8bf2;
   color: var(--button-text);
   font-size: 0.95rem;
   letter-spacing: 0.02em;
@@ -740,7 +740,7 @@ select:focus-visible,
 
 #solve-button:hover {
   transform: translateY(-1px);
-  background: #0030d9;
+  background: #1f78dc;
   box-shadow: none;
 }
 
@@ -749,7 +749,7 @@ select:focus-visible,
 }
 
 #reset-button {
-  color: #474747;
+  color: #43464e;
 }
 
 .results-panel {
@@ -765,7 +765,7 @@ select:focus-visible,
   margin: 0 0 14px;
   padding: 12px 14px;
   border-radius: 16px;
-  background: #f4f4f4;
+  background: #f6f6f7;
   border: 1px solid rgba(0, 0, 0, 0.16);
   color: #6d532b;
   font-size: 0.95rem;
@@ -1233,7 +1233,7 @@ select:focus-visible,
 .archive-answer-pill {
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f4f4f4;
+  background: #f6f6f7;
   border: 1px solid rgba(0, 0, 0, 0.12);
   font-size: 0.92rem;
   letter-spacing: 0.06em;

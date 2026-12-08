@@ -355,7 +355,7 @@
                                                                                 #{entry.puzzleNumber ?? '—'}
                                                                         </td>
                                                                         <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
-                                                                                <a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); const d = parseDateKey(entry.date); if (d) void handleSelectDate(d); }} class="font-medium text-[#0038ff] underline underline-offset-2">{entry.date}</a>
+                                                                                <a href="?date={entry.date}" onclick={(ev) => { ev.preventDefault(); const d = parseDateKey(entry.date); if (d) void handleSelectDate(d); }} class="font-medium text-[#2b8bf2] underline underline-offset-2">{entry.date}</a>
                                                                         </td>
                                                                         <td class="px-4 py-3 whitespace-nowrap">
                                                                                 {#if entry.classicAnswer}

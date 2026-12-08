@@ -174,7 +174,7 @@
 
                                 <details class="worgle-answer-details mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-6">
                                         <summary class="list-none">
-                                                <span class="label-closed inline-block cursor-pointer rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0030d9]">Reveal</span>
+                                                <span class="label-closed inline-block cursor-pointer rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1f78dc]">Reveal</span>
                                                 <span class="label-open inline-block cursor-pointer rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500">Hide answer</span>
                                         </summary>
                                         <div class="mt-5 flex flex-wrap gap-2">
@@ -257,7 +257,7 @@
                         </p>
                         <div class="mt-6 grid gap-3 sm:grid-cols-2">
                                 {#each data.last30Entries as entry}
-                                        <a href="/worgle-archive?date={entry.date}" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 transition-colors hover:border-[#0038ff]">
+                                        <a href="/worgle-archive?date={entry.date}" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 transition-colors hover:border-[#2b8bf2]">
                                                 <div>
                                                         <p class="text-sm font-semibold text-slate-500">{entry.date}</p>
                                                         <p class="mt-1 text-xl font-black text-slate-900">{entry.word.toUpperCase()}</p>

@@ -321,7 +321,7 @@
     gap: 0.65rem;
     padding: 1.5rem;
     text-align: center;
-    background: #f4f4f4;
+    background: #f6f6f7;
   }
   .yt-soon-circle {
     display: flex;

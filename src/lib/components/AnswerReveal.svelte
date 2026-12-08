@@ -72,11 +72,11 @@
     font-size: 0.875rem;
     line-height: 1.25;
     color: #fff;
-    background-color: #0038ff;
+    background-color: #2b8bf2;
     transition: background-color 0.2s ease, transform 0.15s ease;
   }
   .answer-reveal-summary:hover {
-    background-color: #0030d9;
+    background-color: #1f78dc;
   }
   .answer-reveal-summary:active {
     transform: scale(0.97);
@@ -95,7 +95,7 @@
     display: inline;
   }
   .answer-reveal[open] .answer-reveal-summary {
-    background-color: #1a1a1a;
+    background-color: #14161c;
   }
   /* No card box: the answer reads as normal large text on the page. */
   .answer-reveal-panel {

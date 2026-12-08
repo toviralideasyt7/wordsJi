@@ -67,6 +67,46 @@
     { name: 'Nonogram Solver', href: '/nonogram-solver', description: 'Solve Picross puzzles up to 20x20 with constraint propagation, right in your browser.', color: 'bg-slate-600', icon: 'Ng' },
   ];
 
+  const solverGroups: { title: string; blurb: string; hrefs: string[] }[] = [
+    {
+      title: 'Wordle & Word Games',
+      blurb: 'The Wordle family: every board length from 3 to 11 letters, plus the variant rulesets.',
+      hrefs: [
+        ...wordleLengthSolvers.map((s) => s.href),
+        '/hardle-solver', '/fibble-solver', '/xordle-solver', '/dordle-solver', '/quordle-solver',
+        '/octordle-solver', '/spotle-wordle-solver', '/warmle-solver', '/woodle-solver', '/w-peaks-solver'
+      ]
+    },
+    {
+      title: 'Daily Game Solvers',
+      blurb: 'Solvers for the daily guessing games: words, numbers, colours, countries and more.',
+      hrefs: [
+        '/canuckle-solver', '/nerdle-solver', '/worldle-solver', '/betweenle-solver', '/colorfle-solver',
+        '/phoodle-solver', '/colordle-solver', '/waffle-solver', '/countryle-solver', '/searchle-solver',
+        '/spotle-solver', '/soundmap-solver', '/batterup-solver', '/marveldle-solver'
+      ]
+    },
+    {
+      title: 'Character & Fandom Solvers',
+      blurb: 'Champion, hero, fighter and character guessing games, filtered by their real attributes.',
+      hrefs: ['/loldle-solver', '/dotadle-solver', '/pokedle-solver', '/smashdle-solver', '/narutodle-solver', '/onepiecedle-solver']
+    },
+    {
+      title: 'Board & Classic Puzzles',
+      blurb: 'Grid, path and logic puzzles: find every word, path or safe move.',
+      hrefs: [
+        '/boggle-solver', '/hangman-solver', '/kanoodle-solver', '/light-out-solver', '/minesweeper-solver',
+        '/squaredle-solver', '/weaver-solver', '/word-ladder-solver', '/terminus-solver', '/nonogram-solver'
+      ]
+    }
+  ];
+
+  const groupedSolvers = solverGroups
+    .map((g) => ({ ...g, items: g.hrefs.map((h) => solvers.find((s) => s.href === h)).filter((s) => s !== undefined) }))
+    .filter((g) => g.items.length > 0);
+  const groupedHrefs = new Set(groupedSolvers.flatMap((g) => g.hrefs));
+  const otherSolvers = solvers.filter((s) => !groupedHrefs.has(s.href));
+
   const faqs = [
     {
       question: 'How do puzzle solvers work?',
@@ -132,10 +172,10 @@
   <!-- Page header -->
   <header class="mb-12">
     <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center">
-        <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+      <div class="w-10 h-10 rounded-xl bg-[#14161c] flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
       </div>
-      <span class="text-sm font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider">{solvers.length} tools available</span>
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7b7f8a]">{solvers.length} tools available</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Puzzle Solver Tools — Wordle Solver, Quordle Solver &amp; More
@@ -160,20 +200,50 @@
     <button type="submit" class="border-l border-slate-200 dark:border-slate-700 bg-teal-600 hover:bg-teal-500 px-5 py-3.5 text-sm font-semibold text-white transition-colors">Filter</button>
   </form>
 
-  <!-- Solver card grid -->
-  <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" aria-label="Solver pages">
-    {#each solvers as solver}
-      <li
-        data-card-filter-item="solver-search"
-        data-filter-section="solvers"
-        data-search-text={`${solver.name} ${solver.description} ${solver.href}`}
-      >
-        <article class="h-full">
-          <GameCard name={solver.name} href={solver.href} description={solver.description} color={solver.color} icon={solver.icon} isPopular={solver.isPopular ?? false} actionText={`Open the ${solver.name}`} />
-        </article>
-      </li>
-    {/each}
-  </ul>
+  <!-- Solver groups, Toffeekit /tools pattern: a header per shelf, then its cards -->
+  {#each groupedSolvers as group}
+    <section class="mb-12" aria-label={group.title}>
+      <header class="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c]">{group.title}</h2>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{group.items.length} tools</span>
+        <p class="w-full text-[15px] text-[#7b7f8a]">{group.blurb}</p>
+      </header>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {#each group.items as solver}
+          <li
+            data-card-filter-item="solver-search"
+            data-filter-section="solvers"
+            data-search-text={`${solver.name} ${solver.description} ${solver.href}`}
+          >
+            <article class="h-full">
+              <GameCard name={solver.name} href={solver.href} description={solver.description} color={solver.color} icon={solver.icon} isPopular={solver.isPopular ?? false} actionText={`Open the ${solver.name}`} />
+            </article>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+  {#if otherSolvers.length > 0}
+    <section class="mb-12" aria-label="More solvers">
+      <header class="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-[#14161c]">More Solvers</h2>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#7b7f8a]">{otherSolvers.length} tools</span>
+      </header>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {#each otherSolvers as solver}
+          <li
+            data-card-filter-item="solver-search"
+            data-filter-section="solvers"
+            data-search-text={`${solver.name} ${solver.description} ${solver.href}`}
+          >
+            <article class="h-full">
+              <GameCard name={solver.name} href={solver.href} description={solver.description} color={solver.color} icon={solver.icon} isPopular={solver.isPopular ?? false} actionText={`Open the ${solver.name}`} />
+            </article>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
   <p
     class="mt-6 text-center text-slate-500 dark:text-slate-400"
     hidden

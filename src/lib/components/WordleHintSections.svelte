@@ -39,7 +39,7 @@
      Values come from the deterministic buildHintContent builders, computed in
      the page's server load from the same word the page reveals, so a hint can
      never contradict the answer above it. -->
-<section aria-label="Wordle hints" class="bg-white rounded-[10px] border border-[#1a1a1a1a] p-6 sm:p-8">
+<section aria-label="Wordle hints" class="bg-white rounded-[10px] border border-[#e6e7ea] p-6 sm:p-8">
   <h2 class="text-2xl font-bold text-gray-900 mb-2">Wordle Hints for {formattedDate}</h2>
   <p class="text-gray-600 leading-relaxed mb-6">
     Twelve hints for Wordle #{wordleNumber}, ordered from gentlest to strongest. The early ones only
@@ -57,7 +57,7 @@
   {#if difficultyLabel}
     <div class="flex flex-wrap items-center gap-2 mb-8">
       <span class="text-sm font-medium text-gray-600">Difficulty:</span>
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-[#f4f4f4] text-[#1a1a1a]">
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-[#f6f6f7] text-[#14161c]">
         {difficultyLabel}{#if difficultyScore > 0}&nbsp;({difficultyScore}/10){/if}
       </span>
       {#if difficultyReason}
@@ -71,7 +71,7 @@
       {#each sections as section}
         <a
           href={`#${section.slug}`}
-          class="inline-flex items-center px-3 py-1.5 rounded-full bg-white border border-[#1a1a1a1a] text-sm font-medium text-[#1a1a1a] hover:border-[#0038ff] transition"
+          class="inline-flex items-center px-3 py-1.5 rounded-full bg-white border border-[#e6e7ea] text-sm font-medium text-[#14161c] hover:border-[#2b8bf2] transition"
         >
           {section.label}
         </a>
@@ -81,10 +81,10 @@
 
   <div class="space-y-6">
     {#each sections as section}
-      <section id={section.slug} aria-label={section.question} class="bg-[#f4f4f4] rounded-2xl border border-[#1a1a1a1a] p-6 sm:p-8 scroll-mt-6">
+      <section id={section.slug} aria-label={section.question} class="bg-[#f6f6f7] rounded-2xl border border-[#e6e7ea] p-6 sm:p-8 scroll-mt-6">
         <h3 class="text-xl font-bold text-gray-900 mb-4">{section.question}</h3>
         {#if section.value}
-          <p class="text-4xl sm:text-5xl font-black text-[#1a1a1a] tracking-widest break-words text-center py-2">
+          <p class="text-4xl sm:text-5xl font-black text-[#14161c] tracking-widest break-words text-center py-2">
             {section.value}
           </p>
         {:else}
@@ -95,7 +95,7 @@
         {#if section.extraFacts.length > 0}
           <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6">
             {#each section.extraFacts as fact}
-              <div class="bg-white rounded-xl border border-[#1a1a1a1a] px-4 py-3 text-center">
+              <div class="bg-white rounded-xl border border-[#e6e7ea] px-4 py-3 text-center">
                 <dt class="text-xs uppercase tracking-wide text-gray-500">{fact.label}</dt>
                 <dd class="text-xl font-bold text-gray-900">{fact.value}</dd>
               </div>

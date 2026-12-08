@@ -137,7 +137,7 @@
           <div class="text-xs uppercase tracking-wide text-amber-600 mb-2">Morning Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>
           <details class="phrazle-answer-details">
-            <summary class="cursor-pointer list-none rounded-full bg-[#0038ff] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0030d9]">
+            <summary class="cursor-pointer list-none rounded-full bg-[#2b8bf2] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1f78dc]">
               <span class="label-closed">Reveal</span>
               <span class="label-open">Hide</span>
             </summary>
@@ -166,7 +166,7 @@
           <div class="text-xs uppercase tracking-wide text-indigo-600 mb-2">Afternoon Puzzle</div>
           <div class="text-sm text-slate-500 mb-3">{data.todayAnswers.date}</div>
           <details class="phrazle-answer-details">
-            <summary class="cursor-pointer list-none rounded-full bg-[#0038ff] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0030d9]">
+            <summary class="cursor-pointer list-none rounded-full bg-[#2b8bf2] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1f78dc]">
               <span class="label-closed">Reveal</span>
               <span class="label-open">Hide</span>
             </summary>

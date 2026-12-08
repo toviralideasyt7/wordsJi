@@ -86,7 +86,7 @@
           </div>
 
           <details class="quordle-answer-details mt-8">
-            <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">
+            <summary class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]">
               <span class="label-closed">Reveal</span>
               <span class="label-open">Hide</span>
             </summary>

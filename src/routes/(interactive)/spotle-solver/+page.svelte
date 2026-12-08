@@ -180,9 +180,9 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
 
         <!-- Intent split: answer-seekers go to the daily page, solvers stay -->
         <section class="mx-auto max-w-5xl px-4 pb-6 sm:px-6 lg:px-8">
-                <div class="rounded-[10px] border border-[#1a1a1a1a] bg-white px-5 py-4 text-sm leading-relaxed text-[#474747]">
+                <div class="rounded-[10px] border border-[#e6e7ea] bg-white px-5 py-4 text-sm leading-relaxed text-[#43464e]">
                         Looking for today's answer instead? For today's hints and the confirmed answer, see
-                        <a href="/spotle-answer-today" class="font-bold text-[#0038ff] underline-offset-4 hover:underline">Today's Spotle Answer →</a>
+                        <a href="/spotle-answer-today" class="font-bold text-[#2b8bf2] underline-offset-4 hover:underline">Today's Spotle Answer →</a>
                 </div>
         </section>
 

@@ -142,7 +142,7 @@
     {/if}
 
     <details class="semantle-answer-details">
-      <summary class="mx-auto w-fit cursor-pointer list-none rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]">
+      <summary class="mx-auto w-fit cursor-pointer list-none rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]">
         <span class="flex items-center justify-center gap-2">
           <span class="summary-closed">Reveal</span>
           <span class="summary-open">Hide</span>

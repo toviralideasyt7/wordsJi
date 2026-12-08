@@ -186,7 +186,7 @@
 
     {#if showAnswerReveal}
     <details class="hint-answer-details mt-4 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-5 text-center">
-      <summary class="inline-block px-7 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0038ff] hover:bg-[#0030d9] transition-colors cursor-pointer">
+      <summary class="inline-block px-7 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2b8bf2] hover:bg-[#1f78dc] transition-colors cursor-pointer">
         <span class="label-closed">Reveal</span>
         <span class="label-open">Hide</span>
       </summary>

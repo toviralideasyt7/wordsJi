@@ -190,7 +190,7 @@
           </ul>
           <details class="marveldle-answer-details mt-5">
             <summary
-              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
+              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]"
               aria-label="Reveal today's Marveldle Comics answer"
             >
               <span class="label-closed">Reveal</span>
@@ -218,7 +218,7 @@
           </ul>
           <details class="marveldle-answer-details mt-5">
             <summary
-              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#0038ff] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0030d9]"
+              class="mx-auto flex w-fit cursor-pointer list-none items-center justify-center rounded-full bg-[#2b8bf2] px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f78dc]"
               aria-label="Reveal today's Marveldle MCU answer"
             >
               <span class="label-closed">Reveal</span>
