@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-07T16:34:24.236Z",
+  "generatedAt": "2026-12-08T16:34:19.737Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -785,6 +785,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "M",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -851,6 +863,7 @@
     "2026-12-05": "The Contexto puzzle for December 5, 2026 (#1539) is live with today's answer confirmed. The answer runs 12 characters, starting with O and ending with N — see the letter hints above before you peek.",
     "2026-12-06": "The Contexto puzzle for December 6, 2026 (#1540) is live with today's answer confirmed. The answer runs 6 characters, starting with O and ending with N — see the letter hints above before you peek.",
     "2026-12-07": "The Contexto puzzle for December 7, 2026 (#1541) is live with today's answer confirmed. The answer runs 7 characters, starting with L and ending with D — see the letter hints above before you peek.",
-    "2026-12-08": "The Contexto puzzle for December 8, 2026 (#1542) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-08": "The Contexto puzzle for December 8, 2026 (#1542) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-09": "The Contexto puzzle for December 9, 2026 (#1543) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with M — see the letter hints above before you peek."
   }
 }

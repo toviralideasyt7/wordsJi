@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-07T16:32:55.615Z",
+  "generatedAt": "2026-12-08T16:32:51.491Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -789,6 +789,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of K rarely shows up."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "Q",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Q; it opens with Q, an uncommon first letter."
     }
   },
   "prose": {
@@ -855,6 +867,7 @@
     "2026-12-05": "The Wordle puzzle for December 5, 2026 (#1995) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with S — see the letter hints above before you peek.",
     "2026-12-06": "The Wordle puzzle for December 6, 2026 (#1996) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with Y — see the letter hints above before you peek.",
     "2026-12-07": "The Wordle puzzle for December 7, 2026 (#1997) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with E — see the letter hints above before you peek.",
-    "2026-12-08": "The Wordle puzzle for December 8, 2026 (#1998) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-08": "The Wordle puzzle for December 8, 2026 (#1998) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2026-12-09": "The Wordle puzzle for December 9, 2026 (#1999) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with T — see the letter hints above before you peek."
   }
 }

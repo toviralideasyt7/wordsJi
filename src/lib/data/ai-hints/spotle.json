@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-07T16:32:55.040Z",
+  "generatedAt": "2026-12-08T16:32:51.262Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -783,6 +783,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 11 letters."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it runs long at 9 letters."
     }
   },
   "prose": {
@@ -849,6 +861,7 @@
     "2026-12-05": "The Spotle puzzle for December 5, 2026 (Day 1723) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with A — see the letter hints above before you peek.",
     "2026-12-06": "The Spotle puzzle for December 6, 2026 (Day 1724) is live with today's answer confirmed. The answer runs 11 characters, starting with G and ending with I — see the letter hints above before you peek.",
     "2026-12-07": "The Spotle puzzle for December 7, 2026 (Day 1725) is live with today's answer confirmed. The answer runs 17 characters, starting with M and ending with N — see the letter hints above before you peek.",
-    "2026-12-08": "The Spotle puzzle for December 8, 2026 (Day 1726) is live with today's answer confirmed. The answer runs 11 characters, starting with T and ending with I — see the letter hints above before you peek."
+    "2026-12-08": "The Spotle puzzle for December 8, 2026 (Day 1726) is live with today's answer confirmed. The answer runs 11 characters, starting with T and ending with I — see the letter hints above before you peek.",
+    "2026-12-09": "The Spotle puzzle for December 9, 2026 (Day 1727) is live with today's answer confirmed. The answer runs 9 characters, starting with B and ending with L — see the letter hints above before you peek."
   }
 }

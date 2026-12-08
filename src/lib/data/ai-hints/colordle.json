@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-07T16:32:55.843Z",
+  "generatedAt": "2026-12-08T16:32:51.885Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -787,6 +787,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of V rarely shows up."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 11 letters."
     }
   },
   "prose": {
@@ -853,6 +865,7 @@
     "2026-12-05": "The Colordle puzzle for December 5, 2026 (#1716) is live with today's answer confirmed. The answer runs 8 characters, starting with I and ending with F — see the letter hints above before you peek.",
     "2026-12-06": "The Colordle puzzle for December 6, 2026 (#1717) is live with today's answer confirmed. The answer runs 8 characters, starting with H and ending with B — see the letter hints above before you peek.",
     "2026-12-07": "The Colordle puzzle for December 7, 2026 (#1718) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with E — see the letter hints above before you peek.",
-    "2026-12-08": "The Colordle puzzle for December 8, 2026 (#1719) is live with today's answer confirmed. The answer runs 8 characters, starting with N and ending with E — see the letter hints above before you peek."
+    "2026-12-08": "The Colordle puzzle for December 8, 2026 (#1719) is live with today's answer confirmed. The answer runs 8 characters, starting with N and ending with E — see the letter hints above before you peek.",
+    "2026-12-09": "The Colordle puzzle for December 9, 2026 (#1720) is live with today's answer confirmed. The answer runs 11 characters, starting with A and ending with D — see the letter hints above before you peek."
   }
 }

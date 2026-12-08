@@ -1,6 +1,6 @@
 {
   "game": "phrazle",
-  "generatedAt": "2026-12-07T16:34:23.192Z",
+  "generatedAt": "2026-12-08T16:34:19.276Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 13 vowels.",
@@ -783,6 +783,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "4 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "E",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 19 letters."
     }
   },
   "prose": {
@@ -849,6 +861,7 @@
     "2026-12-05": "The Phrazle puzzle for December 5, 2026 (2026-12-05) is live with today's answer confirmed. The answer runs 21 characters, starting with C and ending with E — see the letter hints above before you peek.",
     "2026-12-06": "The Phrazle puzzle for December 6, 2026 (2026-12-06) is live with today's answer confirmed. The answer runs 27 characters, starting with U and ending with R — see the letter hints above before you peek.",
     "2026-12-07": "The Phrazle puzzle for December 7, 2026 (2026-12-07) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with S — see the letter hints above before you peek.",
-    "2026-12-08": "The Phrazle puzzle for December 8, 2026 (2026-12-08) is live with today's answer confirmed. The answer runs 30 characters, starting with G and ending with D — see the letter hints above before you peek."
+    "2026-12-08": "The Phrazle puzzle for December 8, 2026 (2026-12-08) is live with today's answer confirmed. The answer runs 30 characters, starting with G and ending with D — see the letter hints above before you peek.",
+    "2026-12-09": "The Phrazle puzzle for December 9, 2026 (2026-12-09) is live with today's answer confirmed. The answer runs 19 characters, starting with E and ending with L — see the letter hints above before you peek."
   }
 }
