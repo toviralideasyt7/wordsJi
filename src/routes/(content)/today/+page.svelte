@@ -88,17 +88,10 @@
   <!-- Page header -->
   <header class="mb-12">
     <div class="flex items-center gap-3 mb-4">
-<<<<<<< Updated upstream
-      <div class="w-10 h-10 rounded-xl bg-[#1a1a1a] flex items-center justify-center">
-        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-      </div>
-      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{todayStr}</span>
-=======
       <div class="w-10 h-10 rounded-[10px] bg-[#0a8f4f] flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
       </div>
       <span class="rounded-full bg-[#ececec] px-3 py-1 text-[12.5px] font-medium text-[#1a1a1a]">{todayStr}</span>
->>>>>>> Stashed changes
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Today's Puzzle Answers — Wordle, Quordle, Nerdle, Colordle &amp; More

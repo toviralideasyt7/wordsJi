@@ -91,11 +91,7 @@
       <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center">
         <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
       </div>
-<<<<<<< Updated upstream
-      <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#767676]">{archives.length} game archives</span>
-=======
       <span class="rounded-full bg-[#ececec] px-3 py-1 text-[12.5px] font-medium text-[#1a1a1a]">{archives.length} game archives</span>
->>>>>>> Stashed changes
     </div>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-[1.1]">
       Puzzle Answer Archives - Every Daily Game — Wordle, Quordle, Nerdle &amp; More
