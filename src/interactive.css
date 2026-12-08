@@ -7,3 +7,5 @@
 @source "./lib/styles/**/*.{html,js,svelte,ts,css}";
 @source "./lib/wordlebot-wasm/**/*.{html,js,svelte,ts,css}";
 @source "./lib/game-dle/**/*.{html,js,svelte,ts}";
+@source "./lib/tile.ts";
+@source "./lib/components/SponsorCard.svelte";

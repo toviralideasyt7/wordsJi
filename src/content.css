@@ -14,3 +14,5 @@
 @source "./lib/components/article/**/*.{html,js,svelte,ts}";
 @source "./lib/content/guides.ts";
 @source "./lib/content/guide-deep-dives.ts";
+@source "./lib/tile.ts";
+@source "./lib/components/SponsorCard.svelte";

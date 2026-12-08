@@ -26,7 +26,7 @@
 			{/each}
 			<a
 				href="/contact"
-				class="group flex items-center gap-3.5 border-t border-[#eeeeee] bg-[#fdf6e0] px-5 py-4 transition-colors hover:bg-[#fbf0cd] sm:px-6"
+				class="group flex items-center gap-3.5 border-t border-[#eeeeee] bg-[#fdf6e0] px-5 py-4 transition-colors hover:bg-[#fbf0cd] sm:px-6 {SPONSORS.length === 0 ? 'sm:col-span-2 lg:col-span-3' : ''}"
 			>
 				<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] font-display text-[16px] text-white">W</span>
 				<span class="min-w-0 flex-1">

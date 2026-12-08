@@ -26,7 +26,7 @@ export const GENERATED_SITEMAP_LASTMOD: Record<string, string> = {
 	"/batterup-solver": "2026-11-21",
 	"/colorfle-solver": "2026-12-06",
 	"/colordle-solver": "2026-12-09",
-	"/contact": "2026-11-21",
+	"/contact": "2026-12-09",
 	"/countryle-solver": "2026-12-06",
 	"/dmca-policy": "2026-11-21",
 	"/disclaimer": "2026-11-21",

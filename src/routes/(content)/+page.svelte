@@ -192,9 +192,6 @@
             <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50 leading-tight">{game.name}</h3>
             <div class="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#a8a8a8] group-hover:text-[#0038ff] transition-colors">
               Answer
-              <svg class="w-3 h-3 ml-1.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
             </div>
           </a>
         </article>
@@ -251,9 +248,6 @@
               <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-50 leading-tight">{tool.name}</h3>
               <div class="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#a8a8a8] group-hover:text-[#0038ff] transition-colors">
                 Solver
-                <svg class="w-3 h-3 ml-1.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
               </div>
             </a>
           </article>
