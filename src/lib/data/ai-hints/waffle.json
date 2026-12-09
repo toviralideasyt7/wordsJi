@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-08T01:09:13.827Z",
+  "generatedAt": "2026-12-09T01:09:16.387Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -771,6 +771,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter X; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 13 vowels.",
+      "repeat_hint": "10 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "H",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -836,6 +848,7 @@
     "2026-12-05": "The Waffle puzzle for December 5, 2026 (#1779) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with D — see the letter hints above before you peek.",
     "2026-12-06": "The Waffle puzzle for December 6, 2026 (#1780) is live with today's answer confirmed. The answer runs 30 characters, starting with C and ending with S — see the letter hints above before you peek.",
     "2026-12-07": "The Waffle puzzle for December 7, 2026 (#1781) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with Y — see the letter hints above before you peek.",
-    "2026-12-08": "The Waffle puzzle for December 8, 2026 (#1782) is live with today's answer confirmed. The answer runs 30 characters, starting with C and ending with T — see the letter hints above before you peek."
+    "2026-12-08": "The Waffle puzzle for December 8, 2026 (#1782) is live with today's answer confirmed. The answer runs 30 characters, starting with C and ending with T — see the letter hints above before you peek.",
+    "2026-12-09": "The Waffle puzzle for December 9, 2026 (#1783) is live with today's answer confirmed. The answer runs 30 characters, starting with H and ending with E — see the letter hints above before you peek."
   }
 }
