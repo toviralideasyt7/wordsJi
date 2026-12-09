@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-08T18:35:22.615Z",
+  "generatedAt": "2026-12-09T19:23:00.785Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -795,6 +795,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-10": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "E",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -862,6 +874,7 @@
     "2026-12-06": "The Worgle puzzle for December 6, 2026 (#1789) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
     "2026-12-07": "The Worgle puzzle for December 7, 2026 (#1790) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with E — see the letter hints above before you peek.",
     "2026-12-08": "The Worgle puzzle for December 8, 2026 (#1791) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with C — see the letter hints above before you peek.",
-    "2026-12-09": "The Worgle puzzle for December 9, 2026 (#1792) is live with today's answer confirmed. The answer runs 6 characters, starting with H and ending with R — see the letter hints above before you peek."
+    "2026-12-09": "The Worgle puzzle for December 9, 2026 (#1792) is live with today's answer confirmed. The answer runs 6 characters, starting with H and ending with R — see the letter hints above before you peek.",
+    "2026-12-10": "The Worgle puzzle for December 10, 2026 (#1793) is live with today's answer confirmed. The answer runs 6 characters, starting with E and ending with L — see the letter hints above before you peek."
   }
 }
