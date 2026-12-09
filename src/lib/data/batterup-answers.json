@@ -1501,5 +1501,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/04/dc7e4be3-ec5d7dc5-a552a801-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-08",
     "fetchedAt": "2026-12-08T17:02:11.451Z"
+  },
+  "2026-12-09": {
+    "date": "2026-12-09",
+    "gameNumber": 1025,
+    "player": {
+      "player_name": "Max Muncy",
+      "player_id": "33303",
+      "team_name": "Dodgers",
+      "born": "USA",
+      "birth_date": "1990-08-25",
+      "position": [
+        "3B"
+      ],
+      "debut": 2015,
+      "jersey_number": 13
+    },
+    "videoDescription": "[06/13/26 : LAD 7 - 1 CHW] Max Muncy lifts a two-run home run to right-center field, extending the Dodgers' lead in the 1st inning to 3-0.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/13/47359f92-af55ceea-59f2e278-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-09",
+    "fetchedAt": "2026-12-09T19:19:04.744Z"
   }
 }
