@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-08T05:13:48.758Z",
+  "generatedAt": "2026-12-09T05:13:54.223Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -785,6 +785,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-09": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "L",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -851,6 +863,7 @@
     "2026-12-05": "The Canuckle puzzle for December 5, 2026 (#1666) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek.",
     "2026-12-06": "The Canuckle puzzle for December 6, 2026 (#1667) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with Y — see the letter hints above before you peek.",
     "2026-12-07": "The Canuckle puzzle for December 7, 2026 (#1668) is live with today's answer confirmed. The answer runs 5 characters, starting with Y and ending with S — see the letter hints above before you peek.",
-    "2026-12-08": "The Canuckle puzzle for December 8, 2026 (#1669) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek."
+    "2026-12-08": "The Canuckle puzzle for December 8, 2026 (#1669) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek.",
+    "2026-12-09": "The Canuckle puzzle for December 9, 2026 (#1670) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with R — see the letter hints above before you peek."
   }
 }
