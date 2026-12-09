@@ -4113,7 +4113,7 @@
   },
   "2026-12-08": {
     "date": "2026-12-08",
-    "dateId": "12/8/2026 12:00:00 AM",
+    "dateId": "yesterday-of:12/9/2026 12:00:00 AM",
     "comics": {
       "id": "trask",
       "name": "Bolivar Trask",
@@ -4157,7 +4157,7 @@
         "vanessa marianna fisk"
       ]
     },
-    "solvedAt": "2026-12-08T19:08:05.094Z"
+    "solvedAt": "2026-12-09T06:35:47.297Z"
   },
   "2026-12-09": {
     "date": "2026-12-09",
