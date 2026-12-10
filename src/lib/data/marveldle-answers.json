@@ -4222,5 +4222,64 @@
       ]
     },
     "solvedAt": "2026-12-09T21:47:41.687Z"
+  },
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "dateId": "12/10/2026 12:00:00 AM",
+    "comics": {
+      "id": "theinvisiblewoman",
+      "name": "The Invisible Woman",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Invisibility",
+        "ForceFields"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1961,
+      "firstApparitionComicTitle": "Fantastic Four #1",
+      "keywords": [
+        "susan",
+        "sue",
+        "storm",
+        "invisible woman",
+        "susan storm",
+        "sue storm"
+      ]
+    },
+    "mcu": {
+      "id": "yoyo",
+      "name": "Yo-Yo",
+      "gender": "Female",
+      "type": "Agent",
+      "species": [
+        "Cyborg",
+        "Inhuman"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Speed"
+      ],
+      "origin": "Earth",
+      "actorName": "Sophia Rabe-Martinez, Natalia Cordova-Buckley",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "SHIELD"
+      ],
+      "keywords": [
+        "yo-yo",
+        "yoyo",
+        "rodriguez",
+        "slingshot",
+        "elena rodriguez"
+      ]
+    },
+    "solvedAt": "2026-12-10T06:05:52.500Z"
   }
 }
