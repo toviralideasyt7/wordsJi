@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-09T16:33:02.640Z",
+  "generatedAt": "2026-12-10T16:32:57.087Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -813,6 +813,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-11": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "Z",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Z; it opens with Z, an uncommon first letter."
     }
   },
   "prose": {
@@ -881,6 +893,7 @@
     "2026-12-07": "The Wordle puzzle for December 7, 2026 (#1997) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with E — see the letter hints above before you peek.",
     "2026-12-08": "The Wordle puzzle for December 8, 2026 (#1998) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
     "2026-12-09": "The Wordle puzzle for December 9, 2026 (#1999) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with T — see the letter hints above before you peek.",
-    "2026-12-10": "The Wordle puzzle for December 10, 2026 (#2000) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-10": "The Wordle puzzle for December 10, 2026 (#2000) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2026-12-11": "The Wordle puzzle for December 11, 2026 (#2001) is live with today's answer confirmed. The answer runs 5 characters, starting with Z and ending with H — see the letter hints above before you peek."
   }
 }

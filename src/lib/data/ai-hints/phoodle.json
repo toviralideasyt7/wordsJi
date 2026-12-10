@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-09T16:34:30.578Z",
+  "generatedAt": "2026-12-10T16:34:24.608Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -813,6 +813,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-11": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -881,6 +893,7 @@
     "2026-12-07": "The Phoodle puzzle for December 7, 2026 (2026-12-07) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with E — see the letter hints above before you peek.",
     "2026-12-08": "The Phoodle puzzle for December 8, 2026 (2026-12-08) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with R — see the letter hints above before you peek.",
     "2026-12-09": "The Phoodle puzzle for December 9, 2026 (2026-12-09) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with E — see the letter hints above before you peek.",
-    "2026-12-10": "The Phoodle puzzle for December 10, 2026 (2026-12-10) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek."
+    "2026-12-10": "The Phoodle puzzle for December 10, 2026 (2026-12-10) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek.",
+    "2026-12-11": "The Phoodle puzzle for December 11, 2026 (2026-12-11) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek."
   }
 }

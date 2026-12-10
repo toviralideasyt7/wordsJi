@@ -1,6 +1,6 @@
 {
   "game": "colorfle",
-  "generatedAt": "2026-12-09T16:34:31.832Z",
+  "generatedAt": "2026-12-10T16:34:24.957Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -808,6 +808,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
+    },
+    "2026-12-11": {
+      "vowel_hint": "It contains 7 vowels.",
+      "repeat_hint": "7 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters."
     }
   },
   "prose": {
@@ -876,6 +888,7 @@
     "2026-12-07": "The Colorfle puzzle for December 7, 2026 (#1687) is live with today's answer confirmed. The answer runs 13 characters, starting with B and ending with E — see the letter hints above before you peek.",
     "2026-12-08": "The Colorfle puzzle for December 8, 2026 (#1688) is live with today's answer confirmed. The answer runs 15 characters, starting with O and ending with Y — see the letter hints above before you peek.",
     "2026-12-09": "The Colorfle puzzle for December 9, 2026 (#1689) is live with today's answer confirmed. The answer runs 24 characters, starting with L and ending with K — see the letter hints above before you peek.",
-    "2026-12-10": "The Colorfle puzzle for December 10, 2026 (#1690) is live with today's answer confirmed. The answer runs 15 characters, starting with W and ending with E — see the letter hints above before you peek."
+    "2026-12-10": "The Colorfle puzzle for December 10, 2026 (#1690) is live with today's answer confirmed. The answer runs 15 characters, starting with W and ending with E — see the letter hints above before you peek.",
+    "2026-12-11": "The Colorfle puzzle for December 11, 2026 (#1691) is live with today's answer confirmed. The answer runs 20 characters, starting with N and ending with N — see the letter hints above before you peek."
   }
 }

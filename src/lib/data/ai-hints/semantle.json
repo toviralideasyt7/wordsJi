@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-09T16:33:03.445Z",
+  "generatedAt": "2026-12-10T16:32:56.325Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -807,6 +807,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-11": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -875,6 +887,7 @@
     "2026-12-07": "The Semantle puzzle for December 7, 2026 (#1773) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with N — see the letter hints above before you peek.",
     "2026-12-08": "The Semantle puzzle for December 8, 2026 (#1774) is live with today's answer confirmed. The answer runs 4 characters, starting with I and ending with A — see the letter hints above before you peek.",
     "2026-12-09": "The Semantle puzzle for December 9, 2026 (#1775) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with Y — see the letter hints above before you peek.",
-    "2026-12-10": "The Semantle puzzle for December 10, 2026 (#1776) is live with today's answer confirmed. The answer runs 7 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-10": "The Semantle puzzle for December 10, 2026 (#1776) is live with today's answer confirmed. The answer runs 7 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-11": "The Semantle puzzle for December 11, 2026 (#1777) is live with today's answer confirmed. The answer runs 4 characters, starting with P and ending with E — see the letter hints above before you peek."
   }
 }
