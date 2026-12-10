@@ -1521,5 +1521,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/13/47359f92-af55ceea-59f2e278-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-09",
     "fetchedAt": "2026-12-09T19:19:04.744Z"
+  },
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "gameNumber": 1026,
+    "player": {
+      "player_name": "Jacob Young",
+      "player_id": "4414210",
+      "team_name": "Nationals",
+      "born": "USA",
+      "birth_date": "1999-07-27",
+      "position": [
+        "CF"
+      ],
+      "debut": 2023,
+      "jersey_number": 30
+    },
+    "videoDescription": "[05/08/26 : WSH 3 - 2 MIA] Jacob Young takes one deep to left field, extending Washington's lead to 3-0 in the top of the 1st inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/08/860db5ed-f17701d7-958ea0ed-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-10",
+    "fetchedAt": "2026-12-10T21:13:29.899Z"
   }
 }
