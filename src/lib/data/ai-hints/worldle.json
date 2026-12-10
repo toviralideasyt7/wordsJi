@@ -1,6 +1,6 @@
 {
   "game": "worldle",
-  "generatedAt": "2026-12-09T21:05:25.368Z",
+  "generatedAt": "2026-12-10T22:53:06.107Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -671,6 +671,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 28 letters."
+    },
+    "2026-12-11": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -728,6 +740,7 @@
     "2026-12-06": "The Worldle puzzle for December 6, 2026 (#1781) is live with today's answer confirmed. The answer runs 11 characters, starting with N and ending with S — see the letter hints above before you peek.",
     "2026-12-07": "The Worldle puzzle for December 7, 2026 (#1782) is live with today's answer confirmed. The answer runs 4 characters, starting with C and ending with D — see the letter hints above before you peek.",
     "2026-12-09": "The Worldle puzzle for December 9, 2026 (#1784) is live with today's answer confirmed. The answer runs 10 characters, starting with T and ending with N — see the letter hints above before you peek.",
-    "2026-12-10": "The Worldle puzzle for December 10, 2026 (#1785) is live with today's answer confirmed. The answer runs 28 characters, starting with D and ending with O — see the letter hints above before you peek."
+    "2026-12-10": "The Worldle puzzle for December 10, 2026 (#1785) is live with today's answer confirmed. The answer runs 28 characters, starting with D and ending with O — see the letter hints above before you peek.",
+    "2026-12-11": "The Worldle puzzle for December 11, 2026 (#1786) is live with today's answer confirmed. The answer runs 8 characters, starting with P and ending with N — see the letter hints above before you peek."
   }
 }
