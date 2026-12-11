@@ -4281,5 +4281,54 @@
       ]
     },
     "solvedAt": "2026-12-10T23:36:38.866Z"
+  },
+  "2026-12-11": {
+    "date": "2026-12-11",
+    "dateId": "12/11/2026 12:00:00 AM",
+    "comics": {
+      "id": "kangtheconqueror",
+      "name": "Kang the Conqueror",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Technological",
+        "Energy"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1964,
+      "firstApparitionComicTitle": "Avengers #8",
+      "keywords": [
+        "conqueror",
+        "richards",
+        "nathaniel"
+      ]
+    },
+    "mcu": {
+      "id": "benurich",
+      "name": "Ben Urich",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Vondie Curtis-Hall",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "NewYorkBulletin"
+      ],
+      "keywords": [
+        "urich"
+      ]
+    },
+    "solvedAt": "2026-12-11T06:06:23.200Z"
   }
 }
