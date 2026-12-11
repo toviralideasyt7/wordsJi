@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-10T22:32:32.117Z",
+  "generatedAt": "2026-12-11T23:41:20.292Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -792,6 +792,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-12": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "W",
+      "ends_with": "K",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -859,6 +871,7 @@
     "2026-12-08": "The Searchle puzzle for December 8, 2026 (#136) is live with today's answer confirmed. The answer runs 7 characters, starting with E and ending with G — see the letter hints above before you peek.",
     "2026-12-09": "The Searchle puzzle for December 9, 2026 (#137) is live with today's answer confirmed. The answer runs 8 characters, starting with E and ending with S — see the letter hints above before you peek.",
     "2026-12-10": "The Searchle puzzle for December 10, 2026 (#138) is live with today's answer confirmed. The answer runs 8 characters, starting with S and ending with S — see the letter hints above before you peek.",
-    "2026-12-11": "The Searchle puzzle for December 11, 2026 (#139) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with N — see the letter hints above before you peek."
+    "2026-12-11": "The Searchle puzzle for December 11, 2026 (#139) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with N — see the letter hints above before you peek.",
+    "2026-12-12": "The Searchle puzzle for December 12, 2026 (#375) is live with today's answer confirmed. The answer runs 4 characters, starting with W and ending with K — see the letter hints above before you peek."
   }
 }
