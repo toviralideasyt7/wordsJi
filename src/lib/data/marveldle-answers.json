@@ -4225,7 +4225,7 @@
   },
   "2026-12-10": {
     "date": "2026-12-10",
-    "dateId": "12/10/2026 12:00:00 AM",
+    "dateId": "yesterday-of:12/11/2026 12:00:00 AM",
     "comics": {
       "id": "theinvisiblewoman",
       "name": "The Invisible Woman",
@@ -4280,7 +4280,7 @@
         "elena rodriguez"
       ]
     },
-    "solvedAt": "2026-12-10T23:36:38.866Z"
+    "solvedAt": "2026-12-11T06:36:23.786Z"
   },
   "2026-12-11": {
     "date": "2026-12-11",
