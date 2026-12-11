@@ -1541,5 +1541,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/08/860db5ed-f17701d7-958ea0ed-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-10",
     "fetchedAt": "2026-12-10T21:13:29.899Z"
+  },
+  "2026-12-11": {
+    "date": "2026-12-11",
+    "gameNumber": 1027,
+    "player": {
+      "player_name": "Michael Busch",
+      "player_id": "42415",
+      "team_name": "Cubs",
+      "born": "USA",
+      "birth_date": "1997-11-09",
+      "position": [
+        "1B"
+      ],
+      "debut": 2023,
+      "jersey_number": 29
+    },
+    "videoDescription": "[09/19/26 : CHC 5 - 2 CIN] Michael Busch clobbers his 20th home run of the season, a solo home run that gives the Cubs a 3-2 lead in the 6th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-10/02/8c73fbb2-f41a76c6-f7d4cd37-csvm-diamondgcp-asset-4000K.mp4",
+    "sourceDate": "2026-12-11",
+    "fetchedAt": "2026-12-11T22:17:54.479Z"
   }
 }
