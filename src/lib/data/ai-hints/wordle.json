@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-10T16:32:57.087Z",
+  "generatedAt": "2026-12-11T16:33:24.386Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -825,6 +825,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter Z; it opens with Z, an uncommon first letter."
+    },
+    "2026-12-12": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -894,6 +906,7 @@
     "2026-12-08": "The Wordle puzzle for December 8, 2026 (#1998) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
     "2026-12-09": "The Wordle puzzle for December 9, 2026 (#1999) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with T — see the letter hints above before you peek.",
     "2026-12-10": "The Wordle puzzle for December 10, 2026 (#2000) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
-    "2026-12-11": "The Wordle puzzle for December 11, 2026 (#2001) is live with today's answer confirmed. The answer runs 5 characters, starting with Z and ending with H — see the letter hints above before you peek."
+    "2026-12-11": "The Wordle puzzle for December 11, 2026 (#2001) is live with today's answer confirmed. The answer runs 5 characters, starting with Z and ending with H — see the letter hints above before you peek.",
+    "2026-12-12": "The Wordle puzzle for December 12, 2026 (#2002) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek."
   }
 }

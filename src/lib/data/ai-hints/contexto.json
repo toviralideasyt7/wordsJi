@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-10T16:34:25.259Z",
+  "generatedAt": "2026-12-11T16:34:52.194Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -821,6 +821,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-12": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "D",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 12 letters."
     }
   },
   "prose": {
@@ -890,6 +902,7 @@
     "2026-12-08": "The Contexto puzzle for December 8, 2026 (#1542) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with E — see the letter hints above before you peek.",
     "2026-12-09": "The Contexto puzzle for December 9, 2026 (#1543) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with M — see the letter hints above before you peek.",
     "2026-12-10": "The Contexto puzzle for December 10, 2026 (#1544) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with R — see the letter hints above before you peek.",
-    "2026-12-11": "The Contexto puzzle for December 11, 2026 (#1545) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with Y — see the letter hints above before you peek."
+    "2026-12-11": "The Contexto puzzle for December 11, 2026 (#1545) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with Y — see the letter hints above before you peek.",
+    "2026-12-12": "The Contexto puzzle for December 12, 2026 (#1546) is live with today's answer confirmed. The answer runs 12 characters, starting with D and ending with N — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-10T16:32:56.325Z",
+  "generatedAt": "2026-12-11T16:33:23.981Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -819,6 +819,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-12": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "R",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -888,6 +900,7 @@
     "2026-12-08": "The Semantle puzzle for December 8, 2026 (#1774) is live with today's answer confirmed. The answer runs 4 characters, starting with I and ending with A — see the letter hints above before you peek.",
     "2026-12-09": "The Semantle puzzle for December 9, 2026 (#1775) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with Y — see the letter hints above before you peek.",
     "2026-12-10": "The Semantle puzzle for December 10, 2026 (#1776) is live with today's answer confirmed. The answer runs 7 characters, starting with P and ending with E — see the letter hints above before you peek.",
-    "2026-12-11": "The Semantle puzzle for December 11, 2026 (#1777) is live with today's answer confirmed. The answer runs 4 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-11": "The Semantle puzzle for December 11, 2026 (#1777) is live with today's answer confirmed. The answer runs 4 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-12": "The Semantle puzzle for December 12, 2026 (#1778) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with L — see the letter hints above before you peek."
   }
 }

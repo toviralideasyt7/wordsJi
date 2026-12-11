@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-10T16:34:24.016Z",
+  "generatedAt": "2026-12-11T16:34:51.598Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -820,6 +820,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-12": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -889,6 +901,7 @@
     "2026-12-08": "The Betweenle puzzle for December 8, 2026 (#1363) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with E — see the letter hints above before you peek.",
     "2026-12-09": "The Betweenle puzzle for December 9, 2026 (#1364) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with A — see the letter hints above before you peek.",
     "2026-12-10": "The Betweenle puzzle for December 10, 2026 (#1365) is live with today's answer confirmed. The answer runs 5 characters, starting with U and ending with E — see the letter hints above before you peek.",
-    "2026-12-11": "The Betweenle puzzle for December 11, 2026 (#1366) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with L — see the letter hints above before you peek."
+    "2026-12-11": "The Betweenle puzzle for December 11, 2026 (#1366) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with L — see the letter hints above before you peek.",
+    "2026-12-12": "The Betweenle puzzle for December 12, 2026 (#1367) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with Y — see the letter hints above before you peek."
   }
 }
