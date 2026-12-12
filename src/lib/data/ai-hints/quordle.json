@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-11T16:33:24.147Z",
+  "generatedAt": "2026-12-12T16:32:53.785Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -832,6 +832,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2026-12-13": {
+      "vowel_hint": "It contains 7 vowels.",
+      "repeat_hint": "6 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "E",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 20 letters."
     }
   },
   "prose": {
@@ -902,6 +914,7 @@
     "2026-12-09": "The Quordle puzzle for December 9, 2026 (#1780) is live with today's answer confirmed. The answer runs 20 characters, starting with M and ending with Y — see the letter hints above before you peek.",
     "2026-12-10": "The Quordle puzzle for December 10, 2026 (#1781) is live with today's answer confirmed. The answer runs 20 characters, starting with M and ending with Y — see the letter hints above before you peek.",
     "2026-12-11": "The Quordle puzzle for December 11, 2026 (#1782) is live with today's answer confirmed. The answer runs 20 characters, starting with R and ending with R — see the letter hints above before you peek.",
-    "2026-12-12": "The Quordle puzzle for December 12, 2026 (#1783) is live with today's answer confirmed. The answer runs 20 characters, starting with D and ending with P — see the letter hints above before you peek."
+    "2026-12-12": "The Quordle puzzle for December 12, 2026 (#1783) is live with today's answer confirmed. The answer runs 20 characters, starting with D and ending with P — see the letter hints above before you peek.",
+    "2026-12-13": "The Quordle puzzle for December 13, 2026 (#1784) is live with today's answer confirmed. The answer runs 20 characters, starting with E and ending with L — see the letter hints above before you peek."
   }
 }

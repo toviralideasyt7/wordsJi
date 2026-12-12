@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-11T16:34:51.534Z",
+  "generatedAt": "2026-12-12T16:34:22.046Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -837,6 +837,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-13": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -907,6 +919,7 @@
     "2026-12-09": "The Phoodle puzzle for December 9, 2026 (2026-12-09) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with E — see the letter hints above before you peek.",
     "2026-12-10": "The Phoodle puzzle for December 10, 2026 (2026-12-10) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek.",
     "2026-12-11": "The Phoodle puzzle for December 11, 2026 (2026-12-11) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
-    "2026-12-12": "The Phoodle puzzle for December 12, 2026 (2026-12-12) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with S — see the letter hints above before you peek."
+    "2026-12-12": "The Phoodle puzzle for December 12, 2026 (2026-12-12) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with S — see the letter hints above before you peek.",
+    "2026-12-13": "The Phoodle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with E — see the letter hints above before you peek."
   }
 }
