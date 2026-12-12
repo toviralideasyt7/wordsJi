@@ -1,6 +1,6 @@
 {
   "game": "worldle",
-  "generatedAt": "2026-12-11T23:41:20.779Z",
+  "generatedAt": "2026-12-12T22:39:23.310Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -695,6 +695,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-13": {
+      "vowel_hint": "It contains 10 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "U",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 21 letters."
     }
   },
   "prose": {
@@ -754,6 +766,7 @@
     "2026-12-09": "The Worldle puzzle for December 9, 2026 (#1784) is live with today's answer confirmed. The answer runs 10 characters, starting with T and ending with N — see the letter hints above before you peek.",
     "2026-12-10": "The Worldle puzzle for December 10, 2026 (#1785) is live with today's answer confirmed. The answer runs 28 characters, starting with D and ending with O — see the letter hints above before you peek.",
     "2026-12-11": "The Worldle puzzle for December 11, 2026 (#1786) is live with today's answer confirmed. The answer runs 8 characters, starting with P and ending with N — see the letter hints above before you peek.",
-    "2026-12-12": "The Worldle puzzle for December 12, 2026 (#1787) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with S — see the letter hints above before you peek."
+    "2026-12-12": "The Worldle puzzle for December 12, 2026 (#1787) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with S — see the letter hints above before you peek.",
+    "2026-12-13": "The Worldle puzzle for December 13, 2026 (#1788) is live with today's answer confirmed. The answer runs 21 characters, starting with U and ending with A — see the letter hints above before you peek."
   }
 }
