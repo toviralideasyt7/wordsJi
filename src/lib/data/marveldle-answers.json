@@ -4284,7 +4284,7 @@
   },
   "2026-12-11": {
     "date": "2026-12-11",
-    "dateId": "12/11/2026 12:00:00 AM",
+    "dateId": "yesterday-of:12/12/2026 12:00:00 AM",
     "comics": {
       "id": "kangtheconqueror",
       "name": "Kang the Conqueror",
@@ -4329,7 +4329,7 @@
         "urich"
       ]
     },
-    "solvedAt": "2026-12-11T23:57:41.645Z"
+    "solvedAt": "2026-12-12T06:36:16.820Z"
   },
   "2026-12-12": {
     "date": "2026-12-12",
