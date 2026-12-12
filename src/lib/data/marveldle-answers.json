@@ -4330,5 +4330,57 @@
       ]
     },
     "solvedAt": "2026-12-11T23:57:41.645Z"
+  },
+  "2026-12-12": {
+    "date": "2026-12-12",
+    "dateId": "12/12/2026 12:00:00 AM",
+    "comics": {
+      "id": "puck",
+      "name": "Puck",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Agility",
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1983,
+      "firstApparitionComicTitle": "Alpha Flight #1",
+      "keywords": [
+        "eugene judd",
+        "judd"
+      ]
+    },
+    "mcu": {
+      "id": "teefs",
+      "name": "Teefs",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Cyborg",
+        "Halfworlder"
+      ],
+      "powerTypes": [
+        "Technological"
+      ],
+      "origin": "CounterEarth",
+      "actorName": "Asim Chaudhry",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "wallrus",
+        "Moustache"
+      ]
+    },
+    "solvedAt": "2026-12-12T06:06:27.342Z"
   }
 }
