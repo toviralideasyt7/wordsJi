@@ -1561,5 +1561,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-10/02/8c73fbb2-f41a76c6-f7d4cd37-csvm-diamondgcp-asset-4000K.mp4",
     "sourceDate": "2026-12-11",
     "fetchedAt": "2026-12-11T22:17:54.479Z"
+  },
+  "2026-12-12": {
+    "date": "2026-12-12",
+    "gameNumber": 1028,
+    "player": {
+      "player_name": "Oswald Peraza",
+      "player_id": "42479",
+      "team_name": "Angels",
+      "born": "VEN.",
+      "birth_date": "2000-06-15",
+      "position": [
+        "2B"
+      ],
+      "debut": 2022,
+      "jersey_number": 2
+    },
+    "videoDescription": "[05/30/26 : LAA 14 - 3 TB] Oswald Peraza goes back-to-back with Jo Adell with a solo home run to right-center field, giving the Angels a 13-3 lead over the Rays.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/30/d3a94d60-40474ad0-b0a7a03c-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-12",
+    "fetchedAt": "2026-12-12T20:58:57.669Z"
   }
 }
