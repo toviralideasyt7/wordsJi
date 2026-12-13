@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-12T21:02:01.007Z",
+  "generatedAt": "2026-12-13T20:18:13.300Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -843,6 +843,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots."
+    },
+    "2026-12-14": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -914,6 +926,7 @@
     "2026-12-10": "The Worgle puzzle for December 10, 2026 (#1793) is live with today's answer confirmed. The answer runs 6 characters, starting with E and ending with L — see the letter hints above before you peek.",
     "2026-12-11": "The Worgle puzzle for December 11, 2026 (#1794) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with E — see the letter hints above before you peek.",
     "2026-12-12": "The Worgle puzzle for December 12, 2026 (#1795) is live with today's answer confirmed. The answer runs 6 characters, starting with G and ending with S — see the letter hints above before you peek.",
-    "2026-12-13": "The Worgle puzzle for December 13, 2026 (#1796) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with S — see the letter hints above before you peek."
+    "2026-12-13": "The Worgle puzzle for December 13, 2026 (#1796) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with S — see the letter hints above before you peek.",
+    "2026-12-14": "The Worgle puzzle for December 14, 2026 (#1797) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with R — see the letter hints above before you peek."
   }
 }
