@@ -1,6 +1,6 @@
 {
   "game": "colorfle",
-  "generatedAt": "2026-12-12T16:34:22.054Z",
+  "generatedAt": "2026-12-13T16:34:17.146Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -844,6 +844,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 18 letters."
+    },
+    "2026-12-14": {
+      "vowel_hint": "It contains 6 vowels.",
+      "repeat_hint": "4 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "L",
+      "ends_with": "K",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V and K rarely show up; a repeated letter hides one of the slots; it runs long at 17 letters."
     }
   },
   "prose": {
@@ -915,6 +927,7 @@
     "2026-12-10": "The Colorfle puzzle for December 10, 2026 (#1690) is live with today's answer confirmed. The answer runs 15 characters, starting with W and ending with E — see the letter hints above before you peek.",
     "2026-12-11": "The Colorfle puzzle for December 11, 2026 (#1691) is live with today's answer confirmed. The answer runs 20 characters, starting with N and ending with N — see the letter hints above before you peek.",
     "2026-12-12": "The Colorfle puzzle for December 12, 2026 (#1692) is live with today's answer confirmed. The answer runs 17 characters, starting with T and ending with R — see the letter hints above before you peek.",
-    "2026-12-13": "The Colorfle puzzle for December 13, 2026 (#1693) is live with today's answer confirmed. The answer runs 18 characters, starting with M and ending with E — see the letter hints above before you peek."
+    "2026-12-13": "The Colorfle puzzle for December 13, 2026 (#1693) is live with today's answer confirmed. The answer runs 18 characters, starting with M and ending with E — see the letter hints above before you peek.",
+    "2026-12-14": "The Colorfle puzzle for December 14, 2026 (#1694) is live with today's answer confirmed. The answer runs 17 characters, starting with L and ending with K — see the letter hints above before you peek."
   }
 }

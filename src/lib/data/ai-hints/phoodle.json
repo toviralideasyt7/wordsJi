@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-12T16:34:22.046Z",
+  "generatedAt": "2026-12-13T16:34:16.387Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -849,6 +849,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-14": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -920,6 +932,7 @@
     "2026-12-10": "The Phoodle puzzle for December 10, 2026 (2026-12-10) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek.",
     "2026-12-11": "The Phoodle puzzle for December 11, 2026 (2026-12-11) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-12": "The Phoodle puzzle for December 12, 2026 (2026-12-12) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with S — see the letter hints above before you peek.",
-    "2026-12-13": "The Phoodle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with E — see the letter hints above before you peek."
+    "2026-12-13": "The Phoodle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with E — see the letter hints above before you peek.",
+    "2026-12-14": "The Phoodle puzzle for December 14, 2026 (2026-12-14) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with Y — see the letter hints above before you peek."
   }
 }
