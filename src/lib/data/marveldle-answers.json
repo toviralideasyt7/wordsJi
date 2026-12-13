@@ -4382,5 +4382,61 @@
       ]
     },
     "solvedAt": "2026-12-12T22:46:01.249Z"
+  },
+  "2026-12-13": {
+    "date": "2026-12-13",
+    "dateId": "12/13/2026 12:00:00 AM",
+    "comics": {
+      "id": "warmachine",
+      "name": "War Machine",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Technological"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1978,
+      "firstApparitionComicTitle": "Iron Man #118",
+      "keywords": [
+        "james",
+        "rhodes",
+        "rhodey",
+        "james rhodes"
+      ]
+    },
+    "mcu": {
+      "id": "blackpanther_tchalla",
+      "name": "Black Panther (T'Challa)",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "Agility",
+        "Resistance",
+        "Regeneration",
+        "Magic"
+      ],
+      "origin": "Earth",
+      "actorName": "Ashton Tyler, Chadwick Boseman",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "TribalCouncil"
+      ],
+      "keywords": [
+        "panther",
+        "t'challa"
+      ]
+    },
+    "solvedAt": "2026-12-13T06:06:24.407Z"
   }
 }
