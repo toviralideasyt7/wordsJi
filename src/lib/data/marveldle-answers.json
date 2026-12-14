@@ -4438,5 +4438,58 @@
       ]
     },
     "solvedAt": "2026-12-13T22:21:12.065Z"
+  },
+  "2026-12-14": {
+    "date": "2026-12-14",
+    "dateId": "12/14/2026 12:00:00 AM",
+    "comics": {
+      "id": "huntersmoon",
+      "name": "Hunter's Moon",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Regeneration"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2021,
+      "firstApparitionComicTitle": "Moon Knight (Vol. 9) #1",
+      "keywords": [
+        "moon knight",
+        "Yehya Badr",
+        "Badr"
+      ]
+    },
+    "mcu": {
+      "id": "zeus",
+      "name": "Zeus",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Olympian"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Regeneration",
+        "Elemental",
+        "Flight",
+        "Kinesis"
+      ],
+      "origin": "Olympus",
+      "actorName": "Russell Crowe",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "CouncilOfGodheads"
+      ],
+      "keywords": [
+        "zeus"
+      ]
+    },
+    "solvedAt": "2026-12-14T06:06:27.167Z"
   }
 }
