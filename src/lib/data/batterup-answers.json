@@ -1601,5 +1601,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/05/041444f0-c940920a-1c3c39cb-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-13",
     "fetchedAt": "2026-12-13T20:14:53.853Z"
+  },
+  "2026-12-14": {
+    "date": "2026-12-14",
+    "gameNumber": 1030,
+    "player": {
+      "player_name": "Randy Arozarena",
+      "player_id": "36488",
+      "team_name": "Mariners",
+      "born": "CUBA",
+      "birth_date": "1995-02-28",
+      "position": [
+        "LF"
+      ],
+      "debut": 2019,
+      "jersey_number": 56
+    },
+    "videoDescription": "[06/27/26 : SEA 3 - 4 CLE] Randy Arozarena crushes a three-run home run to center field, cutting the Gaurdians' lead 4-3 in the 8th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/27/c63e2577-c9c7979f-b4203018-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-14",
+    "fetchedAt": "2026-12-14T23:12:00.460Z"
   }
 }
