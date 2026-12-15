@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-12-14T16:34:24.147Z",
+  "generatedAt": "2026-12-15T16:34:29.994Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -869,6 +869,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2026-12-16": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -942,6 +954,7 @@
     "2026-12-12": "The Countryle puzzle for December 12, 2026 (Game #1758) is live with today's answer confirmed. The answer runs 6 characters, starting with M and ending with O — see the letter hints above before you peek.",
     "2026-12-13": "The Countryle puzzle for December 13, 2026 (Game #1759) is live with today's answer confirmed. The answer runs 4 characters, starting with C and ending with A — see the letter hints above before you peek.",
     "2026-12-14": "The Countryle puzzle for December 14, 2026 (Game #1760) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with E — see the letter hints above before you peek.",
-    "2026-12-15": "The Countryle puzzle for December 15, 2026 (Game #1761) is live with today's answer confirmed. The answer runs 10 characters, starting with N and ending with A — see the letter hints above before you peek."
+    "2026-12-15": "The Countryle puzzle for December 15, 2026 (Game #1761) is live with today's answer confirmed. The answer runs 10 characters, starting with N and ending with A — see the letter hints above before you peek.",
+    "2026-12-16": "The Countryle puzzle for December 16, 2026 (Game #1762) is live with today's answer confirmed. The answer runs 8 characters, starting with P and ending with L — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-14T16:32:55.526Z",
+  "generatedAt": "2026-12-15T16:33:01.685Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -867,6 +867,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
+    },
+    "2026-12-16": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -940,6 +952,7 @@
     "2026-12-12": "The Semantle puzzle for December 12, 2026 (#1778) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with L — see the letter hints above before you peek.",
     "2026-12-13": "The Semantle puzzle for December 13, 2026 (#1779) is live with today's answer confirmed. The answer runs 8 characters, starting with I and ending with N — see the letter hints above before you peek.",
     "2026-12-14": "The Semantle puzzle for December 14, 2026 (#1780) is live with today's answer confirmed. The answer runs 4 characters, starting with S and ending with P — see the letter hints above before you peek.",
-    "2026-12-15": "The Semantle puzzle for December 15, 2026 (#1781) is live with today's answer confirmed. The answer runs 9 characters, starting with P and ending with R — see the letter hints above before you peek."
+    "2026-12-15": "The Semantle puzzle for December 15, 2026 (#1781) is live with today's answer confirmed. The answer runs 9 characters, starting with P and ending with R — see the letter hints above before you peek.",
+    "2026-12-16": "The Semantle puzzle for December 16, 2026 (#1782) is live with today's answer confirmed. The answer runs 10 characters, starting with P and ending with N — see the letter hints above before you peek."
   }
 }

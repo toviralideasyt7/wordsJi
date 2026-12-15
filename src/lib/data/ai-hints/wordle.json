@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-14T16:32:55.496Z",
+  "generatedAt": "2026-12-15T16:33:02.330Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -873,6 +873,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-16": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "L",
+      "ends_with": "P",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -946,6 +958,7 @@
     "2026-12-12": "The Wordle puzzle for December 12, 2026 (#2002) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-13": "The Wordle puzzle for December 13, 2026 (#2003) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with P — see the letter hints above before you peek.",
     "2026-12-14": "The Wordle puzzle for December 14, 2026 (#2004) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with A — see the letter hints above before you peek.",
-    "2026-12-15": "The Wordle puzzle for December 15, 2026 (#2005) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek."
+    "2026-12-15": "The Wordle puzzle for December 15, 2026 (#2005) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
+    "2026-12-16": "The Wordle puzzle for December 16, 2026 (#2006) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with P — see the letter hints above before you peek."
   }
 }
