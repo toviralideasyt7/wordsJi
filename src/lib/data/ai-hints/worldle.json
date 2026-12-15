@@ -1,6 +1,6 @@
 {
   "game": "worldle",
-  "generatedAt": "2026-12-13T21:55:37.727Z",
+  "generatedAt": "2026-12-15T01:52:28.442Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -719,6 +719,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-15": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -780,6 +792,7 @@
     "2026-12-11": "The Worldle puzzle for December 11, 2026 (#1786) is live with today's answer confirmed. The answer runs 8 characters, starting with P and ending with N — see the letter hints above before you peek.",
     "2026-12-12": "The Worldle puzzle for December 12, 2026 (#1787) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with S — see the letter hints above before you peek.",
     "2026-12-13": "The Worldle puzzle for December 13, 2026 (#1788) is live with today's answer confirmed. The answer runs 21 characters, starting with U and ending with A — see the letter hints above before you peek.",
-    "2026-12-14": "The Worldle puzzle for December 14, 2026 (#1789) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with A — see the letter hints above before you peek."
+    "2026-12-14": "The Worldle puzzle for December 14, 2026 (#1789) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with A — see the letter hints above before you peek.",
+    "2026-12-15": "The Worldle puzzle for December 15, 2026 (#1790) is live with today's answer confirmed. The answer runs 10 characters, starting with S and ending with A — see the letter hints above before you peek."
   }
 }
