@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-14T22:04:59.430Z",
+  "generatedAt": "2026-12-15T22:04:50.971Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -867,6 +867,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-16": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -940,6 +952,7 @@
     "2026-12-12": "The Worgle puzzle for December 12, 2026 (#1795) is live with today's answer confirmed. The answer runs 6 characters, starting with G and ending with S — see the letter hints above before you peek.",
     "2026-12-13": "The Worgle puzzle for December 13, 2026 (#1796) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with S — see the letter hints above before you peek.",
     "2026-12-14": "The Worgle puzzle for December 14, 2026 (#1797) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with R — see the letter hints above before you peek.",
-    "2026-12-15": "The Worgle puzzle for December 15, 2026 (#1798) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with G — see the letter hints above before you peek."
+    "2026-12-15": "The Worgle puzzle for December 15, 2026 (#1798) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with G — see the letter hints above before you peek.",
+    "2026-12-16": "The Worgle puzzle for December 16, 2026 (#1799) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with N — see the letter hints above before you peek."
   }
 }
