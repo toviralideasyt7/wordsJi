@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-14T05:14:06.403Z",
+  "generatedAt": "2026-12-15T05:14:09.298Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -857,6 +857,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-15": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -929,6 +941,7 @@
     "2026-12-11": "The Canuckle puzzle for December 11, 2026 (#1672) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with O — see the letter hints above before you peek.",
     "2026-12-12": "The Canuckle puzzle for December 12, 2026 (#1673) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with L — see the letter hints above before you peek.",
     "2026-12-13": "The Canuckle puzzle for December 13, 2026 (#1674) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with O — see the letter hints above before you peek.",
-    "2026-12-14": "The Canuckle puzzle for December 14, 2026 (#1675) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with O — see the letter hints above before you peek."
+    "2026-12-14": "The Canuckle puzzle for December 14, 2026 (#1675) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with O — see the letter hints above before you peek.",
+    "2026-12-15": "The Canuckle puzzle for December 15, 2026 (#1676) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with S — see the letter hints above before you peek."
   }
 }
