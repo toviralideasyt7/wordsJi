@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-14T06:04:29.201Z",
+  "generatedAt": "2026-12-15T06:04:51.007Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -864,6 +864,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-15": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
     }
   },
   "prose": {
@@ -936,6 +948,7 @@
     "2026-12-11": "The Globle puzzle for December 11, 2026 (2026-12-11) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with S — see the letter hints above before you peek.",
     "2026-12-12": "The Globle puzzle for December 12, 2026 (2026-12-12) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with U — see the letter hints above before you peek.",
     "2026-12-13": "The Globle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with A — see the letter hints above before you peek.",
-    "2026-12-14": "The Globle puzzle for December 14, 2026 (2026-12-14) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with Y — see the letter hints above before you peek."
+    "2026-12-14": "The Globle puzzle for December 14, 2026 (2026-12-14) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with Y — see the letter hints above before you peek.",
+    "2026-12-15": "The Globle puzzle for December 15, 2026 (2026-12-15) is live with today's answer confirmed. The answer runs 9 characters, starting with S and ending with S — see the letter hints above before you peek."
   }
 }
