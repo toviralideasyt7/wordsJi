@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-15T16:33:01.816Z",
+  "generatedAt": "2026-12-16T17:22:19.119Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -880,6 +880,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 6 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 20 letters."
     }
   },
   "prose": {
@@ -954,6 +966,7 @@
     "2026-12-13": "The Quordle puzzle for December 13, 2026 (#1784) is live with today's answer confirmed. The answer runs 20 characters, starting with E and ending with L — see the letter hints above before you peek.",
     "2026-12-14": "The Quordle puzzle for December 14, 2026 (#1785) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with F — see the letter hints above before you peek.",
     "2026-12-15": "The Quordle puzzle for December 15, 2026 (#1786) is live with today's answer confirmed. The answer runs 20 characters, starting with S and ending with E — see the letter hints above before you peek.",
-    "2026-12-16": "The Quordle puzzle for December 16, 2026 (#1787) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with E — see the letter hints above before you peek."
+    "2026-12-16": "The Quordle puzzle for December 16, 2026 (#1787) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with E — see the letter hints above before you peek.",
+    "2026-12-17": "The Quordle puzzle for December 17, 2026 (#1788) is live with today's answer confirmed. The answer runs 20 characters, starting with T and ending with L — see the letter hints above before you peek."
   }
 }

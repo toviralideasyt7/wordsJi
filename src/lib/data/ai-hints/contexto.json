@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-15T16:34:30.186Z",
+  "generatedAt": "2026-12-16T17:23:46.925Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -881,6 +881,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -955,6 +967,7 @@
     "2026-12-13": "The Contexto puzzle for December 13, 2026 (#1547) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with N — see the letter hints above before you peek.",
     "2026-12-14": "The Contexto puzzle for December 14, 2026 (#1548) is live with today's answer confirmed. The answer runs 9 characters, starting with V and ending with E — see the letter hints above before you peek.",
     "2026-12-15": "The Contexto puzzle for December 15, 2026 (#1549) is live with today's answer confirmed. The answer runs 4 characters, starting with H and ending with T — see the letter hints above before you peek.",
-    "2026-12-16": "The Contexto puzzle for December 16, 2026 (#1550) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-16": "The Contexto puzzle for December 16, 2026 (#1550) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2026-12-17": "The Contexto puzzle for December 17, 2026 (#1551) is live with today's answer confirmed. The answer runs 8 characters, starting with F and ending with D — see the letter hints above before you peek."
   }
 }
