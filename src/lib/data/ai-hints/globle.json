@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-15T06:04:51.007Z",
+  "generatedAt": "2026-12-16T06:05:01.645Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -876,6 +876,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
+    },
+    "2026-12-16": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "J",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it opens with J, an uncommon first letter."
     }
   },
   "prose": {
@@ -949,6 +961,7 @@
     "2026-12-12": "The Globle puzzle for December 12, 2026 (2026-12-12) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with U — see the letter hints above before you peek.",
     "2026-12-13": "The Globle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with A — see the letter hints above before you peek.",
     "2026-12-14": "The Globle puzzle for December 14, 2026 (2026-12-14) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with Y — see the letter hints above before you peek.",
-    "2026-12-15": "The Globle puzzle for December 15, 2026 (2026-12-15) is live with today's answer confirmed. The answer runs 9 characters, starting with S and ending with S — see the letter hints above before you peek."
+    "2026-12-15": "The Globle puzzle for December 15, 2026 (2026-12-15) is live with today's answer confirmed. The answer runs 9 characters, starting with S and ending with S — see the letter hints above before you peek.",
+    "2026-12-16": "The Globle puzzle for December 16, 2026 (2026-12-16) is live with today's answer confirmed. The answer runs 7 characters, starting with J and ending with A — see the letter hints above before you peek."
   }
 }
