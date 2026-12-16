@@ -1641,5 +1641,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2022/2022-07/15/ac5ea276-0916f182-36140a15-csvm-diamondx64-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-15",
     "fetchedAt": "2026-12-16T01:06:17.927Z"
+  },
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "gameNumber": 1032,
+    "player": {
+      "player_name": "George Lombard Jr",
+      "player_id": "5149070",
+      "team_name": "Yankees",
+      "born": "USA",
+      "birth_date": "2005-06-02",
+      "position": [
+        "SS"
+      ],
+      "debut": 2026,
+      "jersey_number": 96
+    },
+    "videoDescription": "[09/20/26 : NYY 4 - 8 ARI] George Lombard Jr. crushes a two-run homer to left field, giving the Yankees a 3-1 lead in the 3rd inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/20/19fb7c5b-45c0d2d8-77847227-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-16",
+    "fetchedAt": "2026-12-16T16:15:03.433Z"
   }
 }
