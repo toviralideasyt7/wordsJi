@@ -4549,5 +4549,55 @@
       ]
     },
     "solvedAt": "2026-12-15T06:06:13.356Z"
+  },
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "dateId": "12/16/2026 12:00:00 AM",
+    "comics": {
+      "id": "hawkeye_katebishop",
+      "name": "Hawkeye (Kate Bishop)",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2005,
+      "firstApparitionComicTitle": "Young Avengers #1",
+      "keywords": [
+        "kate",
+        "bishop"
+      ]
+    },
+    "mcu": {
+      "id": "collector",
+      "name": "Collector",
+      "gender": "Male",
+      "type": "Unknown",
+      "species": [
+        "Unknown"
+      ],
+      "powerTypes": [
+        "Resistance"
+      ],
+      "origin": "Unknown",
+      "actorName": "Benicio del Toro",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "the collector",
+        "taneleer",
+        "tivan",
+        "taneleer tivan"
+      ]
+    },
+    "solvedAt": "2026-12-16T02:40:36.233Z"
   }
 }
