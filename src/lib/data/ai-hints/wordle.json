@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-15T16:33:02.330Z",
+  "generatedAt": "2026-12-16T16:18:08.556Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -885,6 +885,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "V",
+      "ends_with": "M",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it opens with V, an uncommon first letter."
     }
   },
   "prose": {
@@ -959,6 +971,7 @@
     "2026-12-13": "The Wordle puzzle for December 13, 2026 (#2003) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with P — see the letter hints above before you peek.",
     "2026-12-14": "The Wordle puzzle for December 14, 2026 (#2004) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with A — see the letter hints above before you peek.",
     "2026-12-15": "The Wordle puzzle for December 15, 2026 (#2005) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
-    "2026-12-16": "The Wordle puzzle for December 16, 2026 (#2006) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with P — see the letter hints above before you peek."
+    "2026-12-16": "The Wordle puzzle for December 16, 2026 (#2006) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with P — see the letter hints above before you peek.",
+    "2026-12-17": "The Wordle puzzle for December 17, 2026 (#2007) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with M — see the letter hints above before you peek."
   }
 }
