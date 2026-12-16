@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-15T22:04:50.971Z",
+  "generatedAt": "2026-12-16T22:04:50.883Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -879,6 +879,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "L",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter X; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -953,6 +965,7 @@
     "2026-12-13": "The Worgle puzzle for December 13, 2026 (#1796) is live with today's answer confirmed. The answer runs 6 characters, starting with C and ending with S — see the letter hints above before you peek.",
     "2026-12-14": "The Worgle puzzle for December 14, 2026 (#1797) is live with today's answer confirmed. The answer runs 6 characters, starting with P and ending with R — see the letter hints above before you peek.",
     "2026-12-15": "The Worgle puzzle for December 15, 2026 (#1798) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with G — see the letter hints above before you peek.",
-    "2026-12-16": "The Worgle puzzle for December 16, 2026 (#1799) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with N — see the letter hints above before you peek."
+    "2026-12-16": "The Worgle puzzle for December 16, 2026 (#1799) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with N — see the letter hints above before you peek.",
+    "2026-12-17": "The Worgle puzzle for December 17, 2026 (#1800) is live with today's answer confirmed. The answer runs 6 characters, starting with L and ending with Y — see the letter hints above before you peek."
   }
 }
