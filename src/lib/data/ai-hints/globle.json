@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-16T06:05:01.645Z",
+  "generatedAt": "2026-12-17T06:04:45.264Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -888,6 +888,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it opens with J, an uncommon first letter."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -962,6 +974,7 @@
     "2026-12-13": "The Globle puzzle for December 13, 2026 (2026-12-13) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with A — see the letter hints above before you peek.",
     "2026-12-14": "The Globle puzzle for December 14, 2026 (2026-12-14) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with Y — see the letter hints above before you peek.",
     "2026-12-15": "The Globle puzzle for December 15, 2026 (2026-12-15) is live with today's answer confirmed. The answer runs 9 characters, starting with S and ending with S — see the letter hints above before you peek.",
-    "2026-12-16": "The Globle puzzle for December 16, 2026 (2026-12-16) is live with today's answer confirmed. The answer runs 7 characters, starting with J and ending with A — see the letter hints above before you peek."
+    "2026-12-16": "The Globle puzzle for December 16, 2026 (2026-12-16) is live with today's answer confirmed. The answer runs 7 characters, starting with J and ending with A — see the letter hints above before you peek.",
+    "2026-12-17": "The Globle puzzle for December 17, 2026 (2026-12-17) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek."
   }
 }
