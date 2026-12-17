@@ -4552,7 +4552,7 @@
   },
   "2026-12-16": {
     "date": "2026-12-16",
-    "dateId": "12/16/2026 12:00:00 AM",
+    "dateId": "yesterday-of:12/17/2026 12:00:00 AM",
     "comics": {
       "id": "hawkeye_katebishop",
       "name": "Hawkeye (Kate Bishop)",
@@ -4598,7 +4598,7 @@
         "taneleer tivan"
       ]
     },
-    "solvedAt": "2026-12-16T17:37:56.371Z"
+    "solvedAt": "2026-12-17T06:36:11.675Z"
   },
   "2026-12-17": {
     "date": "2026-12-17",
