@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-16T01:09:18.153Z",
+  "generatedAt": "2026-12-17T01:09:26.619Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -867,6 +867,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-17": {
+      "vowel_hint": "It contains 13 vowels.",
+      "repeat_hint": "7 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter Z; a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -940,6 +952,7 @@
     "2026-12-13": "The Waffle puzzle for December 13, 2026 (#1787) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-14": "The Waffle puzzle for December 14, 2026 (#1788) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with N — see the letter hints above before you peek.",
     "2026-12-15": "The Waffle puzzle for December 15, 2026 (#1789) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with E — see the letter hints above before you peek.",
-    "2026-12-16": "The Waffle puzzle for December 16, 2026 (#1790) is live with today's answer confirmed. The answer runs 30 characters, starting with G and ending with T — see the letter hints above before you peek."
+    "2026-12-16": "The Waffle puzzle for December 16, 2026 (#1790) is live with today's answer confirmed. The answer runs 30 characters, starting with G and ending with T — see the letter hints above before you peek.",
+    "2026-12-17": "The Waffle puzzle for December 17, 2026 (#1791) is live with today's answer confirmed. The answer runs 30 characters, starting with C and ending with T — see the letter hints above before you peek."
   }
 }
