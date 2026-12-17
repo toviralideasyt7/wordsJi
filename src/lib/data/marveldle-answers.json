@@ -4599,5 +4599,59 @@
       ]
     },
     "solvedAt": "2026-12-16T17:37:56.371Z"
+  },
+  "2026-12-17": {
+    "date": "2026-12-17",
+    "dateId": "12/17/2026 12:00:00 AM",
+    "comics": {
+      "id": "angela",
+      "name": "Angela",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Asgardian"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Regeneration",
+        "Perception",
+        "Flight",
+        "Speed"
+      ],
+      "origin": "Asgard",
+      "apparitionYear": 2013,
+      "firstApparitionComicTitle": "Age of Ultron #10",
+      "keywords": [
+        "Aldrif Odinsdottir",
+        "Odinsdottir"
+      ]
+    },
+    "mcu": {
+      "id": "yondu",
+      "name": "Yondu",
+      "gender": "Male",
+      "type": "AntiHero",
+      "species": [
+        "Centaurian"
+      ],
+      "powerTypes": [
+        "Perception"
+      ],
+      "origin": "Unknown",
+      "actorName": "Michael Rooker",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "GuardiansOfTheGalaxy",
+        "Ravagers"
+      ],
+      "keywords": [
+        "yondu",
+        "mary poppins"
+      ]
+    },
+    "solvedAt": "2026-12-17T06:06:25.108Z"
   }
 }
