@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-16T17:22:19.202Z",
+  "generatedAt": "2026-12-17T16:32:51.723Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -891,6 +891,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
+    },
+    "2026-12-18": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of it is short at 3 letters."
     }
   },
   "prose": {
@@ -966,6 +978,7 @@
     "2026-12-14": "The Spotle puzzle for December 14, 2026 (Day 1732) is live with today's answer confirmed. The answer runs 11 characters, starting with M and ending with S — see the letter hints above before you peek.",
     "2026-12-15": "The Spotle puzzle for December 15, 2026 (Day 1733) is live with today's answer confirmed. The answer runs 13 characters, starting with P and ending with Y — see the letter hints above before you peek.",
     "2026-12-16": "The Spotle puzzle for December 16, 2026 (Day 1734) is live with today's answer confirmed. The answer runs 13 characters, starting with K and ending with N — see the letter hints above before you peek.",
-    "2026-12-17": "The Spotle puzzle for December 17, 2026 (Day 1735) is live with today's answer confirmed. The answer runs 15 characters, starting with T and ending with R — see the letter hints above before you peek."
+    "2026-12-17": "The Spotle puzzle for December 17, 2026 (Day 1735) is live with today's answer confirmed. The answer runs 15 characters, starting with T and ending with R — see the letter hints above before you peek.",
+    "2026-12-18": "The Spotle puzzle for December 18, 2026 (Day 1736) is live with today's answer confirmed. The answer runs 3 characters, starting with S and ending with A — see the letter hints above before you peek."
   }
 }

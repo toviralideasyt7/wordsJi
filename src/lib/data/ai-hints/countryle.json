@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-12-16T17:23:47.428Z",
+  "generatedAt": "2026-12-17T16:34:19.646Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -893,6 +893,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 11 letters."
+    },
+    "2026-12-18": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "U",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter Z; K rarely shows up; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -968,6 +980,7 @@
     "2026-12-14": "The Countryle puzzle for December 14, 2026 (Game #1760) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-15": "The Countryle puzzle for December 15, 2026 (Game #1761) is live with today's answer confirmed. The answer runs 10 characters, starting with N and ending with A — see the letter hints above before you peek.",
     "2026-12-16": "The Countryle puzzle for December 16, 2026 (Game #1762) is live with today's answer confirmed. The answer runs 8 characters, starting with P and ending with L — see the letter hints above before you peek.",
-    "2026-12-17": "The Countryle puzzle for December 17, 2026 (Game #1763) is live with today's answer confirmed. The answer runs 11 characters, starting with S and ending with A — see the letter hints above before you peek."
+    "2026-12-17": "The Countryle puzzle for December 17, 2026 (Game #1763) is live with today's answer confirmed. The answer runs 11 characters, starting with S and ending with A — see the letter hints above before you peek.",
+    "2026-12-18": "The Countryle puzzle for December 18, 2026 (Game #1764) is live with today's answer confirmed. The answer runs 10 characters, starting with U and ending with N — see the letter hints above before you peek."
   }
 }
