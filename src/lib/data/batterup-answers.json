@@ -1661,5 +1661,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/20/19fb7c5b-45c0d2d8-77847227-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-16",
     "fetchedAt": "2026-12-16T16:15:03.433Z"
+  },
+  "2026-12-17": {
+    "date": "2026-12-17",
+    "gameNumber": 1033,
+    "player": {
+      "player_name": "Jac Caglianone",
+      "player_id": "4926296",
+      "team_name": "Royals",
+      "born": "USA",
+      "birth_date": "2003-02-09",
+      "position": [
+        "RF"
+      ],
+      "debut": 2025,
+      "jersey_number": 14
+    },
+    "videoDescription": "[06/23/26 : KC 12 - 5 TB] Jac Caglianone hits his second home run of the night, a two-run homer, to extend the Royals' 6-1 lead in the top of the 5th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/23/db8064b6-6f0a02ad-8a6f699a-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-17",
+    "fetchedAt": "2026-12-17T11:51:59.579Z"
   }
 }
