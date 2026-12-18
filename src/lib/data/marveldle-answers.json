@@ -4653,5 +4653,52 @@
       ]
     },
     "solvedAt": "2026-12-17T13:50:09.294Z"
+  },
+  "2026-12-18": {
+    "date": "2026-12-18",
+    "dateId": "12/18/2026 12:00:00 AM",
+    "comics": {
+      "id": "melter",
+      "name": "Melter",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Energy"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1963,
+      "firstApparitionComicTitle": "Tales of Suspense #47",
+      "keywords": [
+        "bruno horgan",
+        "horgan"
+      ]
+    },
+    "mcu": {
+      "id": "dorothywalker",
+      "name": "Dorothy Walker",
+      "gender": "Female",
+      "type": "Supporting",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Rebecca De Mornay",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "walker"
+      ]
+    },
+    "solvedAt": "2026-12-18T06:05:59.164Z"
   }
 }
