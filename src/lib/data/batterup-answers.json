@@ -1681,5 +1681,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/23/db8064b6-6f0a02ad-8a6f699a-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-17",
     "fetchedAt": "2026-12-17T11:51:59.579Z"
+  },
+  "2026-12-18": {
+    "date": "2026-12-18",
+    "gameNumber": 1034,
+    "player": {
+      "player_name": "Nolan Arenado",
+      "player_id": "31261",
+      "team_name": "Diamondbacks",
+      "born": "USA",
+      "birth_date": "1991-04-16",
+      "position": [
+        "3B"
+      ],
+      "debut": 2013,
+      "jersey_number": 28
+    },
+    "videoDescription": "[08/15/26 : ARI 10 - 3 ATL] Nolan Arenado hammers a solo home run for his second of the game to extend the D-backs' lead to 7-2 in the top of the 7th.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/15/156e7c95-16d595d7-0cf0f877-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-18",
+    "fetchedAt": "2026-12-18T11:33:09.936Z"
   }
 }
