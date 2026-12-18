@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-17T16:34:20.271Z",
+  "generatedAt": "2026-12-18T16:34:25.891Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -909,6 +909,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-19": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -985,6 +997,7 @@
     "2026-12-15": "The Phoodle puzzle for December 15, 2026 (2026-12-15) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with R — see the letter hints above before you peek.",
     "2026-12-16": "The Phoodle puzzle for December 16, 2026 (2026-12-16) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with S — see the letter hints above before you peek.",
     "2026-12-17": "The Phoodle puzzle for December 17, 2026 (2026-12-17) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek.",
-    "2026-12-18": "The Phoodle puzzle for December 18, 2026 (2026-12-18) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek."
+    "2026-12-18": "The Phoodle puzzle for December 18, 2026 (2026-12-18) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
+    "2026-12-19": "The Phoodle puzzle for December 19, 2026 (2026-12-19) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek."
   }
 }

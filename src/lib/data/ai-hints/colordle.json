@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-17T16:32:52.601Z",
+  "generatedAt": "2026-12-18T16:32:58.417Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -907,6 +907,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter Q; a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-19": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "3 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "Y",
+      "ends_with": "B",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
     }
   },
   "prose": {
@@ -983,6 +995,7 @@
     "2026-12-15": "The Colordle puzzle for December 15, 2026 (#1726) is live with today's answer confirmed. The answer runs 12 characters, starting with A and ending with D — see the letter hints above before you peek.",
     "2026-12-16": "The Colordle puzzle for December 16, 2026 (#1727) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with B — see the letter hints above before you peek.",
     "2026-12-17": "The Colordle puzzle for December 17, 2026 (#1728) is live with today's answer confirmed. The answer runs 10 characters, starting with A and ending with E — see the letter hints above before you peek.",
-    "2026-12-18": "The Colordle puzzle for December 18, 2026 (#1729) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with C — see the letter hints above before you peek."
+    "2026-12-18": "The Colordle puzzle for December 18, 2026 (#1729) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with C — see the letter hints above before you peek.",
+    "2026-12-19": "The Colordle puzzle for December 19, 2026 (#1730) is live with today's answer confirmed. The answer runs 15 characters, starting with Y and ending with B — see the letter hints above before you peek."
   }
 }
