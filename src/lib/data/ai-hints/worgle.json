@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-17T20:21:13.100Z",
+  "generatedAt": "2026-12-18T20:27:27.339Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -903,6 +903,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of V rarely shows up."
+    },
+    "2026-12-19": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -979,6 +991,7 @@
     "2026-12-15": "The Worgle puzzle for December 15, 2026 (#1798) is live with today's answer confirmed. The answer runs 6 characters, starting with R and ending with G — see the letter hints above before you peek.",
     "2026-12-16": "The Worgle puzzle for December 16, 2026 (#1799) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with N — see the letter hints above before you peek.",
     "2026-12-17": "The Worgle puzzle for December 17, 2026 (#1800) is live with today's answer confirmed. The answer runs 6 characters, starting with L and ending with Y — see the letter hints above before you peek.",
-    "2026-12-18": "The Worgle puzzle for December 18, 2026 (#1801) is live with today's answer confirmed. The answer runs 6 characters, starting with N and ending with E — see the letter hints above before you peek."
+    "2026-12-18": "The Worgle puzzle for December 18, 2026 (#1801) is live with today's answer confirmed. The answer runs 6 characters, starting with N and ending with E — see the letter hints above before you peek.",
+    "2026-12-19": "The Worgle puzzle for December 19, 2026 (#1802) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek."
   }
 }
