@@ -4700,5 +4700,56 @@
       ]
     },
     "solvedAt": "2026-12-18T13:27:00.211Z"
+  },
+  "2026-12-19": {
+    "date": "2026-12-19",
+    "dateId": "12/19/2026 12:00:00 AM",
+    "comics": {
+      "id": "diablo",
+      "name": "Diablo",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1964,
+      "firstApparitionComicTitle": "Fantastic Four #30",
+      "keywords": [
+        "Esteban Corazón de Ablo",
+        "Corazón de Ablo"
+      ]
+    },
+    "mcu": {
+      "id": "davos",
+      "name": "Davos",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "actorName": "Shiv Pai, Sacha Dhawan",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "OrderOfTheCraneMother"
+      ],
+      "keywords": [
+        "davos"
+      ]
+    },
+    "solvedAt": "2026-12-19T06:06:01.046Z"
   }
 }
