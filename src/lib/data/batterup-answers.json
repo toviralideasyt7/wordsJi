@@ -1701,5 +1701,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/15/156e7c95-16d595d7-0cf0f877-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-18",
     "fetchedAt": "2026-12-18T11:33:09.936Z"
+  },
+  "2026-12-19": {
+    "date": "2026-12-19",
+    "gameNumber": 1035,
+    "player": {
+      "player_name": "Victor Mesa Jr",
+      "player_id": "4917849",
+      "team_name": "Rays",
+      "born": "CUBA",
+      "birth_date": "2001-09-08",
+      "position": [
+        "RF"
+      ],
+      "debut": 2025,
+      "jersey_number": 25
+    },
+    "videoDescription": "[07/07/26 : NYY 4 - 6 TB] Victor Mesa Jr. slugs a solo home run to right field and puts the Rays in front with a 1-0 lead in the 2nd inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/07/0a7a9e80-913f7b1a-11de8e4e-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-19",
+    "fetchedAt": "2026-12-19T01:06:12.149Z"
   }
 }
