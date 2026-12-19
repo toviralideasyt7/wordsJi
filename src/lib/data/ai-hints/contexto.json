@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-18T16:34:26.647Z",
+  "generatedAt": "2026-12-19T16:34:23.978Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -917,6 +917,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-20": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "3 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "I",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -994,6 +1006,7 @@
     "2026-12-16": "The Contexto puzzle for December 16, 2026 (#1550) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with Y — see the letter hints above before you peek.",
     "2026-12-17": "The Contexto puzzle for December 17, 2026 (#1551) is live with today's answer confirmed. The answer runs 8 characters, starting with F and ending with D — see the letter hints above before you peek.",
     "2026-12-18": "The Contexto puzzle for December 18, 2026 (#1552) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with E — see the letter hints above before you peek.",
-    "2026-12-19": "The Contexto puzzle for December 19, 2026 (#1553) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with L — see the letter hints above before you peek."
+    "2026-12-19": "The Contexto puzzle for December 19, 2026 (#1553) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with L — see the letter hints above before you peek.",
+    "2026-12-20": "The Contexto puzzle for December 20, 2026 (#1554) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with N — see the letter hints above before you peek."
   }
 }

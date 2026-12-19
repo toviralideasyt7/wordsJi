@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-18T16:32:58.417Z",
+  "generatedAt": "2026-12-19T16:32:56.772Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -919,6 +919,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
+    },
+    "2026-12-20": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "F",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Z; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -996,6 +1008,7 @@
     "2026-12-16": "The Colordle puzzle for December 16, 2026 (#1727) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with B — see the letter hints above before you peek.",
     "2026-12-17": "The Colordle puzzle for December 17, 2026 (#1728) is live with today's answer confirmed. The answer runs 10 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-18": "The Colordle puzzle for December 18, 2026 (#1729) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with C — see the letter hints above before you peek.",
-    "2026-12-19": "The Colordle puzzle for December 19, 2026 (#1730) is live with today's answer confirmed. The answer runs 15 characters, starting with Y and ending with B — see the letter hints above before you peek."
+    "2026-12-19": "The Colordle puzzle for December 19, 2026 (#1730) is live with today's answer confirmed. The answer runs 15 characters, starting with Y and ending with B — see the letter hints above before you peek.",
+    "2026-12-20": "The Colordle puzzle for December 20, 2026 (#1731) is live with today's answer confirmed. The answer runs 8 characters, starting with A and ending with F — see the letter hints above before you peek."
   }
 }

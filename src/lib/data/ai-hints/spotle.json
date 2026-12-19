@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-18T16:32:57.250Z",
+  "generatedAt": "2026-12-19T16:32:55.854Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -915,6 +915,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 11 letters."
+    },
+    "2026-12-20": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 11 letters."
     }
   },
   "prose": {
@@ -992,6 +1004,7 @@
     "2026-12-16": "The Spotle puzzle for December 16, 2026 (Day 1734) is live with today's answer confirmed. The answer runs 13 characters, starting with K and ending with N — see the letter hints above before you peek.",
     "2026-12-17": "The Spotle puzzle for December 17, 2026 (Day 1735) is live with today's answer confirmed. The answer runs 15 characters, starting with T and ending with R — see the letter hints above before you peek.",
     "2026-12-18": "The Spotle puzzle for December 18, 2026 (Day 1736) is live with today's answer confirmed. The answer runs 3 characters, starting with S and ending with A — see the letter hints above before you peek.",
-    "2026-12-19": "The Spotle puzzle for December 19, 2026 (Day 1737) is live with today's answer confirmed. The answer runs 11 characters, starting with M and ending with Y — see the letter hints above before you peek."
+    "2026-12-19": "The Spotle puzzle for December 19, 2026 (Day 1737) is live with today's answer confirmed. The answer runs 11 characters, starting with M and ending with Y — see the letter hints above before you peek.",
+    "2026-12-20": "The Spotle puzzle for December 20, 2026 (Day 1738) is live with today's answer confirmed. The answer runs 11 characters, starting with N and ending with E — see the letter hints above before you peek."
   }
 }
