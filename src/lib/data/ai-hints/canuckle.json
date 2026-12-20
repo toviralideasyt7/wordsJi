@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-19T05:13:44.455Z",
+  "generatedAt": "2026-12-20T05:14:15.125Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -917,6 +917,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-20": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -994,6 +1006,7 @@
     "2026-12-16": "The Canuckle puzzle for December 16, 2026 (#1677) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with T — see the letter hints above before you peek.",
     "2026-12-17": "The Canuckle puzzle for December 17, 2026 (#1678) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-18": "The Canuckle puzzle for December 18, 2026 (#1679) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
-    "2026-12-19": "The Canuckle puzzle for December 19, 2026 (#1680) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with S — see the letter hints above before you peek."
+    "2026-12-19": "The Canuckle puzzle for December 19, 2026 (#1680) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with S — see the letter hints above before you peek.",
+    "2026-12-20": "The Canuckle puzzle for December 20, 2026 (#1681) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
   }
 }
