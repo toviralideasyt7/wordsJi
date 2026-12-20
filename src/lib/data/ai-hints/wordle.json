@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-19T16:32:55.825Z",
+  "generatedAt": "2026-12-20T16:33:10.349Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -933,6 +933,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter X."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1011,6 +1023,7 @@
     "2026-12-17": "The Wordle puzzle for December 17, 2026 (#2007) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with M — see the letter hints above before you peek.",
     "2026-12-18": "The Wordle puzzle for December 18, 2026 (#2008) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with D — see the letter hints above before you peek.",
     "2026-12-19": "The Wordle puzzle for December 19, 2026 (#2009) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with K — see the letter hints above before you peek.",
-    "2026-12-20": "The Wordle puzzle for December 20, 2026 (#2010) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with S — see the letter hints above before you peek."
+    "2026-12-20": "The Wordle puzzle for December 20, 2026 (#2010) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with S — see the letter hints above before you peek.",
+    "2026-12-21": "The Wordle puzzle for December 21, 2026 (#2011) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with H — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-19T16:34:24.479Z",
+  "generatedAt": "2026-12-20T16:34:38.341Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -933,6 +933,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it opens with J, an uncommon first letter."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1011,6 +1023,7 @@
     "2026-12-17": "The Phoodle puzzle for December 17, 2026 (2026-12-17) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek.",
     "2026-12-18": "The Phoodle puzzle for December 18, 2026 (2026-12-18) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-19": "The Phoodle puzzle for December 19, 2026 (2026-12-19) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek.",
-    "2026-12-20": "The Phoodle puzzle for December 20, 2026 (2026-12-20) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with Y — see the letter hints above before you peek."
+    "2026-12-20": "The Phoodle puzzle for December 20, 2026 (2026-12-20) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with Y — see the letter hints above before you peek.",
+    "2026-12-21": "The Phoodle puzzle for December 21, 2026 (2026-12-21) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
   }
 }

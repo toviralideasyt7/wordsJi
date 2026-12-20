@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-19T16:34:23.978Z",
+  "generatedAt": "2026-12-20T16:34:37.900Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -929,6 +929,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "M",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -1007,6 +1019,7 @@
     "2026-12-17": "The Contexto puzzle for December 17, 2026 (#1551) is live with today's answer confirmed. The answer runs 8 characters, starting with F and ending with D — see the letter hints above before you peek.",
     "2026-12-18": "The Contexto puzzle for December 18, 2026 (#1552) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with E — see the letter hints above before you peek.",
     "2026-12-19": "The Contexto puzzle for December 19, 2026 (#1553) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with L — see the letter hints above before you peek.",
-    "2026-12-20": "The Contexto puzzle for December 20, 2026 (#1554) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with N — see the letter hints above before you peek."
+    "2026-12-20": "The Contexto puzzle for December 20, 2026 (#1554) is live with today's answer confirmed. The answer runs 10 characters, starting with I and ending with N — see the letter hints above before you peek.",
+    "2026-12-21": "The Contexto puzzle for December 21, 2026 (#1555) is live with today's answer confirmed. The answer runs 10 characters, starting with M and ending with E — see the letter hints above before you peek."
   }
 }
