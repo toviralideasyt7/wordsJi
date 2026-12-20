@@ -1721,5 +1721,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/07/0a7a9e80-913f7b1a-11de8e4e-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-19",
     "fetchedAt": "2026-12-19T01:06:12.149Z"
+  },
+  "2026-12-20": {
+    "date": "2026-12-20",
+    "gameNumber": 1036,
+    "player": {
+      "player_name": "Joey Ortiz",
+      "player_id": "42958",
+      "team_name": "Brewers",
+      "born": "USA",
+      "birth_date": "1998-07-14",
+      "position": [
+        "SS"
+      ],
+      "debut": 2023,
+      "jersey_number": 3
+    },
+    "videoDescription": "[08/19/26 : SEA 7 - 5 MIL] Joey Ortiz belts a two-run homer to left field, scoring Christian Yelich to put the Brewers on the board in the bottom of the 2nd inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/19/e5c76aa9-e8dacb3d-3822b971-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-20",
+    "fetchedAt": "2026-12-20T01:06:17.576Z"
   }
 }
