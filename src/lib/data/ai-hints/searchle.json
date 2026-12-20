@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-19T19:49:13.407Z",
+  "generatedAt": "2026-12-20T20:09:49.102Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -900,6 +900,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -976,6 +988,7 @@
     "2026-12-17": "The Searchle puzzle for December 17, 2026 (#145) is live with today's answer confirmed. The answer runs 7 characters, starting with S and ending with S — see the letter hints above before you peek.",
     "2026-12-18": "The Searchle puzzle for December 18, 2026 (#146) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek.",
     "2026-12-19": "The Searchle puzzle for December 19, 2026 (#147) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with S — see the letter hints above before you peek.",
-    "2026-12-20": "The Searchle puzzle for December 20, 2026 (#219) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek."
+    "2026-12-20": "The Searchle puzzle for December 20, 2026 (#219) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
+    "2026-12-21": "The Searchle puzzle for December 21, 2026 (#149) is live with today's answer confirmed. The answer runs 6 characters, starting with T and ending with S — see the letter hints above before you peek."
   }
 }
