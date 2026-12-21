@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-20T16:33:10.366Z",
+  "generatedAt": "2026-12-21T22:04:53.132Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -939,6 +939,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-22": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1018,6 +1030,7 @@
     "2026-12-18": "The Semantle puzzle for December 18, 2026 (#1784) is live with today's answer confirmed. The answer runs 4 characters, starting with B and ending with N — see the letter hints above before you peek.",
     "2026-12-19": "The Semantle puzzle for December 19, 2026 (#1785) is live with today's answer confirmed. The answer runs 4 characters, starting with E and ending with Y — see the letter hints above before you peek.",
     "2026-12-20": "The Semantle puzzle for December 20, 2026 (#1786) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with E — see the letter hints above before you peek.",
-    "2026-12-21": "The Semantle puzzle for December 21, 2026 (#1787) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with T — see the letter hints above before you peek."
+    "2026-12-21": "The Semantle puzzle for December 21, 2026 (#1787) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with T — see the letter hints above before you peek.",
+    "2026-12-22": "The Semantle puzzle for December 22, 2026 (#1788) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with R — see the letter hints above before you peek."
   }
 }

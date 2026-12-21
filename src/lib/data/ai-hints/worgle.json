@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-20T20:09:49.030Z",
+  "generatedAt": "2026-12-21T22:04:53.153Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -939,6 +939,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-22": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "D",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1018,6 +1030,7 @@
     "2026-12-18": "The Worgle puzzle for December 18, 2026 (#1801) is live with today's answer confirmed. The answer runs 6 characters, starting with N and ending with E — see the letter hints above before you peek.",
     "2026-12-19": "The Worgle puzzle for December 19, 2026 (#1802) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek.",
     "2026-12-20": "The Worgle puzzle for December 20, 2026 (#1803) is live with today's answer confirmed. The answer runs 6 characters, starting with H and ending with R — see the letter hints above before you peek.",
-    "2026-12-21": "The Worgle puzzle for December 21, 2026 (#1804) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek."
+    "2026-12-21": "The Worgle puzzle for December 21, 2026 (#1804) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
+    "2026-12-22": "The Worgle puzzle for December 22, 2026 (#1805) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek."
   }
 }
