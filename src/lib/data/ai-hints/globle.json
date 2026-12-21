@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-20T06:05:00.413Z",
+  "generatedAt": "2026-12-21T06:04:44.942Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -936,6 +936,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter Z; a repeated letter hides one of the slots."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 14 letters."
     }
   },
   "prose": {
@@ -1014,6 +1026,7 @@
     "2026-12-17": "The Globle puzzle for December 17, 2026 (2026-12-17) is live with today's answer confirmed. The answer runs 7 characters, starting with B and ending with S — see the letter hints above before you peek.",
     "2026-12-18": "The Globle puzzle for December 18, 2026 (2026-12-18) is live with today's answer confirmed. The answer runs 7 characters, starting with A and ending with A — see the letter hints above before you peek.",
     "2026-12-19": "The Globle puzzle for December 19, 2026 (2026-12-19) is live with today's answer confirmed. The answer runs 7 characters, starting with L and ending with O — see the letter hints above before you peek.",
-    "2026-12-20": "The Globle puzzle for December 20, 2026 (2026-12-20) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with A — see the letter hints above before you peek."
+    "2026-12-20": "The Globle puzzle for December 20, 2026 (2026-12-20) is live with today's answer confirmed. The answer runs 7 characters, starting with C and ending with A — see the letter hints above before you peek.",
+    "2026-12-21": "The Globle puzzle for December 21, 2026 (2026-12-21) is live with today's answer confirmed. The answer runs 14 characters, starting with P and ending with A — see the letter hints above before you peek."
   }
 }
