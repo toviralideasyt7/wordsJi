@@ -1741,5 +1741,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-08/19/e5c76aa9-e8dacb3d-3822b971-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-20",
     "fetchedAt": "2026-12-20T01:06:17.576Z"
+  },
+  "2026-12-21": {
+    "date": "2026-12-21",
+    "gameNumber": 1037,
+    "player": {
+      "player_name": "Geraldo Perdomo",
+      "player_id": "41355",
+      "team_name": "Diamondbacks",
+      "born": "D.R.",
+      "birth_date": "1999-10-22",
+      "position": [
+        "SS"
+      ],
+      "debut": 2021,
+      "jersey_number": 2
+    },
+    "videoDescription": "[06/14/26 : ARI 5 - 3 CIN] Geraldo Perdomo crushes a go-ahead two-run home run to right field, giving the D-backs a 3-2 lead in the 6th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-06/14/c60d8226-56ac1d15-8d4cb240-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-21",
+    "fetchedAt": "2026-12-21T01:06:17.703Z"
   }
 }
