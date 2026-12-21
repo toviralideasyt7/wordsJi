@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-20T05:14:15.125Z",
+  "generatedAt": "2026-12-21T05:14:49.845Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -929,6 +929,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-21": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1007,6 +1019,7 @@
     "2026-12-17": "The Canuckle puzzle for December 17, 2026 (#1678) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-18": "The Canuckle puzzle for December 18, 2026 (#1679) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-19": "The Canuckle puzzle for December 19, 2026 (#1680) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with S — see the letter hints above before you peek.",
-    "2026-12-20": "The Canuckle puzzle for December 20, 2026 (#1681) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-20": "The Canuckle puzzle for December 20, 2026 (#1681) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2026-12-21": "The Canuckle puzzle for December 21, 2026 (#1682) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with A — see the letter hints above before you peek."
   }
 }
