@@ -4805,5 +4805,59 @@
       ]
     },
     "solvedAt": "2026-12-20T12:54:41.741Z"
+  },
+  "2026-12-21": {
+    "date": "2026-12-21",
+    "dateId": "12/21/2026 12:00:00 AM",
+    "comics": {
+      "id": "amadeuscho",
+      "name": "Brawn",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Regeneration",
+        "Shapeshifting"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2005,
+      "firstApparitionComicTitle": "Amazing Fantasy (Vol. 2) #15",
+      "keywords": [
+        "cho",
+        "hulk",
+        "brawn",
+        "amadeus"
+      ]
+    },
+    "mcu": {
+      "id": "jigsaw",
+      "name": "Jigsaw",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Ben Barnes",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "william russo",
+        "russo"
+      ]
+    },
+    "solvedAt": "2026-12-21T06:05:48.758Z"
   }
 }
