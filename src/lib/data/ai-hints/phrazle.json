@@ -1,6 +1,6 @@
 {
   "game": "phrazle",
-  "generatedAt": "2026-12-21T22:06:20.867Z",
+  "generatedAt": "2026-12-22T16:34:40.234Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 13 vowels.",
@@ -951,6 +951,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 23 letters."
+    },
+    "2026-12-23": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "6 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "Q",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 9,
+      "difficulty_label": "Very Hard",
+      "difficulty_reason": "Very Hard because of rare letter Q; K rarely shows up; a repeated letter hides one of the slots; it runs long at 22 letters; it opens with Q, an uncommon first letter."
     }
   },
   "prose": {
@@ -1031,6 +1043,7 @@
     "2026-12-19": "The Phrazle puzzle for December 19, 2026 (2026-12-19) is live with today's answer confirmed. The answer runs 26 characters, starting with T and ending with L — see the letter hints above before you peek.",
     "2026-12-20": "The Phrazle puzzle for December 20, 2026 (2026-12-20) is live with today's answer confirmed. The answer runs 24 characters, starting with B and ending with Y — see the letter hints above before you peek.",
     "2026-12-21": "The Phrazle puzzle for December 21, 2026 (2026-12-21) is live with today's answer confirmed. The answer runs 18 characters, starting with D and ending with E — see the letter hints above before you peek.",
-    "2026-12-22": "The Phrazle puzzle for December 22, 2026 (2026-12-22) is live with today's answer confirmed. The answer runs 23 characters, starting with A and ending with S — see the letter hints above before you peek."
+    "2026-12-22": "The Phrazle puzzle for December 22, 2026 (2026-12-22) is live with today's answer confirmed. The answer runs 23 characters, starting with A and ending with S — see the letter hints above before you peek.",
+    "2026-12-23": "The Phrazle puzzle for December 23, 2026 (2026-12-23) is live with today's answer confirmed. The answer runs 22 characters, starting with Q and ending with E — see the letter hints above before you peek."
   }
 }

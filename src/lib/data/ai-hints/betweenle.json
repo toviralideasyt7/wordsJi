@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-21T22:04:54.753Z",
+  "generatedAt": "2026-12-22T16:34:20.347Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -952,6 +952,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-23": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "P",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1032,6 +1044,7 @@
     "2026-12-19": "The Betweenle puzzle for December 19, 2026 (#1374) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with C — see the letter hints above before you peek.",
     "2026-12-20": "The Betweenle puzzle for December 20, 2026 (#1375) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with L — see the letter hints above before you peek.",
     "2026-12-21": "The Betweenle puzzle for December 21, 2026 (#1376) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with Y — see the letter hints above before you peek.",
-    "2026-12-22": "The Betweenle puzzle for December 22, 2026 (#1377) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with R — see the letter hints above before you peek."
+    "2026-12-22": "The Betweenle puzzle for December 22, 2026 (#1377) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with R — see the letter hints above before you peek.",
+    "2026-12-23": "The Betweenle puzzle for December 23, 2026 (#1378) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with P — see the letter hints above before you peek."
   }
 }

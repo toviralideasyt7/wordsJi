@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-21T15:01:47.715Z",
+  "generatedAt": "2026-12-22T16:33:12.710Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -955,6 +955,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter Z; a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-23": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "O",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 13 letters."
     }
   },
   "prose": {
@@ -1035,6 +1047,7 @@
     "2026-12-19": "The Colordle puzzle for December 19, 2026 (#1730) is live with today's answer confirmed. The answer runs 15 characters, starting with Y and ending with B — see the letter hints above before you peek.",
     "2026-12-20": "The Colordle puzzle for December 20, 2026 (#1731) is live with today's answer confirmed. The answer runs 8 characters, starting with A and ending with F — see the letter hints above before you peek.",
     "2026-12-21": "The Colordle puzzle for December 21, 2026 (#1732) is live with today's answer confirmed. The answer runs 13 characters, starting with L and ending with E — see the letter hints above before you peek.",
-    "2026-12-22": "The Colordle puzzle for December 22, 2026 (#1733) is live with today's answer confirmed. The answer runs 12 characters, starting with L and ending with C — see the letter hints above before you peek."
+    "2026-12-22": "The Colordle puzzle for December 22, 2026 (#1733) is live with today's answer confirmed. The answer runs 12 characters, starting with L and ending with C — see the letter hints above before you peek.",
+    "2026-12-23": "The Colordle puzzle for December 23, 2026 (#1734) is live with today's answer confirmed. The answer runs 13 characters, starting with O and ending with E — see the letter hints above before you peek."
   }
 }
