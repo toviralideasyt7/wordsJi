@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-23T16:33:02.482Z",
+  "generatedAt": "2026-12-24T16:33:13.022Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -979,6 +979,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 15 letters."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "R",
+      "ends_with": "B",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -1061,6 +1073,7 @@
     "2026-12-21": "The Colordle puzzle for December 21, 2026 (#1732) is live with today's answer confirmed. The answer runs 13 characters, starting with L and ending with E — see the letter hints above before you peek.",
     "2026-12-22": "The Colordle puzzle for December 22, 2026 (#1733) is live with today's answer confirmed. The answer runs 12 characters, starting with L and ending with C — see the letter hints above before you peek.",
     "2026-12-23": "The Colordle puzzle for December 23, 2026 (#1734) is live with today's answer confirmed. The answer runs 13 characters, starting with O and ending with E — see the letter hints above before you peek.",
-    "2026-12-24": "The Colordle puzzle for December 24, 2026 (#1735) is live with today's answer confirmed. The answer runs 15 characters, starting with R and ending with A — see the letter hints above before you peek."
+    "2026-12-24": "The Colordle puzzle for December 24, 2026 (#1735) is live with today's answer confirmed. The answer runs 15 characters, starting with R and ending with A — see the letter hints above before you peek.",
+    "2026-12-25": "The Colordle puzzle for December 25, 2026 (#1736) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with B — see the letter hints above before you peek."
   }
 }

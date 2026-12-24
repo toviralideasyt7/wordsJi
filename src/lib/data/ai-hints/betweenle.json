@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-23T16:34:28.555Z",
+  "generatedAt": "2026-12-24T16:34:19.900Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -976,6 +976,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "G",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Z."
     }
   },
   "prose": {
@@ -1058,6 +1070,7 @@
     "2026-12-21": "The Betweenle puzzle for December 21, 2026 (#1376) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with Y — see the letter hints above before you peek.",
     "2026-12-22": "The Betweenle puzzle for December 22, 2026 (#1377) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with R — see the letter hints above before you peek.",
     "2026-12-23": "The Betweenle puzzle for December 23, 2026 (#1378) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with P — see the letter hints above before you peek.",
-    "2026-12-24": "The Betweenle puzzle for December 24, 2026 (#1379) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-24": "The Betweenle puzzle for December 24, 2026 (#1379) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2026-12-25": "The Betweenle puzzle for December 25, 2026 (#1380) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek."
   }
 }

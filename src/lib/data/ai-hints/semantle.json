@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-23T16:33:01.697Z",
+  "generatedAt": "2026-12-24T16:32:52.636Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -975,6 +975,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of V rarely shows up."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "G",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1057,6 +1069,7 @@
     "2026-12-21": "The Semantle puzzle for December 21, 2026 (#1787) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with T — see the letter hints above before you peek.",
     "2026-12-22": "The Semantle puzzle for December 22, 2026 (#1788) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with R — see the letter hints above before you peek.",
     "2026-12-23": "The Semantle puzzle for December 23, 2026 (#1789) is live with today's answer confirmed. The answer runs 4 characters, starting with W and ending with E — see the letter hints above before you peek.",
-    "2026-12-24": "The Semantle puzzle for December 24, 2026 (#1790) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek."
+    "2026-12-24": "The Semantle puzzle for December 24, 2026 (#1790) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
+    "2026-12-25": "The Semantle puzzle for December 25, 2026 (#1791) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with G — see the letter hints above before you peek."
   }
 }

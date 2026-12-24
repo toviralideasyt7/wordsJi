@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-23T16:33:00.966Z",
+  "generatedAt": "2026-12-24T16:32:52.526Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -975,6 +975,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "W",
+      "ends_with": "M",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1057,6 +1069,7 @@
     "2026-12-21": "The Spotle puzzle for December 21, 2026 (Day 1739) is live with today's answer confirmed. The answer runs 16 characters, starting with S and ending with R — see the letter hints above before you peek.",
     "2026-12-22": "The Spotle puzzle for December 22, 2026 (Day 1740) is live with today's answer confirmed. The answer runs 12 characters, starting with E and ending with Y — see the letter hints above before you peek.",
     "2026-12-23": "The Spotle puzzle for December 23, 2026 (Day 1741) is live with today's answer confirmed. The answer runs 12 characters, starting with M and ending with E — see the letter hints above before you peek.",
-    "2026-12-24": "The Spotle puzzle for December 24, 2026 (Day 1742) is live with today's answer confirmed. The answer runs 12 characters, starting with A and ending with E — see the letter hints above before you peek."
+    "2026-12-24": "The Spotle puzzle for December 24, 2026 (Day 1742) is live with today's answer confirmed. The answer runs 12 characters, starting with A and ending with E — see the letter hints above before you peek.",
+    "2026-12-25": "The Spotle puzzle for December 25, 2026 (Day 1743) is live with today's answer confirmed. The answer runs 4 characters, starting with W and ending with M — see the letter hints above before you peek."
   }
 }
