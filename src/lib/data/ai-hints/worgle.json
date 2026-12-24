@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-23T21:14:38.185Z",
+  "generatedAt": "2026-12-24T21:25:25.137Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -975,6 +975,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter Q; a repeated letter hides one of the slots; it opens with Q, an uncommon first letter."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "C",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1057,6 +1069,7 @@
     "2026-12-21": "The Worgle puzzle for December 21, 2026 (#1804) is live with today's answer confirmed. The answer runs 6 characters, starting with S and ending with R — see the letter hints above before you peek.",
     "2026-12-22": "The Worgle puzzle for December 22, 2026 (#1805) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek.",
     "2026-12-23": "The Worgle puzzle for December 23, 2026 (#1806) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek.",
-    "2026-12-24": "The Worgle puzzle for December 24, 2026 (#1807) is live with today's answer confirmed. The answer runs 6 characters, starting with Q and ending with Y — see the letter hints above before you peek."
+    "2026-12-24": "The Worgle puzzle for December 24, 2026 (#1807) is live with today's answer confirmed. The answer runs 6 characters, starting with Q and ending with Y — see the letter hints above before you peek.",
+    "2026-12-25": "The Worgle puzzle for December 25, 2026 (#1808) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with C — see the letter hints above before you peek."
   }
 }

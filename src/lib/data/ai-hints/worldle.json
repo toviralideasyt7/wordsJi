@@ -1,6 +1,6 @@
 {
   "game": "worldle",
-  "generatedAt": "2026-12-23T21:14:38.787Z",
+  "generatedAt": "2026-12-24T21:25:25.694Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -827,6 +827,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "N",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
     }
   },
   "prose": {
@@ -897,6 +909,7 @@
     "2026-12-21": "The Worldle puzzle for December 21, 2026 (#1796) is live with today's answer confirmed. The answer runs 5 characters, starting with N and ending with R — see the letter hints above before you peek.",
     "2026-12-22": "The Worldle puzzle for December 22, 2026 (#1797) is live with today's answer confirmed. The answer runs 9 characters, starting with I and ending with A — see the letter hints above before you peek.",
     "2026-12-23": "The Worldle puzzle for December 23, 2026 (#1798) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with E — see the letter hints above before you peek.",
-    "2026-12-24": "The Worldle puzzle for December 24, 2026 (#1799) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with N — see the letter hints above before you peek."
+    "2026-12-24": "The Worldle puzzle for December 24, 2026 (#1799) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with N — see the letter hints above before you peek.",
+    "2026-12-25": "The Worldle puzzle for December 25, 2026 (#1800) is live with today's answer confirmed. The answer runs 9 characters, starting with N and ending with A — see the letter hints above before you peek."
   }
 }
