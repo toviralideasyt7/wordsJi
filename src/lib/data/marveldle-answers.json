@@ -4954,5 +4954,57 @@
       ]
     },
     "solvedAt": "2026-12-23T14:26:38.783Z"
+  },
+  "2026-12-24": {
+    "date": "2026-12-24",
+    "dateId": "12/24/2026 12:00:00 AM",
+    "comics": {
+      "id": "nightthrasher",
+      "name": "Night Thrasher",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1989,
+      "firstApparitionComicTitle": "Thor #411",
+      "keywords": [
+        "dwayne taylor",
+        "thrasher",
+        "taylor"
+      ]
+    },
+    "mcu": {
+      "id": "doctoroctopus_nwh",
+      "name": "Doctor Octopus",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Cyborg"
+      ],
+      "powerTypes": [
+        "Technological",
+        "Wallcrawling"
+      ],
+      "origin": "Earth",
+      "actorName": "Alfred Molina",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "otto octavius",
+        "octavius",
+        "octopus"
+      ]
+    },
+    "solvedAt": "2026-12-24T06:05:38.598Z"
   }
 }
