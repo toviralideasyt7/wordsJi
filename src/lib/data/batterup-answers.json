@@ -1801,5 +1801,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/25/83923a9d-af19624a-2aa2d511-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-23",
     "fetchedAt": "2026-12-23T12:36:12.430Z"
+  },
+  "2026-12-24": {
+    "date": "2026-12-24",
+    "gameNumber": 1040,
+    "player": {
+      "player_name": "Nico Hoerner",
+      "player_id": "41219",
+      "team_name": "Cubs",
+      "born": "USA",
+      "birth_date": "1997-05-13",
+      "position": [
+        "2B"
+      ],
+      "debut": 2019,
+      "jersey_number": 2
+    },
+    "videoDescription": "[06/21/23 : CHC 8 - 3 PIT] Nico Hoerner lifts a solo home run to right field, extending the Cubs' lead to 6-1 in the 7th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2023/2023-06/21/63225ad0-88d3b172-b7a28027-csvm-diamondx64-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-24",
+    "fetchedAt": "2026-12-24T12:44:22.458Z"
   }
 }
