@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-24T05:14:51.313Z",
+  "generatedAt": "2026-12-25T05:13:57.489Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -977,6 +977,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -1059,6 +1071,7 @@
     "2026-12-21": "The Canuckle puzzle for December 21, 2026 (#1682) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with A — see the letter hints above before you peek.",
     "2026-12-22": "The Canuckle puzzle for December 22, 2026 (#1683) is live with today's answer confirmed. The answer runs 5 characters, starting with D and ending with Y — see the letter hints above before you peek.",
     "2026-12-23": "The Canuckle puzzle for December 23, 2026 (#1684) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with F — see the letter hints above before you peek.",
-    "2026-12-24": "The Canuckle puzzle for December 24, 2026 (#1685) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek."
+    "2026-12-24": "The Canuckle puzzle for December 24, 2026 (#1685) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek.",
+    "2026-12-25": "The Canuckle puzzle for December 25, 2026 (#1686) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with Y — see the letter hints above before you peek."
   }
 }
