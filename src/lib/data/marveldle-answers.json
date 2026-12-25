@@ -4957,7 +4957,7 @@
   },
   "2026-12-24": {
     "date": "2026-12-24",
-    "dateId": "12/24/2026 12:00:00 AM",
+    "dateId": "yesterday-of:12/25/2026 12:00:00 AM",
     "comics": {
       "id": "nightthrasher",
       "name": "Night Thrasher",
@@ -5005,7 +5005,7 @@
         "octopus"
       ]
     },
-    "solvedAt": "2026-12-24T14:26:35.111Z"
+    "solvedAt": "2026-12-25T06:35:59.181Z"
   },
   "2026-12-25": {
     "date": "2026-12-25",
