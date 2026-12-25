@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-24T01:09:51.083Z",
+  "generatedAt": "2026-12-25T01:17:04.162Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -963,6 +963,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter X; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 12 vowels.",
+      "repeat_hint": "7 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -1044,6 +1056,7 @@
     "2026-12-21": "The Waffle puzzle for December 21, 2026 (#1795) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with Y — see the letter hints above before you peek.",
     "2026-12-22": "The Waffle puzzle for December 22, 2026 (#1796) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with A — see the letter hints above before you peek.",
     "2026-12-23": "The Waffle puzzle for December 23, 2026 (#1797) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with E — see the letter hints above before you peek.",
-    "2026-12-24": "The Waffle puzzle for December 24, 2026 (#1798) is live with today's answer confirmed. The answer runs 30 characters, starting with E and ending with E — see the letter hints above before you peek."
+    "2026-12-24": "The Waffle puzzle for December 24, 2026 (#1798) is live with today's answer confirmed. The answer runs 30 characters, starting with E and ending with E — see the letter hints above before you peek.",
+    "2026-12-25": "The Waffle puzzle for December 25, 2026 (#1799) is live with today's answer confirmed. The answer runs 30 characters, starting with T and ending with Y — see the letter hints above before you peek."
   }
 }
