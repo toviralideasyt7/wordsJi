@@ -1,6 +1,6 @@
 {
   "game": "colorfle",
-  "generatedAt": "2026-12-24T16:34:20.910Z",
+  "generatedAt": "2026-12-25T16:31:49.752Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -988,6 +988,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 16 letters."
+    },
+    "2026-12-26": {
+      "vowel_hint": "It contains 6 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "L",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 13 letters."
     }
   },
   "prose": {
@@ -1071,6 +1083,7 @@
     "2026-12-22": "The Colorfle puzzle for December 22, 2026 (#1702) is live with today's answer confirmed. The answer runs 21 characters, starting with O and ending with N — see the letter hints above before you peek.",
     "2026-12-23": "The Colorfle puzzle for December 23, 2026 (#1703) is live with today's answer confirmed. The answer runs 14 characters, starting with O and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Colorfle puzzle for December 24, 2026 (#1704) is live with today's answer confirmed. The answer runs 22 characters, starting with P and ending with A — see the letter hints above before you peek.",
-    "2026-12-25": "The Colorfle puzzle for December 25, 2026 (#1705) is live with today's answer confirmed. The answer runs 16 characters, starting with R and ending with R — see the letter hints above before you peek."
+    "2026-12-25": "The Colorfle puzzle for December 25, 2026 (#1705) is live with today's answer confirmed. The answer runs 16 characters, starting with R and ending with R — see the letter hints above before you peek.",
+    "2026-12-26": "The Colorfle puzzle for December 26, 2026 (#1706) is live with today's answer confirmed. The answer runs 13 characters, starting with B and ending with L — see the letter hints above before you peek."
   }
 }

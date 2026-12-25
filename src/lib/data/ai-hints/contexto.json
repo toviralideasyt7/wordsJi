@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-24T16:34:20.906Z",
+  "generatedAt": "2026-12-25T16:31:49.146Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -989,6 +989,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-26": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "D",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1072,6 +1084,7 @@
     "2026-12-22": "The Contexto puzzle for December 22, 2026 (#1556) is live with today's answer confirmed. The answer runs 7 characters, starting with P and ending with N — see the letter hints above before you peek.",
     "2026-12-23": "The Contexto puzzle for December 23, 2026 (#1557) is live with today's answer confirmed. The answer runs 6 characters, starting with F and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Contexto puzzle for December 24, 2026 (#1558) is live with today's answer confirmed. The answer runs 7 characters, starting with R and ending with N — see the letter hints above before you peek.",
-    "2026-12-25": "The Contexto puzzle for December 25, 2026 (#1559) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with L — see the letter hints above before you peek."
+    "2026-12-25": "The Contexto puzzle for December 25, 2026 (#1559) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with L — see the letter hints above before you peek.",
+    "2026-12-26": "The Contexto puzzle for December 26, 2026 (#1560) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with T — see the letter hints above before you peek."
   }
 }

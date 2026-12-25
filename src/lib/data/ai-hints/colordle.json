@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-24T16:33:13.022Z",
+  "generatedAt": "2026-12-25T16:31:39.217Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -991,6 +991,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2026-12-26": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -1074,6 +1086,7 @@
     "2026-12-22": "The Colordle puzzle for December 22, 2026 (#1733) is live with today's answer confirmed. The answer runs 12 characters, starting with L and ending with C — see the letter hints above before you peek.",
     "2026-12-23": "The Colordle puzzle for December 23, 2026 (#1734) is live with today's answer confirmed. The answer runs 13 characters, starting with O and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Colordle puzzle for December 24, 2026 (#1735) is live with today's answer confirmed. The answer runs 15 characters, starting with R and ending with A — see the letter hints above before you peek.",
-    "2026-12-25": "The Colordle puzzle for December 25, 2026 (#1736) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with B — see the letter hints above before you peek."
+    "2026-12-25": "The Colordle puzzle for December 25, 2026 (#1736) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with B — see the letter hints above before you peek.",
+    "2026-12-26": "The Colordle puzzle for December 26, 2026 (#1737) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with A — see the letter hints above before you peek."
   }
 }
