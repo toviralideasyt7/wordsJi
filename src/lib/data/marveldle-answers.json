@@ -5006,5 +5006,63 @@
       ]
     },
     "solvedAt": "2026-12-24T14:26:35.111Z"
+  },
+  "2026-12-25": {
+    "date": "2026-12-25",
+    "dateId": "12/25/2026 12:00:00 AM",
+    "comics": {
+      "id": "karnak",
+      "name": "Karnak",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Inhuman"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Perception",
+        "Psychic"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1965,
+      "firstApparitionComicTitle": "Fantastic Four #45",
+      "keywords": [
+        "Karnak Mander-Azur",
+        "Mander-Azur"
+      ]
+    },
+    "mcu": {
+      "id": "redguardian",
+      "name": "Red Guardian",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Mutate"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Regeneration"
+      ],
+      "origin": "Earth",
+      "actorName": "David Harbour",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "Thunderbolts",
+        "NewAvengers"
+      ],
+      "keywords": [
+        "guardian",
+        "Alexei",
+        "Alexei Andreovitch Shostakov",
+        "Shostakov"
+      ]
+    },
+    "solvedAt": "2026-12-25T06:05:32.401Z"
   }
 }
