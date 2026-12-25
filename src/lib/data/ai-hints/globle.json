@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-24T06:04:36.363Z",
+  "generatedAt": "2026-12-25T06:04:33.894Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -984,6 +984,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-25": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "Q",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter Q; a repeated letter hides one of the slots; it opens with Q, an uncommon first letter."
     }
   },
   "prose": {
@@ -1066,6 +1078,7 @@
     "2026-12-21": "The Globle puzzle for December 21, 2026 (2026-12-21) is live with today's answer confirmed. The answer runs 14 characters, starting with P and ending with A — see the letter hints above before you peek.",
     "2026-12-22": "The Globle puzzle for December 22, 2026 (2026-12-22) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with I — see the letter hints above before you peek.",
     "2026-12-23": "The Globle puzzle for December 23, 2026 (2026-12-23) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with A — see the letter hints above before you peek.",
-    "2026-12-24": "The Globle puzzle for December 24, 2026 (2026-12-24) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with N — see the letter hints above before you peek."
+    "2026-12-24": "The Globle puzzle for December 24, 2026 (2026-12-24) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with N — see the letter hints above before you peek.",
+    "2026-12-25": "The Globle puzzle for December 25, 2026 (2026-12-25) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with R — see the letter hints above before you peek."
   }
 }
