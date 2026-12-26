@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-25T21:14:10.239Z",
+  "generatedAt": "2026-12-26T20:23:32.475Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -999,6 +999,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "W",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -1083,6 +1095,7 @@
     "2026-12-23": "The Worgle puzzle for December 23, 2026 (#1806) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek.",
     "2026-12-24": "The Worgle puzzle for December 24, 2026 (#1807) is live with today's answer confirmed. The answer runs 6 characters, starting with Q and ending with Y — see the letter hints above before you peek.",
     "2026-12-25": "The Worgle puzzle for December 25, 2026 (#1808) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with C — see the letter hints above before you peek.",
-    "2026-12-26": "The Worgle puzzle for December 26, 2026 (#1809) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with D — see the letter hints above before you peek."
+    "2026-12-26": "The Worgle puzzle for December 26, 2026 (#1809) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with D — see the letter hints above before you peek.",
+    "2026-12-27": "The Worgle puzzle for December 27, 2026 (#1810) is live with today's answer confirmed. The answer runs 6 characters, starting with W and ending with D — see the letter hints above before you peek."
   }
 }
