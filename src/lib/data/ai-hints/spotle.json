@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-25T16:31:38.908Z",
+  "generatedAt": "2026-12-26T16:31:46.891Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -999,6 +999,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 12 letters."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -1083,6 +1095,7 @@
     "2026-12-23": "The Spotle puzzle for December 23, 2026 (Day 1741) is live with today's answer confirmed. The answer runs 12 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Spotle puzzle for December 24, 2026 (Day 1742) is live with today's answer confirmed. The answer runs 12 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-25": "The Spotle puzzle for December 25, 2026 (Day 1743) is live with today's answer confirmed. The answer runs 4 characters, starting with W and ending with M — see the letter hints above before you peek.",
-    "2026-12-26": "The Spotle puzzle for December 26, 2026 (Day 1744) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with N — see the letter hints above before you peek."
+    "2026-12-26": "The Spotle puzzle for December 26, 2026 (Day 1744) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with N — see the letter hints above before you peek.",
+    "2026-12-27": "The Spotle puzzle for December 27, 2026 (Day 1745) is live with today's answer confirmed. The answer runs 4 characters, starting with A and ending with N — see the letter hints above before you peek."
   }
 }

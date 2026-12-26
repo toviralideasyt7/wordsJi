@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-25T16:31:38.808Z",
+  "generatedAt": "2026-12-26T16:31:47.054Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1005,6 +1005,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "G",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1089,6 +1101,7 @@
     "2026-12-23": "The Wordle puzzle for December 23, 2026 (#2013) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Wordle puzzle for December 24, 2026 (#2014) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with E — see the letter hints above before you peek.",
     "2026-12-25": "The Wordle puzzle for December 25, 2026 (#2015) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with T — see the letter hints above before you peek.",
-    "2026-12-26": "The Wordle puzzle for December 26, 2026 (#2016) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with T — see the letter hints above before you peek."
+    "2026-12-26": "The Wordle puzzle for December 26, 2026 (#2016) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with T — see the letter hints above before you peek.",
+    "2026-12-27": "The Wordle puzzle for December 27, 2026 (#2017) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with T — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-12-25T16:36:52.158Z",
+  "generatedAt": "2026-12-26T16:31:57.290Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -1001,6 +1001,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 18 letters."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1085,6 +1097,7 @@
     "2026-12-23": "The Countryle puzzle for December 23, 2026 (Game #1769) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with A — see the letter hints above before you peek.",
     "2026-12-24": "The Countryle puzzle for December 24, 2026 (Game #1770) is live with today's answer confirmed. The answer runs 7 characters, starting with H and ending with Y — see the letter hints above before you peek.",
     "2026-12-25": "The Countryle puzzle for December 25, 2026 (Game #1771) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with I — see the letter hints above before you peek.",
-    "2026-12-26": "The Countryle puzzle for December 26, 2026 (Game #1772) is live with today's answer confirmed. The answer runs 18 characters, starting with S and ending with E — see the letter hints above before you peek."
+    "2026-12-26": "The Countryle puzzle for December 26, 2026 (Game #1772) is live with today's answer confirmed. The answer runs 18 characters, starting with S and ending with E — see the letter hints above before you peek.",
+    "2026-12-27": "The Countryle puzzle for December 27, 2026 (Game #1773) is live with today's answer confirmed. The answer runs 7 characters, starting with A and ending with A — see the letter hints above before you peek."
   }
 }

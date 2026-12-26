@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-25T16:31:38.702Z",
+  "generatedAt": "2026-12-26T16:31:46.810Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -999,6 +999,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter X; a repeated letter hides one of the slots."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1083,6 +1095,7 @@
     "2026-12-23": "The Semantle puzzle for December 23, 2026 (#1789) is live with today's answer confirmed. The answer runs 4 characters, starting with W and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Semantle puzzle for December 24, 2026 (#1790) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-25": "The Semantle puzzle for December 25, 2026 (#1791) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with G — see the letter hints above before you peek.",
-    "2026-12-26": "The Semantle puzzle for December 26, 2026 (#1792) is live with today's answer confirmed. The answer runs 7 characters, starting with E and ending with T — see the letter hints above before you peek."
+    "2026-12-26": "The Semantle puzzle for December 26, 2026 (#1792) is live with today's answer confirmed. The answer runs 7 characters, starting with E and ending with T — see the letter hints above before you peek.",
+    "2026-12-27": "The Semantle puzzle for December 27, 2026 (#1793) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with D — see the letter hints above before you peek."
   }
 }

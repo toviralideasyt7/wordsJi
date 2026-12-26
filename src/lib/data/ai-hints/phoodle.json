@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-25T16:31:49.470Z",
+  "generatedAt": "2026-12-26T16:31:57.757Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1005,6 +1005,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-27": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "M",
+      "ends_with": "C",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1089,6 +1101,7 @@
     "2026-12-23": "The Phoodle puzzle for December 23, 2026 (2026-12-23) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with K — see the letter hints above before you peek.",
     "2026-12-24": "The Phoodle puzzle for December 24, 2026 (2026-12-24) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with L — see the letter hints above before you peek.",
     "2026-12-25": "The Phoodle puzzle for December 25, 2026 (2026-12-25) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with A — see the letter hints above before you peek.",
-    "2026-12-26": "The Phoodle puzzle for December 26, 2026 (2026-12-26) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek."
+    "2026-12-26": "The Phoodle puzzle for December 26, 2026 (2026-12-26) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek.",
+    "2026-12-27": "The Phoodle puzzle for December 27, 2026 (2026-12-27) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek."
   }
 }
