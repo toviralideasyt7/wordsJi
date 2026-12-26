@@ -5064,5 +5064,56 @@
       ]
     },
     "solvedAt": "2026-12-25T14:20:45.661Z"
+  },
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "dateId": "12/26/2026 12:00:00 AM",
+    "comics": {
+      "id": "chthon",
+      "name": "Chthon",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Demon"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Resistance",
+        "Magic",
+        "Psychic",
+        "InterdimensionalTravel",
+        "PocketDimension"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1975,
+      "firstApparitionComicTitle": "Marvel Chillers #1",
+      "keywords": [
+        "other"
+      ]
+    },
+    "mcu": {
+      "id": "ouroboros",
+      "name": "Ouroboros",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "None"
+      ],
+      "origin": "Earth",
+      "actorName": "Ke Huy Quan",
+      "appearanceTypes": [
+        "Series"
+      ],
+      "affiliations": [
+        "TVA"
+      ],
+      "keywords": [
+        "ouroboros"
+      ]
+    },
+    "solvedAt": "2026-12-26T06:05:40.914Z"
   }
 }
