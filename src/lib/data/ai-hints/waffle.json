@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-25T01:17:04.162Z",
+  "generatedAt": "2026-12-26T01:13:14.015Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -975,6 +975,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-26": {
+      "vowel_hint": "It contains 11 vowels.",
+      "repeat_hint": "11 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -1057,6 +1069,7 @@
     "2026-12-22": "The Waffle puzzle for December 22, 2026 (#1796) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with A — see the letter hints above before you peek.",
     "2026-12-23": "The Waffle puzzle for December 23, 2026 (#1797) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with E — see the letter hints above before you peek.",
     "2026-12-24": "The Waffle puzzle for December 24, 2026 (#1798) is live with today's answer confirmed. The answer runs 30 characters, starting with E and ending with E — see the letter hints above before you peek.",
-    "2026-12-25": "The Waffle puzzle for December 25, 2026 (#1799) is live with today's answer confirmed. The answer runs 30 characters, starting with T and ending with Y — see the letter hints above before you peek."
+    "2026-12-25": "The Waffle puzzle for December 25, 2026 (#1799) is live with today's answer confirmed. The answer runs 30 characters, starting with T and ending with Y — see the letter hints above before you peek.",
+    "2026-12-26": "The Waffle puzzle for December 26, 2026 (#1800) is live with today's answer confirmed. The answer runs 30 characters, starting with A and ending with H — see the letter hints above before you peek."
   }
 }
