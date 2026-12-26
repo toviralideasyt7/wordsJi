@@ -1841,5 +1841,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2025/2025-05/04/3d0a7c2f-c4484e4f-b0520c81-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-25",
     "fetchedAt": "2026-12-25T01:06:30.697Z"
+  },
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "gameNumber": 1042,
+    "player": {
+      "player_name": "Miguel Andujar",
+      "player_id": "33743",
+      "team_name": "Padres",
+      "born": "D.R.",
+      "birth_date": "1995-03-02",
+      "position": [
+        "3B"
+      ],
+      "debut": 2017,
+      "jersey_number": 41
+    },
+    "videoDescription": "[05/19/26 : LAD 5 - 4 SD] Miguel Andujar crushes a two-run home run to left field, scoring Fernando Tatis Jr. to give the Padres a 4-2 lead in the 3rd.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/19/056f943d-fc6ecba8-a355bb89-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-26",
+    "fetchedAt": "2026-12-26T01:06:19.939Z"
   }
 }
