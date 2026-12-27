@@ -1861,5 +1861,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/19/056f943d-fc6ecba8-a355bb89-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-26",
     "fetchedAt": "2026-12-26T01:06:19.939Z"
+  },
+  "2026-12-27": {
+    "date": "2026-12-27",
+    "gameNumber": 1043,
+    "player": {
+      "player_name": "Michael Massey",
+      "player_id": "4109223",
+      "team_name": "Royals",
+      "born": "USA",
+      "birth_date": "1998-03-22",
+      "position": [
+        "2B"
+      ],
+      "debut": 2022,
+      "jersey_number": 19
+    },
+    "videoDescription": "[09/16/26 : KC 5 - 2 HOU] Michael Massey mashes a solo homer off of the right field foul pole to extend the Royals' lead to 3-0 in the top of the 8th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/16/bfec7458-a34ac39e-35b8dcc7-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-27",
+    "fetchedAt": "2026-12-27T01:06:18.787Z"
   }
 }
