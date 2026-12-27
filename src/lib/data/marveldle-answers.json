@@ -5115,5 +5115,58 @@
       ]
     },
     "solvedAt": "2026-12-26T13:47:12.617Z"
+  },
+  "2026-12-27": {
+    "date": "2026-12-27",
+    "dateId": "12/27/2026 12:00:00 AM",
+    "comics": {
+      "id": "mistyknight",
+      "name": "Misty Knight",
+      "gender": "Female",
+      "type": "Superhero",
+      "species": [
+        "Human",
+        "Cyborg"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "ForceFields"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1971,
+      "firstApparitionComicTitle": "Marvel Team-Up #1",
+      "keywords": [
+        "mercedes knight",
+        "knight"
+      ]
+    },
+    "mcu": {
+      "id": "dormammu",
+      "name": "Dormammu",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Faltine"
+      ],
+      "powerTypes": [
+        "Energy",
+        "Resistance",
+        "Magic",
+        "Kinesis"
+      ],
+      "origin": "DarkDimension",
+      "actorName": "Benedict Cumberbatch",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "dormammu"
+      ]
+    },
+    "solvedAt": "2026-12-27T06:05:32.032Z"
   }
 }
