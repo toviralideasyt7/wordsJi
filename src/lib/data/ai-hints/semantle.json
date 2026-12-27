@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-26T16:31:46.810Z",
+  "generatedAt": "2026-12-27T16:31:36.725Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -1011,6 +1011,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-28": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1096,6 +1108,7 @@
     "2026-12-24": "The Semantle puzzle for December 24, 2026 (#1790) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with E — see the letter hints above before you peek.",
     "2026-12-25": "The Semantle puzzle for December 25, 2026 (#1791) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with G — see the letter hints above before you peek.",
     "2026-12-26": "The Semantle puzzle for December 26, 2026 (#1792) is live with today's answer confirmed. The answer runs 7 characters, starting with E and ending with T — see the letter hints above before you peek.",
-    "2026-12-27": "The Semantle puzzle for December 27, 2026 (#1793) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with D — see the letter hints above before you peek."
+    "2026-12-27": "The Semantle puzzle for December 27, 2026 (#1793) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with D — see the letter hints above before you peek.",
+    "2026-12-28": "The Semantle puzzle for December 28, 2026 (#1794) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with R — see the letter hints above before you peek."
   }
 }

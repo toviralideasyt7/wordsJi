@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-26T16:31:57.523Z",
+  "generatedAt": "2026-12-27T16:31:47.263Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -1013,6 +1013,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-28": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "F",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1098,6 +1110,7 @@
     "2026-12-24": "The Contexto puzzle for December 24, 2026 (#1558) is live with today's answer confirmed. The answer runs 7 characters, starting with R and ending with N — see the letter hints above before you peek.",
     "2026-12-25": "The Contexto puzzle for December 25, 2026 (#1559) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with L — see the letter hints above before you peek.",
     "2026-12-26": "The Contexto puzzle for December 26, 2026 (#1560) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with T — see the letter hints above before you peek.",
-    "2026-12-27": "The Contexto puzzle for December 27, 2026 (#1561) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with N — see the letter hints above before you peek."
+    "2026-12-27": "The Contexto puzzle for December 27, 2026 (#1561) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with N — see the letter hints above before you peek.",
+    "2026-12-28": "The Contexto puzzle for December 28, 2026 (#1562) is live with today's answer confirmed. The answer runs 4 characters, starting with C and ending with F — see the letter hints above before you peek."
   }
 }
