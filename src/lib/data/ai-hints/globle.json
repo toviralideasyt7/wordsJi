@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-27T06:11:20.348Z",
+  "generatedAt": "2026-12-28T06:03:45.745Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -1020,6 +1020,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-28": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -1105,6 +1117,7 @@
     "2026-12-24": "The Globle puzzle for December 24, 2026 (2026-12-24) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with N — see the letter hints above before you peek.",
     "2026-12-25": "The Globle puzzle for December 25, 2026 (2026-12-25) is live with today's answer confirmed. The answer runs 5 characters, starting with Q and ending with R — see the letter hints above before you peek.",
     "2026-12-26": "The Globle puzzle for December 26, 2026 (2026-12-26) is live with today's answer confirmed. The answer runs 7 characters, starting with R and ending with A — see the letter hints above before you peek.",
-    "2026-12-27": "The Globle puzzle for December 27, 2026 (2026-12-27) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with N — see the letter hints above before you peek."
+    "2026-12-27": "The Globle puzzle for December 27, 2026 (2026-12-27) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with N — see the letter hints above before you peek.",
+    "2026-12-28": "The Globle puzzle for December 28, 2026 (2026-12-28) is live with today's answer confirmed. The answer runs 10 characters, starting with T and ending with E — see the letter hints above before you peek."
   }
 }
