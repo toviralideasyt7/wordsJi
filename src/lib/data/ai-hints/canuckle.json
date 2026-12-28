@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-27T05:13:11.196Z",
+  "generatedAt": "2026-12-28T05:13:04.240Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -1013,6 +1013,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-28": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "T",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter X; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1098,6 +1110,7 @@
     "2026-12-24": "The Canuckle puzzle for December 24, 2026 (#1685) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek.",
     "2026-12-25": "The Canuckle puzzle for December 25, 2026 (#1686) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with Y — see the letter hints above before you peek.",
     "2026-12-26": "The Canuckle puzzle for December 26, 2026 (#1687) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with S — see the letter hints above before you peek.",
-    "2026-12-27": "The Canuckle puzzle for December 27, 2026 (#1688) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek."
+    "2026-12-27": "The Canuckle puzzle for December 27, 2026 (#1688) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek.",
+    "2026-12-28": "The Canuckle puzzle for December 28, 2026 (#1689) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with T — see the letter hints above before you peek."
   }
 }
