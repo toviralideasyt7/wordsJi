@@ -1,6 +1,6 @@
 {
   "game": "nerdle",
-  "generatedAt": "2026-12-27T16:31:36.966Z",
+  "generatedAt": "2026-12-28T16:31:45.702Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 0 vowels.",
@@ -1337,6 +1337,22 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Scored from operators, number size, and equation length."
+    },
+    "2026-12-29": {
+      "kind": "math",
+      "operator_hint": "Uses addition.",
+      "length_hint": "The equation is 8 characters long.",
+      "result_hint": "The result is a 2-digit number and even.",
+      "riddle": "",
+      "starts_with": "6",
+      "ends_with": "8",
+      "vowel_hint": "",
+      "repeat_hint": "",
+      "clue1": "",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Scored from operators, number size, and equation length."
     }
   },
   "prose": {
@@ -1423,6 +1439,7 @@
     "2026-12-25": "The Nerdle puzzle for December 25, 2026 (#1801) is live with today's equation confirmed. The equation runs 8 characters using division — see the math hints above before you peek.",
     "2026-12-26": "The Nerdle puzzle for December 26, 2026 (#1802) is live with today's equation confirmed. The equation runs 8 characters using division and subtraction — see the math hints above before you peek.",
     "2026-12-27": "The Nerdle puzzle for December 27, 2026 (#1803) is live with today's equation confirmed. The equation runs 8 characters using multiplication and subtraction — see the math hints above before you peek.",
-    "2026-12-28": "The Nerdle puzzle for December 28, 2026 (#1804) is live with today's equation confirmed. The equation runs 8 characters using multiplication — see the math hints above before you peek."
+    "2026-12-28": "The Nerdle puzzle for December 28, 2026 (#1804) is live with today's equation confirmed. The equation runs 8 characters using multiplication — see the math hints above before you peek.",
+    "2026-12-29": "The Nerdle puzzle for December 29, 2026 (#1805) is live with today's equation confirmed. The equation runs 8 characters using addition — see the math hints above before you peek."
   }
 }

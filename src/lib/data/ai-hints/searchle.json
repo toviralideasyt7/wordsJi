@@ -1,6 +1,6 @@
 {
   "game": "searchle",
-  "generatedAt": "2026-12-27T20:34:55.477Z",
+  "generatedAt": "2026-12-28T16:31:35.192Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -996,6 +996,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of rare letter Q; K rarely shows up."
     }
   },
   "prose": {
@@ -1080,6 +1092,7 @@
     "2026-12-25": "The Searchle puzzle for December 25, 2026 (#153) is live with today's answer confirmed. The answer runs 7 characters, starting with R and ending with G — see the letter hints above before you peek.",
     "2026-12-26": "The Searchle puzzle for December 26, 2026 (#310) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek.",
     "2026-12-27": "The Searchle puzzle for December 27, 2026 (#155) is live with today's answer confirmed. The answer runs 8 characters, starting with M and ending with K — see the letter hints above before you peek.",
-    "2026-12-28": "The Searchle puzzle for December 28, 2026 (#156) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek."
+    "2026-12-28": "The Searchle puzzle for December 28, 2026 (#156) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with S — see the letter hints above before you peek.",
+    "2026-12-29": "The Searchle puzzle for December 29, 2026 (#157) is live with today's answer confirmed. The answer runs 7 characters, starting with S and ending with Y — see the letter hints above before you peek."
   }
 }

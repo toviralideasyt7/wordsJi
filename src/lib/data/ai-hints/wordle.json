@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-27T16:31:36.853Z",
+  "generatedAt": "2026-12-28T16:31:35.438Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1029,6 +1029,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "I",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1115,6 +1127,7 @@
     "2026-12-25": "The Wordle puzzle for December 25, 2026 (#2015) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with T — see the letter hints above before you peek.",
     "2026-12-26": "The Wordle puzzle for December 26, 2026 (#2016) is live with today's answer confirmed. The answer runs 5 characters, starting with R and ending with T — see the letter hints above before you peek.",
     "2026-12-27": "The Wordle puzzle for December 27, 2026 (#2017) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with T — see the letter hints above before you peek.",
-    "2026-12-28": "The Wordle puzzle for December 28, 2026 (#2018) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with T — see the letter hints above before you peek."
+    "2026-12-28": "The Wordle puzzle for December 28, 2026 (#2018) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with T — see the letter hints above before you peek.",
+    "2026-12-29": "The Wordle puzzle for December 29, 2026 (#2019) is live with today's answer confirmed. The answer runs 5 characters, starting with I and ending with Y — see the letter hints above before you peek."
   }
 }

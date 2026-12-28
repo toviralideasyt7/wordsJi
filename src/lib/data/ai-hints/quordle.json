@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-27T16:31:36.659Z",
+  "generatedAt": "2026-12-28T16:31:35.299Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -1024,6 +1024,18 @@
       "difficulty": 8,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letters X and J; K rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 7 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "R",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 20 letters."
     }
   },
   "prose": {
@@ -1110,6 +1122,7 @@
     "2026-12-25": "The Quordle puzzle for December 25, 2026 (#1796) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with K — see the letter hints above before you peek.",
     "2026-12-26": "The Quordle puzzle for December 26, 2026 (#1797) is live with today's answer confirmed. The answer runs 20 characters, starting with T and ending with H — see the letter hints above before you peek.",
     "2026-12-27": "The Quordle puzzle for December 27, 2026 (#1798) is live with today's answer confirmed. The answer runs 20 characters, starting with T and ending with S — see the letter hints above before you peek.",
-    "2026-12-28": "The Quordle puzzle for December 28, 2026 (#1799) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with R — see the letter hints above before you peek."
+    "2026-12-28": "The Quordle puzzle for December 28, 2026 (#1799) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with R — see the letter hints above before you peek.",
+    "2026-12-29": "The Quordle puzzle for December 29, 2026 (#1800) is live with today's answer confirmed. The answer runs 20 characters, starting with R and ending with H — see the letter hints above before you peek."
   }
 }
