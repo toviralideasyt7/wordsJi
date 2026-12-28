@@ -1,6 +1,6 @@
 {
   "game": "worgle",
-  "generatedAt": "2026-12-27T20:34:55.441Z",
+  "generatedAt": "2026-12-28T22:03:48.311Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -1023,6 +1023,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "M",
+      "ends_with": "G",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of K rarely shows up."
     }
   },
   "prose": {
@@ -1109,6 +1121,7 @@
     "2026-12-25": "The Worgle puzzle for December 25, 2026 (#1808) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with C — see the letter hints above before you peek.",
     "2026-12-26": "The Worgle puzzle for December 26, 2026 (#1809) is live with today's answer confirmed. The answer runs 6 characters, starting with A and ending with D — see the letter hints above before you peek.",
     "2026-12-27": "The Worgle puzzle for December 27, 2026 (#1810) is live with today's answer confirmed. The answer runs 6 characters, starting with W and ending with D — see the letter hints above before you peek.",
-    "2026-12-28": "The Worgle puzzle for December 28, 2026 (#1811) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with R — see the letter hints above before you peek."
+    "2026-12-28": "The Worgle puzzle for December 28, 2026 (#1811) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with R — see the letter hints above before you peek.",
+    "2026-12-29": "The Worgle puzzle for December 29, 2026 (#1812) is live with today's answer confirmed. The answer runs 6 characters, starting with M and ending with G — see the letter hints above before you peek."
   }
 }
