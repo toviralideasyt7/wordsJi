@@ -1881,5 +1881,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/16/bfec7458-a34ac39e-35b8dcc7-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-27",
     "fetchedAt": "2026-12-27T01:06:18.787Z"
+  },
+  "2026-12-28": {
+    "date": "2026-12-28",
+    "gameNumber": 1044,
+    "player": {
+      "player_name": "Jeremy Pena",
+      "player_id": "41273",
+      "team_name": "Astros",
+      "born": "D.R.",
+      "birth_date": "1997-09-22",
+      "position": [
+        "SS"
+      ],
+      "debut": 2022,
+      "jersey_number": 3
+    },
+    "videoDescription": "[07/21/26 : MIA 3 - 5 HOU] Jeremy Peña puts the Astros on the board early as he hits a leadoff home run to left-center field in the bottom of the 1st inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-07/21/4349c42d-ae0e4f64-101ca161-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-28",
+    "fetchedAt": "2026-12-28T14:45:06.764Z"
   }
 }
