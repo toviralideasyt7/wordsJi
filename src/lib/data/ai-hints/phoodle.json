@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2026-12-28T16:31:46.281Z",
+  "generatedAt": "2026-12-29T15:08:17.129Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1041,6 +1041,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of K rarely shows up."
+    },
+    "2026-12-30": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "G",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1128,6 +1140,7 @@
     "2026-12-26": "The Phoodle puzzle for December 26, 2026 (2026-12-26) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with Y — see the letter hints above before you peek.",
     "2026-12-27": "The Phoodle puzzle for December 27, 2026 (2026-12-27) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek.",
     "2026-12-28": "The Phoodle puzzle for December 28, 2026 (2026-12-28) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with S — see the letter hints above before you peek.",
-    "2026-12-29": "The Phoodle puzzle for December 29, 2026 (2026-12-29) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with N — see the letter hints above before you peek."
+    "2026-12-29": "The Phoodle puzzle for December 29, 2026 (2026-12-29) is live with today's answer confirmed. The answer runs 5 characters, starting with O and ending with N — see the letter hints above before you peek.",
+    "2026-12-30": "The Phoodle puzzle for December 30, 2026 (2026-12-30) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with Y — see the letter hints above before you peek."
   }
 }
