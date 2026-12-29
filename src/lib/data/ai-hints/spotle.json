@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2026-12-28T16:31:35.195Z",
+  "generatedAt": "2026-12-29T22:03:36.878Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -1035,6 +1035,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter J; it opens with J, an uncommon first letter."
+    },
+    "2026-12-30": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "F",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -1122,6 +1134,7 @@
     "2026-12-26": "The Spotle puzzle for December 26, 2026 (Day 1744) is live with today's answer confirmed. The answer runs 12 characters, starting with T and ending with N — see the letter hints above before you peek.",
     "2026-12-27": "The Spotle puzzle for December 27, 2026 (Day 1745) is live with today's answer confirmed. The answer runs 4 characters, starting with A and ending with N — see the letter hints above before you peek.",
     "2026-12-28": "The Spotle puzzle for December 28, 2026 (Day 1746) is live with today's answer confirmed. The answer runs 22 characters, starting with E and ending with A — see the letter hints above before you peek.",
-    "2026-12-29": "The Spotle puzzle for December 29, 2026 (Day 1747) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with E — see the letter hints above before you peek."
+    "2026-12-29": "The Spotle puzzle for December 29, 2026 (Day 1747) is live with today's answer confirmed. The answer runs 5 characters, starting with J and ending with E — see the letter hints above before you peek.",
+    "2026-12-30": "The Spotle puzzle for December 30, 2026 (Day 1748) is live with today's answer confirmed. The answer runs 10 characters, starting with F and ending with N — see the letter hints above before you peek."
   }
 }
