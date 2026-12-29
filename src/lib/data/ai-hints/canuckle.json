@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-28T05:13:04.240Z",
+  "generatedAt": "2026-12-29T05:13:25.141Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -1025,6 +1025,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter X; a repeated letter hides one of the slots."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "K",
+      "ends_with": "K",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1111,6 +1123,7 @@
     "2026-12-25": "The Canuckle puzzle for December 25, 2026 (#1686) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with Y — see the letter hints above before you peek.",
     "2026-12-26": "The Canuckle puzzle for December 26, 2026 (#1687) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with S — see the letter hints above before you peek.",
     "2026-12-27": "The Canuckle puzzle for December 27, 2026 (#1688) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek.",
-    "2026-12-28": "The Canuckle puzzle for December 28, 2026 (#1689) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with T — see the letter hints above before you peek."
+    "2026-12-28": "The Canuckle puzzle for December 28, 2026 (#1689) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with T — see the letter hints above before you peek.",
+    "2026-12-29": "The Canuckle puzzle for December 29, 2026 (#1690) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with K — see the letter hints above before you peek."
   }
 }
