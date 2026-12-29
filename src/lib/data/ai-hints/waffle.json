@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-28T01:08:35.716Z",
+  "generatedAt": "2026-12-29T00:29:49.980Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -1011,6 +1011,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2026-12-29": {
+      "vowel_hint": "It contains 12 vowels.",
+      "repeat_hint": "9 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letters Z and J; a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -1096,6 +1108,7 @@
     "2026-12-25": "The Waffle puzzle for December 25, 2026 (#1799) is live with today's answer confirmed. The answer runs 30 characters, starting with T and ending with Y — see the letter hints above before you peek.",
     "2026-12-26": "The Waffle puzzle for December 26, 2026 (#1800) is live with today's answer confirmed. The answer runs 30 characters, starting with A and ending with H — see the letter hints above before you peek.",
     "2026-12-27": "The Waffle puzzle for December 27, 2026 (#1801) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with H — see the letter hints above before you peek.",
-    "2026-12-28": "The Waffle puzzle for December 28, 2026 (#1802) is live with today's answer confirmed. The answer runs 30 characters, starting with M and ending with Y — see the letter hints above before you peek."
+    "2026-12-28": "The Waffle puzzle for December 28, 2026 (#1802) is live with today's answer confirmed. The answer runs 30 characters, starting with M and ending with Y — see the letter hints above before you peek.",
+    "2026-12-29": "The Waffle puzzle for December 29, 2026 (#1803) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with A — see the letter hints above before you peek."
   }
 }
