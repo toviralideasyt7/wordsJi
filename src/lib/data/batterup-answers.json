@@ -1921,5 +1921,25 @@
     "rawVideo": "https://cuts.diamond.mlb.com/FORGE/2019/2019-08/13/563025f1-c7f26f17-9a7b43f3-csvm-diamondx64-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-29",
     "fetchedAt": "2026-12-29T13:51:33.930Z"
+  },
+  "2026-12-30": {
+    "date": "2026-12-30",
+    "gameNumber": 1046,
+    "player": {
+      "player_name": "Caleb Durbin",
+      "player_id": "5007615",
+      "team_name": "Red Sox",
+      "born": "USA",
+      "birth_date": "2000-02-22",
+      "position": [
+        "3B"
+      ],
+      "debut": 2025,
+      "jersey_number": 5
+    },
+    "videoDescription": "[09/13/26 : KC 1 - 4 BOS] Caleb Durbin hits a solo home run to left field to give the Red Sox a 1-0 lead in the bottom of the 2nd.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/13/d96406ae-282c39ae-6384f74f-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-30",
+    "fetchedAt": "2026-12-30T13:04:02.579Z"
   }
 }
