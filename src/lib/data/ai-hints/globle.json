@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2026-12-29T06:03:43.729Z",
+  "generatedAt": "2026-12-30T06:03:34.214Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -1044,6 +1044,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of K rarely shows up; a repeated letter hides one of the slots."
+    },
+    "2026-12-30": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "S",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1131,6 +1143,7 @@
     "2026-12-26": "The Globle puzzle for December 26, 2026 (2026-12-26) is live with today's answer confirmed. The answer runs 7 characters, starting with R and ending with A — see the letter hints above before you peek.",
     "2026-12-27": "The Globle puzzle for December 27, 2026 (2026-12-27) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with N — see the letter hints above before you peek.",
     "2026-12-28": "The Globle puzzle for December 28, 2026 (2026-12-28) is live with today's answer confirmed. The answer runs 10 characters, starting with T and ending with E — see the letter hints above before you peek.",
-    "2026-12-29": "The Globle puzzle for December 29, 2026 (2026-12-29) is live with today's answer confirmed. The answer runs 8 characters, starting with K and ending with I — see the letter hints above before you peek."
+    "2026-12-29": "The Globle puzzle for December 29, 2026 (2026-12-29) is live with today's answer confirmed. The answer runs 8 characters, starting with K and ending with I — see the letter hints above before you peek.",
+    "2026-12-30": "The Globle puzzle for December 30, 2026 (2026-12-30) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with N — see the letter hints above before you peek."
   }
 }
