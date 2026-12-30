@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2026-12-29T22:03:47.644Z",
+  "generatedAt": "2026-12-30T16:32:06.090Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -1049,6 +1049,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-31": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "C",
+      "ends_with": "N",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
     }
   },
   "prose": {
@@ -1137,6 +1149,7 @@
     "2026-12-27": "The Contexto puzzle for December 27, 2026 (#1561) is live with today's answer confirmed. The answer runs 8 characters, starting with D and ending with N — see the letter hints above before you peek.",
     "2026-12-28": "The Contexto puzzle for December 28, 2026 (#1562) is live with today's answer confirmed. The answer runs 4 characters, starting with C and ending with F — see the letter hints above before you peek.",
     "2026-12-29": "The Contexto puzzle for December 29, 2026 (#1563) is live with today's answer confirmed. The answer runs 4 characters, starting with C and ending with E — see the letter hints above before you peek.",
-    "2026-12-30": "The Contexto puzzle for December 30, 2026 (#1564) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with E — see the letter hints above before you peek."
+    "2026-12-30": "The Contexto puzzle for December 30, 2026 (#1564) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with E — see the letter hints above before you peek.",
+    "2026-12-31": "The Contexto puzzle for December 31, 2026 (#1565) is live with today's answer confirmed. The answer runs 9 characters, starting with C and ending with N — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "semantle",
-  "generatedAt": "2026-12-29T22:03:36.885Z",
+  "generatedAt": "2026-12-30T16:31:55.951Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -1047,6 +1047,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2026-12-31": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "A",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1135,6 +1147,7 @@
     "2026-12-27": "The Semantle puzzle for December 27, 2026 (#1793) is live with today's answer confirmed. The answer runs 8 characters, starting with B and ending with D — see the letter hints above before you peek.",
     "2026-12-28": "The Semantle puzzle for December 28, 2026 (#1794) is live with today's answer confirmed. The answer runs 8 characters, starting with C and ending with R — see the letter hints above before you peek.",
     "2026-12-29": "The Semantle puzzle for December 29, 2026 (#1795) is live with today's answer confirmed. The answer runs 4 characters, starting with E and ending with L — see the letter hints above before you peek.",
-    "2026-12-30": "The Semantle puzzle for December 30, 2026 (#1796) is live with today's answer confirmed. The answer runs 8 characters, starting with R and ending with R — see the letter hints above before you peek."
+    "2026-12-30": "The Semantle puzzle for December 30, 2026 (#1796) is live with today's answer confirmed. The answer runs 8 characters, starting with R and ending with R — see the letter hints above before you peek.",
+    "2026-12-31": "The Semantle puzzle for December 31, 2026 (#1797) is live with today's answer confirmed. The answer runs 5 characters, starting with A and ending with T — see the letter hints above before you peek."
   }
 }

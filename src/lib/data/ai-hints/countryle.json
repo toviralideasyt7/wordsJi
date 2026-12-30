@@ -1,6 +1,6 @@
 {
   "game": "countryle",
-  "generatedAt": "2026-12-29T22:03:47.481Z",
+  "generatedAt": "2026-12-30T16:32:06.377Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -1049,6 +1049,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 9 letters."
+    },
+    "2026-12-31": {
+      "vowel_hint": "It contains 10 vowels.",
+      "repeat_hint": "5 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "U",
+      "ends_with": "A",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 21 letters."
     }
   },
   "prose": {
@@ -1137,6 +1149,7 @@
     "2026-12-27": "The Countryle puzzle for December 27, 2026 (Game #1773) is live with today's answer confirmed. The answer runs 7 characters, starting with A and ending with A — see the letter hints above before you peek.",
     "2026-12-28": "The Countryle puzzle for December 28, 2026 (Game #1774) is live with today's answer confirmed. The answer runs 10 characters, starting with S and ending with A — see the letter hints above before you peek.",
     "2026-12-29": "The Countryle puzzle for December 29, 2026 (Game #1775) is live with today's answer confirmed. The answer runs 10 characters, starting with U and ending with N — see the letter hints above before you peek.",
-    "2026-12-30": "The Countryle puzzle for December 30, 2026 (Game #1776) is live with today's answer confirmed. The answer runs 9 characters, starting with C and ending with E — see the letter hints above before you peek."
+    "2026-12-30": "The Countryle puzzle for December 30, 2026 (Game #1776) is live with today's answer confirmed. The answer runs 9 characters, starting with C and ending with E — see the letter hints above before you peek.",
+    "2026-12-31": "The Countryle puzzle for December 31, 2026 (Game #1777) is live with today's answer confirmed. The answer runs 21 characters, starting with U and ending with A — see the letter hints above before you peek."
   }
 }

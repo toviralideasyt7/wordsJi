@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-29T22:03:46.965Z",
+  "generatedAt": "2026-12-30T16:32:05.801Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1048,6 +1048,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2026-12-31": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "T",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1136,6 +1148,7 @@
     "2026-12-27": "The Betweenle puzzle for December 27, 2026 (#1382) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with E — see the letter hints above before you peek.",
     "2026-12-28": "The Betweenle puzzle for December 28, 2026 (#1383) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with R — see the letter hints above before you peek.",
     "2026-12-29": "The Betweenle puzzle for December 29, 2026 (#1384) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with G — see the letter hints above before you peek.",
-    "2026-12-30": "The Betweenle puzzle for December 30, 2026 (#1385) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek."
+    "2026-12-30": "The Betweenle puzzle for December 30, 2026 (#1385) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek.",
+    "2026-12-31": "The Betweenle puzzle for December 31, 2026 (#1386) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with T — see the letter hints above before you peek."
   }
 }
