@@ -5273,5 +5273,59 @@
       ]
     },
     "solvedAt": "2026-12-29T15:29:01.078Z"
+  },
+  "2026-12-30": {
+    "date": "2026-12-30",
+    "dateId": "12/30/2026 12:00:00 AM",
+    "comics": {
+      "id": "vulcan",
+      "name": "Vulcan",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Mutant"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "Resistance",
+        "Flight",
+        "Psychic",
+        "ForceFields"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 2005,
+      "firstApparitionComicTitle": "X-Men: Deadly Genesis #1",
+      "keywords": [
+        "gabriel summers",
+        "summers"
+      ]
+    },
+    "mcu": {
+      "id": "veb",
+      "name": "Veb",
+      "gender": "Male",
+      "type": "Supporting",
+      "species": [
+        "Unknown"
+      ],
+      "powerTypes": [
+        "Shapeshifting",
+        "Psychic"
+      ],
+      "origin": "Unknown",
+      "actorName": "David Dastmalchian",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "FreedomFighters"
+      ],
+      "keywords": [
+        "veb"
+      ]
+    },
+    "solvedAt": "2026-12-30T06:05:26.260Z"
   }
 }
