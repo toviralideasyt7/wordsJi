@@ -1,6 +1,6 @@
 {
   "game": "colordle",
-  "generatedAt": "2026-12-30T16:31:56.419Z",
+  "generatedAt": "2026-12-31T22:04:00.549Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 3 vowels.",
@@ -1063,6 +1063,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 10 letters."
+    },
+    "2027-01-01": {
+      "vowel_hint": "It contains 4 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "O",
+      "ends_with": "E",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter X; a repeated letter hides one of the slots; it runs long at 10 letters."
     }
   },
   "prose": {
@@ -1152,6 +1164,7 @@
     "2026-12-28": "The Colordle puzzle for December 28, 2026 (#1739) is live with today's answer confirmed. The answer runs 7 characters, starting with L and ending with A — see the letter hints above before you peek.",
     "2026-12-29": "The Colordle puzzle for December 29, 2026 (#1740) is live with today's answer confirmed. The answer runs 14 characters, starting with H and ending with E — see the letter hints above before you peek.",
     "2026-12-30": "The Colordle puzzle for December 30, 2026 (#1741) is live with today's answer confirmed. The answer runs 11 characters, starting with C and ending with A — see the letter hints above before you peek.",
-    "2026-12-31": "The Colordle puzzle for December 31, 2026 (#1742) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with E — see the letter hints above before you peek."
+    "2026-12-31": "The Colordle puzzle for December 31, 2026 (#1742) is live with today's answer confirmed. The answer runs 10 characters, starting with R and ending with E — see the letter hints above before you peek.",
+    "2027-01-01": "The Colordle puzzle for January 1, 2027 (#1743) is live with today's answer confirmed. The answer runs 10 characters, starting with O and ending with E — see the letter hints above before you peek."
   }
 }

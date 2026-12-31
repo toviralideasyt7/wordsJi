@@ -1,6 +1,6 @@
 {
   "game": "quordle",
-  "generatedAt": "2026-12-30T16:31:55.940Z",
+  "generatedAt": "2026-12-31T22:04:00.310Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 6 vowels.",
@@ -1060,6 +1060,18 @@
       "difficulty": 7,
       "difficulty_label": "Hard",
       "difficulty_reason": "Hard because of rare letter J; a repeated letter hides one of the slots; it runs long at 20 letters."
+    },
+    "2027-01-01": {
+      "vowel_hint": "It contains 8 vowels.",
+      "repeat_hint": "6 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "V",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 20 letters; it opens with V, an uncommon first letter."
     }
   },
   "prose": {
@@ -1149,6 +1161,7 @@
     "2026-12-28": "The Quordle puzzle for December 28, 2026 (#1799) is live with today's answer confirmed. The answer runs 20 characters, starting with P and ending with R — see the letter hints above before you peek.",
     "2026-12-29": "The Quordle puzzle for December 29, 2026 (#1800) is live with today's answer confirmed. The answer runs 20 characters, starting with R and ending with H — see the letter hints above before you peek.",
     "2026-12-30": "The Quordle puzzle for December 30, 2026 (#1801) is live with today's answer confirmed. The answer runs 20 characters, starting with M and ending with O — see the letter hints above before you peek.",
-    "2026-12-31": "The Quordle puzzle for December 31, 2026 (#1802) is live with today's answer confirmed. The answer runs 20 characters, starting with F and ending with T — see the letter hints above before you peek."
+    "2026-12-31": "The Quordle puzzle for December 31, 2026 (#1802) is live with today's answer confirmed. The answer runs 20 characters, starting with F and ending with T — see the letter hints above before you peek.",
+    "2027-01-01": "The Quordle puzzle for January 1, 2027 (#1803) is live with today's answer confirmed. The answer runs 20 characters, starting with V and ending with R — see the letter hints above before you peek."
   }
 }

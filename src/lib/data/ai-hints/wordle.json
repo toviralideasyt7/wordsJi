@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2026-12-30T16:31:56.125Z",
+  "generatedAt": "2026-12-31T22:04:00.226Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1065,6 +1065,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2027-01-01": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "L",
+      "ends_with": "C",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1154,6 +1166,7 @@
     "2026-12-28": "The Wordle puzzle for December 28, 2026 (#2018) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with T — see the letter hints above before you peek.",
     "2026-12-29": "The Wordle puzzle for December 29, 2026 (#2019) is live with today's answer confirmed. The answer runs 5 characters, starting with I and ending with Y — see the letter hints above before you peek.",
     "2026-12-30": "The Wordle puzzle for December 30, 2026 (#2020) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with D — see the letter hints above before you peek.",
-    "2026-12-31": "The Wordle puzzle for December 31, 2026 (#2021) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek."
+    "2026-12-31": "The Wordle puzzle for December 31, 2026 (#2021) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
+    "2027-01-01": "The Wordle puzzle for January 1, 2027 (#2022) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with C — see the letter hints above before you peek."
   }
 }
