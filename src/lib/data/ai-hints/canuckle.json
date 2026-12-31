@@ -1,6 +1,6 @@
 {
   "game": "canuckle",
-  "generatedAt": "2026-12-30T06:03:34.263Z",
+  "generatedAt": "2026-12-31T06:03:41.557Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 2 vowels.",
@@ -1049,6 +1049,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter Z; it opens with Z, an uncommon first letter."
+    },
+    "2026-12-31": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "2 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "V",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 6,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it opens with V, an uncommon first letter."
     }
   },
   "prose": {
@@ -1137,6 +1149,7 @@
     "2026-12-27": "The Canuckle puzzle for December 27, 2026 (#1688) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with E — see the letter hints above before you peek.",
     "2026-12-28": "The Canuckle puzzle for December 28, 2026 (#1689) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with T — see the letter hints above before you peek.",
     "2026-12-29": "The Canuckle puzzle for December 29, 2026 (#1690) is live with today's answer confirmed. The answer runs 5 characters, starting with K and ending with K — see the letter hints above before you peek.",
-    "2026-12-30": "The Canuckle puzzle for December 30, 2026 (#1691) is live with today's answer confirmed. The answer runs 5 characters, starting with Z and ending with H — see the letter hints above before you peek."
+    "2026-12-30": "The Canuckle puzzle for December 30, 2026 (#1691) is live with today's answer confirmed. The answer runs 5 characters, starting with Z and ending with H — see the letter hints above before you peek.",
+    "2026-12-31": "The Canuckle puzzle for December 31, 2026 (#1692) is live with today's answer confirmed. The answer runs 5 characters, starting with V and ending with D — see the letter hints above before you peek."
   }
 }
