@@ -1941,5 +1941,26 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/13/d96406ae-282c39ae-6384f74f-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-30",
     "fetchedAt": "2026-12-30T13:04:02.579Z"
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "gameNumber": 1047,
+    "player": {
+      "player_name": "Shohei Ohtani",
+      "player_id": "39832",
+      "team_name": "Dodgers",
+      "born": "JPN",
+      "birth_date": "1994-07-05",
+      "position": [
+        "DH",
+        "SP"
+      ],
+      "debut": 2018,
+      "jersey_number": 17
+    },
+    "videoDescription": "[08/31/24 : LAD 10 - 3 ARI] Shohei Ohtani gives the Dodgers a 1-0 lead, as he crushes a leadoff homer to center.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2024/2024-08/31/a1f635ad-35fae3da-f2e3c3fb-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2026-12-31",
+    "fetchedAt": "2026-12-31T01:06:42.544Z"
   }
 }
