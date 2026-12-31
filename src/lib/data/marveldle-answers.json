@@ -5327,5 +5327,57 @@
       ]
     },
     "solvedAt": "2026-12-30T14:44:28.936Z"
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "dateId": "12/31/2026 12:00:00 AM",
+    "comics": {
+      "id": "stryker",
+      "name": "William Stryker",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human",
+        "Cyborg",
+        "Demon"
+      ],
+      "powerTypes": [
+        "Resistance"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1982,
+      "firstApparitionComicTitle": "Marvel Graphic Novel #5",
+      "keywords": [
+        "stryker",
+        "reverend william stryker"
+      ]
+    },
+    "mcu": {
+      "id": "vulture",
+      "name": "Vulture",
+      "gender": "Male",
+      "type": "Villain",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Flight",
+        "Technological"
+      ],
+      "origin": "Earth",
+      "actorName": "Michael Keaton",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "None"
+      ],
+      "keywords": [
+        "Adrian",
+        "toomes",
+        "adrian toomes"
+      ]
+    },
+    "solvedAt": "2026-12-31T06:05:32.296Z"
   }
 }
