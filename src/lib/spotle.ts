@@ -210,17 +210,10 @@ export function getNextSpotleFeedback(
 }
 
 function spotleArtistDedupeKey(artist: SpotleArtist): string {
-	// Key on rank + attributes, NOT the name: duplicate copies can carry a
-	// mangled name (e.g. "The Mar�as" vs "The Marías") whose normalized
-	// form differs, which let both copies survive name-keyed dedupe.
-	return [
-		artist.index,
-		artist.country,
-		artist.genre,
-		artist.gender,
-		artist.group_size,
-		artist.debut_album_year
-	].join(':');
+	// Key on the rank index alone: it is unique per artist in the source
+	// pool. Attribute-keyed dedupe let TWICE survive twice (mangled copy
+	// debut 2016 vs clean copy 2015), showing 1081 artists for 1080 ranks.
+	return String(artist.index);
 }
 
 /**
@@ -248,49 +241,60 @@ export function getNextSpotleArrow(current: SpotleArrowDirection): SpotleArrowDi
 	return cycle[(cycle.indexOf(current) + 1) % cycle.length] ?? 'none';
 }
 
-export function matchesSpotleFeedback(artist: SpotleArtist, guess: SpotleGuess): boolean {
+export interface SpotleMatchOptions {
+	/** Ignore listener-rank colour + arrow (rank data drifts over time). */
+	ignoreRank?: boolean;
+	/** Ignore debut-year colour + arrow. */
+	ignoreDebut?: boolean;
+}
+
+export function matchesSpotleFeedback(
+	artist: SpotleArtist,
+	guess: SpotleGuess,
+	options: SpotleMatchOptions = {}
+): boolean {
 	const feedback = guess.feedback;
 	const guessedArtist = guess.artist;
 
-	if (feedback.listener_rank === 'green' && artist.index !== guessedArtist.index) {
+	if (!options.ignoreRank && feedback.listener_rank === 'green' && artist.index !== guessedArtist.index) {
 		return false;
 	}
-	if (feedback.listener_rank === 'yellow') {
+	if (!options.ignoreRank && feedback.listener_rank === 'yellow') {
 		const diff = Math.abs(artist.index - guessedArtist.index);
 		if (diff > 50 || diff === 0) {
 			return false;
 		}
 	}
-	if (feedback.listener_rank === 'gray') {
+	if (!options.ignoreRank && feedback.listener_rank === 'gray') {
 		if (Math.abs(artist.index - guessedArtist.index) <= 50) {
 			return false;
 		}
 	}
-	if (feedback.listener_arrow === 'up' && artist.index >= guessedArtist.index) {
+	if (!options.ignoreRank && feedback.listener_arrow === 'up' && artist.index >= guessedArtist.index) {
 		return false;
 	}
-	if (feedback.listener_arrow === 'down' && artist.index <= guessedArtist.index) {
+	if (!options.ignoreRank && feedback.listener_arrow === 'down' && artist.index <= guessedArtist.index) {
 		return false;
 	}
 
-	if (feedback.debut_album_year === 'green' && artist.debut_album_year !== guessedArtist.debut_album_year) {
+	if (!options.ignoreDebut && feedback.debut_album_year === 'green' && artist.debut_album_year !== guessedArtist.debut_album_year) {
 		return false;
 	}
-	if (feedback.debut_album_year === 'yellow') {
+	if (!options.ignoreDebut && feedback.debut_album_year === 'yellow') {
 		const diff = Math.abs(artist.debut_album_year - guessedArtist.debut_album_year);
 		if (diff === 0 || diff > 5) {
 			return false;
 		}
 	}
-	if (feedback.debut_album_year === 'gray') {
+	if (!options.ignoreDebut && feedback.debut_album_year === 'gray') {
 		if (Math.abs(artist.debut_album_year - guessedArtist.debut_album_year) <= 5) {
 			return false;
 		}
 	}
-	if (feedback.debut_arrow === 'up' && artist.debut_album_year <= guessedArtist.debut_album_year) {
+	if (!options.ignoreDebut && feedback.debut_arrow === 'up' && artist.debut_album_year <= guessedArtist.debut_album_year) {
 		return false;
 	}
-	if (feedback.debut_arrow === 'down' && artist.debut_album_year >= guessedArtist.debut_album_year) {
+	if (!options.ignoreDebut && feedback.debut_arrow === 'down' && artist.debut_album_year >= guessedArtist.debut_album_year) {
 		return false;
 	}
 
@@ -356,4 +360,39 @@ export function filterSpotleCandidates(artists: SpotleArtist[], guesses: SpotleG
 	return dedupeSpotleArtists(artists).filter((artist) =>
 		guesses.every((guess) => matchesSpotleFeedback(artist, guess))
 	);
+}
+
+export interface SpotleFilterResult {
+	candidates: SpotleArtist[];
+	/** Which constraints were dropped to avoid a 0-candidate dead end. */
+	relaxed: Array<'rank' | 'debut'>;
+}
+
+/**
+ * Listener ranks drift as Spotify popularity moves (win-loop: Charlie
+ * Puth #122 in the game vs #143 in this dataset, A Boogie #133 vs #119,
+ * so the rank arrow eliminated the true answer). Strict filtering first;
+ * on zero candidates, relax the rank constraint, then debut too, and
+ * report what was relaxed so the UI can warn instead of dead-ending.
+ */
+export function filterSpotleCandidatesWithRelaxation(
+	artists: SpotleArtist[],
+	guesses: SpotleGuess[]
+): SpotleFilterResult {
+	const pool = dedupeSpotleArtists(artists);
+	const guessed = new Set(guesses.map((guess) => guess.artist.index));
+	const run = (options: SpotleMatchOptions) =>
+		pool.filter(
+			(artist) =>
+				!guessed.has(artist.index) &&
+				guesses.every((guess) => matchesSpotleFeedback(artist, guess, options))
+		);
+
+	const strict = run({});
+	if (strict.length > 0 || guesses.length === 0) return { candidates: strict, relaxed: [] };
+
+	const noRank = run({ ignoreRank: true });
+	if (noRank.length > 0) return { candidates: noRank, relaxed: ['rank'] };
+
+	return { candidates: run({ ignoreRank: true, ignoreDebut: true }), relaxed: ['rank', 'debut'] };
 }

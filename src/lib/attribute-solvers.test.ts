@@ -8,6 +8,7 @@ import worldleCountries from './data/worldle/countries.json';
 import {
 	dedupeSpotleArtists,
 	filterSpotleCandidates,
+	filterSpotleCandidatesWithRelaxation,
 	getDefaultSpotleFeedback,
 	getNextSpotleFeedback,
 	type SpotleArtist
@@ -331,6 +332,41 @@ describe('spotle categorical yellow + duplicate artists', () => {
 		const names = filterSpotleCandidates([sameCountry, otherCountry], [{ artist: guess, feedback }])
 			.map((a) => a.artist);
 		expect(names).not.toContain('SameCountry');
+	});
+
+	it('rank drift: A Boogie yellow/up no longer eliminates Charlie Puth (relax-on-zero)', () => {
+		// Win-loop: game ranks A Boogie #133 / Charlie #122 (arrow up =
+		// answer more popular); dataset ranks them #119 / #143, so the
+		// strict arrow filter gave 0 candidates.
+		const aBoogie = artist({
+			artist: 'A Boogie Wit da Hoodie', index: 118, country: 'us', genre: 'Hip Hop',
+			gender: 'm', group_size: 1, debut_album_year: 2016
+		});
+		const charlie = artist({
+			artist: 'Charlie Puth', index: 142, country: 'us', genre: 'Pop',
+			gender: 'm', group_size: 1, debut_album_year: 2016
+		});
+		const feedback = {
+			...getDefaultSpotleFeedback(),
+			listener_rank: 'yellow' as const, listener_arrow: 'up' as const,
+			debut_album_year: 'green' as const, genre: 'gray' as const,
+			country: 'green' as const, group_size: 'green' as const, gender: 'green' as const
+		};
+		expect(filterSpotleCandidates([aBoogie, charlie], [{ artist: aBoogie, feedback }])
+			.map((a) => a.artist)).not.toContain('Charlie Puth');
+		const result = filterSpotleCandidatesWithRelaxation([aBoogie, charlie], [
+			{ artist: aBoogie, feedback }
+		]);
+		expect(result.relaxed).toEqual(['rank']);
+		expect(result.candidates.map((a) => a.artist)).toEqual(['Charlie Puth']);
+	});
+
+	it('dedupes same-rank rows even when attributes differ (TWICE debut 2015 vs 2016)', () => {
+		const mangled = artist({ index: 269, artist: 'TWICE (????)', country: 'kr', genre: 'Pop', gender: 'f', group_size: 9, debut_album_year: 2016 });
+		const clean = artist({ index: 269, artist: 'TWICE (트와이스)', country: 'kr', genre: 'Pop', gender: 'f', group_size: 9, debut_album_year: 2015, uri: 'spotify:artist:x' });
+		const deduped = dedupeSpotleArtists([mangled, clean]);
+		expect(deduped).toHaveLength(1);
+		expect(deduped[0].debut_album_year).toBe(2015);
 	});
 
 	it('dedupes mangled duplicate rows, preferring the complete copy', () => {

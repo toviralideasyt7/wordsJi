@@ -13,13 +13,14 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                 GENDER_NAMES,
                 SPOTLE_ATTRIBUTES,
                 dedupeSpotleArtists,
-                filterSpotleCandidates,
+                filterSpotleCandidatesWithRelaxation,
                 getDefaultSpotleFeedback,
                 getNextSpotleArrow,
                 getNextSpotleFeedback,
                 type SpotleArtist,
                 type SpotleGuess
         } from '$lib/spotle';
+        import { matchesSearchText } from '$lib/text-search';
 
         let dataLoaded = $state(false);
         let solverRoot = $state<HTMLElement | null>(null);
@@ -69,14 +70,14 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
         );
 
         const searchResults = $derived.by(() => {
-                const query = searchQuery.trim().toLowerCase();
-                if (!query) return [];
+                if (!searchQuery.trim()) return [];
                 return artists
-                        .filter((artist) => artist.artist.toLowerCase().includes(query))
+                        .filter((artist) => matchesSearchText(artist.artist, searchQuery))
                         .slice(0, 8);
         });
 
-        const remainingCandidates = $derived(filterSpotleCandidates(artists, guesses));
+        const filterResult = $derived(filterSpotleCandidatesWithRelaxation(artists, guesses));
+        const remainingCandidates = $derived(filterResult.candidates);
 
         function selectArtist(artist: SpotleArtist) {
                 selectedArtist = artist;
@@ -255,7 +256,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                                                 event.preventDefault();
                                                                                                 selectArtist(artist);
                                                                                         }}
-                                                                                        class="w-full px-3 py-2 flex items-center gap-3 hover:bg-teal-50 text-left"
+                                                                                        class="w-full min-h-11 px-3 py-2 flex items-center gap-3 hover:bg-teal-50 text-left"
                                                                                 >
                                                                                         <div class="min-w-0">
                                                                                                 <p class="text-sm font-semibold text-slate-800 truncate">{artist.artist}</p>
@@ -289,7 +290,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                                                                 [attr.key]: getNextSpotleFeedback(currentFeedback[attr.key] as any, attr.key)
                                                                                                         };
                                                                                                 }}
-                                                                                                class={`mt-1 w-full h-6 rounded-lg text-[10px] font-bold ${
+                                                                                                class={`mt-1 w-full min-h-11 rounded-lg text-[10px] font-bold ${
                                                                                                         currentFeedback[attr.key] === 'green'
                                                                                                                 ? 'bg-teal-500 text-white'
                                                                                                                 : currentFeedback[attr.key] === 'yellow'
@@ -314,7 +315,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                                                                         )
                                                                                                                 };
                                                                                                         }}
-                                                                                                        class={`mt-1 w-full h-5 rounded-lg text-[10px] font-semibold ${
+                                                                                                        class={`mt-1 w-full min-h-11 rounded-lg text-[10px] font-semibold ${
                                                                                                                 currentFeedback[attr.arrowKey!] === 'up'
                                                                                                                         ? 'bg-sky-500 text-white'
                                                                                                                         : currentFeedback[attr.arrowKey!] === 'down'
@@ -349,7 +350,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                         <button
                                                                 type="button"
                                                                 onclick={resetAll}
-                                                                class="text-teal-600 hover:text-teal-700 font-medium"
+                                                                class="inline-flex min-h-11 items-center px-2 text-teal-600 hover:text-teal-700 font-medium"
                                                         >
                                                                 Reset
                                                         </button>
@@ -365,7 +366,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                         <button
                                                                                 type="button"
                                                                                 onclick={() => selectArtist(artist)}
-                                                                                class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-700 transition-colors"
+                                                                                class="inline-flex min-h-11 items-center px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-700 transition-colors"
                                                                         >
                                                                                 {name.split(' ')[0]}
                                                                         </button>
@@ -434,6 +435,11 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                 <section class="lg:col-span-4 space-y-6">
                                         <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Best Suggestions</h2>
+                                                {#if filterResult.relaxed.length > 0}
+                                                        <div class="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800" role="alert">
+                                                                No artist matched every clue — {filterResult.relaxed.includes('debut') ? 'rank and debut-year data' : 'rank data'} may have drifted since this database was synced. Showing the closest matches ignoring {filterResult.relaxed.join(' and ')}.
+                                                        </div>
+                                                {/if}
                                                 {#if remainingCandidates.length === 0}
                                                         <p class="text-sm text-slate-400">No matches found.</p>
                                                 {:else}
@@ -467,7 +473,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                         <button
                                                                                 type="button"
                                                                                 onclick={() => selectArtist(artist)}
-                                                                                class="w-full flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 hover:bg-teal-50 hover:border-teal-300 transition-colors"
+                                                                                class="w-full min-h-11 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 hover:bg-teal-50 hover:border-teal-300 transition-colors"
                                                                         >
                                                                                 <span class="text-xs font-medium truncate flex-1 text-left text-slate-700">{artist.artist}</span>
                                                                                 <span class="text-[10px] text-slate-400">#{artist.index + 1}</span>
