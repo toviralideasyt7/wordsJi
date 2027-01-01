@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	candidateMatchesTurn,
 	fallbackSuggestions,
+	isAllowedGuess,
 	normalizeSuggestions,
 	shouldUseWasmFallback,
 	solveInTypeScript,
@@ -245,5 +246,52 @@ describe('hardle count feedback (win-loop: solver asked for tile colours Hardle 
 			})
 		);
 		expect(message).toContain('correct-spot + wrong-spot cannot exceed 5');
+	});
+});
+
+describe('clue-row acceptance + thirdle validation (win-loop majors 2-3)', () => {
+	it('accepts an arbitrary clue row first in clue games (Warmle UYVLM)', () => {
+		for (const game of ['warmle', 'fibble', 'xordle', 'hardle']) {
+			expect(isAllowedGuess(game, dataset, 'UYVLM', 0)).toBe(true);
+		}
+	});
+
+	it('still bank-validates the player\'s own later guesses in clue games', () => {
+		expect(isAllowedGuess('warmle', dataset, 'UYVLM', 1)).toBe(false);
+		expect(isAllowedGuess('warmle', dataset, 'CRANE', 1)).toBe(true);
+	});
+
+	it('does not accept nonsense first rows in non-clue games', () => {
+		expect(isAllowedGuess('wordle', dataset, 'UYVLM', 0)).toBe(false);
+		expect(isAllowedGuess('quordle', dataset, 'UYVLM', 0)).toBe(false);
+	});
+
+	it('rejects nonsense in thirdle like every other solver (QZX was accepted)', () => {
+		const len3: SolverDataset = {
+			length: 3,
+			guesses: ['CAB', 'DAN', 'EEL'],
+			restrictedAnswers: ['CAB'],
+			completeAnswers: ['CAB', 'DAN'],
+			easyRankings: {}
+		};
+		expect(isAllowedGuess('thirdle', len3, 'QZX', 0)).toBe(false);
+		expect(isAllowedGuess('thirdle', len3, 'CAB', 0)).toBe(true);
+	});
+
+	it('filters correctly from a random-letter Warmle clue row', () => {
+		// Day 1737: clue UYVLM ....Y, answer FREAK (K is within 3 of M).
+		const response = solveInTypeScript(
+			state({
+				game: 'warmle',
+				feedbackMode: 'warmle',
+				dataset: {
+					...dataset,
+					guesses: [...dataset.guesses, 'FREAK'],
+					restrictedAnswers: [...dataset.restrictedAnswers, 'FREAK']
+				},
+				turns: [{ guess: 'UYVLM', feedback: ['BBBBY'] }]
+			})
+		);
+		expect(response.likelyAnswers[0]).toContain('FREAK');
 	});
 });

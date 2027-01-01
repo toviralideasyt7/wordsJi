@@ -24,6 +24,39 @@ import type {
 
 export type FeedbackChar = 'B' | 'G' | 'Y' | 'X';
 
+/**
+ * Games that open with a clue row the player did not choose. The clue can
+ * be random letters (Warmle day 1737 opened UYVLM), so the first row must
+ * accept any letters of the right length or its information cannot be
+ * entered at all. Later rows are the player's own guesses and stay
+ * bank-validated like every other game.
+ */
+export const CLUE_ROW_GAMES: ReadonlySet<string> = new Set([
+	'fibble',
+	'warmle',
+	'xordle',
+	'hardle'
+]);
+
+const allowedGuessSets = new WeakMap<SolverDataset, Set<string>>();
+
+/** May `guess` be added as turn `turnIndex` (0-based) in this game? */
+export function isAllowedGuess(
+	game: string,
+	dataset: SolverDataset,
+	guess: string,
+	turnIndex: number
+): boolean {
+	if (guess.length !== dataset.length || !/^[A-Z]+$/.test(guess)) return false;
+	if (turnIndex === 0 && CLUE_ROW_GAMES.has(game)) return true;
+	let allowed = allowedGuessSets.get(dataset);
+	if (!allowed) {
+		allowed = new Set(dataset.guesses);
+		allowedGuessSets.set(dataset, allowed);
+	}
+	return allowed.has(guess);
+}
+
 /** Standard duplicate-aware Wordle feedback of `guess` against `secret`. */
 const feedbackCounts = new Int8Array(26);
 export function standardFeedback(guess: string, secret: string): string {

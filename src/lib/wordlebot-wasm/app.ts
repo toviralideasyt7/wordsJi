@@ -6,6 +6,7 @@ import {
 import { getCanucklePagePath, getWordlebotSolverPath } from './routes';
 import {
         fallbackSuggestions,
+        isAllowedGuess,
         normalizeSuggestions,
         shouldUseWasmFallback,
         solveInTypeScript,
@@ -515,7 +516,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                 );
                                 return;
                         }
-                        if (!isAllowedGuess(state, state.dataset, guess)) {
+                        if (!isAllowedGuess(state.game, state.dataset, guess, state.turns.length)) {
                                 showGuessError(
                                         `"${guess}" is not in this game's word list, so it cannot be added. Check the spelling or try another word.`
                                 );
@@ -1186,19 +1187,6 @@ function nextColorForGame(state: SolverState, current: string) {
         return order[(order.indexOf(current) + 1) % order.length];
 }
 
-const allowedGuessSets = new WeakMap<SolverDataset, Set<string>>();
-
-function isAllowedGuess(state: SolverState, dataset: SolverDataset, guess: string) {
-        if (guess.length !== state.wordLength) return false;
-        if (state.game === 'thirdle') return /^[A-Z]+$/.test(guess);
-        let allowed = allowedGuessSets.get(dataset);
-        if (!allowed) {
-                allowed = new Set(dataset.guesses);
-                allowedGuessSets.set(dataset, allowed);
-        }
-        return allowed.has(guess);
-}
-
 function hintTextForGame(state: SolverState) {
         if (state.game === 'canuckle') {
                 return "Click tiles to cycle gray, yellow, and red after adding each guess. The answer bank uses Canuckle's Canadian-themed list.";
@@ -1207,7 +1195,7 @@ function hintTextForGame(state: SolverState) {
                 return 'After each guess, set how many letters are exact matches and how many are misplaced.';
         }
         if (state.feedbackMode === 'warmle') {
-                return 'Click tiles to cycle between gray, yellow, and green. Yellow means alphabetically close, not misplaced.';
+                return 'Enter the clue row Warmle gave you first — it can be random letters, not a real word. Click tiles to cycle between gray, yellow, and green. Yellow means alphabetically close, not misplaced.';
         }
         if (state.feedbackMode === 'peaks') {
                 return 'Click tiles to cycle between gray, yellow, and green. Gray means the answer letter is earlier; yellow means later.';
@@ -1216,13 +1204,13 @@ function hintTextForGame(state: SolverState) {
                 return 'Click tiles to cycle gray, yellow, green, and blank after adding each guess.';
         }
         if (state.game === 'hardle') {
-                return 'Hardle shows only two counts per guess, with no tile colours. After each guess, set how many letters are in the correct spot and how many are in the wrong spot.';
+                return 'Hardle shows only two counts per guess, with no tile colours. After each guess, set how many letters are in the correct spot and how many are in the wrong spot. A starting clue row can be entered first even if it is not a real word.';
         }
         if (state.game === 'fibble') {
-                return 'Click tiles to match the clue. In Fibble, one tile in each clue may be a lie.';
+                return 'Enter the clue row Fibble gave you first — it does not need to be a real word. Click tiles to match the clue. In Fibble, one tile in each clue may be a lie.';
         }
         if (state.game === 'xordle') {
-                return 'Click tiles to match the merged clue coming from the two hidden words.';
+                return 'Enter the clue row Xordle gave you first — it does not need to be a real word. Click tiles to match the merged clue coming from the two hidden words.';
         }
         return 'Click tiles to cycle gray, yellow, and green after adding each guess.';
 }

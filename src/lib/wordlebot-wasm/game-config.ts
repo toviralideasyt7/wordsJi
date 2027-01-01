@@ -93,9 +93,9 @@ export const WORDLEBOT_GAMES: WordlebotGameConfig[] = [
 		rankingKey: 'Thirdle',
 		boards: 1,
 		lengths: [3],
-		defaultMax: 3,
+		defaultMax: 6,
 		feedback: 'standard',
-		description: 'A 3-letter mode that allows any 3-letter guess.'
+		description: 'A 3-letter Wordle sprint with the usual green, yellow, and gray tiles.'
 	},
 	{
 		slug: 'dordle',
