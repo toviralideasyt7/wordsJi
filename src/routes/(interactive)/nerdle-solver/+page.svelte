@@ -13,6 +13,11 @@
                 isCompleteEquation,
                 normalizeEquationInput as normalizeNerdleInput
         } from '$lib/nerdle-input';
+        import {
+                PromiseCache,
+                nerdleSolveKey,
+                nerdleValidateKey
+        } from '$lib/nerdle-solver-cache';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import {
                 generateHowToSchema,
@@ -87,6 +92,11 @@
         let isCheckingGuess = $state(false);
         let loadError = $state<string | null>(null);
         let requestToken = 0;
+        // Memoized worker calls: starter suggestions per mode never change,
+        // identical board states and already-validated equations must not
+        // re-POST (mode switch back / Calculate / re-add were refetching).
+        const solveCache = new PromiseCache<BoardResult>();
+        const validateCache = new PromiseCache<boolean>();
 
         const currentMode = $derived(MODE_CONFIG[mode]);
         const targetLength = $derived(currentMode.length);
@@ -186,33 +196,39 @@
 
                 try {
                         const results = await Promise.all(
-                                Array.from({ length: config.boards }, async (_, boardIndex) => {
-                                        const response = await fetch(`${NERDLE_SOLVER_API_URL}/solve`, {
-                                                method: 'POST',
-                                                headers: { 'Content-Type': 'application/json' },
-                                                body: JSON.stringify({
-                                                        mode: config.baseMode,
-                                                        guesses: currentGuesses.map((guess) => ({
-                                                                equation: guess.equation,
-                                                                feedback: guess.feedback[boardIndex] ??
-                                                                        new Array(config.length).fill(0)
-                                                        }))
-                                                }),
-                                                signal: AbortSignal.timeout(15000)
-                                        });
-                                        const data = await response.json().catch(() => null);
-                                        if (!response.ok || !data?.success) {
-                                                throw new Error(
-                                                        data?.error ??
-                                                                data?.message ??
-                                                                `Solver request failed (${response.status}). Please try again.`
-                                                );
-                                        }
-                                        return {
-                                                suggestions: (data.suggestions ?? []) as Suggestion[],
-                                                remaining: (data.remaining ?? 0) as number,
-                                                total: (data.total ?? 0) as number
-                                        } satisfies BoardResult;
+                                Array.from({ length: config.boards }, (_, boardIndex) => {
+                                        const boardGuesses = currentGuesses.map((guess) => ({
+                                                equation: guess.equation,
+                                                feedback: guess.feedback[boardIndex] ??
+                                                        new Array(config.length).fill(0)
+                                        }));
+                                        return solveCache.fetch(
+                                                nerdleSolveKey(config.baseMode, boardGuesses),
+                                                async () => {
+                                                        const response = await fetch(`${NERDLE_SOLVER_API_URL}/solve`, {
+                                                                method: 'POST',
+                                                                headers: { 'Content-Type': 'application/json' },
+                                                                body: JSON.stringify({
+                                                                        mode: config.baseMode,
+                                                                        guesses: boardGuesses
+                                                                }),
+                                                                signal: AbortSignal.timeout(15000)
+                                                        });
+                                                        const data = await response.json().catch(() => null);
+                                                        if (!response.ok || !data?.success) {
+                                                                throw new Error(
+                                                                        data?.error ??
+                                                                                data?.message ??
+                                                                                `Solver request failed (${response.status}). Please try again.`
+                                                                );
+                                                        }
+                                                        return {
+                                                                suggestions: (data.suggestions ?? []) as Suggestion[],
+                                                                remaining: (data.remaining ?? 0) as number,
+                                                                total: (data.total ?? 0) as number
+                                                        } satisfies BoardResult;
+                                                }
+                                        );
                                 })
                         );
 
@@ -242,7 +258,14 @@
                 }
         }
 
-        async function validateEquation(nextMode: GameMode, equation: string) {
+        function validateEquation(nextMode: GameMode, equation: string) {
+                return validateCache.fetch(
+                        nerdleValidateKey(MODE_CONFIG[nextMode].baseMode, equation),
+                        () => validateEquationUncached(nextMode, equation)
+                );
+        }
+
+        async function validateEquationUncached(nextMode: GameMode, equation: string) {
                 const response = await fetch(`${NERDLE_SOLVER_API_URL}/validate`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
