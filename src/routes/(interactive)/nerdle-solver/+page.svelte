@@ -18,6 +18,14 @@
                 nerdleSolveKey,
                 nerdleValidateKey
         } from '$lib/nerdle-solver-cache';
+        import {
+                NERDLE_MODE_CONFIG as MODE_CONFIG,
+                NERDLE_MODE_ENTRIES as MODE_ENTRIES,
+                nerdleDefaultFeedback,
+                nerdleShouldSkipValidation,
+                type NerdleFeedback as Feedback,
+                type NerdleGameMode as GameMode
+        } from '$lib/nerdle-modes';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import {
                 generateHowToSchema,
@@ -26,14 +34,7 @@
                 stripStructuredDataTypes
         } from '$lib/seo';
 
-        type BaseMode = 'micro' | 'mini' | 'midi' | 'classic' | 'maxi';
-        // Mini Bi / Quad / Speed are multi-board games: one guess is played
-        // on every board and each board returns its own feedback. The
-        // solver worker only knows the five single-board modes (verified:
-        // minibi/quad/speed/instant all return "Invalid mode"), so each
-        // board is solved with its base mode and shown separately.
-        type GameMode = BaseMode | 'minibi' | 'quad' | 'speed';
-        type Feedback = 0 | 1 | 2;
+        // Modes live in $lib/nerdle-modes (incl. Instant clue mode).
 
         interface GuessRow {
                 equation: string;
@@ -56,17 +57,6 @@
         const SUPERSCRIPT_2 = '\u00B2';
         const SUPERSCRIPT_3 = '\u00B3';
 
-        const MODE_CONFIG = {
-                micro: { length: 5, name: 'Micro', example: '2+1=3', guesses: 6, boards: 1, baseMode: 'micro' },
-                mini: { length: 6, name: 'Mini', example: '4*7=28', guesses: 6, boards: 1, baseMode: 'mini' },
-                midi: { length: 7, name: 'Midi', example: '6-1*4=2', guesses: 6, boards: 1, baseMode: 'midi' },
-                classic: { length: 8, name: 'Classic', example: '43-28=15', guesses: 6, boards: 1, baseMode: 'classic' },
-                maxi: { length: 10, name: 'Maxi', example: '239-171=68', guesses: 6, boards: 1, baseMode: 'maxi' },
-                minibi: { length: 6, name: 'Mini Bi', example: '10/5=2', guesses: 7, boards: 2, baseMode: 'mini' },
-                quad: { length: 8, name: 'Quad', example: '43-28=15', guesses: 10, boards: 4, baseMode: 'classic' },
-                speed: { length: 8, name: 'Speed', example: '43-28=15', guesses: 6, boards: 2, baseMode: 'classic' }
-        } as const;
-
         // Match the game's colours: green = correct, purple = present.
         const FEEDBACK_STYLES = {
                 2: 'bg-green-600 border-green-700 text-white',
@@ -76,10 +66,6 @@
 
         const VALID_CHARS_BASIC = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '*', '/', '='];
         const VALID_CHARS_MAXI = [...VALID_CHARS_BASIC, '(', ')', SUPERSCRIPT_2, SUPERSCRIPT_3];
-        const MODE_ENTRIES = Object.entries(MODE_CONFIG) as Array<
-                [GameMode, (typeof MODE_CONFIG)[GameMode]]
-        >;
-
         let mode = $state<GameMode>('classic');
         let guesses = $state<GuessRow[]>([]);
         let currentInput = $state('');
@@ -91,6 +77,7 @@
         let isCalculating = $state(false);
         let isCheckingGuess = $state(false);
         let loadError = $state<string | null>(null);
+        let guessError = $state<string | null>(null);
         let requestToken = 0;
         // Memoized worker calls: starter suggestions per mode never change,
         // identical board states and already-validated equations must not
@@ -127,7 +114,9 @@
         );
         const inputMessage: { tone: 'info' | 'warning' | 'success'; text: string } = $derived.by(() => {
                 if (currentInput.length === 0) {
-                        return { tone: 'info', text: `Enter a ${targetLength}-character equation.` };
+                        return currentMode.clue && guesses.length === 0
+                                ? { tone: 'info', text: 'Enter the Instant clue row exactly as the game shows it, then set its tile colours.' }
+                                : { tone: 'info', text: `Enter a ${targetLength}-character equation.` };
                 }
 
                 if (currentInput.endsWith('^')) {
@@ -149,7 +138,7 @@
                         return { tone: 'warning', text: 'This equation is already in your guess list.' };
                 }
 
-                return { tone: 'success', text: 'Ready to add. Press Enter or tap Add Guess.' };
+                return { tone: 'success', text: currentMode.clue && guesses.length === 0 ? 'Ready to add the clue. Press Enter or tap Add Clue, then tap tiles to match the clue colours.' : 'Ready to add. Press Enter or tap Add Guess.' };
         });
 
         function getInputTileClass(length: number, filled: boolean): string {
@@ -294,6 +283,7 @@
                 boardResults = [];
                 suggestionsStale = false;
                 inputNotice = null;
+                guessError = null;
 
                 try {
                         await fetchSuggestions([], nextMode, token);
@@ -325,6 +315,7 @@
         function handleEquationInput(value: string) {
                 currentInput = normalizeEquationInput(value);
                 loadError = null;
+                guessError = null;
         }
 
         function handleEquationTextInput(event: Event) {
@@ -350,11 +341,15 @@
                 }
 
                 try {
-                        if (!options.skipValidation) {
+                        // Instant clue rows are not valid equations, so
+                        // /validate would reject them (valid:false) and
+                        // Add silently did nothing. Skip it for clue rows.
+                        if (!nerdleShouldSkipValidation(nextMode, guesses.length, options)) {
                                 isCheckingGuess = true;
                                 const valid = await validateEquation(nextMode, equation);
                                 if (!valid) {
-                                        loadError = `"${equation}" is not a valid ${MODE_CONFIG[nextMode].name} equation.`;
+                                        guessError = `"${equation}" is not a valid ${MODE_CONFIG[nextMode].name} equation, so it was not added. Check the digits and operators against your game.`;
+                                        loadError = guessError;
                                         return;
                                 }
                         }
@@ -369,16 +364,18 @@
                                         equation,
                                         feedback: Array.from(
                                                 { length: MODE_CONFIG[nextMode].boards },
-                                                () => new Array(nextLength).fill(0) as Feedback[]
+                                                () => nerdleDefaultFeedback(nextMode, guesses.length)
                                         )
                                 }
                         ];
                         currentInput = '';
                         inputNotice = null;
                         loadError = null;
+                        guessError = null;
                         suggestionsStale = true;
                 } catch (error) {
-                        loadError = error instanceof Error ? error.message : 'Failed to validate the equation.';
+                        guessError = error instanceof Error ? error.message : 'Failed to validate the equation.';
+                        loadError = guessError;
                 } finally {
                         isCheckingGuess = false;
                 }
@@ -426,6 +423,7 @@
                 currentInput = '';
                 inputNotice = null;
                 loadError = null;
+                guessError = null;
                 // New token so an in-flight response cannot overwrite the
                 // fresh board (N-02).
                 void fetchSuggestions([], mode, ++requestToken);
@@ -505,13 +503,13 @@
                         '@type': 'WebApplication',
                         name: 'Nerdle Solver',
                         description:
-                                'Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed with direct worker solving and a Wordle-style interface.',
+                                'Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, and Instant with direct worker solving and a Wordle-style interface.',
                         url: 'https://wordauditor.com/nerdle-solver',
                         applicationCategory: 'GameApplication',
                         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
                 },
                 generateHowToSchema('How to use the Nerdle solver', [
-                        { name: 'Select your mode', text: 'Choose Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, or Speed to match the Nerdle game you are playing.' },
+                        { name: 'Select your mode', text: 'Choose Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, or Instant to match the Nerdle game you are playing. For Instant, enter the clue row and its tile colours.' },
                         { name: 'Enter your guess', text: 'Type or tap the equation you used in Nerdle and add it to the board.' },
                         { name: 'Set the feedback', text: 'Tap each tile to cycle through absent, present, and correct until it matches the result from the game.' },
                         { name: 'Get suggestions', text: 'Click Calculate Best Equation to get entropy-ranked suggestions, then use the top pick as your next guess.' }
@@ -523,7 +521,7 @@
                 ]),
                 generateWebPageSchema(
                         'Nerdle Solver',
-                        'Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed Nerdle with entropy-ranked suggestions and direct worker solving.',
+                        'Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, and Instant Nerdle with entropy-ranked suggestions and direct worker solving.',
                         'https://wordauditor.com/nerdle-solver'
                 )
         ];
@@ -536,10 +534,10 @@
 </script>
 
 <svelte:head>
-        <title>Nerdle Solver - Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad and Speed</title>
+        <title>Nerdle Solver - Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed and Instant</title>
         <meta
                 name="description"
-                content="Use the WordAuditor Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed equations, with Wordle-style clue entry for every board."
+                content="Use the WordAuditor Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, and Instant equations, with Wordle-style clue entry for every board."
         />
         <link rel="canonical" href="https://wordauditor.com/nerdle-solver" />
         <!--
@@ -552,7 +550,7 @@
         <meta property="og:title" content="Nerdle Solver All Modes" />
         <meta
                 property="og:description"
-                content="Solve every Nerdle mode with the original logic and a cleaner Wordle-style layout."
+                content="Solve every Nerdle mode, including Instant clues, with the original logic and a cleaner Wordle-style layout."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://wordauditor.com/nerdle-solver" />
@@ -580,7 +578,7 @@
                         </p>
                         <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl mb-4">Nerdle Solver</h1>
                         <p class="text-lg text-white/80 max-w-2xl leading-relaxed">
-                                Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed Nerdle with entropy-ranked equation suggestions. Choose a mode, enter your guesses, and get the best next equation for every board.
+                                Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, and Instant Nerdle with entropy-ranked equation suggestions. Choose a mode, enter your guesses (or the Instant clue), and get the best next equation for every board.
                         </p>
                 </div>
         </section>
@@ -598,7 +596,7 @@
                 <div class="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
                         <h2 class="text-lg font-extrabold tracking-tight text-slate-900">How to use the Nerdle solver</h2>
                         <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
-                                <li>Select your mode — Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, or Speed — to match the Nerdle game you are playing.</li>
+                                <li>Select your mode — Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, Speed, or Instant — to match the Nerdle game you are playing.</li>
                                 <li>Type the equation you used in Nerdle and tap each tile until the feedback matches your game.</li>
                                 <li>Click Calculate Best Equation, then use the top pick as your next guess.</li>
                         </ol>
@@ -622,8 +620,7 @@
                                         <p class="mt-1 text-slate-600">Getting the opening suggestions from the solver worker.</p>
                                 </div>
                         {:else}
-                                {#if guesses.length === 0}
-                                        <div class="mb-8">
+                                <div class="mb-8">
                                                 <div class="bg-white p-6 rounded-2xl border border-slate-200">
                                                         <div class="block text-sm font-bold text-teal-800 uppercase tracking-wider mb-4">
                                                                 Puzzle Mode
@@ -671,14 +668,18 @@
                                                                         {currentMode.name} plays {boardCount} boards at once: enter each guess once, set the feedback for every board, and suggestions are shown per board.
                                                                 {/if}
                                                         </div>
-                                                        <div class="mt-3 rounded-xl border border-amber-100 bg-amber-50/80 px-4 py-3 text-sm text-slate-600">
-                                                                Instant Nerdle is not covered yet: it gives you part of the equation up front and one guess, which this solver cannot model. Use the
-                                                                <a href="/nerdle-answer-today" class="font-bold text-[#0038ff] underline-offset-4 hover:underline">daily answer page</a>
-                                                                for today's Instant hint.
-                                                        </div>
+                                                        {#if currentMode.clue}
+                                                                <div class="mt-3 rounded-xl border border-amber-100 bg-amber-50/80 px-4 py-3 text-sm text-slate-600">
+                                                                        Instant gives you a clue row and one guess: enter the clue exactly as shown (for example <span class="font-mono font-bold text-slate-900">-3164=/8</span>), add it, tap its tiles to match the clue colours, then Calculate — the solver returns the equation that fits.
+                                                                </div>
+                                                        {/if}
+                                                        {#if guesses.length > 0}
+                                                                <p class="mt-3 text-sm text-slate-500">
+                                                                        Mode is locked while guesses are on the board so feedback stays comparable. Press Reset Solver to switch modes.
+                                                                </p>
+                                                        {/if}
                                                 </div>
                                         </div>
-                                {/if}
 
                                 <div class="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
                                         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
@@ -734,6 +735,11 @@
                                                         {inputNotice}
                                                 </div>
                                         {/if}
+                                        {#if guessError}
+                                                <div class="mt-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700" role="alert">
+                                                        {guessError}
+                                                </div>
+                                        {/if}
                                         {#if mode === 'maxi'}
                                                 <div class="mt-1 text-center text-xs text-slate-500">
                                                         Type ^2 or ^3 for ² / ³, and x for × — both are converted for you.
@@ -784,7 +790,7 @@
                                                 disabled={!canAddGuess || isCheckingGuess}
                                                 class="flex items-center space-x-2 px-5 py-3 text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                                <span>{isCheckingGuess ? 'Checking...' : 'Add Guess'}</span>
+                                                <span>{isCheckingGuess ? 'Checking...' : currentMode.clue && guesses.length === 0 ? 'Add Clue' : 'Add Guess'}</span>
                                         </button>
                                         <button
                                                 onclick={resetSolver}

@@ -11,6 +11,11 @@ import {
 } from './squaredle/client-solver';
 import { computeSwapChain } from './waffle-solver/swaps';
 import { parsePuzzleConfig, parseSquaredleBoard } from './squaredle/puzzle-decoder';
+import {
+	NERDLE_MODE_CONFIG,
+	nerdleDefaultFeedback,
+	nerdleShouldSkipValidation
+} from './nerdle-modes';
 
 describe('betweenle validation (BT-01/BT-01b/BT-02)', () => {
 	it('rejects equal bounds instead of suggesting the bound itself', () => {
@@ -324,5 +329,30 @@ describe('squaredle-today API parser (SQ-OFFICIAL-MISMATCH)', () => {
 			['c', 'a', 't', 's'],
 			['d', 'o', 'g', '']
 		]);
+	});
+});
+
+describe('nerdle instant clue mode (ND-INSTANT-UI)', () => {
+	it('configures Instant as an 8-char single-board classic clue mode', () => {
+		expect(NERDLE_MODE_CONFIG.instant).toMatchObject({
+			length: 8,
+			boards: 1,
+			baseMode: 'classic',
+			clue: true
+		});
+	});
+
+	it('skips /validate only for the clue row (clue -3164=/8 is not a valid equation)', () => {
+		expect(nerdleShouldSkipValidation('instant', 0)).toBe(true);
+		expect(nerdleShouldSkipValidation('instant', 1)).toBe(false);
+		expect(nerdleShouldSkipValidation('classic', 0)).toBe(false);
+		expect(nerdleShouldSkipValidation('classic', 0, { skipValidation: true })).toBe(true);
+	});
+
+	it('defaults clue feedback to present (purple), normal guesses to absent', () => {
+		expect(nerdleDefaultFeedback('instant', 0)).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+		expect(nerdleDefaultFeedback('instant', 1)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+		expect(nerdleDefaultFeedback('classic', 0)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+		expect(nerdleDefaultFeedback('micro', 0)).toHaveLength(5);
 	});
 });
