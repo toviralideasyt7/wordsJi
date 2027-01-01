@@ -37,3 +37,49 @@
 
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Static solver data: unversioned filenames, so long max-age + SWR rather
+# than immutable. Dictionaries/wordlists change rarely; repeat visits were
+# revalidating/refetching megabyte payloads (max-age=0) every time.
+# No CSP here on purpose — see docs/MEDIAVINE-ADS.md.
+/dictionary.txt
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/squaredle/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/words.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/*letterwords.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/quordlewordbank.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/data/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Daily-growing solver data: short fresh window, SWR covers the flip.
+/spotle_data.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Daily answer data: keep the fresh window small so a new day's answer is
+# never masked for long; SWR still avoids blocking revalidation.
+/colordle_data.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/countryle_today.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/countryle_archive.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/framed_data.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/worgle_archive.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/worgle_solutions.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600

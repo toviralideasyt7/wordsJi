@@ -13,6 +13,14 @@ let cachedPuzzle:
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
+// Same puzzle all day: let the edge serve it (was DYNAMIC, ~816ms every
+// hit). s-maxage bounds staleness at the day flip; SWR avoids a blocking
+// refetch while the first request after expiry revalidates. The fallback
+// sample grid is never edge-cached.
+const EDGE_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400'
+};
+
 export async function GET() {
   const todayDateStr = new Date().toISOString().split('T')[0];
   const cacheIsValid =
@@ -31,7 +39,7 @@ export async function GET() {
       source: 'squaredle.app',
       puzzleType: 'daily',
       cached: true
-    });
+    }, { headers: EDGE_CACHE_HEADERS });
   }
 
   try {
@@ -73,7 +81,7 @@ export async function GET() {
       cached: false,
       wordCount: cachedPuzzle.words.length,
       bonusCount: cachedPuzzle.bonusWords.length
-    });
+    }, { headers: EDGE_CACHE_HEADERS });
   } catch (error) {
     return json({
       success: true,
