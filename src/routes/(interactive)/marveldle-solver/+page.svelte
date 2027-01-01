@@ -126,6 +126,10 @@
   <meta property="og:url" content="https://wordauditor.com/marveldle-solver" />
   <meta property="og:image" content={data.meta.socialImage} />
   <meta property="og:site_name" content="WordAuditor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={data.meta.title} />
+  <meta name="twitter:description" content={data.meta.description} />
+  <meta name="twitter:image" content={data.meta.socialImage} />
 </svelte:head>
 
 <div class="min-h-screen bg-slate-50/60">
