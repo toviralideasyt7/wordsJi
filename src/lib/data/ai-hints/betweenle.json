@@ -1,6 +1,6 @@
 {
   "game": "betweenle",
-  "generatedAt": "2026-12-31T22:04:10.039Z",
+  "generatedAt": "2027-01-01T16:39:23.977Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1072,6 +1072,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2027-01-02": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1162,6 +1174,7 @@
     "2026-12-29": "The Betweenle puzzle for December 29, 2026 (#1384) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with G — see the letter hints above before you peek.",
     "2026-12-30": "The Betweenle puzzle for December 30, 2026 (#1385) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with E — see the letter hints above before you peek.",
     "2026-12-31": "The Betweenle puzzle for December 31, 2026 (#1386) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with T — see the letter hints above before you peek.",
-    "2027-01-01": "The Betweenle puzzle for January 1, 2027 (#1387) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek."
+    "2027-01-01": "The Betweenle puzzle for January 1, 2027 (#1387) is live with today's answer confirmed. The answer runs 5 characters, starting with M and ending with C — see the letter hints above before you peek.",
+    "2027-01-02": "The Betweenle puzzle for January 2, 2027 (#1388) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with H — see the letter hints above before you peek."
   }
 }
