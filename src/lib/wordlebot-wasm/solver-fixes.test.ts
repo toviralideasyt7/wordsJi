@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	candidateMatchesTurn,
 	fallbackSuggestions,
 	normalizeSuggestions,
 	shouldUseWasmFallback,
@@ -183,5 +184,66 @@ describe('shouldUseWasmFallback', () => {
 		expect(
 			shouldUseWasmFallback({ turns: [{ guess: 'CRANE', feedback: ['BBBBB'] }] as never })
 		).toBe(true);
+	});
+});
+
+describe('hardle count feedback (win-loop: solver asked for tile colours Hardle never shows)', () => {
+	const hardle = { game: 'hardle' as const, feedbackMode: 'hardle' as const, warmleDistance: 3 };
+
+	it('matches on correct-spot / wrong-spot counts, not positions', () => {
+		// Jan 1 Hardle: GOONS scored correct 1, wrong-spot 1 against TOUGH
+		// (O exact, G misplaced). Encoded as one G + one Y, any order.
+		expect(candidateMatchesTurn(hardle, 'GOONS', 'GYBBB', 'TOUGH')).toBe(true);
+		expect(candidateMatchesTurn(hardle, 'GOONS', 'YGBBB', 'TOUGH')).toBe(true);
+		// Swapped counts (correct 1 is not wrong-spot 1) must not match:
+		// the old swapped-colour reading accepted these.
+		expect(candidateMatchesTurn(hardle, 'GOONS', 'GGBBB', 'TOUGH')).toBe(false);
+		expect(candidateMatchesTurn(hardle, 'GOONS', 'YYBBB', 'TOUGH')).toBe(false);
+	});
+
+	it('is duplicate-aware: repeated letters count only as often as the answer holds them', () => {
+		// EERIE vs TOUGH shares no letters at all.
+		expect(candidateMatchesTurn(hardle, 'EERIE', 'BBBBB', 'TOUGH')).toBe(true);
+		// LLAMA vs LYRIC: one exact L, the other Ls earn nothing.
+		expect(candidateMatchesTurn(hardle, 'LLAMA', 'GBBBB', 'LYRIC')).toBe(true);
+		expect(candidateMatchesTurn(hardle, 'LLAMA', 'GYBBB', 'LYRIC')).toBe(false);
+	});
+
+	it('keeps the Jan 1 answer through the full count sequence', () => {
+		const turns: Array<[string, string]> = [
+			['EERIE', 'BBBBB'], // correct 0, wrong-spot 0
+			['SALTY', 'YBBBB'], // correct 0, wrong-spot 1
+			['LOUND', 'GGBBB'], // correct 2, wrong-spot 0
+			['AGUNA', 'GYBBB'], // correct 1, wrong-spot 1
+			['GOONS', 'GYBBB'] // correct 1, wrong-spot 1
+		];
+		for (const [guess, feedback] of turns) {
+			expect(candidateMatchesTurn(hardle, guess, feedback, 'TOUGH')).toBe(true);
+		}
+		const response = solveInTypeScript(
+			state({
+				game: 'hardle',
+				feedbackMode: 'hardle',
+				dataset: {
+					...dataset,
+					guesses: [...dataset.guesses, 'TOUGH', 'GOONS', 'LOUND'],
+					restrictedAnswers: [...dataset.restrictedAnswers, 'TOUGH']
+				},
+				turns: turns.map(([guess, feedback]) => ({ guess, feedback: [feedback] }))
+			})
+		);
+		expect(response.likelyAnswers[0]).toEqual(['TOUGH']);
+		expect(response.suggestions[0]?.word).toBe('TOUGH');
+	});
+
+	it('explains impossible Hardle counts in Hardle wording', () => {
+		const message = zeroCandidateMessage(
+			state({
+				game: 'hardle',
+				feedbackMode: 'hardle',
+				turns: [{ guess: 'SLATE', feedback: ['GGGGGYYYYY'] }]
+			})
+		);
+		expect(message).toContain('correct-spot + wrong-spot cannot exceed 5');
 	});
 });

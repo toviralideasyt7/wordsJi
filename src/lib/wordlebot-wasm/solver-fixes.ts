@@ -50,10 +50,6 @@ export function standardFeedback(guess: string, secret: string): string {
 	return result.join('');
 }
 
-function swapGreenYellow(feedback: string): string {
-	return feedback.replace(/[GY]/g, (char) => (char === 'G' ? 'Y' : 'G'));
-}
-
 function countChar(value: string, char: string): number {
 	let count = 0;
 	for (const item of value) if (item === char) count++;
@@ -71,7 +67,13 @@ export function candidateMatchesTurn(
 	candidate: string
 ): boolean {
 	switch (state.feedbackMode) {
-		case 'woodle': {
+		case 'woodle':
+		case 'hardle': {
+			// Count-only feedback (Woodle exact/misplaced, Hardle correct-spot/
+			// wrong-spot): the entered string encodes the two counts as that
+			// many G and Y characters; positions carry no meaning. Duplicate
+			// letters follow standardFeedback, so a repeated letter only
+			// counts as many times as the answer contains it.
 			const actual = standardFeedback(guess, candidate);
 			return (
 				countChar(actual, 'G') === countChar(entered, 'G') &&
@@ -113,11 +115,6 @@ export function candidateMatchesTurn(
 					if (actual[i] !== entered[i]) differences++;
 				}
 				return differences === 1;
-			}
-			if (state.game === 'hardle') {
-				// Green/yellow may be swapped; accept either reading, which is
-				// what the WASM filter did (QA-verified candidate counts).
-				return actual === entered || swapGreenYellow(actual) === entered;
 			}
 			return actual === entered;
 		}
@@ -253,7 +250,8 @@ export function filterCandidates(
 /** Feedback signature a probe would produce against a candidate, per variant. */
 function probeSignature(state: SolverState, probe: string, candidate: string): number {
 	switch (state.feedbackMode) {
-		case 'woodle': {
+		case 'woodle':
+		case 'hardle': {
 			let code = feedbackCode(probe, candidate);
 			let greens = 0;
 			let yellows = 0;
@@ -493,15 +491,19 @@ export function fallbackSuggestions(response: SolverResponse): SolverSuggestion[
 
 /** Human explanation when no candidate matches the entered feedback. */
 export function zeroCandidateMessage(state: SolverState): string {
-	if (state.feedbackMode === 'woodle') {
+	if (state.feedbackMode === 'woodle' || state.feedbackMode === 'hardle') {
+		const [exactLabel, misplacedLabel] =
+			state.feedbackMode === 'hardle'
+				? ['correct-spot', 'wrong-spot']
+				: ['exact', 'misplaced'];
 		const impossible = state.turns.some((turn) => {
 			const entered = turn.feedback[0] ?? '';
 			return countChar(entered, 'G') + countChar(entered, 'Y') > state.wordLength;
 		});
 		if (impossible) {
-			return `Those counts cannot happen: exact + misplaced cannot exceed ${state.wordLength} for a ${state.wordLength}-letter word. Lower one of the counts and calculate again.`;
+			return `Those counts cannot happen: ${exactLabel} + ${misplacedLabel} cannot exceed ${state.wordLength} for a ${state.wordLength}-letter word. Lower one of the counts and calculate again.`;
 		}
-		return 'No word matches those exact/misplaced counts. Check each count against the game — exact means right letter in the right place, misplaced means right letter in the wrong place — then calculate again.';
+		return `No word matches those ${exactLabel}/${misplacedLabel} counts. Check each count against the game — ${exactLabel} means right letter in the right place, ${misplacedLabel} means right letter in the wrong place — then calculate again.`;
 	}
 	if (state.game === 'xordle') {
 		return 'No pair of hidden words can produce that merged clue. Check the tile colours: green means the letter is in the right place in at least one word, yellow means it is in one word in a different place, and gray means it is in neither word.';

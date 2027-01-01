@@ -3,6 +3,7 @@ export type WordlebotFeedbackMode =
 	| 'xordle'
 	| 'warmle'
 	| 'woodle'
+	| 'hardle'
 	| 'peaks'
 	| 'spotle';
 

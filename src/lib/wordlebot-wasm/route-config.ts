@@ -628,7 +628,7 @@ function buildSolverFaqs(game: WordlebotGameConfig, wordLength?: number) {
       : game.slug === 'fibble'
       ? "Enter the guess you played, then tap each tile to match Fibble's clue pattern. The solver keeps the lie-aware filtering used in Fibble."
       : game.slug === 'hardle'
-      ? "Enter the guess and tap the clue tiles until they match Hardle. This solver keeps Hardle's green and yellow clue behavior."
+      ? 'Hardle gives no tile colours, only two counts per guess. Add your guess, then set how many letters are in the correct spot and how many are in the wrong spot.'
       : game.slug === 'spotle'
       ? 'Enter the guess and tap each tile through gray, green, yellow, and blank states until the feedback matches your game.'
       : 'Enter the guess you used, then tap each tile until the colors match the puzzle feedback. The solver instantly filters the remaining answers and ranks strong next plays.';
@@ -1875,9 +1875,9 @@ export function getVariantSolverPageConfig(variant: WordlebotVariantRouteSlug): 
                                 'Use the Warmle solver to turn warm and cold letter clues into a filtered answer list, then rank the next guess with the most useful information.'
                 },
                 hardle: {
-                        title: 'Hardle Solver - Solve Swapped Green and Yellow Tiles',
+                        title: 'Hardle Solver - Match Correct-Spot and Wrong-Spot Counts',
                         description:
-                                'Use the Hardle solver when green and yellow clues swap: set each tile to the colour you saw, filter the answers, and rank the strongest next guess.'
+                                'Use the Hardle solver with the only feedback Hardle gives: enter each guess, set the correct-spot and wrong-spot counts, filter the answers, and rank the strongest next guess.'
                 },
                 woodle: {
                         title: 'Woodle Solver - Match Counts With No Position Clues',

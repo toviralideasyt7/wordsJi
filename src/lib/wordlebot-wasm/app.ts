@@ -134,7 +134,13 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                 const dataset = await getDatasetForGame(gameSlug, wordLength);
                 if (destroyed) return;
 
-                const storageKey = `wordlebot-wasm:${gameSlug}:${wordLength}`;
+                // Hardle boards saved by the old tile-colour UI encode swapped
+                // colours, not counts; version the key so they are not silently
+                // reinterpreted as correct-spot/wrong-spot totals.
+                const storageKey =
+                        gameSlug === 'hardle'
+                                ? `wordlebot-wasm:${gameSlug}:${wordLength}:counts`
+                                : `wordlebot-wasm:${gameSlug}:${wordLength}`;
                 const saved = readState(storageKey, wordLength, gameConfig.boards);
                 const state: SolverState = {
                         game: gameSlug,
@@ -648,7 +654,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                 turnIndex: number,
                 boardIndex: number
         ) {
-                if (state.feedbackMode === 'woodle') {
+                if (state.feedbackMode === 'woodle' || state.feedbackMode === 'hardle') {
                         const feedback = turn.feedback[boardIndex] ?? defaultFeedbackForGame(state);
                         const correct = countFeedback(feedback, 'G');
                         const wrong = countFeedback(feedback, 'Y');
@@ -662,14 +668,14 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                         </div>
                                         <div class="woodle-counts">
                                                 <label>
-                                                        Exact
-                                                        <select class="woodle-correct" data-turn="${turnIndex}" data-board="${boardIndex}">
+                                                        ${state.feedbackMode === 'hardle' ? 'Correct spot' : 'Exact'}
+                                                        <select class="woodle-correct" data-turn="${turnIndex}" data-board="${boardIndex}" aria-label="${state.feedbackMode === 'hardle' ? 'Letters in the correct spot' : 'Exact matches'}">
                                                                 ${buildCountOptions(state.wordLength, correct)}
                                                         </select>
                                                 </label>
                                                 <label>
-                                                        Misplaced
-                                                        <select class="woodle-wrong" data-turn="${turnIndex}" data-board="${boardIndex}">
+                                                        ${state.feedbackMode === 'hardle' ? 'Wrong spot' : 'Misplaced'}
+                                                        <select class="woodle-wrong" data-turn="${turnIndex}" data-board="${boardIndex}" aria-label="${state.feedbackMode === 'hardle' ? 'Letters in the wrong spot' : 'Misplaced letters'}">
                                                                 ${buildCountOptions(state.wordLength - correct, wrong)}
                                                         </select>
                                                 </label>
@@ -1210,7 +1216,7 @@ function hintTextForGame(state: SolverState) {
                 return 'Click tiles to cycle gray, yellow, green, and blank after adding each guess.';
         }
         if (state.game === 'hardle') {
-                return 'Click tiles to match the clue. Hardle can swap greens and yellows compared with standard Wordle.';
+                return 'Hardle shows only two counts per guess, with no tile colours. After each guess, set how many letters are in the correct spot and how many are in the wrong spot.';
         }
         if (state.game === 'fibble') {
                 return 'Click tiles to match the clue. In Fibble, one tile in each clue may be a lie.';

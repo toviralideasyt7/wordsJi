@@ -7776,74 +7776,72 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
     key: 'hardle-solver',
     eyebrow: 'Hardle, decoded',
     intro:
-      "A hardle solver handles the Wordle variant where green and yellow tiles can swap. Some clues show misplaced letters as green and exact hits as yellow, with no warning. The solver keeps every word that fits at least one reading of each clue. Eight guesses pay for the cross-checking.",
+      "A hardle solver handles the Wordle variant that gives no tile colours at all. Each guess comes back as two counts: how many letters are in the correct spot, and how many are in the wrong spot. The solver keeps every word whose counts match, then ranks the next guess that splits the remaining answers best. Ten guesses pay for the missing positions.",
     sections: [
       {
-        heading: "The swap rule, stated plainly",
+        heading: "The count rule, stated plainly",
         paragraphs: [
-          "In Hardle you get eight guesses instead of six, and the reason is the trick: for some of your clues, the green and yellow verdicts are swapped before you see them. A letter that is correctly placed may light up yellow, and a misplaced letter may light up green.",
-          "The game does not tell you which clues are swapped, and that is the entire difficulty. You have to solve the word while holding multiple interpretations of the board in your head at once, which is exactly the kind of mental juggling that feels demanding at first.",
-          "Gray tiles stay honest. A gray always means the letter is absent. That one anchor is what makes Hardle solvable, and it is the first thing a solver leans on. Treat every gray as settled fact and the swapped colors lose their power to mislead."
+          "In Hardle you get ten guesses instead of six, and the reason is what the feedback hides: you learn how many letters are exactly right and how many belong in the word in a different place, but never which letters earned either count.",
+          "The tiles stay white. There are no greens or yellows to copy, so a solver that asks for tile colours cannot even accept the feedback the game gives. The only honest entry is the pair of counts, correct spot first and wrong spot second.",
+          "Repeated letters follow the usual rule: a letter can only count as many times as the answer contains it. Guessing EERIE against an answer with one E can earn at most one count from those three Es, and the filter applies that cap to every candidate."
         ]
       },
       {
         heading: "Why this breaks standard Wordle logic",
         paragraphs: [
-          "A standard Wordle solver assumes a green tile pins a letter to a position. In Hardle that assumption is unsafe, so a solver must track two readings of every colored tile: the literal one and the swapped one.",
-          "A candidate word stays alive if it matches at least one consistent reading of every clue. If a word contradicts every possible reading of a single clue, it is eliminated, but it only needs one viable reading to survive.",
-          "That relaxation makes the candidate set larger and the deductions slower than in Wordle, which is precisely why Hardle hands you two extra guesses. The eight-guess budget follows directly from the arithmetic behind it."
+          "A standard Wordle solver reads positions: a green pins a letter, a yellow bans one slot. Hardle counts carry none of that. A correct-spot count of two says two of the five positions are right without saying which two, so every pairing of positions stays possible until later guesses separate them.",
+          "A candidate word stays alive only if its own correct-spot and wrong-spot counts against every entered guess match the counts the game reported exactly. One mismatched count, on any row, eliminates the word.",
+          "That test is weaker per guess than coloured feedback, so the candidate set shrinks more slowly than in Wordle. The ten-guess budget follows directly from that slower arithmetic."
         ]
       },
       {
-        heading: "The eight-guess budget and how to spend it",
+        heading: "The ten-guess budget and how to spend it",
         paragraphs: [
-          "Eight guesses is the game's way of admitting that each clue carries less trustworthy information. The solver spends that budget on redundancy, favoring probes that clarify which readings are real rather than just testing more letters.",
-          "Replaying a letter that came back green or yellow in an earlier clue is the strongest probe there is. If the second verdict contradicts the first, you now know one of those clues was swapped, and you can discard its misleading reading.",
-          "A strong solver ranks words by how much they would resolve the swap ambiguity, not just by how many letters they test. Those two goals are different in Hardle, and treating them as the same thing is how you burn a winning position."
+          "Ten guesses is the game's way of admitting that each clue carries less information than a coloured row. Early guesses should test as many different letters as possible, because the counts only become useful once several letters are confirmed in or out.",
+          "A guess that repeats a letter already known to count is usually wasted: it cannot raise the count past what the answer holds, and it tests one fewer new letter. Fresh letters first, position-hunting later.",
+          "Once the counts narrow the answers to a handful, the ranking flips from exploring to finishing: the solver prefers a remaining candidate itself, since playing it can end the game while a pure probe cannot."
         ],
         list: {
           title: "Hardle probe guidelines",
           items: [
-            "Trust grays absolutely: they are never swapped",
-            "Replay green or yellow letters to detect swapped clues",
-            "Prefer words that repeat a contested letter in a new position",
-            "Discard a clue's literal reading once a contradiction appears",
-            "Spend the last guesses confirming, not exploring"
+            "Enter the two counts exactly as shown: correct spot, then wrong spot",
+            "Test fresh letters early; counts cannot locate a letter by themselves",
+            "Avoid repeating a letter more times than the counts allow",
+            "Move a confirmed letter to a new position to test whether it was exact",
+            "Spend the last guesses on remaining candidates, not exploration"
           ]
         }
       },
       {
-        heading: "How the solver models both readings",
+        heading: "How the solver models the counts",
         paragraphs: [
-          "The hardle solver's core loop is simple: for each clue, build the set of readings that candidate words could have produced, and keep every candidate that survives at least one full interpretation.",
-          "As clues accumulate, the solver also tracks which clues are likely swapped. If a candidate requires clue three to be read as swapped but handles clues one and two literally, the solver notes that consistency and carries it forward.",
-          "By the end of the game, the surviving candidates usually share a single coherent story: the word, plus which clues lied about their colors. That story is exactly what a perfect human player would reconstruct, and watching it come together is the most satisfying part of Hardle."
+          "The hardle solver's core loop is simple: for every candidate word, replay each entered guess against it, count exact and misplaced letters with duplicate letters capped, and keep the candidate only when both counts match every row.",
+          "Ranking uses the same replay in reverse. Each possible next guess is scored by the count pairs it would produce across the surviving answers: a guess whose possible count pairs split the answers into many small groups leaves fewer candidates on average, whichever pair the game reports.",
+          "That is the whole model, with no hidden state. The answer list after each guess is exactly the set of words that could have produced every count pair entered so far."
         ]
       },
       {
         heading: "Hardle answers and the mindset that solves them",
         paragraphs: [
-          "The players who lose Hardle are the ones who commit to a reading of an early clue and stop questioning it. The winning mindset is the opposite: every colored tile is a hypothesis, and hypotheses get confirmed or discarded by later evidence.",
-          "A good solver never commits. It keeps every candidate that any coherent interpretation allows, and it only narrows when the evidence genuinely rules readings out. That refusal to lock in early is worth applying by hand, too.",
-          "Every Hardle puzzle is a five-letter word whose clues are occasionally swapped, and the daily answers show the game's fairness: the words themselves are common, so the difficulty comes entirely from the unreliable feedback rather than obscure vocabulary.",
-          "That design choice is a break for the solver. A common-word pool means the two-readings filter stays tight, and the surviving candidates converge quickly once you have two or three clues logged. The answer is never the hard part, the interpretation is."
+          "The players who lose Hardle are the ones who read positions into counts. A correct-spot count of one does not mean the first letter is right; it means one of the five is, and committing to a favourite position early discards answers the counts never ruled out.",
+          "A good solver never commits. It keeps every candidate the counts allow and lets the next guess separate them, which is exactly the discipline the two-number feedback demands.",
+          "The words themselves are ordinary five-letter vocabulary. The difficulty comes entirely from the missing positions, not from obscure answers, so a common-word candidate pool stays tight once two or three count pairs are logged."
         ]
       },
       {
         heading: "Common Hardle mistakes and how to avoid them",
         paragraphs: [
-          "The most common Hardle mistake is trusting the first green you see. In Hardle, green can be swapped with yellow, so an early green is a hypothesis, not a fact. Players who anchor their deductions to an early green usually end up defending a position that the later clues quietly contradict.",
-          "The second mistake is ignoring grays. Gray is the one honest verdict in Hardle, and it is also the least exciting one, so it gets skipped. A strong solver does the opposite: it builds its foundation on grays and treats every colored tile as negotiable.",
-          "The third mistake is failing to probe. With eight guesses you have room to replay a contested letter, and when the repeated letter returns a contradictory verdict, you have caught a swapped clue. Players who never probe spend the whole game guessing under a fog they could have lifted in one turn.",
-          "The winning pattern is skeptical but systematic. Log every clue, let the solver hold every coherent reading, probe the contested letters, and only commit when the surviving candidates agree on a single story. Hardle rewards patience, and the solver makes patience cheap."
+          "The most common Hardle mistake is swapping the two counts when entering them. Correct spot and wrong spot are different facts, and a swapped pair eliminates the real answer as surely as a wrong colour would in Wordle.",
+          "The second mistake is repeating letters. A doubled letter that earns one count has told you the answer holds it once; guessing it twice again spends a slot re-learning the same fact.",
+          "The third mistake is probing too long. With ten guesses there is room to explore, but once only a few candidates remain, playing one of them beats another information guess that cannot win."
         ]
       },
       {
         heading: "Hardle settings, word lengths, and the payoff",
         paragraphs: [
-          "The hardle solver supports the same word lengths the game uses, and it applies the two-reading filter to every length the same way. Whether the daily Hardle is a five-letter puzzle or one of the longer variants, the mechanics do not change: grays are honest, greens and yellows are negotiable, and the candidate filter tolerates one swapped reading per clue.",
-          "If you are replaying an archived Hardle puzzle, the solver works on any date. Enter the guesses and clues exactly as the game showed them, and the two-reading filter rebuilds the candidate set from scratch. The length setting only changes which dictionary loads, not the logic.",
-          "Hardle's swapped colors feel like an attack on confidence, but the game is scrupulously fair: gray never lies, the words are common, and every clue is decodable with enough cross-checking. Players who embrace the skeptical method sharpen their whole word-game toolkit. Load the daily, log the clues, and let the solver keep every reading alive until only one word survives."
+          "The hardle solver applies the same count filter at every word length in its length switcher. The mechanics do not change with length: two counts per guess, duplicates capped, and a candidate survives only when every count pair matches.",
+          "For an archived Hardle puzzle, enter the guesses and their count pairs exactly as the game showed them and the candidate set rebuilds from scratch. The length setting only changes which dictionary loads, not the logic.",
+          "Hardle's counts feel sparse next to coloured tiles, but they are exact: no count ever lies, and every surviving candidate is fully consistent with the board. Enter the counts, let the solver hold every possibility, and spend the ten guesses where they separate the answers fastest."
         ]
       }
     ],
@@ -7852,32 +7850,32 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: "What is Hardle?",
         answer:
-          "Hardle is a Wordle variant where green and yellow clue tiles can be swapped on some guesses. A correctly placed letter may appear yellow, and a misplaced letter may appear green."
+          "Hardle is a Wordle variant with no tile colours. Each guess returns two counts: how many letters are in the correct spot, and how many are in the word but in the wrong spot."
       },
       {
         question: "How many guesses do you get in Hardle?",
         answer:
-          "Eight guesses, two more than standard Wordle, to compensate for the unreliable color feedback."
+          "Ten guesses, four more than standard Wordle, to compensate for feedback that never says which letters matched."
       },
       {
-        question: "Are gray tiles always honest in Hardle?",
+        question: "How do I enter Hardle feedback in the solver?",
         answer:
-          "Yes. Gray always means the letter is absent from the answer. It is the only fully trustworthy verdict, which is why the solver builds its deductions around grays first."
+          "Add the guess you played, then set the Correct spot and Wrong spot counts to the two numbers Hardle showed for that guess. There are no tile colours to copy."
       },
       {
-        question: "How does the hardle solver handle swapped colors?",
+        question: "How does the hardle solver filter answers?",
         answer:
-          "It keeps every candidate word that is consistent with at least one reading of each clue, literal or swapped, and only eliminates words that contradict every possible reading of a clue."
+          "It replays every entered guess against each candidate word and keeps only the words whose correct-spot and wrong-spot counts match every row exactly, with repeated letters capped at how many times the candidate contains them."
       },
       {
         question: "What is the best strategy for Hardle?",
         answer:
-          "Probe: replay letters that returned green or yellow in earlier clues. When a repeated letter's verdict contradicts the first one, you have caught a swapped clue and can discard its misleading reading."
+          "Test fresh letters early to build up count evidence, move confirmed letters to new positions to learn whether they were exact, and switch to playing remaining candidates once only a few are left."
       },
       {
         question: "Is Hardle harder than Wordle?",
         answer:
-          "Yes, by design. The unreliable colors reduce the information per guess, so the game grants two extra guesses and rewards careful cross-checking over raw intuition."
+          "Yes, by design. Counts without positions carry less information per guess than coloured tiles, so the game grants ten guesses and rewards systematic letter testing."
       }
     ],
     relatedLinks: [

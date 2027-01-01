@@ -62,8 +62,9 @@ export const WORDLEBOT_GAMES: WordlebotGameConfig[] = [
 		boards: 1,
 		lengths: [...WORDLEBOT_LETTER_LENGTHS],
 		defaultMax: 8,
-		feedback: 'standard',
-		description: 'Green and yellow clues can swap roles.'
+		feedback: 'hardle',
+		description:
+			'Hardle gives only two counts per guess: letters in the correct spot and letters in the wrong spot.'
 	},
 	{
 		slug: 'woodle',
