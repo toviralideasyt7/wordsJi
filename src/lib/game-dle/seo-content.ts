@@ -129,15 +129,15 @@ export const gameSolverSeoContent: Record<SolverGameKey, GameSEOContent> = {
   },
   smashdle: {
     title: "Smashdle Solver - Solve Super Smash Bros Character Puzzles",
-    description: "Find today's Smashdle answer with our fighter solver. Filter by universe, game series, weight, jump count, species, and fighter type across the roster.",
+    description: "Find today's Smashdle answer with our fighter solver. Filter by gender, species, universe, and weight across the roster.",
     introduction: [
-      "Smashdle is a daily Super Smash Bros Ultimate guessing game. You have six tries to identify the mystery fighter based on universe, weight class, jump count, Smash game appearances, and species. It covers all 80+ fighters from the Switch roster.",
+      "Smashdle is a daily Super Smash Bros Ultimate guessing game. You have six tries to identify the mystery fighter based on gender, species, universe, and weight. It covers all 80+ fighters from the Switch roster.",
       "Each fighter has a fixed set of attributes. Guessing Mario and getting green on universe confirms Nintendo. Getting yellow on weight means the answer overlaps in weight class. A 'not human' result on species immediately eliminates half the roster.",
       "Tell the solver what you got and it filters the roster. When the candidate list hits single digits, you're almost there."
     ],
     howToPlay: [
-      { step: "Step 1: Pick your Smash main — you know their stats", description: "Mario, Kirby, Link — someone you've played enough to know their universe, weight class, and jump count without checking. Confidence in your first guess data is everything." },
-      { step: "Step 2: Green, yellow, and red mean the usual things", description: "Green is exact, yellow is partial, red is wrong. Weight uses arrows — 'heavier' or 'lighter' than your pick. Jump count is surprisingly useful since most fighters have 2, but some have 3+." },
+      { step: "Step 1: Pick your Smash main — you know their stats", description: "Mario, Kirby, Link — someone you've played enough to know their gender, species, universe, and weight without checking. Confidence in your first guess data is everything." },
+      { step: "Step 2: Green, yellow, and red mean the usual things", description: "Green is exact, yellow is partial, red is wrong. Weight uses arrows — 'heavier' or 'lighter' than your pick." },
       { step: "Step 3: Plug it into the solver", description: "Match each attribute to what Smashdle showed. The solver filters the full Ultimate roster based on your accumulated clues." },
       { step: "Step 4: Target unknowns with your next guess", description: "If universe matched but weight didn't, try a different character from the same universe. If weight matched but universe didn't, you know the weight class but not the franchise." },
       { step: "Step 5: Solve it from the shortlist", description: "When candidates hit single digits, pick based on what you know about DLC fighters and roster additions. The suggestion feature can break ties." }
@@ -167,37 +167,37 @@ export const gameSolverSeoContent: Record<SolverGameKey, GameSEOContent> = {
   },
   narutodle: {
     title: "Narutodle Solver - Find Today's Naruto Character Answer",
-    description: "Solve today's Narutodle puzzle with our free character solver. Filter Naruto and Naruto Shippuden characters by village, rank, age, jutsu type, and more.",
+    description: "Solve today's Narutodle puzzle with our free character solver. Filter Naruto and Naruto Shippuden characters by gender, affiliations, jutsu types, kekkei genkai, nature types, attributes, and debut arc.",
     introduction: [
-      "Narutodle is a daily Naruto character guessing game. Six tries to identify the mystery ninja using clues about village, rank, age, debut chapter, and more. The roster spans Naruto and Naruto Shippuden — over 100 characters from Konoha to the Akatsuki.",
-      "The attributes are specific: village, rank, age, debut chapter, and chakra nature types. Guessing Kakashi and getting yellow on village means the answer is from a different hidden village. A 'higher' on debut chapter after guessing chapter 1 tells you the character appeared later in the manga.",
+      "Narutodle is a daily Naruto character guessing game. Six tries to identify the mystery ninja using clues about gender, affiliations, jutsu types, kekkei genkai, nature types, attributes, and debut arc. The roster spans Naruto and Naruto Shippuden — over 100 characters from Konoha to the Akatsuki.",
+      "The attributes are specific: gender, affiliations, jutsu types, kekkei genkai, nature types, attributes, and debut arc. Guessing Kakashi and getting yellow on affiliations means the answer shares an affiliation but has others too. A 'higher' on debut arc tells you the character first appeared in a later arc.",
       "Feed your clues to the solver and it removes every character that doesn't match. You still pick who to guess next — it just shows you who's still in the running."
     ],
     howToPlay: [
-      { step: "Step 1: Open with a character from the main cast", description: "Naruto, Sasuke, Kakashi — someone whose village, rank, and chakra nature you know cold. You need accurate data on your first guess or the solver can't help you." },
-      { step: "Step 2: Village and rank are your strongest early filters", description: "Green on village means Konoha, Sand, or wherever. Green on rank tells you Genin/Chunin/Jonin/Kage. Between those two, you can often cut 70% of the roster." },
+      { step: "Step 1: Open with a character from the main cast", description: "Naruto, Sasuke, Kakashi — someone whose affiliations, jutsu types, and chakra nature you know cold. You need accurate data on your first guess or the solver can't help you." },
+      { step: "Step 2: Affiliations and nature types are your strongest early filters", description: "Green on affiliations means the exact same set of villages and groups. Yellow means a shared affiliation with extras on one side. Between affiliations and nature types, you can often cut 70% of the roster." },
       { step: "Step 3: Enter your feedback in the solver", description: "Set each attribute to match what Narutodle showed. The solver tracks everything and updates the candidate pool automatically." },
-      { step: "Step 4: Try characters from different eras next", description: "Part 1 characters vs Shippuden characters have very different debut chapters and ages. If your first guess was early-series, try someone from the war arc next." },
+      { step: "Step 4: Try characters from different eras next", description: "Part 1 characters vs Shippuden characters debut in very different arcs. If your first guess was early-series, try someone from the war arc next." },
       { step: "Step 5: Confirm your pick when candidates drop", description: "The suggestion feature helps when you're torn between the last few. Trust it, or go with whoever's debut chapter matches the range you've narrowed." }
     ],
     tips: [
       "Affiliation (Village) is crucial - the five great nations each have multiple characters, but smaller villages and groups have few. A green affiliation match to a smaller village might solve the puzzle almost immediately.",
-      "Ninja Rank divides characters cleanly - Genin, Chunin, Jonin, Kage, and special ranks like Anbu or Missing-nin create clear categories. A rank match eliminates large portions of the roster.",
-      "Age seems random but follows patterns - most characters are teenagers or young adults. Getting an age direction can help separate the young ninja from their senseis and elders.",
-      "Debut chapter is powerful for manga readers - early chapters feature Konoha 11 and their families, while later chapters introduce Akatsuki, war characters, and new generations.",
+      "Jutsu Types divide characters cleanly - Ninjutsu, Taijutsu, and Genjutsu users form clear categories, and a partial match tells you the answer shares a type but not the full set.",
+      "Kekkei Genkai is a sharp filter - most characters have none, so a match or partial match on a bloodline limit narrows the pool fast.",
+      "Debut arc is powerful for manga readers - early arcs feature Konoha 11 and their families, while later arcs introduce Akatsuki, war characters, and new generations.",
       "Nature Types show chakra mastery - many characters have multiple chakra natures. A partial match means sharing at least one nature type, which narrows possibilities significantly."
     ],
     faqs: [
       { question: "Does Narutodle include Boruto characters?", answer: "Mostly Naruto and Shippuden. Some characters who appear in both (adult Naruto, Sasuke) are included, but the focus is the original series." },
       { question: "What time does Narutodle reset?", answer: "Midnight UTC, same as most daily puzzle games." },
       { question: "How many characters are in Narutodle?", answer: "Over 100 — Team 7, the Akatsuki, Kage from various villages, and supporting characters from across the series." },
-      { question: "What do the ninja ranks mean?", answer: "Genin are entry-level, Chunin mid-level, Jonin elite, Kage village leaders. Special ranks include Anbu (black ops), Missing-nin (rogue), and Sannin (legendary)." },
-      { question: "How are debut chapters determined?", answer: "First manga chapter where the character appears. Early chapters (1-50) are main cast intros; later chapters (300+) bring Shippuden-era characters." },
+      { question: "What does the Attributes tile mean?", answer: "Attributes are character classifications such as Missing-nin, Sage, or Jinchuriki. Green means the exact same set, yellow means a shared attribute with extras on one side." },
+      { question: "How is debut arc determined?", answer: "The story arc of the character's first manga appearance. The solver orders it by debut chapter, so higher means a later arc." },
       { question: "What is a kekkei genkai?", answer: "Inherited abilities unique to specific clans — Sharingan (Uchiha), Byakugan (Hyuga), Ice Release (Haku's clan). Narutodle tracks whether a character has one." }
     ],
     strategies: [
       "Filter by village first: Start with Konoha since they're most common. No match? Try Akatsuki or Sand. This progressive elimination works well.",
-      "Use rank as a ladder: A Kage character and a Genin tell you where on the power ladder the answer sits. One guess per rank tier is efficient.",
+      "Use jutsu types as a ladder: a pure Taijutsu user and a Ninjutsu specialist split the roster very differently. One guess per type profile is efficient.",
       "Bracket by debut era: Team 7 (early) vs War arc characters (late) tells you quickly whether you're looking for a classic or later-introduced ninja.",
       "Cross-reference nature types: Fire, Wind, Lightning, Earth, Water — multiple users each. A nature match combined with a village match is almost a solve."
     ],

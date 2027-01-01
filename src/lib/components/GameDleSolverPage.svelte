@@ -3,7 +3,8 @@
         import { onVisible } from '$lib/on-visible';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { GAME_SOLVER_CONFIGS, getSolverCrossLinks } from '$lib/game-dle/config';
-        import { filterGameDleCandidates } from '$lib/game-dle/filter';
+        import { closestGameDleMatches, filterGameDleCandidates, suggestGameDleGuess } from '$lib/game-dle/filter';
+        import { matchesSearchText } from '$lib/text-search';
         import { gameSolverSeoContent } from '$lib/game-dle/seo-content';
         import type {
                 AttributeConfig,
@@ -94,16 +95,14 @@
         );
 
         const suggestions = $derived.by(() => {
-                const query = searchQuery.trim().toLowerCase();
-                if (!query) {
+                if (!searchQuery.trim()) {
                         return [] as CharacterRecord[];
                 }
 
                 return characters
                         .filter((character) => {
                                 const rawName = character[config.nameKey];
-                                const name = typeof rawName === 'string' ? rawName.toLowerCase() : '';
-                                return name.includes(query);
+                                return typeof rawName === 'string' && matchesSearchText(rawName, searchQuery);
                         })
                         .slice(0, 10);
         });
@@ -144,15 +143,21 @@
                 return Math.round((eliminatedCount / characters.length) * 100);
         });
 
-        const bestGuess = $derived.by(() => {
-                if (remainingCandidates.length === 0) {
-                        return null;
-                }
-                if (remainingCandidates.length === characters.length || remainingCandidates.length > 20) {
-                        return null;
-                }
-                return remainingCandidates[0] ?? null;
-        });
+        // Entropy suggestion at any pool size (was null above 20 candidates).
+        const suggestion = $derived(
+                remainingCandidates.length > 1
+                        ? suggestGameDleGuess(remainingCandidates, config.attributes)
+                        : null
+        );
+        const bestGuess = $derived(suggestion?.character ?? null);
+
+        // Zero candidates is never a dead end: closest matches + the tile
+        // whose relaxation restores candidates.
+        const closest = $derived(
+                guesses.length > 0 && remainingCandidates.length === 0
+                        ? closestGameDleMatches(characters, config.attributes, guesses, config.nameKey)
+                        : null
+        );
 
         function getDisplayName(character: CharacterRecord): string {
                 const value = character[config.nameKey];
@@ -657,9 +662,31 @@
                                                                 </button>
                                                         {/if}
                                                 {:else}
-                                                        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
-                                                                <p class="text-slate-800 font-semibold">No candidates match current feedback.</p>
-                                                                <p class="text-sm text-slate-500 mt-1">Try adjusting one or more attributes.</p>
+                                                        <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+                                                                <p class="text-slate-800 font-semibold">No candidate matches every entered clue.</p>
+                                                                <p class="text-sm text-slate-600 mt-1">
+                                                                        A tile may have been misread, or the game's data may differ from this database.
+                                                                        {#if closest && closest.relaxOptions.length > 0}
+                                                                                Relaxing <strong>{closest.relaxOptions[0].label}</strong> would leave {closest.relaxOptions[0].candidateCount} candidate{closest.relaxOptions[0].candidateCount === 1 ? '' : 's'} — re-check that tile first.
+                                                                        {/if}
+                                                                </p>
+                                                                {#if closest && closest.matches.length > 0}
+                                                                        <p class="text-sm font-semibold text-slate-800 mt-4">Closest matches</p>
+                                                                        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                                                {#each closest.matches as match}
+                                                                                        <button
+                                                                                                type="button"
+                                                                                                onclick={() => handleSelectCharacter(match.character)}
+                                                                                                class="rounded-xl border border-amber-200 bg-white text-left p-3 hover:border-amber-400 transition-all"
+                                                                                        >
+                                                                                                <p class="font-semibold text-sm text-slate-800">{getDisplayName(match.character)}</p>
+                                                                                                <p class="text-xs text-slate-500 mt-0.5">
+                                                                                                        Matches {match.matched}/{match.total} entered clues{#if match.failedLabels.length > 0} — differs on {match.failedLabels.join(', ')}{/if}
+                                                                                                </p>
+                                                                                        </button>
+                                                                                {/each}
+                                                                        </div>
+                                                                {/if}
                                                         </div>
                                                 {/if}
                                         </div>

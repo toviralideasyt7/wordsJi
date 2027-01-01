@@ -29,7 +29,7 @@ import {
 import marvelComics from './data/marveldle-comics.json';
 import marvelMcu from './data/marveldle-mcu.json';
 import { GAME_SOLVER_CONFIGS } from './game-dle/config';
-import { filterGameDleCandidates } from './game-dle/filter';
+import { closestGameDleMatches, filterGameDleCandidates, suggestGameDleGuess } from './game-dle/filter';
 import type { CharacterRecord, FeedbackState } from './game-dle/types';
 import { calculateFeedback, filterCandidates } from './soundmap/algorithm';
 import type { Artist } from './soundmap/types';
@@ -144,23 +144,25 @@ describe('game-dle array attributes: green=set-equal, yellow=intersects-not-equa
 		expect(names).toEqual(['Mirana']);
 	});
 
-	it('narutodle Haku -> Sasori: unknown-age candidates cannot survive yellow_up age', () => {
+	it('narutodle Haku -> Sasori: identical jutsu-type set is out under yellow (partial)', () => {
 		const haku = {
-			championName: 'Haku', gender: 'Male', affiliations: ['Kiri'], ninjaRank: 'None',
-			age: 15, debut: 15, classifications: ['Mercenary Ninja'],
-			natureTypes: ['Wind', 'Water'], status: 'Deceased'
+			championName: 'Haku', gender: 'Male', affiliations: ['Kiri'],
+			jutsusTypes: ['Ninjutsu'], kekkeiGenkais: [{ name: 'Ice Release' }],
+			natureTypes: ['Wind', 'Water'], classifications: ['Mercenary Ninja'], debut: 15
 		};
 		const sasori = {
-			championName: 'Sasori', gender: 'Male', affiliations: ['Suna', 'Akatsuki'], ninjaRank: 'None',
-			age: 35, debut: 247, classifications: ['Missing-nin'], natureTypes: ['None'], status: 'Deceased'
+			championName: 'Sasori', gender: 'Male', affiliations: ['Suna', 'Akatsuki'],
+			jutsusTypes: ['Ninjutsu', 'Puppetry'], kekkeiGenkais: [{ name: 'None' }],
+			natureTypes: ['None'], classifications: ['Missing-nin'], debut: 247
 		};
 		const indra = {
-			championName: 'Indra Otsutsuki', gender: 'Male', affiliations: ['None'], ninjaRank: 'None',
-			age: null, debut: 462, classifications: ['None'], natureTypes: ['Fire', 'Lightning'], status: 'Deceased'
+			championName: 'Indra Otsutsuki', gender: 'Male', affiliations: ['None'],
+			jutsusTypes: ['Ninjutsu'], kekkeiGenkais: [{ name: 'Sharingan' }],
+			natureTypes: ['Fire', 'Lightning'], classifications: ['None'], debut: 462
 		};
 		const names = gameDleCase('narutodle', haku, [haku, sasori, indra], {
-			gender: 'green', affiliations: 'red', ninjaRank: 'green', age: 'yellow_up',
-			debut: 'yellow_up', classifications: 'red', natureTypes: 'red', status: 'green'
+			gender: 'green', affiliations: 'red', jutsusTypes: 'yellow_up',
+			debut: 'yellow_up', natureTypes: 'red'
 		});
 		expect(names).toEqual(['Sasori']);
 	});
@@ -182,7 +184,7 @@ describe('game-dle array attributes: green=set-equal, yellow=intersects-not-equa
 			haki: ['Conqueror', 'Observation', 'Armament'], devilFruitType: 'None'
 		};
 		const names = gameDleCase('onepiecedle', luffy, [luffy, kuzan, rayleigh], {
-			gender: 'green', affiliation: 'red', origin: 'red', status: 'green',
+			gender: 'green', affiliation: 'red', origin: 'red',
 			height: 'yellow_up', bounty: 'yellow_down', debut: 'yellow_up',
 			haki: 'yellow_up', devilFruitType: 'red'
 		});
@@ -209,27 +211,85 @@ describe('game-dle array attributes: green=set-equal, yellow=intersects-not-equa
 		expect(names).toEqual(['Wigglytuff']);
 	});
 
-	it('smashdle Mario -> Young Link: Ness identical games set is out under yellow', () => {
+	it('smashdle Mario -> Young Link: Ness identical species set is out under yellow', () => {
 		const mario = {
-			championName: 'Mario', gender: 'Male', universe: ['Mario'],
-			games: ['64', 'Melee', 'Brawl', '3DS/Wii U'], availability: 'Starter',
-			weight: 98, jump_number: 2, species: ['Human'], originDate: 1981
+			championName: 'Mario', gender: 'Male', species: ['Human'],
+			universe: ['Mario'], weight: 98
 		};
 		const youngLink = {
-			championName: 'Young Link', gender: 'Male', universe: ['The Legend of Zelda'],
-			games: ['Melee'], availability: 'Unlockable', weight: 88, jump_number: 2,
-			species: ['Human'], originDate: 1998
+			championName: 'Young Link', gender: 'Male', species: ['Human', 'Hylian'],
+			universe: ['The Legend of Zelda'], weight: 88
 		};
 		const ness = {
-			championName: 'Ness', gender: 'Male', universe: ['EarthBound'],
-			games: ['64', 'Melee', 'Brawl', '3DS/Wii U'], availability: 'Unlockable',
-			weight: 94, jump_number: 2, species: ['Human'], originDate: 1994
+			championName: 'Ness', gender: 'Male', species: ['Human'],
+			universe: ['EarthBound'], weight: 94
 		};
 		const names = gameDleCase('smashdle', mario, [mario, youngLink, ness], {
-			gender: 'green', universe: 'red', games: 'yellow_up', availability: 'red',
-			weight: 'yellow_down', jump_number: 'green', species: 'green', originDate: 'yellow_up'
+			gender: 'green', species: 'yellow_up', universe: 'red', weight: 'yellow_down'
 		});
 		expect(names).toEqual(['Young Link']);
+	});
+
+	it('config attribute sets match the originals (no unenterable tiles)', () => {
+		const labels = (game: keyof typeof GAME_SOLVER_CONFIGS) =>
+			GAME_SOLVER_CONFIGS[game].attributes.map((attr) => attr.label);
+		expect(labels('smashdle')).toEqual(['Gender', 'Species', 'Universe', 'Weight']);
+		expect(labels('narutodle')).toEqual([
+			'Gender', 'Affiliations', 'Jutsu Types', 'Kekkei Genkai',
+			'Nature Types', 'Attributes', 'Debut Arc (chapter)'
+		]);
+		expect(labels('onepiecedle')).toEqual([
+			'Gender', 'Affiliation', 'Devil Fruit', 'Haki', 'Last Bounty',
+			'Height', 'Origin', 'First arc (debut chapter)'
+		]);
+	});
+
+	it('zero candidates: closest matches + relax option, never a dead end (Ulti case)', () => {
+		const config = GAME_SOLVER_CONFIGS.onepiecedle;
+		const ulti = {
+			championName: 'Ulti', gender: 'Female', affiliation: 'Beasts Pirates',
+			devilFruitType: 'Zoan', haki: ['Observation', 'Armament'],
+			bounty: 400000000, height: 173, origin: 'Grand Line', debut: 977
+		};
+		const nearTwin = { ...ulti, championName: 'Near Twin', height: 170, debut: 900 };
+		const far = {
+			championName: 'Far', gender: 'Male', affiliation: 'Marines',
+			devilFruitType: 'Logia', haki: ['None'], bounty: 0, height: 300,
+			origin: 'North Blue', debut: 100
+		};
+		const feedback: Record<string, FeedbackState> = {
+			gender: 'green', affiliation: 'green', haki: 'green',
+			bounty: 'green', height: 'green', origin: 'green'
+		};
+		const guesses = [{ character: ulti, feedback, collapsed: false }];
+		// Ulti herself is guessed, Near Twin fails height: strict = 0.
+		expect(filterGameDleCandidates([ulti, nearTwin, far], config.attributes, guesses)
+			.filter((c) => c.championName !== 'Ulti')).toEqual([]);
+		const { matches, relaxOptions } = closestGameDleMatches(
+			[ulti, nearTwin, far], config.attributes, guesses, config.nameKey
+		);
+		expect(matches[0].character.championName).toBe('Near Twin');
+		expect(matches[0].matched).toBe(5);
+		expect(matches[0].failedLabels).toEqual(['Height']);
+		expect(relaxOptions[0]).toMatchObject({ key: 'height', candidateCount: 1 });
+	});
+
+	it('entropy suggestion exists above 20 candidates (narutodle 38 round)', () => {
+		const config = GAME_SOLVER_CONFIGS.narutodle;
+		const pool = Array.from({ length: 38 }, (_, i) => ({
+			championName: `Ninja ${i}`,
+			gender: i % 2 ? 'Female' : 'Male',
+			affiliations: [['Konoha'], ['Suna'], ['Kiri'], ['Akatsuki']][i % 4],
+			jutsusTypes: [['Ninjutsu'], ['Taijutsu'], ['Genjutsu']][i % 3],
+			kekkeiGenkais: [{ name: i % 5 ? 'None' : 'Sharingan' }],
+			natureTypes: [['Fire'], ['Water'], ['Wind'], ['Earth'], ['Lightning']][i % 5],
+			classifications: [['None'], ['Missing-nin'], ['Sage']][i % 3],
+			debut: i * 10
+		}));
+		const suggestion = suggestGameDleGuess(pool, config.attributes);
+		expect(suggestion).not.toBeNull();
+		expect(suggestion!.entropy).toBeGreaterThan(2);
+		expect(suggestion!.expectedRemaining).toBeLessThan(38);
 	});
 });
 

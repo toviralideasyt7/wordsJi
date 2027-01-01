@@ -122,3 +122,148 @@ export function filterGameDleCandidates(
 		)
 	);
 }
+
+export interface ClosestGameDleMatch {
+	character: CharacterRecord;
+	matched: number;
+	total: number;
+	failedLabels: string[];
+}
+
+export interface GameDleRelaxOption {
+	key: string;
+	label: string;
+	candidateCount: number;
+}
+
+/**
+ * Never dead-end on zero candidates (win-loop OnePiecedle: Ulti matched
+ * every entered attribute green, was not the answer, and the solver
+ * showed an empty list). Rank unguessed characters by how many entered
+ * constraints they satisfy, and report which single attribute, if
+ * relaxed, would restore candidates — that tile is the one to re-check
+ * (misread colour, or data drift between solver and original).
+ */
+export function closestGameDleMatches(
+	characters: CharacterRecord[],
+	attributes: AttributeConfig[],
+	guesses: GuessFeedback[],
+	nameKey: string,
+	limit = 8
+): { matches: ClosestGameDleMatch[]; relaxOptions: GameDleRelaxOption[] } {
+	const guessedNames = new Set(
+		guesses.map((guess) => guess.character[nameKey]).filter((n): n is string => typeof n === 'string')
+	);
+	const entered = guesses.flatMap((guess) =>
+		attributes
+			.filter((attr) => guess.feedback[attr.key])
+			.map((attr) => ({ guess, attr }))
+	);
+	const total = entered.length;
+
+	const matches = characters
+		.filter((character) => !guessedNames.has(String(character[nameKey] ?? '')))
+		.map((character) => {
+			const failedLabels: string[] = [];
+			let matched = 0;
+			for (const { guess, attr } of entered) {
+				if (
+					matchesGameDleFeedback(attr, guess.character[attr.key], character[attr.key], guess.feedback[attr.key] ?? null)
+				) {
+					matched += 1;
+				} else if (!failedLabels.includes(attr.label)) {
+					failedLabels.push(attr.label);
+				}
+			}
+			return { character, matched, total, failedLabels };
+		})
+		.sort(
+			(a, b) =>
+				b.matched - a.matched ||
+				String(a.character[nameKey] ?? '').localeCompare(String(b.character[nameKey] ?? ''))
+		)
+		.slice(0, limit);
+
+	const relaxOptions = attributes
+		.map((attr) => {
+			const relaxedGuesses = guesses.map((guess) => ({
+				...guess,
+				feedback: { ...guess.feedback, [attr.key]: null }
+			}));
+			const candidateCount = filterGameDleCandidates(characters, attributes, relaxedGuesses).filter(
+				(character) => !guessedNames.has(String(character[nameKey] ?? ''))
+			).length;
+			return { key: attr.key, label: attr.label, candidateCount };
+		})
+		.filter((option) => option.candidateCount > 0)
+		.sort((a, b) => a.candidateCount - b.candidateCount);
+
+	return { matches, relaxOptions };
+}
+
+function feedbackSignature(
+	attributes: AttributeConfig[],
+	guess: CharacterRecord,
+	candidate: CharacterRecord
+): string {
+	return attributes
+		.map((attr) => {
+			const guessedValue = normalizeGameDleValue(guess[attr.key], attr);
+			const candidateValue = normalizeGameDleValue(candidate[attr.key], attr);
+			if (attr.type === 'array') {
+				const guessed = guessedValue as string[];
+				const cand = candidateValue as string[];
+				if (setEqual(guessed, cand)) return 'g';
+				return intersects(guessed, cand) ? 'y' : 'r';
+			}
+			if (attr.type === 'number' || attr.key === 'release_date') {
+				const g = toNumber(guessedValue);
+				const c = toNumber(candidateValue);
+				if (g === null || c === null) return '?';
+				return c === g ? 'g' : c > g ? 'u' : 'd';
+			}
+			return candidateValue === guessedValue ? 'g' : 'r';
+		})
+		.join('');
+}
+
+export interface GameDleSuggestion {
+	character: CharacterRecord;
+	entropy: number;
+	expectedRemaining: number;
+}
+
+/**
+ * Entropy best-guess at ANY pool size (previously null above 20
+ * candidates, leaving narutodle's 38-candidate round with no
+ * suggestion). Pools here are <= ~200, so full pairwise signature
+ * partitioning is cheap; guess evaluation is capped at 200 regardless.
+ */
+export function suggestGameDleGuess(
+	candidates: CharacterRecord[],
+	attributes: AttributeConfig[]
+): GameDleSuggestion | null {
+	if (candidates.length === 0) return null;
+	if (candidates.length === 1) {
+		return { character: candidates[0], entropy: 0, expectedRemaining: 1 };
+	}
+	let best: GameDleSuggestion | null = null;
+	for (const guess of candidates.slice(0, 200)) {
+		const buckets = new Map<string, number>();
+		for (const candidate of candidates) {
+			const signature = feedbackSignature(attributes, guess, candidate);
+			buckets.set(signature, (buckets.get(signature) ?? 0) + 1);
+		}
+		let entropy = 0;
+		let expectedRemaining = 0;
+		for (const size of buckets.values()) {
+			const p = size / candidates.length;
+			entropy -= p * Math.log2(p);
+			expectedRemaining += p * size;
+		}
+		if (!best || entropy > best.entropy) {
+			best = { character: guess, entropy, expectedRemaining };
+		}
+	}
+	return best;
+}

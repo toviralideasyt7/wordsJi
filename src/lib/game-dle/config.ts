@@ -96,7 +96,7 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 		answerRoute: '/smashdle-answer-today-updated',
 		dataFile: '/data/smashdle_characters.json',
 		nameKey: 'championName',
-		description: 'Narrow Smashdle candidates with universe, weight, species, and more.',
+		description: 'Narrow Smashdle candidates with gender, species, universe, and weight — the four attributes the game shows.',
 		keywords: [
 			'smashdle solver',
 			'smashdle helper',
@@ -106,13 +106,9 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 		],
 		attributes: [
 			{ key: 'gender', label: 'Gender', type: 'string', compareType: 'exact' },
-			{ key: 'universe', label: 'Universe', type: 'array', compareType: 'contains' },
-			{ key: 'games', label: 'Games', type: 'array', compareType: 'contains' },
-			{ key: 'availability', label: 'Availability', type: 'string', compareType: 'exact' },
-			{ key: 'weight', label: 'Weight', type: 'number', compareType: 'numeric' },
-			{ key: 'jump_number', label: 'Jumps', type: 'number', compareType: 'numeric' },
 			{ key: 'species', label: 'Species', type: 'array', compareType: 'contains' },
-			{ key: 'originDate', label: 'Origin Year', type: 'number', compareType: 'numeric' }
+			{ key: 'universe', label: 'Universe', type: 'array', compareType: 'contains' },
+			{ key: 'weight', label: 'Weight', type: 'number', compareType: 'numeric' }
 		]
 	},
 	narutodle: {
@@ -123,7 +119,7 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 		answerRoute: '/narutodle-answer-today-updated',
 		dataFile: '/data/narutodle_characters.json',
 		nameKey: 'championName',
-		description: 'Use village, rank, nature types, and age clues to solve Narutodle.',
+		description: 'Use gender, affiliations, jutsu types, kekkei genkai, nature types, attributes, and debut arc clues to solve Narutodle.',
 		keywords: [
 			'narutodle solver',
 			'narutodle helper',
@@ -133,13 +129,12 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 		],
 		attributes: [
 			{ key: 'gender', label: 'Gender', type: 'string', compareType: 'exact' },
-			{ key: 'affiliations', label: 'Affiliation', type: 'array', compareType: 'contains' },
-			{ key: 'ninjaRank', label: 'Rank', type: 'string', compareType: 'exact' },
-			{ key: 'age', label: 'Age', type: 'number', compareType: 'numeric' },
-			{ key: 'debut', label: 'Debut Chapter', type: 'number', compareType: 'numeric' },
-			{ key: 'classifications', label: 'Classification', type: 'array', compareType: 'contains' },
-			{ key: 'natureTypes', label: 'Nature Type', type: 'array', compareType: 'contains' },
-			{ key: 'status', label: 'Status', type: 'string', compareType: 'exact' }
+			{ key: 'affiliations', label: 'Affiliations', type: 'array', compareType: 'contains' },
+			{ key: 'jutsusTypes', label: 'Jutsu Types', type: 'array', compareType: 'contains' },
+			{ key: 'kekkeiGenkais', label: 'Kekkei Genkai', type: 'array', compareType: 'contains' },
+			{ key: 'natureTypes', label: 'Nature Types', type: 'array', compareType: 'contains' },
+			{ key: 'classifications', label: 'Attributes', type: 'array', compareType: 'contains' },
+			{ key: 'debut', label: 'Debut Arc (chapter)', type: 'number', compareType: 'numeric' }
 		]
 	},
 	onepiecedle: {
@@ -161,13 +156,12 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 		attributes: [
 			{ key: 'gender', label: 'Gender', type: 'string', compareType: 'exact' },
 			{ key: 'affiliation', label: 'Affiliation', type: 'string', compareType: 'exact' },
-			{ key: 'origin', label: 'Origin', type: 'string', compareType: 'exact' },
-			{ key: 'status', label: 'Status', type: 'string', compareType: 'exact' },
-			{ key: 'height', label: 'Height', type: 'number', compareType: 'numeric' },
-			{ key: 'bounty', label: 'Bounty', type: 'number', compareType: 'numeric' },
-			{ key: 'debut', label: 'Debut Chapter', type: 'number', compareType: 'numeric' },
+			{ key: 'devilFruitType', label: 'Devil Fruit', type: 'string', compareType: 'exact' },
 			{ key: 'haki', label: 'Haki', type: 'array', compareType: 'contains' },
-			{ key: 'devilFruitType', label: 'Devil Fruit Type', type: 'string', compareType: 'exact' }
+			{ key: 'bounty', label: 'Last Bounty', type: 'number', compareType: 'numeric' },
+			{ key: 'height', label: 'Height', type: 'number', compareType: 'numeric' },
+			{ key: 'origin', label: 'Origin', type: 'string', compareType: 'exact' },
+			{ key: 'debut', label: 'First arc (debut chapter)', type: 'number', compareType: 'numeric' }
 		]
 	}
 };
