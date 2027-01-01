@@ -14,9 +14,21 @@ describe('betweenle validation (BT-01/BT-01b/BT-02)', () => {
 		expect(result.remaining).toBe(0);
 	});
 
-	it('rejects non-dictionary bounds instead of treating them as full range', () => {
-		expect(validateBetweenleInput('zzzzz', 'qqqqq', '', '')).toMatch(/not in the Betweenle word list/);
-		expect(computeBetweenleSuggestion('zzzzz', 'qqqqq', '', '').suggestionWord).toBe('');
+	it('accepts arbitrary lexicographic bounds, incl. the game\'s own AAAAA/ZZZZZ (BT-EXACT-BOUNDS)', () => {
+		// Live 2027-01-01: MAGIC guessed, game shows MAGIC/ZZZZZ at 1.4%.
+		expect(validateBetweenleInput('MAGIC', 'ZZZZZ', '1.4', '')).toBeNull();
+		expect(computeBetweenleSuggestion('MAGIC', 'ZZZZZ', '1.4', '').suggestionWord).toBe('mecca');
+		expect(computeBetweenleSuggestion('MECCA', 'ZZZZZ', '0.03', '').suggestionWord).toBe('medic');
+		expect(validateBetweenleInput('AAAAA', 'MAGIC', '', '')).toBeNull();
+		const open = computeBetweenleSuggestion('AAAAA', 'ZZZZZ', '', '');
+		expect(open.suggestionWord > 'aaaaa').toBe(true);
+		expect(open.suggestionWord < 'zzzzz').toBe(true);
+		// Non-dictionary bound strings position by insertion point.
+		const arbitrary = computeBetweenleSuggestion('qqqqq', 'zzzzz', '', '');
+		expect(arbitrary.suggestionWord > 'qqqqq').toBe(true);
+		expect(arbitrary.suggestionWord < 'zzzzz').toBe(true);
+		// Still rejects non-5-letter bounds.
+		expect(validateBetweenleInput('magic', 'zzzz', '', '')).toMatch(/not a 5-letter/);
 	});
 
 	it('allows one blank bound and rejects out-of-range percentages', () => {

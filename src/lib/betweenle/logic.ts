@@ -21,10 +21,12 @@ export function parseDistance(distance: string): number {
 /**
  * Validate solver input before suggesting anything. Returns a user-facing
  * error message, or null when the input is usable. One bound may be left
- * blank (the other side is then treated as the full range), but a bound
- * that is present must be a real dictionary word, the two bounds must
- * differ, and distances must be percentages between 0 and 100 — they are
- * never silently clamped.
+ * blank (the other side is then treated as the full range). Bounds are
+ * lexicographic, not dictionary entries: the game itself shows AAAAA /
+ * ZZZZZ as its opening bounds and neither is in the word list, so any
+ * 5-letter bound string is accepted and positioned by insertion point
+ * (BT-EXACT-BOUNDS). The two bounds must differ, and distances must be
+ * percentages between 0 and 100 — they are never silently clamped.
  */
 export function validateBetweenleInput(
   topWord: string,
@@ -42,9 +44,6 @@ export function validateBetweenleInput(
     if (!word) continue;
     if (!/^[a-z]{5}$/.test(word)) {
       return `${label} bound "${word.toUpperCase()}" is not a 5-letter word.`;
-    }
-    if (getWordIndex(word) < 0) {
-      return `${label} bound "${word.toUpperCase()}" is not in the Betweenle word list — check the spelling against the game.`;
     }
   }
   if (top && bottom && top === bottom) {
@@ -106,11 +105,17 @@ export function computeBetweenleSuggestion(
   const normalizedBottomWord = bottomWord.trim().toLowerCase();
   const topIdx = getWordIndex(normalizedTopWord);
   const bottomIdx = getWordIndex(normalizedBottomWord);
+  // Lexicographic positions: exact index for dictionary words, insertion
+  // point for arbitrary bounds (AAAAA -> 0, ZZZZZ -> totalWords).
+  const topPos = normalizedTopWord ? getBetweenleWordPosition(normalizedTopWord) : 0;
+  const bottomPos = normalizedBottomWord
+    ? getBetweenleWordPosition(normalizedBottomWord)
+    : totalWords;
   const topDist = parseDistance(topDistance);
   const bottomDist = parseDistance(bottomDistance);
 
-  // Never suggest a word for unusable input (equal bounds, a bound that is
-  // not in the dictionary, or an out-of-range percentage). Callers should
+  // Never suggest a word for unusable input (equal bounds or an
+  // out-of-range percentage). Callers should
   // surface validateBetweenleInput's message instead.
   if (validateBetweenleInput(topWord, bottomWord, topDistance, bottomDistance) !== null) {
     return {
@@ -129,58 +134,55 @@ export function computeBetweenleSuggestion(
     };
   }
 
-  let boundTopIdx = 0;
-  let boundBottomIdx = totalWords - 1;
-  let effectiveTopWord = BETWEENLE_FIRST_WORD;
-  let effectiveBottomWord = BETWEENLE_LAST_WORD;
-
-  if (topIdx >= 0 && bottomIdx < 0) {
-    boundTopIdx = topIdx + 1;
-    boundBottomIdx = totalWords - 2;
-    effectiveTopWord = normalizedTopWord;
-  } else if (topIdx < 0 && bottomIdx >= 0) {
-    boundTopIdx = 1;
-    boundBottomIdx = bottomIdx - 1;
-    effectiveBottomWord = normalizedBottomWord;
-  } else if (topIdx >= 0 && bottomIdx >= 0) {
-    boundTopIdx = topIdx + 1;
-    boundBottomIdx = bottomIdx - 1;
-    effectiveTopWord = normalizedTopWord;
-    effectiveBottomWord = normalizedBottomWord;
-
-    if (boundTopIdx > boundBottomIdx) {
-      [boundTopIdx, boundBottomIdx] = [boundBottomIdx, boundTopIdx];
-      [effectiveTopWord, effectiveBottomWord] = [effectiveBottomWord, effectiveTopWord];
-    }
+  // Candidate range = dictionary words strictly between the bounds.
+  // A dictionary bound excludes itself; an arbitrary bound starts/ends
+  // at its insertion point. A blank bound is the open end (AAAAA/ZZZZZ).
+  let loWord = normalizedTopWord || BETWEENLE_FIRST_WORD;
+  let hiWord = normalizedBottomWord || BETWEENLE_LAST_WORD;
+  let loPos = normalizedTopWord ? topPos : 0;
+  let hiPos = normalizedBottomWord ? bottomPos : totalWords;
+  let loIsDict = topIdx >= 0;
+  // Distances travel with their bound if the fields were entered reversed.
+  let loDist = topDist;
+  let hiDist = bottomDist;
+  if (loWord > hiWord) {
+    [loWord, hiWord] = [hiWord, loWord];
+    [loPos, hiPos] = [hiPos, loPos];
+    [loDist, hiDist] = [hiDist, loDist];
+    loIsDict = bottomIdx >= 0;
   }
+  const boundTopIdx = loIsDict ? loPos + 1 : loPos;
+  const boundBottomIdx = hiPos - 1;
+  const effectiveTopWord = loWord;
+  const effectiveBottomWord = hiWord;
 
   const remaining = Math.max(0, boundBottomIdx - boundTopIdx + 1);
   const binaryIdx = Math.floor((boundTopIdx + boundBottomIdx) / 2);
 
   let closerTo: 'top' | 'bottom' | '' = '';
-  if (topDist >= 0 && bottomDist >= 0) {
-    closerTo = topDist < bottomDist ? 'top' : 'bottom';
-  } else if (topDist >= 0) {
+  if (loDist >= 0 && hiDist >= 0) {
+    closerTo = loDist < hiDist ? 'top' : 'bottom';
+  } else if (loDist >= 0) {
     closerTo = 'top';
-  } else if (bottomDist >= 0) {
+  } else if (hiDist >= 0) {
     closerTo = 'bottom';
   }
 
-  const actualTopIdx = topIdx >= 0 ? topIdx : 0;
-  const actualBottomIdx = bottomIdx >= 0 ? bottomIdx : totalWords - 1;
+  const actualTopIdx = loPos;
+  const actualBottomIdx = hiPos;
 
   let fromTopIdx = -1;
   let fromBottomIdx = -1;
   let calculatedIdx = -1;
   let useDistance = false;
 
-  if (topDist >= 0) {
-    fromTopIdx = Math.round(actualTopIdx + (topDist / 100) * totalWords);
+  if (loDist >= 0) {
+    fromTopIdx = Math.round(actualTopIdx + (loDist / 100) * totalWords);
     useDistance = true;
   }
 
-  if (bottomDist >= 0) {
-    fromBottomIdx = Math.round(actualBottomIdx - (bottomDist / 100) * totalWords);
+  if (hiDist >= 0) {
+    fromBottomIdx = Math.round(actualBottomIdx - (hiDist / 100) * totalWords);
     useDistance = true;
   }
 
@@ -189,8 +191,8 @@ export function computeBetweenleSuggestion(
   const wouldLandOnBound =
     fromTopIdx >= 0 &&
     fromBottomIdx >= 0 &&
-    (Math.round((fromTopIdx + fromBottomIdx) / 2) === topIdx ||
-      Math.round((fromTopIdx + fromBottomIdx) / 2) === bottomIdx);
+    (Math.round((fromTopIdx + fromBottomIdx) / 2) < boundTopIdx ||
+      Math.round((fromTopIdx + fromBottomIdx) / 2) > boundBottomIdx);
 
   if (fromTopIdx >= 0 && fromBottomIdx >= 0 && !distanceConflict && !wouldLandOnBound) {
     calculatedIdx = Math.round((fromTopIdx + fromBottomIdx) / 2);
@@ -206,8 +208,8 @@ export function computeBetweenleSuggestion(
     calculatedIdx = Math.max(boundTopIdx, Math.min(boundBottomIdx, calculatedIdx));
   }
 
-  const suggestionIdx = calculatedIdx >= 0 ? calculatedIdx : binaryIdx;
-  const suggestionWord = BETWEENLE_WORDS[suggestionIdx] ?? '';
+  const suggestionIdx = remaining === 0 ? -1 : calculatedIdx >= 0 ? calculatedIdx : binaryIdx;
+  const suggestionWord = suggestionIdx >= 0 ? (BETWEENLE_WORDS[suggestionIdx] ?? '') : '';
   const isSolved = remaining <= 1;
 
   return {
