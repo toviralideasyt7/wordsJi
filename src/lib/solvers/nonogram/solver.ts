@@ -497,7 +497,7 @@ export function solveNonogram(
       solution: grid, 
       solved: false, 
       steps, 
-      error: `Maximum backtracks (${maxBacktracks}) exceeded` 
+      error: 'This puzzle is too hard for the solver to finish — it may be unsolvable, or the clues may have a mistake. Double-check the clues and try again.'
     };
   }
 

@@ -14,7 +14,7 @@
     type GuessEntry,
     type MarveldleMode
   } from '$lib/marveldle/types';
-  import { recomputeMarveldle, type SuggestionScore } from '$lib/marveldle/solver';
+  import { filterCharacters, getSuggestions, type SuggestionScore } from '$lib/marveldle/solver';
 
   let { data } = $props();
 
@@ -27,27 +27,17 @@
   let guesses = $state<GuessEntry[]>([]);
   let remaining = $state<CharacterData[]>([]);
   let suggestions = $state<SuggestionScore[]>([]);
-  let poolError = $state('');
-  let loadToken = 0;
 
   async function loadMode(m: MarveldleMode) {
-    const token = ++loadToken;
     poolLoading = true;
-    poolError = '';
     resetAll(false);
     try {
-      const chars = await loadCharacters(m);
-      if (token !== loadToken) return; // a newer mode switch superseded this load
-      allChars = chars;
+      allChars = await loadCharacters(m);
       remaining = [...allChars];
     } catch (e) {
-      if (token !== loadToken) return;
       console.error('Failed to load character database', e);
-      allChars = [];
-      remaining = [];
-      poolError = 'The character database could not load. Check your connection and try again.';
     } finally {
-      if (token === loadToken) poolLoading = false;
+      poolLoading = false;
     }
   }
 
@@ -64,7 +54,6 @@
     searchQuery.trim().length < 2
       ? []
       : allChars
-          .filter((c) => !guesses.some((g) => g.character.id === c.id))
           .filter((c) => c.name.toLowerCase().includes(searchQuery.trim().toLowerCase()))
           .slice(0, 12)
   );
@@ -83,15 +72,12 @@
   function applyGuess() {
     if (!selected) return;
     guesses = [...guesses, { character: selected, tiles: tiles.map((t) => ({ ...t })) }];
-    ({ remaining, suggestions } = recomputeMarveldle(allChars, guesses));
+    const excluded = guesses.map((g) => g.character.id);
+    remaining = filterCharacters(allChars, guesses, excluded);
+    suggestions = getSuggestions(remaining, guesses, 15);
     selected = null;
     searchQuery = '';
     tiles = [];
-  }
-
-  function removeGuess(index: number) {
-    guesses = guesses.filter((_, i) => i !== index);
-    ({ remaining, suggestions } = recomputeMarveldle(allChars, guesses));
   }
 
   function resetAll(clearMode = true) {
@@ -106,12 +92,7 @@
 
   function tileHint(t: TileState): string {
     if (t.isNumeric) return 'Tap: untouched → exact → higher → lower';
-    if (t.isArray) return 'Tap: untouched → miss (none) → exact → partial';
-    return 'Tap: untouched → miss (none) → exact';
-  }
-
-  function tileColorLabel(t: TileState): string {
-    return t.color === 'unset' ? 'untouched' : t.color === 'none' ? 'miss (none)' : t.color;
+    return 'Tap: untouched → exact → partial';
   }
 </script>
 
@@ -126,6 +107,10 @@
   <meta property="og:url" content="https://wordauditor.com/marveldle-solver" />
   <meta property="og:image" content={data.meta.socialImage} />
   <meta property="og:site_name" content="WordAuditor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={data.meta.title} />
+  <meta name="twitter:description" content={data.meta.description} />
+  <meta name="twitter:image" content={data.meta.socialImage} />
 </svelte:head>
 
 <div class="min-h-screen bg-slate-50/60">
@@ -156,11 +141,6 @@
       <div class="mt-6 rounded-2xl bg-white p-10 text-center border border-slate-100 shadow-sm">
         <p class="text-slate-500">Loading the {mode === 'comics' ? 'Comics' : 'MCU'} character database…</p>
       </div>
-    {:else if poolError}
-      <div class="mt-6 rounded-2xl bg-rose-50 p-10 text-center border border-rose-200 shadow-sm" role="alert">
-        <p class="font-semibold text-rose-700">{poolError}</p>
-        <button onclick={() => void loadMode(mode)} class="mt-4 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-700">Retry</button>
-      </div>
     {:else}
       <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Step 1: pick the guess -->
@@ -170,11 +150,7 @@
           <input
             id="char-search"
             type="search"
-            value={searchQuery}
-            oninput={(event) => {
-              searchQuery = (event.currentTarget as HTMLInputElement).value;
-              if (selected && selected.name !== searchQuery) { selected = null; tiles = []; }
-            }}
+            bind:value={searchQuery}
             placeholder="Type a character name…"
             class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
           />
@@ -204,7 +180,7 @@
           <!-- Step 2: tiles -->
           {#if selected}
             <h2 class="mt-6 text-lg font-bold text-slate-900">2. Tile colors</h2>
-            <p class="text-xs text-slate-500 mt-1">Tap each tile to match the game board, including brown miss (none) tiles. Only untouched tiles are ignored.</p>
+            <p class="text-xs text-slate-500 mt-1">Tap each tile to match the game board. Untouched tiles are ignored.</p>
             <div class="mt-3 grid grid-cols-2 gap-2">
               {#each tiles as t, i}
                 <button
@@ -216,7 +192,7 @@
                 >
                   <span class="block text-[11px] font-bold uppercase tracking-wider opacity-90">{t.label}</span>
                   <span class="block text-sm font-semibold truncate">{formatTileValue(t)}</span>
-                  <span class="block text-[11px] opacity-80 capitalize">{tileColorLabel(t)}</span>
+                  <span class="block text-[11px] opacity-80 capitalize">{t.color === 'none' ? 'untouched' : t.color}</span>
                 </button>
               {/each}
             </div>
@@ -244,15 +220,12 @@
           {#if guesses.length > 0}
             <h3 class="mt-6 text-sm font-bold text-slate-900 uppercase tracking-wider">Guesses so far</h3>
             <ul class="mt-2 space-y-2">
-              {#each guesses as g, guessIndex}
+              {#each guesses as g}
                 <li class="rounded-lg bg-slate-50 border border-slate-100 p-3 text-sm">
-                  <div class="flex items-center justify-between gap-2">
-                    <p class="font-semibold text-slate-900">{g.character.name}</p>
-                    <button onclick={() => removeGuess(guessIndex)} class="text-xs font-semibold text-rose-600 hover:text-rose-700">Remove</button>
-                  </div>
+                  <p class="font-semibold text-slate-900">{g.character.name}</p>
                   <div class="mt-1.5 flex flex-wrap gap-1">
                     {#each g.tiles as t}
-                      {#if t.color !== 'unset'}
+                      {#if t.color !== 'none'}
                         <span
                           class="inline-block rounded px-1.5 py-0.5 text-[11px] font-bold text-white"
                           style="background-color: {getColorHex(t.color)}"
@@ -304,7 +277,7 @@
         <div class="space-y-3 text-slate-600 leading-relaxed">
           <p>Each guess you enter becomes a set of constraints: exact tiles must match, partial tiles must share at least one item, and the year tile in Comics mode gives a direction (higher or lower). Every character inconsistent with any constraint leaves the pool.</p>
           <p>Suggestions are ranked by information value. Characters whose gender, type or origin you have not probed yet score higher, because they split the pool along a fresh axis. Partial overlaps on species and powers score well too — they cut sharply when they hit.</p>
-          <p>Every tile state the game can show is enterable here, including the brown "no match" miss: tap a list or single-value tile once for miss, again for exact, and (list tiles only) again for partial. Only tiles you leave untouched are ignored, so enter every tile the game scored for the sharpest filtering.</p>
+          <p>One honest limitation, carried over from the original solver: tiles you leave untouched are ignored entirely. The real game's brown "no match" tiles are strong eliminations, but the original engine has no way to express them, so treat untouched tiles as "no information", not "miss".</p>
         </div>
       </section>
     {/if}
@@ -323,10 +296,10 @@
         <li>Set the mode first — Comics or MCU. The pools are different, and filtering the wrong pool gives confident, useless results.</li>
         <li>Play your guess in the real game and note every tile's color.</li>
         <li>Search for that character here and select them. The tile row fills in with that character's actual attributes.</li>
-        <li>Tap each tile to match your game board: untouched → miss (none) → exact → partial on list tiles; untouched → miss → exact on single-value tiles. The year tile cycles untouched → exact → higher → lower, for the arrow the game showed you.</li>
+        <li>Tap each tile to match your game board: untouched → exact → partial. The year tile keeps cycling to higher and lower, for the arrow the game showed you.</li>
         <li>Press <strong class="text-slate-800">Apply guess</strong>. The pool drops to the characters consistent with everything you entered, and ranked suggestions for your next guess appear.</li>
       </ol>
-      <p class="mt-3 text-slate-600 leading-relaxed">Enter the brown "no match" tiles too — they eliminate hard, and this solver applies them exactly: a miss on species or powers removes every character sharing any of your guess's entries. Only tiles you leave untouched are ignored.</p>
+      <p class="mt-3 text-slate-600 leading-relaxed">One limitation to play around: tiles you leave untouched are ignored by the filter rather than treated as a miss. A brown "no match" tile in the real game eliminates hard, so when a tile misses completely, the pool here can stay a little wider than the game board implies — the suggestions still rank by the constraints you did enter.</p>
     </section>
 
     <section class="mt-8 rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-100">
@@ -356,7 +329,7 @@
         </details>
         <details class="rounded-xl border border-slate-200 px-5 py-4">
           <summary class="font-semibold text-slate-900 cursor-pointer">Why is a character I guessed still in the pool?</summary>
-          <p class="mt-2 text-slate-600 leading-relaxed">Guessed characters are excluded automatically. If someone else you expected to vanish is still listed, one of the tiles you entered does not match your game board — most often a list tile set to exact that the game scored partial, or a miss tile left untouched instead of set to miss (none), since untouched tiles are ignored.</p>
+          <p class="mt-2 text-slate-600 leading-relaxed">Guessed characters are excluded automatically. If someone else you expected to vanish is still listed, one of the tiles you entered does not match your game board — most often a list tile set to exact that the game scored partial, or a tile left untouched, which the filter ignores.</p>
         </details>
         <details class="rounded-xl border border-slate-200 px-5 py-4">
           <summary class="font-semibold text-slate-900 cursor-pointer">Where can I check a past answer?</summary>

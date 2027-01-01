@@ -81,7 +81,9 @@
     updateCompactUi();
 
     const onKey = (event: KeyboardEvent) => {
-      if (!selectedPiece) return;
+      if (!selectedPiece || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
       const key = event.key.toLowerCase();
       if (key === 'r') rotateSelected();
       if (key === 'f') flipSelected();
@@ -97,6 +99,9 @@
       const pieceId = draggingPieceId;
       if (dropTarget && place(pieceId, dropTarget.row, dropTarget.col)) return;
       const moved = Math.hypot(event.clientX - dragStartX, event.clientY - dragStartY);
+      if (dropTarget && moved >= 12) {
+        message = placementFailureMessage(pieceId, dropTarget.row, dropTarget.col);
+      }
       const elapsed = performance.now() - dragStartTime;
       if (moved < 12 && elapsed < 600) {
         selectPiece(pieceId);
@@ -230,18 +235,36 @@
     return true;
   }
 
+  function placementFailureMessage(pieceId: string, row: number, col: number): string {
+    const piece = pieces.find((entry) => entry.id === pieceId);
+    if (!piece) return 'That piece cannot go there.';
+    const coverage = getCoverage(piece, row, col);
+    if (coverage.some((cell) => cell.row < 0 || cell.row >= BOARD_ROWS || cell.col < 0 || cell.col >= BOARD_COLS)) {
+      return `Piece ${piece.id} would hang off the board there. Tap a cell further from the edge, or rotate/flip the piece first — it is still selected.`;
+    }
+    return `Piece ${piece.id} overlaps a piece already on the board there. Pick an empty area, or rotate/flip it first — it is still selected.`;
+  }
+
   function clickCell(row: number, col: number): void {
     const current = board[row][col];
     if (current) removePiece(current, true);
-    else if (selectedPiece) place(selectedPiece, row, col);
+    else if (selectedPiece && !place(selectedPiece, row, col)) {
+      // K-invalid-silent: explain why the tap did nothing; keep piece selected.
+      message = placementFailureMessage(selectedPiece, row, col);
+    }
   }
 
   async function runTask(label: string, task: () => void): Promise<void> {
     message = label;
     isSolving = true;
     await new Promise((resolve) => window.setTimeout(resolve, 10));
-    task();
-    isSolving = false;
+    try {
+      task();
+    } catch {
+      message = 'Something went wrong while solving. Try Reset, then solve again.';
+    } finally {
+      isSolving = false;
+    }
   }
 
   async function checkBoard(): Promise<void> {
@@ -276,7 +299,8 @@
         if (found) {
           board = nextBoard;
           placedPieces = getPlaced(nextBoard);
-          message = `Hint: Placed ${piece.name}`;
+          gameWon = nextBoard.every((boardRow) => boardRow.every((cell) => cell !== null));
+          message = gameWon ? 'Congratulations! You solved it!' : `Hint: Placed ${piece.name}`;
           return;
         }
       }
@@ -488,7 +512,7 @@
         {/if}
 
         {#if message}
-          <div class={`rounded-2xl border px-4 py-4 text-center text-sm font-semibold shadow-lg ${gameWon ? 'border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-900/40 dark:bg-teal-950/20 dark:text-teal-300' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'}`}>
+          <div role="status" class={`rounded-2xl border px-4 py-4 text-center text-sm font-semibold shadow-lg ${gameWon ? 'border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-900/40 dark:bg-teal-950/20 dark:text-teal-300' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'}`}>
             {message}
           </div>
         {/if}

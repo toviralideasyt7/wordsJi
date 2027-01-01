@@ -13,12 +13,10 @@
   import {
     COLORS,
     COLOR_NAMES,
-    checkGuess,
-    getAllCombinations,
-    getCombinationTargetColor,
     getContrastColor,
     isValidHex,
     normalizeHex,
+    refineColorfleSuggestions,
     solveFromHexTopN,
     type SolveResult
   } from '$lib/colorfle';
@@ -36,6 +34,7 @@
     b: number;
   }
 
+  let mode = $state<0 | 1>(0); // 0 = normal (3 colours), 1 = hard (4 colours)
   let hexInput = $state('');
   let errorMessage = $state('');
   let suggestions = $state<SolveResult[]>([]);
@@ -120,9 +119,18 @@
     }
 
     errorMessage = '';
-    suggestions = solveFromHexTopN(normalizeHex(hexInput), 5);
+    suggestions = solveFromHexTopN(normalizeHex(hexInput), 5, mode);
     guesses = [];
     solved = false;
+  }
+
+  function setMode(nextMode: 0 | 1) {
+    if (mode === nextMode) return;
+    mode = nextMode;
+    guesses = [];
+    solved = false;
+    errorMessage = '';
+    suggestions = isValidHex(hexInput) ? solveFromHexTopN(normalizeHex(hexInput), 5, mode) : [];
   }
 
   function applyPickerColor() {
@@ -133,7 +141,10 @@
 
   function useSuggestion(result: SolveResult) {
     if (solved) return;
-    guesses = [...guesses, { colors: result.colors, feedback: [null, null, null] }];
+    guesses = [
+      ...guesses,
+      { colors: result.colors, feedback: result.colors.map(() => null) }
+    ];
     suggestions = [];
   }
 
@@ -152,10 +163,8 @@
     });
 
     guesses = updated;
-    const latest = updated[guessIndex];
-    if (latest.feedback.every((value) => value === 'green')) {
-      solved = true;
-    }
+    // CF-01: recompute, so cycling a swatch away from all-green clears Solved.
+    solved = updated.some((guess) => guess.feedback.every((value) => value === 'green'));
   }
 
   function refineSuggestions() {
@@ -163,28 +172,21 @@
       return;
     }
 
-    const possibilities = getAllCombinations(0).filter((candidate) =>
-      guesses.every((guess) => checkGuess(guess.colors, candidate, guess.feedback as Feedback[]))
+    const refined = refineColorfleSuggestions(
+      guesses.map((guess) => ({ colors: guess.colors, feedback: guess.feedback as Feedback[] })),
+      mode,
+      isValidHex(hexInput) ? normalizeHex(hexInput) : undefined,
+      5
     );
 
-    if (possibilities.length === 0) {
+    if (refined.length === 0) {
       errorMessage = 'No combinations matched the selected feedback. Double-check your colors and feedback.';
       suggestions = [];
       return;
     }
 
     errorMessage = '';
-    suggestions = possibilities.slice(0, 5).map((colors) => {
-      const target = getCombinationTargetColor(colors, 0);
-      return {
-        colors,
-        colorNames: colors.map((index) => COLOR_NAMES[index]),
-        colorHexes: colors.map((index) => COLORS[index]),
-        targetColor: target.rgb,
-        targetHex: target.hex,
-        similarity: 0
-      };
-    });
+    suggestions = refined;
   }
 
   function resetSolver() {
@@ -205,14 +207,14 @@
 
   const pageTitle = 'Colorfle Solver - Free Colorfle Helper Tool';
   const pageDescription =
-    'Use the Colorfle solver to match a target hex colour, test your Colorfle feedback, and narrow the correct three-colour combination in fewer attempts.';
+    'Use the Colorfle solver to match a target hex colour, test your Colorfle feedback, and narrow the correct three-colour (normal) or four-colour (hard) combination in fewer attempts.';
   const pageUrl = 'https://wordauditor.com/colorfle-solver';
   const pageImage = 'https://wordauditor.com/images/colorfle-solver.webp';
 </script>
 
 <svelte:head>
   <title>Colorfle Solver - Free Colorfle Helper Tool</title>
-  <meta name="description" content="Use the Colorfle solver to match a target hex colour, test your Colorfle feedback, and narrow the correct three-colour combination in fewer attempts." />
+  <meta name="description" content="Use the Colorfle solver to match a target hex colour, test your Colorfle feedback, and narrow the correct three-colour (normal) or four-colour (hard) combination in fewer attempts." />
   <meta name="keywords" content="colorfle solver, colorfle helper, colorfle answer, colorfle color solver" />
   <link rel="canonical" href="https://wordauditor.com/colorfle-solver" />
   <meta property="og:title" content="Colorfle Solver - Free Colorfle Helper Tool" />
@@ -245,9 +247,9 @@
       ]),
       generateHowToSchema('How to use the Colorfle solver', [
         { name: 'Enter the target hex', text: 'Type or paste the target hex code from Colorfle into the input field, or use the color picker to select it visually.' },
-        { name: 'Review suggestions', text: 'Click Solve to see the top 5 three-color combinations that produce the closest match to your target.' },
+        { name: 'Review suggestions', text: 'Pick Normal (3 colours) or Hard (4 colours), then click Solve to see the top 5 combinations that produce the closest match to your target.' },
         { name: 'Use a suggestion as a guess', text: 'Click "Use This" on any suggestion to add it as a guess. Then set the feedback colors (green, yellow, gray) for each source color by clicking the swatches.' },
-        { name: 'Refine with feedback', text: 'After setting feedback on all three colors, click Refine. The solver filters out combinations that contradict your feedback and shows updated suggestions.' }
+        { name: 'Refine with feedback', text: 'After setting feedback on every color, click Refine. The solver filters out combinations that contradict your feedback and shows updated suggestions.' }
       ])
     ]
   }), ['FAQPage', 'HowTo'])}</script>`}
@@ -263,7 +265,7 @@
     <div class="rounded-[2rem] border border-white/10 bg-slate-900 px-6 py-8 text-center space-y-4">
       <p class="inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Color Puzzle Solver</p>
       <h1 class="text-4xl font-black text-white sm:text-5xl">Colorfle Solver</h1>
-      <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Paste your target hex or use the color picker to get matching three-color combinations. Refine with green, yellow, and gray feedback.</p>
+      <p class="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">Paste your target hex or use the color picker to get matching three-color combinations in normal mode, or four-color combinations in hard mode. Refine with green, yellow, and gray feedback.</p>
     </div>
   </section>
 
@@ -279,6 +281,12 @@
             <button type="button" class="rounded-xl bg-pink-600 px-5 py-3 text-sm font-semibold text-white hover:bg-pink-500" onclick={handleSolveHex}>Solve</button>
           </div>
           <p class="mt-2 text-sm text-slate-500">You can enter a hex with or without the leading #.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Colorfle mode">
+            <button type="button" aria-pressed={mode === 0} class="rounded-xl px-4 py-2 text-sm font-semibold {mode === 0 ? 'bg-pink-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}" onclick={() => setMode(0)}>Normal · 3 colours</button>
+            <button type="button" aria-pressed={mode === 1} class="rounded-xl px-4 py-2 text-sm font-semibold {mode === 1 ? 'bg-pink-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}" onclick={() => setMode(1)}>Hard · 4 colours</button>
+            <button type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200" onclick={resetSolver}>Reset</button>
+          </div>
+          <p class="mt-2 text-sm text-slate-500">{mode === 1 ? 'Hard mixes four colours at 40% / 30% / 20% / 10%.' : 'Normal mixes three colours at 50% / 34% / 16%.'}</p>
           {#if errorMessage}
             <p class="mt-3 text-sm font-medium text-rose-600">{errorMessage}</p>
           {/if}
@@ -406,7 +414,7 @@
 
             {#each guesses as guess, guessIndex}
               <div class="rounded-2xl border border-slate-200 p-4">
-                <div class="grid grid-cols-3 gap-4">
+                <div class="grid gap-4 {guess.colors.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}">
                   {#each guess.colors as colorIndex, colorIndexPosition}
                     <button type="button" class="rounded-2xl border border-slate-200 p-3 text-center" onclick={() => cycleFeedback(guessIndex, colorIndexPosition)}>
                       <div class="mx-auto h-16 w-16 rounded-2xl border border-slate-200" style={`background:${COLORS[colorIndex]}`}></div>
@@ -423,7 +431,7 @@
         {#if solved}
           <div class="rounded-2xl border border-teal-300 bg-teal-50 p-5">
             <p class="text-lg font-black text-teal-800">Solved.</p>
-            <p class="mt-2 text-sm text-teal-700">The latest feedback indicates the current suggestion is the exact Colorfle answer.</p>
+            <p class="mt-2 text-sm text-teal-700">The feedback indicates this guess is the exact Colorfle answer. Change any swatch and this banner clears.</p>
           </div>
         {/if}
       </article>

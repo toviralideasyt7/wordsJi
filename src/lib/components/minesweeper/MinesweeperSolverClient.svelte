@@ -5,6 +5,7 @@
     cloneBoard,
     countFlaggedMinesInBoard,
     createInitialBoard,
+    isEditableEventTarget,
     solveMinesweeperJS,
   } from '$lib/minesweeper/solver';
   import { NUMBER_COLORS, type Cell, type SelectedTool, type SolverResult } from '$lib/minesweeper/types';
@@ -32,6 +33,10 @@
   onMount(() => {
     const onResize = () => updateCellSize();
     const onKeyDown = (event: KeyboardEvent) => {
+      // MS-01: never hijack typing in the width/height/mines inputs (or any
+      // form field) — 'r' must not reset, Backspace/digits must not switch tool.
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isEditableEventTarget(event.target)) return;
       const key = event.key;
       if (key >= '0' && key <= '8') {
         selectedTool = key as SelectedTool;
@@ -65,7 +70,8 @@
   });
 
   function clampDimension(value: number): number {
-    return Math.min(30, Math.max(5, value || 5));
+    // Engine handles small boards fine; allow down to 3x3 (was 5).
+    return Math.min(30, Math.max(3, value || 3));
   }
 
   function clampMines(value: number): number {
@@ -89,11 +95,26 @@
   }
 
   function setWidthValue(value: string): void {
-    width = clampDimension(parseInt(value, 10));
+    const parsed = parseInt(value, 10);
+    if (Number.isFinite(parsed)) width = clampDimension(parsed);
   }
 
   function setHeightValue(value: string): void {
-    height = clampDimension(parseInt(value, 10));
+    const parsed = parseInt(value, 10);
+    if (Number.isFinite(parsed)) height = clampDimension(parsed);
+  }
+
+  // MS-04: committed size changes resize the board (keeping the overlapping
+  // cells) instead of silently desyncing until Reset Board.
+  function applyBoardSize(): void {
+    const next = createInitialBoard(width, height);
+    for (let y = 0; y < Math.min(height, board.length); y += 1) {
+      for (let x = 0; x < Math.min(width, board[y].length); x += 1) {
+        next[y][x] = { ...board[y][x] };
+      }
+    }
+    applyBoardChange(next);
+    updateCellSize();
   }
 
   function setMineValue(value: string): void {
@@ -122,7 +143,7 @@
     const nextBoard = cloneBoard(board);
     const cell = nextBoard[y][x];
 
-    if (cell.state === 'greenFlag' || cell.state === 'safe') return;
+    if ((cell.state === 'greenFlag' || cell.state === 'safe') && selectedTool !== 'clear') return;
 
     if (selectedTool === 'clear') {
       cell.state = 'hidden';
@@ -150,7 +171,7 @@
     const nextBoard = cloneBoard(board);
     const cell = nextBoard[y][x];
 
-    if (cell.state === 'greenFlag' || cell.state === 'safe') return;
+    if (cell.state === 'greenFlag' || cell.state === 'safe' || cell.state === 'revealed') return;
 
     if (cell.state === 'flagged') {
       cell.state = 'hidden';
@@ -188,6 +209,11 @@
   }
 
   function updateMessageFromResult(result: SolverResult, allMoves = false): void {
+    if (result.inconsistent) {
+      message =
+        'This board cannot be right: a number has more flags around it than its value, or needs more mines than it has hidden neighbours. Check the numbers and flags you entered.';
+      return;
+    }
     if (result.safeCells.length > 0 || result.mineCells.length > 0) {
       const parts: string[] = [];
       if (result.safeCells.length > 0) {
@@ -196,7 +222,11 @@
       if (result.mineCells.length > 0) {
         parts.push(`${result.mineCells.length} mine${result.mineCells.length > 1 ? 's' : ''} found${allMoves ? '' : ' (red flags)'}`);
       }
-      message = `${allMoves ? 'All moves found! ' : ''}${parts.join(' | ')}. Replace green flags with actual numbers and solve again!`;
+      message = `${allMoves ? 'All moves found! ' : ''}${parts.join(' | ')}. Replace green flags with actual numbers and solve again!${
+        !allMoves && result.probabilityCells.length > 0
+          ? ` Cells marked "?" are the safest guesses for the rest.`
+          : ''
+      }`;
       return;
     }
 
@@ -225,15 +255,15 @@
     message = 'Finding all possible moves...';
 
     let currentBoard = cloneBoard(board);
-    let totalSafe = 0;
-    let totalMineHits = 0;
+    const safeSeen = new Set<string>();
+    const mineSeen = new Set<string>();
 
     for (let iteration = 0; iteration < 50; iteration += 1) {
       const result = solveMinesweeperJS(currentBoard, mines);
       if (result.safeCells.length === 0 && result.mineCells.length === 0) break;
 
-      totalSafe += result.safeCells.length;
-      totalMineHits += result.mineCells.length;
+      for (const [x, y] of result.safeCells) safeSeen.add(`${x},${y}`);
+      for (const [x, y] of result.mineCells) mineSeen.add(`${x},${y}`);
       currentBoard = applySolverResult(currentBoard, result);
       await new Promise((resolve) => window.setTimeout(resolve, 5));
     }
@@ -241,8 +271,8 @@
     applyBoardChange(currentBoard);
     updateMessageFromResult(
       {
-        safeCells: Array.from({ length: totalSafe }, () => [0, 0] as [number, number]),
-        mineCells: Array.from({ length: totalMineHits }, () => [0, 0] as [number, number]),
+        safeCells: Array.from({ length: safeSeen.size }, () => [0, 0] as [number, number]),
+        mineCells: Array.from({ length: mineSeen.size }, () => [0, 0] as [number, number]),
         probabilityCells: [],
       },
       true
@@ -335,10 +365,11 @@
               <span class="text-xs text-slate-300">Width:</span>
               <input
                 type="number"
-                min="5"
+                min="3"
                 max="30"
                 value={width}
                 oninput={handleWidthInput}
+                onchange={applyBoardSize}
                 class="w-14 rounded border border-white/20 bg-white/10 px-2 py-1 text-sm text-white outline-none ring-0 focus:border-indigo-400"
               />
             </label>
@@ -346,10 +377,11 @@
               <span class="text-xs text-slate-300">Height:</span>
               <input
                 type="number"
-                min="5"
+                min="3"
                 max="30"
                 value={height}
                 oninput={handleHeightInput}
+                onchange={applyBoardSize}
                 class="w-14 rounded border border-white/20 bg-white/10 px-2 py-1 text-sm text-white outline-none ring-0 focus:border-indigo-400"
               />
             </label>
@@ -371,6 +403,7 @@
             >
               Reset Board
             </button>
+            <span class="text-xs text-slate-400">Board size 3–30 each way; changing it keeps overlapping cells.</span>
           </div>
         </div>
       </div>

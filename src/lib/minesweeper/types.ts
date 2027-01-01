@@ -24,6 +24,9 @@ export interface SolverResult {
   safeCells: Array<[number, number]>;
   mineCells: Array<[number, number]>;
   probabilityCells: Array<[number, number, number]>;
+  /** A revealed number cannot be satisfied (more flags than the number, or
+   * more mines needed than hidden neighbours) — entered board is wrong. */
+  inconsistent?: boolean;
 }
 
 export const NUMBER_COLORS: Record<number, string> = {

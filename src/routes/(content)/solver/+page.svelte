@@ -35,7 +35,7 @@
     { name: 'Light Out Solver', href: '/light-out-solver', description: 'Interactive Lights Out solver with linked toggle mode, edit mode, and optimal step cards.', color: 'bg-teal-600', icon: 'Lo' },
     { name: 'Phoodle Solver', href: '/phoodle-solver', description: 'WASM-powered Phoodle helper with the same standalone food-word solving logic.', color: 'bg-orange-600', icon: 'Ph' },
     { name: 'Minesweeper Solver', href: '/minesweeper-solver', description: 'Online Minesweeper solver with board editing, safe move detection, and mine probability hints.', color: 'bg-indigo-600', icon: 'Ms', isPopular: true },
-    { name: 'Thirdle Solver', href: '/spotle-wordle-solver', description: '3-letter Wordle-style solver with fast clue filtering and ranked next guesses. Now part of the Spotle Wordle solver page.', color: 'bg-lime-600', icon: 'Th' },
+    { name: 'Thirdle Solver', href: '/spotle-wordle-solver?game=thirdle', description: '3-letter Wordle-style solver with fast clue filtering and ranked next guesses. Opens the Spotle Wordle solver page in Thirdle mode.', color: 'bg-lime-600', icon: 'Th' },
     { name: 'Hardle Solver', href: '/hardle-solver', description: 'Variant solver where green and yellow clue roles can swap.', color: 'bg-red-600', icon: 'Hd' },
     { name: 'Warmle Solver', href: '/warmle-solver', description: 'Alphabet-distance Wordle solver with adjustable Warmle distance.', color: 'bg-amber-600', icon: 'Wa' },
     { name: 'Woodle Solver', href: '/woodle-solver', description: 'Count-based Wordle helper with exact and misplaced totals.', color: 'bg-stone-600', icon: 'Wd' },
@@ -74,7 +74,7 @@
       hrefs: [
         ...wordleLengthSolvers.map((s) => s.href),
         '/hardle-solver', '/fibble-solver', '/xordle-solver', '/dordle-solver', '/quordle-solver',
-        '/octordle-solver', '/spotle-wordle-solver', '/warmle-solver', '/woodle-solver', '/w-peaks-solver'
+        '/octordle-solver', '/spotle-wordle-solver', '/spotle-wordle-solver?game=thirdle', '/warmle-solver', '/woodle-solver', '/w-peaks-solver'
       ]
     },
     {

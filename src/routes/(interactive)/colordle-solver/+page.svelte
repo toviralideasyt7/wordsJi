@@ -13,11 +13,11 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
     stripStructuredDataTypes,
     generateWebPageSchema
   } from '$lib/seo';
-  import type { ColorData } from '$lib/colordle';
+  import type { ColorData, NearMissCandidate } from '$lib/colordle';
 
   type ColordleRuntime = Pick<
     typeof import('$lib/colordle'),
-    'getAllColors' | 'getUniqueTargetColors' | 'findBestCandidates'
+    'getAllColors' | 'getUniqueTargetColors' | 'findBestCandidates' | 'findNearMissCandidates' | 'rankColorSuggestions'
   >;
 
   let colordleRuntimePromise: Promise<ColordleRuntime> | null = null;
@@ -25,6 +25,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
   // State
   let allColors = $state<ColorData[]>([]);
   let candidates = $state<ColorData[]>([]);
+  let nearMisses = $state<NearMissCandidate[]>([]);
   let history = $state<{ guess: ColorData; percent: number }[]>([]);
 
   let guessInput = $state('');
@@ -47,7 +48,9 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
       colordleRuntimePromise = import('$lib/colordle').then((module) => ({
         getAllColors: module.getAllColors,
         getUniqueTargetColors: module.getUniqueTargetColors,
-        findBestCandidates: module.findBestCandidates
+        findBestCandidates: module.findBestCandidates,
+        findNearMissCandidates: module.findNearMissCandidates,
+        rankColorSuggestions: module.rankColorSuggestions
       }));
     }
 
@@ -80,17 +83,21 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
   }
 
   let suggestions = $derived.by(() => {
-    if (guessInput.length < 2 || selectedGuess?.name === guessInput) return [];
-    const lowerInput = guessInput.toLowerCase();
-    const matches: ColorData[] = [];
-    for (const c of allColors) {
-      if (c.name.toLowerCase().includes(lowerInput)) {
-        matches.push(c);
-        if (matches.length >= 20) break;
-      }
-    }
-    return matches;
+    if (guessInput.trim().length < 2 || selectedGuess?.name === guessInput || !colordleRuntime) return [];
+    // CD-02: exact name (e.g. "Red" for "red") ranks first.
+    return colordleRuntime.rankColorSuggestions(allColors, guessInput, 20);
   });
+
+  function recomputeCandidates() {
+    if (!colordleRuntime) return;
+    const allTargets = colordleRuntime.getUniqueTargetColors();
+    candidates = history.length === 0 ? allTargets : colordleRuntime.findBestCandidates(allTargets, history);
+    // CD-01: zero exact matches -> closest near-misses, not a dead end.
+    nearMisses =
+      candidates.length === 0 && history.length > 0
+        ? colordleRuntime.findNearMissCandidates(allTargets, history, 12)
+        : [];
+  }
 
   function handleAddStep() {
     if (processing) return;
@@ -111,12 +118,19 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
       filterHint = 'Enter a valid percentage between 0 and 100.';
       return;
     }
+    const duplicate = history.find((item) => item.guess.name === selectedGuess?.name);
+    if (duplicate) {
+      filterHint =
+        duplicate.percent === percent
+          ? `${selectedGuess.name} at ${percent}% is already in your guess history.`
+          : `${selectedGuess.name} is already in your history at ${duplicate.percent}%. Remove that entry first if the percentage was wrong.`;
+      return;
+    }
     filterHint = '';
     processing = true;
     const newHistoryItem = { guess: selectedGuess, percent };
     history = [...history, newHistoryItem];
-    const allTargets = colordleRuntime.getUniqueTargetColors();
-    candidates = colordleRuntime.findBestCandidates(allTargets, history);
+    recomputeCandidates();
     guessInput = '';
     percentageInput = '';
     selectedGuess = null;
@@ -127,6 +141,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
   function handleReset() {
     if (!colordleRuntime) return;
     history = [];
+    nearMisses = [];
     candidates = colordleRuntime.getUniqueTargetColors();
     guessInput = '';
     percentageInput = '';
@@ -143,12 +158,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
   function handleRemoveHistoryItem(idx: number) {
     if (!colordleRuntime) return;
     history = history.filter((_: any, i: number) => i !== idx);
-    const allTargets = colordleRuntime.getUniqueTargetColors();
-    if (history.length === 0) {
-      candidates = allTargets;
-    } else {
-      candidates = colordleRuntime.findBestCandidates(allTargets, history);
-    }
+    recomputeCandidates();
   }
 
   function handleGuessInput(value: string) {
@@ -487,13 +497,38 @@ const jsonLdSchema = JSON.stringify({
 
             <div class="flex-1 overflow-y-auto max-h-[700px] pr-1">
               {#if candidates.length === 0}
-                <div class="h-48 flex flex-col items-center justify-center text-center">
-                  <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4"><span class="w-8 h-8 rounded-full border-2 border-slate-300 block"></span></div>
-                  <p class="text-slate-500 font-medium">No matching colors found</p>
-                  <p class="text-sm text-slate-400 mt-1">Double-check your percentages or reset to start over</p>
+                <div class="flex flex-col items-center text-center py-6">
+                  <p class="text-slate-700 font-semibold">No color matches those percentages exactly</p>
+                  <p class="text-sm text-slate-500 mt-2 max-w-md">
+                    The solver matches within ±0.02%, so a rounded or mistyped percentage can
+                    rule out the real answer. Check the percentages in your guess history
+                    (remove an entry with ✕ to re-enter it), or try one of the closest
+                    near-misses below — ranked by how far their calculated % is from what you entered.
+                  </p>
                   <button onclick={handleReset} class="mt-4 text-sm font-semibold text-teal-600 hover:text-pink-700 flex items-center gap-1">
                     ↻ Reset Solver
                   </button>
+                  {#if nearMisses.length > 0}
+                    <div class="mt-6 w-full text-left">
+                      <h3 class="text-sm font-bold text-slate-700 mb-3">Closest near-misses</h3>
+                      <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
+                        {#each nearMisses as miss}
+                          <button
+                            onclick={() => handleSelectFromSuggestion(miss.color)}
+                            class="group bg-white border border-amber-200 hover:border-teal-300 rounded-xl p-3 cursor-pointer transition-all hover:shadow-lg text-left"
+                          >
+                            <div class="w-full aspect-square rounded-lg mb-2.5 shadow-inner border border-black/5" style="background-color: {miss.color.hex}"></div>
+                            <div class="text-sm font-semibold truncate text-center text-slate-800">{miss.color.name}</div>
+                            <div class="text-xs text-center text-slate-400 font-mono mt-0.5">{miss.color.hex}</div>
+                            <div class="text-xs text-center text-amber-700 mt-1">
+                              off by {miss.totalError.toFixed(2)} pts total
+                              ({miss.calculatedPercents.map((v) => v.toFixed(2) + '%').join(', ')})
+                            </div>
+                          </button>
+                        {/each}
+                      </div>
+                    </div>
+                  {/if}
                 </div>
               {:else}
                 <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">

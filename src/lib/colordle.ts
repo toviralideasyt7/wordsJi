@@ -86,11 +86,8 @@ export const resolveTargetColors = (targetNames: string[]): ColorData[] => {
         if (match) {
             orderedTargets.push(match);
         } else {
+            // CD-02: a missing target must not enter the pool as fake black.
             console.warn(`Colordle Target Missing in Library: ${name}`);
-            orderedTargets.push({
-                name: name,
-                hex: '#000000'
-            });
         }
     }
 
@@ -209,4 +206,76 @@ export const findBestCandidates = (
             return Math.abs(calculatedPercent - g.percent) < 0.02;
         });
     });
+};
+
+export interface NearMissCandidate {
+    color: ColorData;
+    /** Sum of |calculated % - entered %| across all guesses (percentage points). */
+    totalError: number;
+    maxError: number;
+    calculatedPercents: number[];
+}
+
+/** CD-01: when no candidate matches within the strict ±0.02% tolerance
+ * (rounded/mistyped percentage), rank the closest candidates by total error
+ * instead of dead-ending at zero. */
+export const findNearMissCandidates = (
+    candidates: ColorData[],
+    guesses: { guess: ColorData; percent: number }[],
+    limit = 12
+): NearMissCandidate[] => {
+    if (guesses.length === 0) return [];
+    const guessRgbs = guesses.map((g) => hexToRgb(g.guess.hex));
+    const scored: NearMissCandidate[] = [];
+
+    for (const candidate of candidates) {
+        const candidateRgb = hexToRgb(candidate.hex);
+        if (!candidateRgb) continue;
+        let totalError = 0;
+        let maxError = 0;
+        const calculatedPercents: number[] = [];
+        let valid = true;
+        for (let i = 0; i < guesses.length; i += 1) {
+            const guessRgb = guessRgbs[i];
+            if (!guessRgb) { valid = false; break; }
+            const calculated = colorDiff(candidateRgb, guessRgb);
+            calculatedPercents.push(calculated);
+            const error = Math.abs(calculated - guesses[i].percent);
+            totalError += error;
+            if (error > maxError) maxError = error;
+        }
+        if (valid) scored.push({ color: candidate, totalError, maxError, calculatedPercents });
+    }
+
+    return scored.sort((a, b) => a.totalError - b.totalError).slice(0, limit);
+};
+
+/** CD-02: exact name first, then prefix, then word-prefix, then substring;
+ * shorter names first inside a tier. Typing "red" surfaces "Red" first
+ * instead of burying it past the first 20 substring matches. */
+export const rankColorSuggestions = (
+    colors: ColorData[],
+    query: string,
+    limit = 20
+): ColorData[] => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const tier = (name: string): number => {
+        const n = name.toLowerCase();
+        if (n === q) return 0;
+        if (n.startsWith(q)) return 1;
+        if (n.split(/\s+/).some((word) => word.startsWith(q))) return 2;
+        if (n.includes(q)) return 3;
+        return -1;
+    };
+    return colors
+        .map((color) => ({ color, tier: tier(color.name) }))
+        .filter((entry) => entry.tier >= 0)
+        .sort((a, b) =>
+            a.tier - b.tier ||
+            a.color.name.length - b.color.name.length ||
+            a.color.name.localeCompare(b.color.name)
+        )
+        .slice(0, limit)
+        .map((entry) => entry.color);
 };

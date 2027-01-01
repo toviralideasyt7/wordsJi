@@ -41,6 +41,20 @@
     { label: 'Z', value: selectedZ }
   ]);
 
+  // TM-01: the three whiteboard symbols are different glyphs, so picking the
+  // same value twice (which can also make code 2 negative) is a misread.
+  const duplicateWarning = $derived.by(() => {
+    const picked = selections.filter((sel) => sel.value !== null);
+    for (let i = 0; i < picked.length; i += 1) {
+      for (let j = i + 1; j < picked.length; j += 1) {
+        if (picked[i].value === picked[j].value) {
+          return `You picked the same symbol (value ${picked[i].value}) for both ${picked[i].label} and ${picked[j].label}. In the game the three whiteboard symbols are all different, so one of these is probably misread — double-check the glyphs before using the codes.`;
+        }
+      }
+    }
+    return null;
+  });
+
   function select(label: 'X' | 'Y' | 'Z', value: number) {
     if (label === 'X') selectedX = value;
     else if (label === 'Y') selectedY = value;
@@ -123,6 +137,19 @@
         </div>
       {/each}
     </div>
+
+    {#if duplicateWarning}
+      <div class="rounded-2xl border border-amber-500/50 bg-amber-950/60 px-6 py-4 text-sm font-medium text-amber-200" role="alert">
+        {duplicateWarning}
+        {#if codes && codes.code2 < 0}
+          That is also why the second code below is negative ({codes.code2}) — a real code is never negative.
+        {/if}
+      </div>
+    {:else if codes && codes.code2 < 0}
+      <div class="rounded-2xl border border-amber-500/50 bg-amber-950/60 px-6 py-4 text-sm font-medium text-amber-200" role="alert">
+        The second code came out negative ({codes.code2}), which a real terminal code never is — one of the symbols is probably misread. Double-check X, Y and Z against the whiteboard.
+      </div>
+    {/if}
 
     <!-- Progress -->
     {#if !allSelected}

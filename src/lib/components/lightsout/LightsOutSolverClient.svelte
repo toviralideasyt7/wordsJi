@@ -9,62 +9,64 @@
     toggleCellBitboard
   } from '$lib/lights-out/solver';
 
-  let gridSize = 5;
-  let bitboard = 0;
-  let editMode = false;
-  let solution: number[] | null | undefined = undefined;
-  let pingingCells = new Set<number>();
+  let gridSize = $state(5);
+  let bitboard = $state(0);
+  let editMode = $state(false);
+  let solution = $state<number[] | null | undefined>(undefined);
+  let pingingCells = $state(new Set<number>());
   let animationToken = 0;
   let solutionSection: HTMLElement | null = null;
 
-  $: stepBoards = buildStepBoards(bitboard, solution ?? null, gridSize);
-  $: boardIndices = Array.from({ length: gridSize * gridSize }, (_, index) => index);
+  const stepBoards = $derived(buildStepBoards(bitboard, solution ?? null, gridSize));
+  const boardIndices = $derived(Array.from({ length: gridSize * gridSize }, (_, index) => index));
 
-  $: {
+  $effect(() => {
+    const currentSolution = solution;
     animationToken += 1;
     const token = animationToken;
 
-    if (!browser || !solution || solution.length === 0) {
+    if (!browser || !currentSolution || currentSolution.length === 0) {
       pingingCells = new Set();
-    } else {
-      pingingCells = new Set([solution[0]]);
-      const interval = 600 / solution.length;
-      const pingingSequence = [solution[0]];
-      let stepIndex = 1;
-      let donePause = true;
+      return;
+    }
 
-      const animate = () => {
-        if (token !== animationToken) {
+    pingingCells = new Set([currentSolution[0]]);
+    const interval = 600 / currentSolution.length;
+    const pingingSequence = [currentSolution[0]];
+    let stepIndex = 1;
+    let donePause = true;
+
+    const animate = () => {
+      if (token !== animationToken) {
+        return;
+      }
+
+      if (stepIndex === currentSolution.length) {
+        if (pingingSequence.length === 0) {
+          pingingCells = new Set();
           return;
         }
 
-        if (stepIndex === solution!.length) {
-          if (pingingSequence.length === 0) {
-            pingingCells = new Set();
-            return;
-          }
-
-          if (donePause) {
-            donePause = false;
-            window.setTimeout(animate, interval * 10);
-            return;
-          }
-
-          pingingSequence.shift();
-          pingingCells = new Set(pingingSequence);
-          window.setTimeout(animate, interval);
+        if (donePause) {
+          donePause = false;
+          window.setTimeout(animate, interval * 10);
           return;
         }
 
-        pingingSequence.push(solution![stepIndex]);
-        stepIndex += 1;
+        pingingSequence.shift();
         pingingCells = new Set(pingingSequence);
         window.setTimeout(animate, interval);
-      };
+        return;
+      }
 
+      pingingSequence.push(currentSolution[stepIndex]);
+      stepIndex += 1;
+      pingingCells = new Set(pingingSequence);
       window.setTimeout(animate, interval);
-    }
-  }
+    };
+
+    window.setTimeout(animate, interval);
+  });
 
   function handleGridSizeChange(event: Event) {
     gridSize = Number((event.currentTarget as HTMLSelectElement).value);
@@ -179,7 +181,8 @@
                     class={`lights-cell ${isLit ? 'is-lit' : 'is-unlit'} ${isPinging ? 'is-pinging' : ''}`}
                     onclick={() => handleCellClick(Math.floor(index / gridSize), index % gridSize)}
                     type="button"
-                    aria-label={`Cell ${index + 1}`}
+                    aria-label={`Cell ${index + 1}, row ${Math.floor(index / gridSize) + 1} column ${(index % gridSize) + 1}, ${isLit ? 'on' : 'off'}`}
+                    aria-pressed={isLit}
                   ></button>
                 {/each}
               </div>

@@ -133,12 +133,15 @@ export function yccToRgb(ycc: YCC): RGB {
   };
 }
 
+const PALETTE_RGB: RGB[] = COLORS.map((hex) => hexToRgb(hex));
+const PALETTE_YCC: YCC[] = PALETTE_RGB.map((rgb) => rgbToYcc(rgb));
+
 export function mixColors(colorIndices: number[], mode = 0): RGB {
   const weights = WEIGHTS[mode];
   const yccMix: YCC = { r: 0, y: 0, b: 0 };
 
   for (let i = 0; i < colorIndices.length; i += 1) {
-    const converted = rgbToYcc(hexToRgb(COLORS[colorIndices[i]]));
+    const converted = PALETTE_YCC[colorIndices[i]];
     yccMix.r += converted.r * weights[i];
     yccMix.y += converted.y * weights[i];
     yccMix.b += converted.b * weights[i];
@@ -152,7 +155,7 @@ export function mixColors(colorIndices: number[], mode = 0): RGB {
   const rgbMix: RGB = { r: 0, g: 0, b: 0 };
 
   for (let i = 0; i < colorIndices.length; i += 1) {
-    const converted = hexToRgb(COLORS[colorIndices[i]]);
+    const converted = PALETTE_RGB[colorIndices[i]];
     rgbMix.r += converted.r * weights[i];
     rgbMix.g += converted.g * weights[i];
     rgbMix.b += converted.b * weights[i];
@@ -297,34 +300,81 @@ export function getCombinationTargetColor(combo: number[], mode = 0) {
   return { rgb, hex: rgbToHex(rgb) };
 }
 
-let solveTable: SolveResult[] | null = null;
-
-function getSolveTable(): SolveResult[] {
-  if (solveTable) return solveTable;
-
-  solveTable = getAllCombinations(0).map((combo) => {
-    const target = mixColors(combo, 0);
-    return {
-      colors: combo,
-      colorNames: combo.map((index) => COLOR_NAMES[index]),
-      colorHexes: combo.map((index) => COLORS[index]),
-      targetColor: target,
-      targetHex: rgbToHex(target),
-      similarity: 0
-    };
-  });
-
-  return solveTable;
+interface SolveTableEntry {
+  colors: number[];
+  targetColor: RGB;
+  targetHex: string;
+  targetYcc: YCC;
 }
 
+const solveTables: Record<number, SolveTableEntry[] | null> = { 0: null, 1: null };
 
-export function solveFromHexTopN(hex: string, limit = 5): SolveResult[] {
-  const inputRgb = hexToRgb(hex);
-  return getSolveTable()
-    .map((entry) => ({
-      ...entry,
-      similarity: colorSimilarityYCC(inputRgb, entry.targetColor)
-    }))
+function getSolveTable(mode = 0): SolveTableEntry[] {
+  const cached = solveTables[mode];
+  if (cached) return cached;
+
+  // Hard mode has 116,280 ordered mixes: keep entries lean (names/hexes are
+  // derived only for the handful returned) and precompute YCC once.
+  const table = getAllCombinations(mode).map((combo) => {
+    const target = mixColors(combo, mode);
+    return { colors: combo, targetColor: target, targetHex: rgbToHex(target), targetYcc: rgbToYcc(target) };
+  });
+
+  solveTables[mode] = table;
+  return table;
+}
+
+/** mode 0 = normal (3 colours, 50/34/16), mode 1 = hard (4 colours, 40/30/20/10). */
+export function solveFromHexTopN(hex: string, limit = 5, mode = 0): SolveResult[] {
+  const inputYcc = rgbToYcc(hexToRgb(hex));
+  const maxDistance = Math.sqrt(3 * 255 ** 2);
+  const top: Array<{ entry: SolveTableEntry; similarity: number }> = [];
+
+  for (const entry of getSolveTable(mode)) {
+    const distance = Math.sqrt(
+      (inputYcc.r - entry.targetYcc.r) ** 2 +
+        (inputYcc.y - entry.targetYcc.y) ** 2 +
+        (inputYcc.b - entry.targetYcc.b) ** 2
+    );
+    const similarity = Math.round((1 - distance / maxDistance) * 1000) / 10;
+    if (top.length >= limit && similarity <= top[top.length - 1].similarity) continue;
+    const at = top.findIndex((item) => similarity > item.similarity);
+    top.splice(at === -1 ? top.length : at, 0, { entry, similarity });
+    if (top.length > limit) top.pop();
+  }
+
+  return top.map(({ entry, similarity }) => ({
+    colors: entry.colors,
+    colorNames: entry.colors.map((index) => COLOR_NAMES[index]),
+    colorHexes: entry.colors.map((index) => COLORS[index]),
+    targetColor: entry.targetColor,
+    targetHex: entry.targetHex,
+    similarity
+  }));
+}
+
+/** Combinations consistent with every guess/feedback, ranked by similarity
+ * to the target hex when one is known (was: arbitrary first-5, similarity 0). */
+export function refineColorfleSuggestions(
+  guesses: Array<{ colors: number[]; feedback: string[] }>,
+  mode = 0,
+  targetHex?: string,
+  limit = 5
+): SolveResult[] {
+  const inputRgb = targetHex ? hexToRgb(targetHex) : null;
+  return getAllCombinations(mode)
+    .filter((candidate) => guesses.every((guess) => checkGuess(guess.colors, candidate, guess.feedback)))
+    .map((colors) => {
+      const target = mixColors(colors, mode);
+      return {
+        colors,
+        colorNames: colors.map((index) => COLOR_NAMES[index]),
+        colorHexes: colors.map((index) => COLORS[index]),
+        targetColor: target,
+        targetHex: rgbToHex(target),
+        similarity: inputRgb ? colorSimilarityYCC(inputRgb, target) : 0
+      };
+    })
     .sort((left, right) => right.similarity - left.similarity)
     .slice(0, limit);
 }

@@ -13,6 +13,17 @@ export function cloneBoard(board: Cell[][]): Cell[][] {
   return board.map((row) => row.map((cell) => ({ ...cell })));
 }
 
+/** True when a keyboard event came from a form field / editable element, so
+ * global solver shortcuts (R reset, digits, Backspace…) must not fire while
+ * the user is typing board dimensions. MS-01. */
+export function isEditableEventTarget(target: unknown): boolean {
+  if (!target || typeof target !== 'object') return false;
+  const el = target as { tagName?: unknown; isContentEditable?: unknown };
+  if (el.isContentEditable === true) return true;
+  const tag = typeof el.tagName === 'string' ? el.tagName.toUpperCase() : '';
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
 export function getNeighbors(x: number, y: number, width: number, height: number): Array<[number, number]> {
   const neighbors: Array<[number, number]> = [];
   for (let dy = -1; dy <= 1; dy += 1) {
@@ -51,7 +62,7 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
 
   const isHidden = (x: number, y: number): boolean => {
     const cell = workBoard[y][x];
-    return cell.state === 'hidden' || cell.state === 'question' || cell.state === 'greenFlag' || cell.state === 'safe';
+    return cell.state === 'hidden' || cell.state === 'question';
   };
 
   const isFlagged = (x: number, y: number): boolean => workBoard[y][x].state === 'flagged';
@@ -194,12 +205,10 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
 
   if (
     remainingHidden.length > 0 &&
-    remainingMines > 0 &&
-    result.safeCells.length === 0 &&
-    result.mineCells.length === 0
+    remainingMines > 0
   ) {
     const probabilities = new Map<string, number>();
-    const defaultProbability = remainingMines / remainingHidden.length;
+    const defaultProbability = Math.min(1, Math.max(0, remainingMines / remainingHidden.length));
 
     for (const [x, y] of remainingHidden) {
       probabilities.set(`${x},${y}`, defaultProbability);
@@ -223,8 +232,9 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
           else if (isFlagged(nnx, nny)) nearbyFlagged += 1;
         }
 
-        if (hiddenCount > 0) {
-          const localProbability = (neighbor.value - nearbyFlagged) / hiddenCount;
+        const minesNeeded = neighbor.value - nearbyFlagged;
+        if (hiddenCount > 0 && minesNeeded >= 0 && minesNeeded <= hiddenCount) {
+          const localProbability = Math.min(1, Math.max(0, (neighbor.value - nearbyFlagged) / hiddenCount));
           weightedSum += localProbability;
           totalWeight += 1;
         }
@@ -248,6 +258,23 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
         const [x, y] = key.split(',').map(Number);
         result.probabilityCells.push([x, y, safety]);
       }
+    }
+  }
+
+  // MS-03: flag impossible numbers instead of silently giving confident moves.
+  for (let y = 0; y < height && !result.inconsistent; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const cell = board[y][x];
+      if (cell.state !== 'revealed') continue;
+      let flagged = 0;
+      let unknown = 0;
+      for (const [nx, ny] of getNeighbors(x, y, width, height)) {
+        const n = board[ny][nx];
+        if (n.state === 'flagged') flagged += 1;
+        else if (n.state === 'hidden' || n.state === 'question') unknown += 1;
+      }
+      const needed = cell.value - flagged;
+      if (needed < 0 || needed > unknown) result.inconsistent = true;
     }
   }
 

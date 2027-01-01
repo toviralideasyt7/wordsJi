@@ -58,8 +58,12 @@
   let speedMs = $state(500);
   let solveTimeMs = $state<number | null>(null);
   let stepsTruncated = $state(false);
+  // Prefilled clues are a labelled sample, not the user's puzzle.
+  let sampleLabel = $state<string | null>(SAMPLE_NAMES[0]);
 
   let worker: Worker | null = null;
+  let solveTimeout: ReturnType<typeof setTimeout> | null = null;
+  const SOLVE_TIMEOUT_MS = 30000;
 
   /** Parse one clue field: space/comma separated non-negative integers. Blank means an empty line. */
   function parseLine(text: string): number[] | null {
@@ -125,10 +129,21 @@
   }
 
   function terminateWorker() {
+    if (solveTimeout) {
+      clearTimeout(solveTimeout);
+      solveTimeout = null;
+    }
     if (worker) {
       worker.terminate();
       worker = null;
     }
+  }
+
+  // NG-01: editing clues / resizing / loading a sample cancels any in-flight
+  // solve so a stale worker result can never land under new clues.
+  function cancelSolve() {
+    terminateWorker();
+    solving = false;
   }
 
   function solve() {
@@ -140,6 +155,13 @@
     resetSolveState();
     terminateWorker();
     solving = true;
+    solveTimeout = setTimeout(() => {
+      terminateWorker();
+      solving = false;
+      error =
+        'This puzzle is taking too long to solve (over 30 seconds), so it was stopped. ' +
+        'Check the clues for a mistake, or try a smaller grid.';
+    }, SOLVE_TIMEOUT_MS);
 
     const next = new Worker(new URL('../../solvers/nonogram/nonogram.worker.ts', import.meta.url), {
       type: 'module'
@@ -177,8 +199,9 @@
     cols = puzzle.cols;
     rowTexts = cluesToTexts(puzzle.rowClues);
     colTexts = cluesToTexts(puzzle.colClues);
+    sampleLabel = SAMPLE_NAMES[index % SAMPLE_PUZZLES.length] ?? 'Sample';
     resetSolveState();
-    terminateWorker();
+    cancelSolve();
   }
 
   function loadRandomSample() {
@@ -188,8 +211,9 @@
   function clearAll() {
     rowTexts = Array(rows).fill('0');
     colTexts = Array(cols).fill('0');
+    sampleLabel = null;
     resetSolveState();
-    terminateWorker();
+    cancelSolve();
   }
 
   function resizeTexts(texts: string[], newSize: number): string[] {
@@ -201,15 +225,17 @@
   function handleRowsChange(n: number) {
     rows = n;
     rowTexts = resizeTexts(rowTexts, n);
+    sampleLabel = null;
     resetSolveState();
-    terminateWorker();
+    cancelSolve();
   }
 
   function handleColsChange(n: number) {
     cols = n;
     colTexts = resizeTexts(colTexts, n);
+    sampleLabel = null;
     resetSolveState();
-    terminateWorker();
+    cancelSolve();
   }
 
   // Autoplay the solving log like a replay.
@@ -248,10 +274,29 @@
         onRandom={loadRandomSample}
         onLoadSample={loadSample}
       />
-      {#if error}
+      {#if sampleLabel}
+        <p class="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900" role="status">
+          Sample puzzle loaded: <strong>{sampleLabel}</strong> ({rows}×{cols}). These clues are just an
+          example — overwrite them with your own puzzle below, or press Clear to start blank.
+        </p>
+      {/if}
+      {#if !parsed.ok}
+        <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+          {parsed.error} Solve stays disabled until every clue line is valid.
+        </div>
+      {:else if error}
         <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
           {error}
         </div>
+      {/if}
+      {#if solving}
+        <button
+          type="button"
+          class="mt-4 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          onclick={() => { cancelSolve(); error = 'Solving cancelled.'; }}
+        >
+          Cancel solving
+        </button>
       {/if}
       {#if solveTimeMs !== null && !error}
         <p class="mt-3 text-sm text-slate-500">
@@ -294,11 +339,15 @@
         colErrors={parsed.colErrors}
         onRowInput={(i, text) => {
           rowTexts[i] = text;
+          sampleLabel = null;
           resetSolveState();
+          cancelSolve();
         }}
         onColInput={(i, text) => {
           colTexts[i] = text;
+          sampleLabel = null;
           resetSolveState();
+          cancelSolve();
         }}
       />
     </div>
