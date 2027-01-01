@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { onVisible } from '$lib/on-visible';
 
   type LetterResult = 'correct' | 'present' | 'absent';
 
@@ -33,6 +34,7 @@
     free(): void;
   }
 
+  let solverRoot: HTMLElement | null = null;
   let solver: WasmSolver | null = null;
   let isReady = false;
   let loading = true;
@@ -215,6 +217,9 @@
     let disposed = false;
     let blobUrl: string | null = null;
 
+    // WASM (~98KB wire) + words.json (~43KB wire) load when the solver
+    // approaches the viewport, not on mount (Wordle-family gate).
+    const stopObserving = onVisible(solverRoot, () => {
     void (async () => {
       try {
         const jsResponse = await fetch('/phoodle-wasm/phoodle_solver.js');
@@ -243,8 +248,10 @@
         }
       }
     })();
+    });
 
     return () => {
+      stopObserving();
       disposed = true;
       solver?.free();
       if (blobUrl) {
@@ -254,7 +261,7 @@
   });
 </script>
 
-<section class="relative overflow-hidden bg-white px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+<section class="relative overflow-hidden bg-white px-4 pb-16 pt-6 sm:px-6 lg:px-8" bind:this={solverRoot}>
 
   <div class="relative mx-auto max-w-6xl space-y-8">
     <div class="rounded-[2rem] border border-orange-100 bg-white/90 p-6 shadow-[0_24px_80px_rgba(249,115,22,0.12)] backdrop-blur sm:p-8">

@@ -2,6 +2,7 @@
   // Article arrives from the server load (see +page.server.ts) instead of importing the registry.
   let { data } = $props();
         import { onMount } from 'svelte';
+        import { onVisible } from '$lib/on-visible';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { generateBreadcrumbSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
 import AuthorCard from '$lib/components/AuthorCard.svelte';
@@ -21,6 +22,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
         } from '$lib/spotle';
 
         let dataLoaded = $state(false);
+        let solverRoot = $state<HTMLElement | null>(null);
         let dataLoading = $state(false);
         let loadError = $state('');
         let artists = $state<SpotleArtist[]>([]);
@@ -60,9 +62,11 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                 }
         }
 
-        onMount(() => {
-                void loadSpotleData();
-        });
+        onMount(() =>
+                // 150KB-wire artist database loads when the solver approaches
+                // the viewport, not on mount (Wordle-family gate).
+                onVisible(solverRoot, () => void loadSpotleData())
+        );
 
         const searchResults = $derived.by(() => {
                 const query = searchQuery.trim().toLowerCase();
@@ -200,7 +204,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                 </div>
         </section>
 
-        <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8" bind:this={solverRoot}>
 
                 {#if !dataLoaded && loadError}
                         <div class="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center" role="alert">

@@ -1,5 +1,6 @@
 <script lang="ts">
         import { onMount } from 'svelte';
+        import { onVisible } from '$lib/on-visible';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { GAME_SOLVER_CONFIGS, getSolverCrossLinks } from '$lib/game-dle/config';
         import { filterGameDleCandidates } from '$lib/game-dle/filter';
@@ -34,6 +35,7 @@
         let guesses = $state<GuessFeedback[]>([]);
         let showHowTo = $state(true);
         let showAllCandidates = $state(false);
+        let solverRoot = $state<HTMLElement | null>(null);
 
         const config = $derived(GAME_SOLVER_CONFIGS[gameKey]);
         const seoContent = $derived(gameSolverSeoContent[gameKey]);
@@ -85,9 +87,11 @@
                 }
         }
 
-        onMount(() => {
-                void loadCharacters(config.dataFile);
-        });
+        onMount(() =>
+                // Data file loads when the solver approaches the viewport,
+                // not on mount (Wordle-family gate).
+                onVisible(solverRoot, () => void loadCharacters(config.dataFile))
+        );
 
         const suggestions = $derived.by(() => {
                 const query = searchQuery.trim().toLowerCase();
@@ -369,7 +373,7 @@
         })}</script>`}
 </svelte:head>
 
-<div class="min-h-screen py-8">
+<div class="min-h-screen py-8" bind:this={solverRoot}>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <Breadcrumbs hideSchema={true} />
 
