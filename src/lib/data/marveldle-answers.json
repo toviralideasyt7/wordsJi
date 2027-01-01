@@ -5330,7 +5330,7 @@
   },
   "2026-12-31": {
     "date": "2026-12-31",
-    "dateId": "12/31/2026 12:00:00 AM",
+    "dateId": "yesterday-of:1/1/2027 12:00:00 AM",
     "comics": {
       "id": "stryker",
       "name": "William Stryker",
@@ -5378,7 +5378,7 @@
         "adrian toomes"
       ]
     },
-    "solvedAt": "2026-12-31T14:56:34.863Z"
+    "solvedAt": "2027-01-01T06:36:00.015Z"
   },
   "2027-01-01": {
     "date": "2027-01-01",
