@@ -7,6 +7,7 @@ import { getCanucklePagePath, getWordlebotSolverPath } from './routes';
 import {
         fallbackSuggestions,
         normalizeSuggestions,
+        shouldUseWasmFallback,
         solveInTypeScript,
         zeroCandidateMessage
 } from './solver-fixes';
@@ -734,9 +735,33 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                 // filters identically (QA-verified counts) and ranks
                                 // by expected remaining candidates in milliseconds.
                                 response = solveInTypeScript(state);
-                        } catch {
+                        } catch (tsError) {
+                                // Telemetry: a TS-engine throw must never be silent.
+                                // Count it, flag the container, and log the state
+                                // shape so a regression is visible in the console
+                                // and to QA drivers instead of hiding behind WASM.
+                                const fallbackWindow = window as unknown as {
+                                        __wordlebotWasmFallbacks?: number;
+                                };
+                                fallbackWindow.__wordlebotWasmFallbacks =
+                                        (fallbackWindow.__wordlebotWasmFallbacks ?? 0) + 1;
+                                container.dataset.wasmFallback = 'true';
+                                console.warn('[wordlebot] TS engine failed; WASM fallback evaluated', {
+                                        game: state.game,
+                                        wordLength: state.wordLength,
+                                        turns: state.turns.length,
+                                        fallbacks: fallbackWindow.__wordlebotWasmFallbacks,
+                                        error: tsError instanceof Error ? tsError.message : String(tsError)
+                                });
+                                if (!shouldUseWasmFallback(state)) {
+                                        // Empty board: WASM full-game simulation is
+                                        // the 22-68s freeze and cannot be interrupted
+                                        // once started. Fail visibly instead.
+                                        throw tsError;
+                                }
                                 const key = state.game === 'canuckle' ? 'canuckle' : `len${state.wordLength}`;
                                 const solve = await getSolveFunction(key);
+                                const fallbackStarted = performance.now();
                                 response = solve({
                                         game: state.game,
                                         bank: state.bank,
@@ -745,6 +770,12 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                         warmleDistance: state.warmleDistance,
                                         turns: state.turns
                                 }) as SolverResponse;
+                                console.warn('[wordlebot] WASM fallback solve finished', {
+                                        game: state.game,
+                                        wordLength: state.wordLength,
+                                        turns: state.turns.length,
+                                        elapsedMs: Math.round(performance.now() - fallbackStarted)
+                                });
                         }
 
                         if (destroyed || token !== solveToken) return;
@@ -1149,10 +1180,17 @@ function nextColorForGame(state: SolverState, current: string) {
         return order[(order.indexOf(current) + 1) % order.length];
 }
 
+const allowedGuessSets = new WeakMap<SolverDataset, Set<string>>();
+
 function isAllowedGuess(state: SolverState, dataset: SolverDataset, guess: string) {
         if (guess.length !== state.wordLength) return false;
         if (state.game === 'thirdle') return /^[A-Z]+$/.test(guess);
-        return dataset.guesses.includes(guess);
+        let allowed = allowedGuessSets.get(dataset);
+        if (!allowed) {
+                allowed = new Set(dataset.guesses);
+                allowedGuessSets.set(dataset, allowed);
+        }
+        return allowed.has(guess);
 }
 
 function hintTextForGame(state: SolverState) {

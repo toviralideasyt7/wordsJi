@@ -413,6 +413,21 @@ export function rankSuggestions(
 	}));
 }
 
+/**
+ * Whether the WASM engine may be used as a fallback when the TS engine
+ * throws. The WASM solve is synchronous, so it cannot be interrupted once
+ * started — the only time-box available is refusing states whose cost is
+ * known to be huge. On an empty board it simulates full games for every
+ * probe word (~68s at 11 letters, ~22s at 4: the phase-1 bug). With at
+ * least one turn entered the candidate pool has collapsed and the
+ * simulation is bounded, so fallback is allowed there and only there.
+ * Empty-board TS failures surface as a visible error instead of a silent
+ * minute-long freeze.
+ */
+export function shouldUseWasmFallback(state: Pick<SolverState, 'turns'>): boolean {
+	return state.turns.length > 0;
+}
+
 /** Full TypeScript solve: filtering + ranking, same shape as the WASM reply. */
 export function solveInTypeScript(state: SolverState): SolverResponse {
 	const { likelyAnswers, unlikelyAnswers } = filterCandidates(state);

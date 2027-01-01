@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	fallbackSuggestions,
 	normalizeSuggestions,
+	shouldUseWasmFallback,
 	solveInTypeScript,
 	standardFeedback,
 	xordleCandidates,
@@ -170,5 +171,17 @@ describe('zeroCandidateMessage', () => {
 			})
 		);
 		expect(impossible).toContain('cannot exceed 5');
+	});
+});
+
+describe('shouldUseWasmFallback', () => {
+	it('refuses the empty board (unbounded 22-68s WASM simulation)', () => {
+		expect(shouldUseWasmFallback({ turns: [] })).toBe(false);
+	});
+
+	it('allows fallback once a turn has collapsed the candidate pool', () => {
+		expect(
+			shouldUseWasmFallback({ turns: [{ guess: 'CRANE', feedback: ['BBBBB'] }] as never })
+		).toBe(true);
 	});
 });
