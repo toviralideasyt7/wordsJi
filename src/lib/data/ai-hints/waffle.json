@@ -1,6 +1,6 @@
 {
   "game": "waffle",
-  "generatedAt": "2026-12-31T06:03:41.638Z",
+  "generatedAt": "2027-01-01T06:04:19.146Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 10 vowels.",
@@ -1047,6 +1047,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of V rarely shows up; a repeated letter hides one of the slots; it runs long at 30 letters."
+    },
+    "2027-01-01": {
+      "vowel_hint": "It contains 13 vowels.",
+      "repeat_hint": "7 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 7,
+      "difficulty_label": "Hard",
+      "difficulty_reason": "Hard because of rare letter Z; a repeated letter hides one of the slots; it runs long at 30 letters."
     }
   },
   "prose": {
@@ -1135,6 +1147,7 @@
     "2026-12-28": "The Waffle puzzle for December 28, 2026 (#1802) is live with today's answer confirmed. The answer runs 30 characters, starting with M and ending with Y — see the letter hints above before you peek.",
     "2026-12-29": "The Waffle puzzle for December 29, 2026 (#1803) is live with today's answer confirmed. The answer runs 30 characters, starting with S and ending with A — see the letter hints above before you peek.",
     "2026-12-30": "The Waffle puzzle for December 30, 2026 (#1804) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with H — see the letter hints above before you peek.",
-    "2026-12-31": "The Waffle puzzle for December 31, 2026 (#1805) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with Y — see the letter hints above before you peek."
+    "2026-12-31": "The Waffle puzzle for December 31, 2026 (#1805) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with Y — see the letter hints above before you peek.",
+    "2027-01-01": "The Waffle puzzle for January 1, 2027 (#1806) is live with today's answer confirmed. The answer runs 30 characters, starting with B and ending with R — see the letter hints above before you peek."
   }
 }
