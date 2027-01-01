@@ -808,6 +808,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                 </h3>
                         ` : ''}
                         <h3 class="mini-title">${hasGuesses ? 'Your best possible guesses are:' : 'Best starting words:'}</h3>
+                        ${state.boards > 1 && hasGuesses ? `<p class="hint-text">${state.hardMode ? 'Hard mode is on: suggestions reuse every revealed hint on every unsolved board where a legal guess exists.' : 'Ranked for normal mode — a suggestion may not reuse every revealed hint. Turn on Hard mode above if your game requires that.'}</p>` : ''}
                         <ol class="suggestion-list">
                                 ${suggestions
                                         .map(

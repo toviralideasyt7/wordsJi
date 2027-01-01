@@ -382,6 +382,58 @@ function feedbackCode(guess: string, secret: string): number {
 }
 
 /**
+ * Hard-mode legality of a proposed guess, per board: every green letter
+ * stays in its position and every yellow letter is used again (as many
+ * times as it was revealed yellow/green on that board). Solved boards
+ * impose no constraint. Only standard tile feedback has hard-mode hints;
+ * count/clue variants return all-legal.
+ */
+export function hardModeBoards(
+	state: Pick<SolverState, 'boards' | 'feedbackMode' | 'turns'>,
+	word: string
+): { legal: number; unsolved: number } {
+	if (state.feedbackMode !== 'standard') {
+		return { legal: state.boards, unsolved: state.boards };
+	}
+	let legal = 0;
+	let unsolved = 0;
+	for (let board = 0; board < state.boards; board++) {
+		const solved = state.turns.some((turn) =>
+			[...(turn.feedback[board] ?? '')].every((char) => char === 'G')
+		);
+		if (solved && state.turns.length > 0) continue;
+		unsolved++;
+		const required = new Map<string, number>();
+		let ok = true;
+		for (const turn of state.turns) {
+			const feedback = turn.feedback[board] ?? '';
+			const revealed = new Map<string, number>();
+			for (let i = 0; i < feedback.length; i++) {
+				if (feedback[i] === 'G') {
+					if (word[i] !== turn.guess[i]) ok = false;
+					revealed.set(turn.guess[i], (revealed.get(turn.guess[i]) ?? 0) + 1);
+				} else if (feedback[i] === 'Y') {
+					revealed.set(turn.guess[i], (revealed.get(turn.guess[i]) ?? 0) + 1);
+				}
+			}
+			for (const [letter, count] of revealed) {
+				required.set(letter, Math.max(required.get(letter) ?? 0, count));
+			}
+		}
+		if (ok) {
+			for (const [letter, count] of required) {
+				if (countChar(word, letter) < count) {
+					ok = false;
+					break;
+				}
+			}
+		}
+		if (ok) legal++;
+	}
+	return { legal, unsolved };
+}
+
+/**
  * Rank next guesses by expected remaining candidates (sum of squared bucket
  * sizes / pool size, summed across boards). The probe pool is capped so the
  * total feedback evaluations stay bounded (~450k) however large the candidate

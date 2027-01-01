@@ -3,6 +3,7 @@ import {
 	answerPool,
 	candidateMatchesTurn,
 	filterCandidates,
+	hardModeBoards,
 	fallbackSuggestions,
 	isAllowedGuess,
 	normalizeSuggestions,
@@ -340,5 +341,41 @@ describe('candidate pool is the answer bank, not the guess bank (win-loop major 
 			restrictedAnswers: [...len3.restrictedAnswers, 'APP']
 		};
 		expect(answerPool(withApp).has('APP')).toBe(true);
+	});
+});
+
+describe('hard-mode legality per board (win-loop minor 6)', () => {
+	const quordle = {
+		boards: 4,
+		feedbackMode: 'standard' as const,
+		turns: [{ guess: 'EERIE', feedback: ['Y.YY.', 'Y....', '...Y.', '..Y..'] }]
+	};
+
+	it('flags the Jan 1 Quordle suggestion SAINT as illegal on 3 boards', () => {
+		// SAINT drops yellow E/R on board 1, E on board 2, R on board 4.
+		expect(hardModeBoards(quordle, 'SAINT')).toEqual({ legal: 1, unsolved: 4 });
+	});
+
+	it('accepts a guess reusing every hint', () => {
+		const single = {
+			boards: 1,
+			feedbackMode: 'standard' as const,
+			turns: [{ guess: 'CRANE', feedback: ['GY...'] }]
+		};
+		expect(hardModeBoards(single, 'CARGO')).toEqual({ legal: 1, unsolved: 1 });
+		expect(hardModeBoards(single, 'CARGO'.replace('C', 'B'))).toEqual({
+			legal: 0,
+			unsolved: 1
+		});
+	});
+
+	it('ignores solved boards', () => {
+		const state2 = {
+			boards: 2,
+			feedbackMode: 'standard' as const,
+			turns: [{ guess: 'BRAIN', feedback: ['GGGGG', '....Y'] }]
+		};
+		expect(hardModeBoards(state2, 'FUZZY')).toEqual({ legal: 0, unsolved: 1 });
+		expect(hardModeBoards(state2, 'NUDGE')).toEqual({ legal: 1, unsolved: 1 });
 	});
 });
