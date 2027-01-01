@@ -59,7 +59,7 @@
     generateHowToSchema('How to use the Countryle solver', [
       { name: 'Select your guessed country', text: 'Type the country name and pick it from the dropdown.' },
       { name: 'Set the clue feedback', text: 'Toggle hemisphere, continent, temperature, population, and direction to match what Countryle showed you.' },
-      { name: 'Add clue and review results', text: 'Click Add Clue to filter. The remaining countries are ranked by how well they match all your clues.' }
+      { name: 'Add clue and review results', text: 'Click Add Clue to filter. The remaining countries are ranked as next guesses by how evenly their feedback would split the remaining pool.' }
     ]),
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://wordauditor.com' },
@@ -274,7 +274,7 @@
 
         <div>
           <h2 class="text-2xl font-black text-slate-900">Possible Answers</h2>
-          <p class="mt-2 text-sm text-slate-500">{filteredResults.length} exact match{filteredResults.length === 1 ? '' : 'es'}{filteredResults.length > 30 ? ' — showing the first 30' : ''}</p>
+          <p class="mt-2 text-sm text-slate-500">{filteredResults.length} exact match{filteredResults.length === 1 ? '' : 'es'}, ranked as next guesses{filteredResults.length > 30 ? ' — showing the top 30' : ''}</p>
           <div class="mt-4 max-h-[32rem] space-y-3 overflow-y-auto pr-1">
             {#if filteredResults.length === 0 && hints.length > 0}
               <p class="text-slate-600">No countries match the current clue set.</p>

@@ -181,7 +181,50 @@ export function filterCountriesByHints(
     }
   }
 
-  return results.sort((left, right) => left.country.country.localeCompare(right.country.country));
+  return rankCountryleCandidates(results.map((result) => result.country));
+}
+
+/**
+ * Rank candidates as next guesses by feedback entropy (how evenly the
+ * clue feedback would split the remaining pool), not alphabetically —
+ * win-loop round 1 listed Bahrain first purely by name. Score is the
+ * entropy in bits x100. Pools are <= ~200, pairwise is trivial.
+ */
+export function rankCountryleCandidates(
+  candidates: CountryData[]
+): { country: CountryData; score: number }[] {
+  if (candidates.length <= 1) {
+    return candidates.map((country) => ({ country, score: 100 }));
+  }
+  const signature = (guess: CountryData, answer: CountryData) =>
+    [
+      getHemisphereDiff(guess.hemisphere, answer.hemisphere),
+      getContinentHit(guess.continent, answer.continent),
+      getTemperatureDiff(guess.avgTemperature, answer.avgTemperature),
+      getPopulationDiff(guess.population, answer.population),
+      calculateDirection(guess.coordinates, answer.coordinates)
+    ].join('|');
+
+  return candidates
+    .map((country) => {
+      const buckets = new Map<string, number>();
+      for (const answer of candidates) {
+        const key = signature(country, answer);
+        buckets.set(key, (buckets.get(key) ?? 0) + 1);
+      }
+      let entropy = 0;
+      for (const size of buckets.values()) {
+        const p = size / candidates.length;
+        entropy -= p * Math.log2(p);
+      }
+      return { country, score: Math.round(entropy * 100), entropy };
+    })
+    .sort(
+      (left, right) =>
+        right.entropy - left.entropy ||
+        left.country.country.localeCompare(right.country.country)
+    )
+    .map(({ country, score }) => ({ country, score }));
 }
 
 export function formatPopulation(value: number): string {

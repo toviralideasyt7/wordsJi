@@ -360,7 +360,7 @@
         </details>
         <details class="rounded-xl border border-slate-200 px-5 py-4">
           <summary class="font-semibold text-slate-900 cursor-pointer">Which players are in the pool?</summary>
-          <p class="mt-2 text-slate-600 leading-relaxed">Roughly a thousand current MLB batters — the same pool the counter at the top of this page reports once it loads. Players outside that pool cannot be the daily answer, so they are not candidates, though the suggestion engine can still name one as a probe guess.</p>
+          <p class="mt-2 text-slate-600 leading-relaxed">About five hundred current MLB batters (505 in the current pool, pitchers excluded) — the same pool the counter at the top of this page reports once it loads. Players outside that pool cannot be the daily answer, so they are not candidates, though the suggestion engine can still name one as a probe guess.</p>
         </details>
         <details class="rounded-xl border border-slate-200 px-5 py-4">
           <summary class="font-semibold text-slate-900 cursor-pointer">Why does it suggest a player who can't be the answer?</summary>

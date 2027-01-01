@@ -89,6 +89,12 @@ describe('countryle exact direction sector (France -> Djibouti, SE)', () => {
 			expect(names).not.toContain(inconsistent);
 		}
 		expect(names).toHaveLength(26);
+		// Ranked as next guesses by entropy, not alphabetically (Bahrain
+		// was first purely by name in the win-loop).
+		const ranked = filterCountriesByHints(countries, [hint]);
+		const scores = ranked.map((r) => r.score);
+		expect(scores).toEqual([...scores].sort((a, b) => b - a));
+		expect(ranked[0].score).toBeGreaterThan(ranked[ranked.length - 1].score);
 	});
 });
 
