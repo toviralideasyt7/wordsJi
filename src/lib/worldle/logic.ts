@@ -216,6 +216,19 @@ export function getFlagEmoji(countryCode: string): string {
   return String.fromCodePoint(...codePoints);
 }
 
+/**
+ * The original game measures from its own country centroids, which differ
+ * from this dataset's by a few km (France -> Hong Kong: original 9,785 km,
+ * this dataset 9,774 km). An exact-distance filter therefore eliminates
+ * the true answer. ±25 km absorbs centroid differences while staying far
+ * tighter than the gap between distinct countries at typical clue
+ * distances; candidates are ranked by total distance error so the exact
+ * reproductions still come first. Direction stays exact: the flat-atan2
+ * sector formula is confirmed against the original (France -> Hong Kong
+ * is E in both), so no adjacent-sector tolerance.
+ */
+export const WORLDLE_DISTANCE_TOLERANCE_KM = 25;
+
 export function solveWorldle(
   countries: WorldleCountry[],
   hints: WorldleSolverHint[],
@@ -225,11 +238,12 @@ export function solveWorldle(
     return [];
   }
 
-  const results: WorldleSolverResult[] = [];
+  const results: (WorldleSolverResult & { distanceError: number })[] = [];
 
   for (const country of countries) {
     let isValid = true;
     let totalDistance = 0;
+    let distanceError = 0;
 
     for (const hint of hints) {
       if (hint.country.code === country.code) {
@@ -250,36 +264,44 @@ export function solveWorldle(
         country.longitude,
       );
 
-      // Exact feedback consistency: the entered distance AND direction must
-      // both reproduce exactly for a candidate to stay. No OR-logic, no
-      // distance tolerance, no adjacent-sector direction tolerance.
-      if (actualDistance !== hint.distance || actualDirection !== hint.direction) {
+      const error = Math.abs(actualDistance - hint.distance);
+      if (error > WORLDLE_DISTANCE_TOLERANCE_KM || actualDirection !== hint.direction) {
         isValid = false;
         break;
       }
+      // Proximity is derived from distance, so it inherits the centroid
+      // wobble: allow one percentage point (25 km is 0.125 points, but
+      // rounding at a .5 boundary can flip the displayed value).
       if (
         typeof hint.proximity === 'number' &&
-        calculateProximity(actualDistance) !== hint.proximity
+        Math.abs(calculateProximity(actualDistance) - hint.proximity) > 1
       ) {
         isValid = false;
         break;
       }
 
       totalDistance += actualDistance;
+      distanceError += error;
     }
 
     if (isValid) {
       results.push({
         country,
-        matchScore: 100,
+        matchScore: Math.max(0, 100 - distanceError),
         averageDistance: totalDistance / hints.length,
+        distanceError,
       });
     }
   }
 
   return results
-    .sort((left, right) => left.country.name.localeCompare(right.country.name))
-    .slice(0, maxResults);
+    .sort(
+      (left, right) =>
+        left.distanceError - right.distanceError ||
+        left.country.name.localeCompare(right.country.name),
+    )
+    .slice(0, maxResults)
+    .map(({ distanceError: _distanceError, ...result }) => result);
 }
 
 function toRadians(value: number): number {

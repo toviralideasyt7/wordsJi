@@ -10,6 +10,7 @@
     getFlagEmoji,
     solveWorldle,
   } from '$lib/worldle/logic';
+  import { matchesSearchText, normalizeSearchText } from '$lib/text-search';
   import type {
     WorldleCountry,
     WorldleDirection,
@@ -33,9 +34,9 @@
   let distanceInputElement: HTMLInputElement | null = null;
 
   let suggestions = $derived.by(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = normalizeSearchText(searchQuery);
 
-    if (!query || (selectedCountry && selectedCountry.name.toLowerCase() === query)) {
+    if (!query || (selectedCountry && normalizeSearchText(selectedCountry.name) === query)) {
       return [];
     }
 
@@ -45,10 +46,11 @@
           return false;
         }
 
+        // Diacritic-insensitive: "Cote" must surface Côte d'Ivoire.
         return (
-          country.name.toLowerCase().includes(query) ||
+          matchesSearchText(country.name, query) ||
           country.code.toLowerCase() === query ||
-          Object.values(country.names).some((name) => name.toLowerCase().includes(query))
+          Object.values(country.names).some((name) => matchesSearchText(name, query))
         );
       })
       .slice(0, 8);
@@ -162,7 +164,7 @@
         </p>
         <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-4xl">Find the country from Worldle clues</h2>
         <p class="mt-4 max-w-xl text-base leading-7 text-sky-50/90 sm:text-lg">
-          Add the countries you guessed in Worldle, then match the game&apos;s distance and compass clues. The solver filters the full country list directly in your browser, keeping only countries whose distance and direction reproduce your clues exactly.
+          Add the countries you guessed in Worldle, then match the game&apos;s distance and compass clues. The solver filters the full country list directly in your browser, keeping countries whose direction matches and whose distance is within 25 km of your clue (the game measures from slightly different country centroids), ranked by closest distance.
         </p>
 
         <div class="mt-8 rounded-3xl bg-white/10 p-5 backdrop-blur-sm">

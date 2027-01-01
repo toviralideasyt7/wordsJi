@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { filterCountriesByHints, getAllCountries, type CountryHint } from './countryle';
 import { solveWorldle } from './worldle/logic';
+import { matchesSearchText } from './text-search';
 import type { WorldleCountry } from './worldle/types';
 import worldleCountries from './data/worldle/countries.json';
 import {
@@ -32,8 +33,23 @@ import type { CharacterRecord, FeedbackState } from './game-dle/types';
 import { calculateFeedback, filterCandidates } from './soundmap/algorithm';
 import type { Artist } from './soundmap/types';
 
-describe('worldle exact distance+direction (France -> Estonia, 2051km NE)', () => {
-	it('keeps only Estonia and drops OR/tolerance survivors like Belarus', () => {
+describe('worldle distance tolerance + exact direction', () => {
+	it('France -> Hong Kong (original 9785km E 51%): true answer kept, ranked first', () => {
+		// Win-loop blocker: solver haversine France->Hong Kong is 9774km,
+		// 11km off the original's centroid distance; exact filter gave 0.
+		const countries = worldleCountries as WorldleCountry[];
+		const france = countries.find((c) => c.name === 'France')!;
+		const results = solveWorldle(
+			countries,
+			[{ country: france, distance: 9785, direction: 'E', proximity: 51 }],
+			Number.POSITIVE_INFINITY
+		);
+		expect(results.length).toBeGreaterThan(0);
+		expect(results.length).toBeLessThanOrEqual(10);
+		expect(results[0].country.name).toBe('Hong Kong');
+	});
+
+	it('France -> Estonia (2051km NE): Estonia first, adjacent-sector Belarus still out', () => {
 		const countries = worldleCountries as WorldleCountry[];
 		const france = countries.find((c) => c.name === 'France')!;
 		const results = solveWorldle(
@@ -41,7 +57,15 @@ describe('worldle exact distance+direction (France -> Estonia, 2051km NE)', () =
 			[{ country: france, distance: 2051, direction: 'NE', proximity: 90 }],
 			Number.POSITIVE_INFINITY
 		);
-		expect(results.map((r) => r.country.name)).toEqual(['Estonia']);
+		expect(results[0].country.name).toBe('Estonia');
+		expect(results.map((r) => r.country.name)).not.toContain('Belarus');
+	});
+
+	it('diacritic-insensitive search: "Cote" finds Côte d’Ivoire, "Beyonce" finds Beyoncé', () => {
+		expect(matchesSearchText("Côte d'Ivoire", 'Cote')).toBe(true);
+		expect(matchesSearchText('Beyoncé', 'Beyonce')).toBe(true);
+		expect(matchesSearchText("Côte d'Ivoire", "cote d'ivoire")).toBe(true);
+		expect(matchesSearchText('France', 'Cote')).toBe(false);
 	});
 });
 
