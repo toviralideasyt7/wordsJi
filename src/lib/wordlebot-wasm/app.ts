@@ -80,6 +80,10 @@ function renderInitialResultsPlaceholder(container: HTMLElement) {
 
 export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageConfig) {
         let destroyed = false;
+        // Must be initialized before the early `return` below: function
+        // declarations after it hoist, but a `let` there never executes
+        // and solveAndRender would TDZ-crash.
+        let solveToken = 0;
 
         void (async () => {
                 try {
@@ -695,7 +699,6 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                 `;
         }
 
-        let solveToken = 0;
         async function solveAndRender(state: SolverState, container: HTMLElement) {
                 const token = ++solveToken;
                 container.dataset.initialSolvePending = 'false';

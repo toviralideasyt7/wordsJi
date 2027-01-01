@@ -75,8 +75,20 @@
   }
 
   function handleCellKeydown(row: number, col: number, event: KeyboardEvent) {
-    if (event.key !== 'Backspace' || grid[row][col]) return;
+    if (event.key !== 'Backspace') return;
+    // Handle deletion here: the input handler restores the letter on
+    // empty input (digit rejection), which would undo a Backspace.
     event.preventDefault();
+    if (grid[row][col]) {
+      grid = grid.map((currentRow, rowIndex) =>
+        rowIndex !== row
+          ? currentRow
+          : currentRow.map((cell, colIndex) => (colIndex !== col ? cell : ''))
+      );
+      result = null;
+      highlightedWord = null;
+      return;
+    }
     const prevRow = col > 0 ? row : row - 1;
     const prevCol = col > 0 ? col - 1 : gridSize - 1;
     if (prevRow < 0) return;

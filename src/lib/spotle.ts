@@ -210,13 +210,17 @@ export function getNextSpotleFeedback(
 }
 
 function spotleArtistDedupeKey(artist: SpotleArtist): string {
-	const base = artist.artist
-		.normalize('NFKD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(/\(.*?\)/g, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]/g, '');
-	return `${artist.index}:${base}`;
+	// Key on rank + attributes, NOT the name: duplicate copies can carry a
+	// mangled name (e.g. "The Mar�as" vs "The Marías") whose normalized
+	// form differs, which let both copies survive name-keyed dedupe.
+	return [
+		artist.index,
+		artist.country,
+		artist.genre,
+		artist.gender,
+		artist.group_size,
+		artist.debut_album_year
+	].join(':');
 }
 
 /**

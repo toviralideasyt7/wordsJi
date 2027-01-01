@@ -129,10 +129,15 @@
   }
 
   function handleCellKeydown(pIdx: number, event: KeyboardEvent) {
-    if (event.key === 'Backspace' && !board[pIdx] && pIdx > 0) {
-      event.preventDefault();
+    if (event.key !== 'Backspace') return;
+    // Handle deletion here: the input handler restores the letter on
+    // empty input (digit rejection), which would undo a Backspace.
+    event.preventDefault();
+    solutions = [];
+    if (board[pIdx]) {
+      board[pIdx] = '';
+    } else if (pIdx > 0) {
       board[pIdx - 1] = '';
-      solutions = [];
       focusCell(pIdx - 1);
     }
   }
