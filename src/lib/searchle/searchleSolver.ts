@@ -2,6 +2,7 @@ import rawAllSearches from './allsearches.json';
 
 export interface SearchleSuggestion {
   word: string;
+  /** 1-based rank in the suggestion list. Not a probability. */
   score: number;
   entropy: number;
   category: string;
@@ -159,17 +160,6 @@ function findMatchingPuzzles(partialPrompt: string): SearchleSolverPuzzle[] {
   }).slice(0, 50);
 }
 
-function getPossibleAnswers(partialPrompt: string): string[] {
-  const matches = findMatchingPuzzles(partialPrompt);
-  const answers = new Set<string>();
-  for (const puzzle of matches) {
-    for (const word of getOrderedPuzzleWords(puzzle)) {
-      answers.add(word);
-    }
-  }
-  return Array.from(answers);
-}
-
 function filterWordsByFeedback(
   words: string[],
   guess: string,
@@ -201,28 +191,23 @@ export function solveSearchle(
   previousGuesses: SearchleGuess[]
 ): { suggestions: SearchleSuggestion[]; totalWords: number; matchingPuzzlesFound: number } {
   const guessedWords = new Set(previousGuesses.map((g) => g.word.toLowerCase()));
-  const matchingPuzzles = findMatchingPuzzles(prompt);
+  const allMatchingPuzzles = findMatchingPuzzles(prompt);
+  // An exact prompt match is a known puzzle: completions from other,
+  // merely similar prompts (travel / invest / eat sushi for
+  // "is it safe to kiss a...") do not fit it and must not be suggested.
+  const normalizedPrompt = normalizeSearchlePrompt(prompt);
+  const exactPuzzles = allMatchingPuzzles.filter(
+    (puzzle) => normalizeSearchlePrompt(puzzle.text) === normalizedPrompt
+  );
+  const matchingPuzzles = exactPuzzles.length > 0 ? exactPuzzles : allMatchingPuzzles;
   const promptOrdering = getPromptMatchOrdering(prompt, matchingPuzzles);
 
-  let possibleAnswers = getPossibleAnswers(prompt);
-
-  if (possibleAnswers.length === 0) {
-    const promptWords = prompt
-      .toLowerCase()
-      .replace('...', '')
-      .split(' ')
-      .filter((word) => word.length > 2);
-
-    for (const word of promptWords) {
-      const wordMatches = SEARCHLE_SOLVER_PUZZLES.filter(
-        (puzzle) =>
-          puzzle.text.toLowerCase().includes(word) || puzzle.answer.toLowerCase().includes(word)
-      ).slice(0, 30);
-
-      for (const match of wordMatches) {
-        possibleAnswers.push(...getOrderedPuzzleWords(match));
-      }
-    }
+  // No word-overlap fallback: a prompt that matches no known puzzle gets
+  // an honest empty result (the UI shows a no-match message) instead of
+  // confident completions borrowed from unrelated prompts.
+  let possibleAnswers: string[] = [];
+  for (const puzzle of matchingPuzzles) {
+    possibleAnswers.push(...getOrderedPuzzleWords(puzzle));
   }
 
   possibleAnswers = [...new Set(possibleAnswers)].filter((w) => !guessedWords.has(w));
@@ -245,17 +230,12 @@ export function solveSearchle(
     return 'similar';
   };
 
-  const suggestions: SearchleSuggestion[] = possibleAnswers.map((word, idx) => {
-    const category = promptCategory(word);
-    const baseScore = category === 'answer' ? 100 : category === 'lucky_guess' ? 95 : 85;
-
-    return {
-      word,
-      score: Math.max(baseScore - idx * 2, 10),
-      entropy: calculateEntropy(word, possibleAnswers),
-      category
-    };
-  });
+  const suggestions: SearchleSuggestion[] = possibleAnswers.map((word) => ({
+    word,
+    score: 0, // replaced with the 1-based rank after sorting
+    entropy: calculateEntropy(word, possibleAnswers),
+    category: promptCategory(word)
+  }));
 
   const categoryRank: Record<string, number> = {
     answer: 0,
@@ -276,8 +256,10 @@ export function solveSearchle(
     return b.entropy - a.entropy;
   });
 
+  // Rank only. The old 100/95/90/... ladder was invented and presented
+  // as a percentage chance; there is no probability model behind it.
   suggestions.forEach((s, idx) => {
-    s.score = Math.max(100 - idx * 5, 10);
+    s.score = idx + 1;
   });
 
   return {

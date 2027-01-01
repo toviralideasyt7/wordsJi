@@ -33,6 +33,19 @@ const textDictionaryCache = new Map<'twl' | 'sowpods', Promise<Map<number, Set<s
 const wordAuditorCache = new Map<string, Promise<Set<string>>>();
 const indexCache = new Map<string, Promise<WordLadderIndex>>();
 
+/** Cache an in-flight load, but evict it on failure so retry can succeed. */
+function cachePromise<K, V>(cache: Map<K, Promise<V>>, key: K, load: () => Promise<V>): Promise<V> {
+	let cached = cache.get(key);
+	if (!cached) {
+		cached = load().catch((error) => {
+			cache.delete(key);
+			throw error;
+		});
+		cache.set(key, cached);
+	}
+	return cached;
+}
+
 function normalizeWords(words: Iterable<string>, wordCase: WordListCase): Set<string> {
 	const normalized = new Set<string>();
 
@@ -50,10 +63,9 @@ function getWordAuditorFile(length: number): string | null {
 }
 
 async function loadTextDictionary(type: 'twl' | 'sowpods'): Promise<Map<number, Set<string>>> {
-	let cached = textDictionaryCache.get(type);
-	if (!cached) {
+	return cachePromise(textDictionaryCache, type, () => {
 		const filename = type === 'twl' ? '/data/twl06.txt' : '/data/sowpods.txt';
-		cached = fetch(filename)
+		return fetch(filename)
 			.then(async (response) => {
 				if (!response.ok) {
 					throw new Error(`Failed to load dictionary: ${response.status}`);
@@ -77,10 +89,7 @@ async function loadTextDictionary(type: 'twl' | 'sowpods'): Promise<Map<number, 
 
 				return byLength;
 			});
-		textDictionaryCache.set(type, cached);
-	}
-
-	return cached;
+	});
 }
 
 async function loadWordAuditorWords(
@@ -93,9 +102,8 @@ async function loadWordAuditorWords(
 	}
 
 	const cacheKey = `${length}:${wordCase}`;
-	let cached = wordAuditorCache.get(cacheKey);
-	if (!cached) {
-		cached = fetch(file)
+	return cachePromise(wordAuditorCache, cacheKey, () =>
+		fetch(file)
 			.then(async (response) => {
 				if (!response.ok) {
 					throw new Error(`Failed to load word list: ${response.status}`);
@@ -110,11 +118,8 @@ async function loadWordAuditorWords(
 
 				const filteredWords = typedData.words.filter((word) => word && word.length === length);
 				return normalizeWords(filteredWords, wordCase);
-			});
-		wordAuditorCache.set(cacheKey, cached);
-	}
-
-	return cached;
+			})
+	);
 }
 
 export function getDictionaryLabel(dictionary: DictionaryType): string {
@@ -146,16 +151,11 @@ export async function getWordLadderIndexClient(
 	wordCase: WordListCase = 'upper'
 ): Promise<WordLadderIndex> {
 	const cacheKey = `${dictionary}:${length}:${wordCase}`;
-	let cached = indexCache.get(cacheKey);
-
-	if (!cached) {
-		cached = getWordsOfLengthClient(length, dictionary, wordCase).then((words) =>
+	return cachePromise(indexCache, cacheKey, () =>
+		getWordsOfLengthClient(length, dictionary, wordCase).then((words) =>
 			buildWordLadderIndex(words)
-		);
-		indexCache.set(cacheKey, cached);
-	}
-
-	return cached;
+		)
+	);
 }
 
 export async function isValidWordClient(

@@ -18,6 +18,48 @@ export function parseDistance(distance: string): number {
   return Number.isNaN(value) ? -1 : value;
 }
 
+/**
+ * Validate solver input before suggesting anything. Returns a user-facing
+ * error message, or null when the input is usable. One bound may be left
+ * blank (the other side is then treated as the full range), but a bound
+ * that is present must be a real dictionary word, the two bounds must
+ * differ, and distances must be percentages between 0 and 100 — they are
+ * never silently clamped.
+ */
+export function validateBetweenleInput(
+  topWord: string,
+  bottomWord: string,
+  topDistance: string,
+  bottomDistance: string
+): string | null {
+  const top = topWord.trim().toLowerCase();
+  const bottom = bottomWord.trim().toLowerCase();
+
+  if (!top && !bottom) {
+    return 'Enter at least one bound word — the 5-letter word above or below your guess. Leave the other field blank if you only have one.';
+  }
+  for (const [label, word] of [['Top', top], ['Bottom', bottom]] as const) {
+    if (!word) continue;
+    if (!/^[a-z]{5}$/.test(word)) {
+      return `${label} bound "${word.toUpperCase()}" is not a 5-letter word.`;
+    }
+    if (getWordIndex(word) < 0) {
+      return `${label} bound "${word.toUpperCase()}" is not in the Betweenle word list — check the spelling against the game.`;
+    }
+  }
+  if (top && bottom && top === bottom) {
+    return `Both bounds are "${top.toUpperCase()}" — no word sits between a word and itself. Enter the different words shown above and below your guess.`;
+  }
+  for (const [label, distance] of [['Top', topDistance], ['Bottom', bottomDistance]] as const) {
+    if (!distance || distance.trim() === '') continue;
+    const value = parseFloat(distance);
+    if (Number.isNaN(value) || value < 0 || value > 100) {
+      return `${label} distance "${distance.trim()}" is not a percentage between 0 and 100. Copy the percentage shown in the game, or leave it blank.`;
+    }
+  }
+  return null;
+}
+
 export function getWordIndex(word: string): number {
   if (!word || word.trim() === '') return -1;
   return BETWEENLE_WORD_INDEX.get(word.trim().toLowerCase()) ?? -1;
@@ -66,6 +108,26 @@ export function computeBetweenleSuggestion(
   const bottomIdx = getWordIndex(normalizedBottomWord);
   const topDist = parseDistance(topDistance);
   const bottomDist = parseDistance(bottomDistance);
+
+  // Never suggest a word for unusable input (equal bounds, a bound that is
+  // not in the dictionary, or an out-of-range percentage). Callers should
+  // surface validateBetweenleInput's message instead.
+  if (validateBetweenleInput(topWord, bottomWord, topDistance, bottomDistance) !== null) {
+    return {
+      boundTopIdx: 0,
+      boundBottomIdx: -1,
+      effectiveTopWord: normalizedTopWord,
+      effectiveBottomWord: normalizedBottomWord,
+      remaining: 0,
+      suggestionIdx: -1,
+      suggestionWord: '',
+      isSolved: false,
+      useDistance: false,
+      closerTo: '',
+      topDist,
+      bottomDist,
+    };
+  }
 
   let boundTopIdx = 0;
   let boundBottomIdx = totalWords - 1;

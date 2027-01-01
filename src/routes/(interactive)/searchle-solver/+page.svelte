@@ -50,6 +50,9 @@
   let activePromptSuggestionIndex = $state(-1);
   let promptInput: HTMLInputElement | null = $state(null);
   let searchleRuntime = $state<SearchleRuntime | null>(null);
+  // Prompt the current suggestions/guesses belong to; editing away from
+  // it clears them instead of leaving a stale list on screen (SE-LIST).
+  let solvedPrompt = $state('');
   const dailyPuzzle = $derived(data.dailyPuzzle);
 
 
@@ -111,6 +114,10 @@
   }
 
   function applyPromptSuggestion(suggestion: string) {
+    if (solvedPrompt && suggestion.trim() !== solvedPrompt) {
+      clearResults();
+      useDaily = false;
+    }
     prompt = suggestion;
     showPromptSuggestions = false;
     activePromptSuggestionIndex = -1;
@@ -119,8 +126,23 @@
     promptInput?.setSelectionRange(cursorPosition, cursorPosition);
   }
 
+  function clearResults() {
+    suggestions = [];
+    guesses = [];
+    currentGuess = '';
+    letterStates = [];
+    isSolved = false;
+    possibleWords = 0;
+    error = null;
+    solvedPrompt = '';
+  }
+
   function handlePromptInput(event: Event) {
     prompt = (event.currentTarget as HTMLInputElement).value;
+    if (solvedPrompt && prompt.trim() !== solvedPrompt) {
+      clearResults();
+      useDaily = false;
+    }
     void refreshPromptSuggestions(prompt);
   }
 
@@ -143,6 +165,11 @@
       const result = runtime.solveSearchle(prompt.trim(), []);
       suggestions = result.suggestions;
       possibleWords = result.totalWords;
+      solvedPrompt = prompt.trim();
+      if (result.suggestions.length === 0) {
+        error =
+          'No matching Searchle prompt found. Check the prompt wording — copy it exactly as the game shows it, with ... for the missing word.';
+      }
     } catch {
       error = 'Failed to get suggestions';
     } finally {
@@ -154,9 +181,7 @@
     if (!dailyPuzzle) return;
     prompt = dailyPuzzle.prompt;
     useDaily = true;
-    guesses = [];
-    isSolved = false;
-    suggestions = [];
+    clearResults();
     void refreshPromptSuggestions(prompt);
   }
 
@@ -175,6 +200,11 @@
 
   async function submitGuess() {
     if (!currentGuess || letterStates.length === 0) return;
+    if (letterStates.some((state) => state === 'unknown')) {
+      error = 'Set the feedback colour for every letter before submitting.';
+      return;
+    }
+    error = null;
 
     const isCorrect = letterStates.every((state) => state === 'correct');
     const newGuess: GuessResult = {
@@ -204,6 +234,9 @@
       const result = runtime.solveSearchle(prompt.trim(), previousGuesses);
       suggestions = result.suggestions;
       possibleWords = result.totalWords;
+      if (result.suggestions.length === 0) {
+        error = 'No completions fit that feedback — check the letter colours and try again.';
+      }
     } catch {
       error = 'Failed to get next suggestions';
     } finally {
@@ -212,13 +245,12 @@
   }
 
   function handleReset() {
-    guesses = [];
-    currentGuess = '';
-    letterStates = [];
-    isSolved = false;
-    suggestions = [];
-    possibleWords = 0;
-    error = null;
+    clearResults();
+    prompt = '';
+    useDaily = false;
+    promptSuggestions = [];
+    showPromptSuggestions = false;
+    activePromptSuggestionIndex = -1;
   }
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -502,7 +534,7 @@
         <div class="px-6 pt-5 pb-2">
           <h3 class="text-lg font-semibold">Best Guesses</h3>
           <p class="text-sm text-slate-500 mt-1">
-            Ordered so the most likely answers stay on top, followed by the lucky guess and the extra guesses.
+            Ranked best-first from known Searchle prompts. The number is a rank, not a percentage chance.
           </p>
         </div>
         <div class="px-6 pb-6 grid grid-cols-2 md:grid-cols-5 gap-2">
@@ -514,9 +546,9 @@
               class={`flex flex-col items-center p-3 rounded-xl font-mono text-center transition-all ${currentGuess === suggestion.word ? 'bg-purple-100 ring-2 ring-purple-400' : 'bg-slate-50 hover:bg-purple-50'} ${index === 0 ? 'ring-1 ring-teal-400' : ''}`}
             >
               <span class="text-lg font-bold uppercase">{suggestion.word}</span>
-              <span class="text-xs text-slate-500">{suggestion.score}%</span>
-              {#if suggestion.category === 'answer'}
-                <span class="mt-1 text-xs bg-teal-500 text-white px-2 py-0.5 rounded-full">High Chances</span>
+              <span class="text-xs text-slate-500">Rank #{index + 1}</span>
+              {#if index === 0}
+                <span class="mt-1 text-xs bg-teal-500 text-white px-2 py-0.5 rounded-full">Best match</span>
               {/if}
             </button>
           {/each}
@@ -548,7 +580,7 @@
             <button
               type="button"
               onclick={submitGuess}
-              disabled={letterStates.every((s) => s === 'unknown')}
+              disabled={letterStates.some((s) => s === 'unknown')}
               class="px-4 py-2 rounded-lg bg-purple-500 text-white hover:bg-purple-600"
             >
               Submit Guess

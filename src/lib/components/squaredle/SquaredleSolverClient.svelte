@@ -4,6 +4,7 @@
     getDictionarySize,
     isDictionaryLoaded,
     loadDictionary,
+    parseSquaredlePaste,
     solveSquaredle,
     type FoundWord,
     type SolverResult
@@ -45,42 +46,67 @@
     isOfficialPuzzle = false;
   }
 
-  function handleCellInput(row: number, col: number, value: string) {
+  function focusCell(row: number, col: number) {
+    document
+      .querySelector<HTMLInputElement>(`[data-squaredle-cell="${row}-${col}"]`)
+      ?.focus();
+  }
+
+  function handleCellInput(row: number, col: number, event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const letter = input.value.toLowerCase().replace(/[^a-z]/g, '').slice(-1);
+    if (!letter) {
+      // Digits/non-letters are rejected; restore what the cell held.
+      input.value = grid[row][col] || '';
+      return;
+    }
     grid = grid.map((currentRow, rowIndex) =>
       rowIndex !== row
         ? currentRow
-        : currentRow.map((cell, colIndex) =>
-            colIndex !== col ? cell : value.slice(-1).toLowerCase().replace(/[^a-z]/g, '')
-          )
+        : currentRow.map((cell, colIndex) => (colIndex !== col ? cell : letter))
     );
     result = null;
     highlightedWord = null;
     errorMessage = '';
     isOfficialPuzzle = false;
+    // Auto-advance across the row, then to the next row.
+    if (col + 1 < gridSize) focusCell(row, col + 1);
+    else if (row + 1 < gridSize) focusCell(row + 1, 0);
+  }
+
+  function handleCellKeydown(row: number, col: number, event: KeyboardEvent) {
+    if (event.key !== 'Backspace' || grid[row][col]) return;
+    event.preventDefault();
+    const prevRow = col > 0 ? row : row - 1;
+    const prevCol = col > 0 ? col - 1 : gridSize - 1;
+    if (prevRow < 0) return;
+    grid = grid.map((currentRow, rowIndex) =>
+      rowIndex !== prevRow
+        ? currentRow
+        : currentRow.map((cell, colIndex) => (colIndex !== prevCol ? cell : ''))
+    );
+    result = null;
+    highlightedWord = null;
+    focusCell(prevRow, prevCol);
   }
 
   function handlePaste(event: ClipboardEvent) {
     event.preventDefault();
     const pastedText = event.clipboardData?.getData('text') || '';
-    const lines = pastedText.split('\n').filter((line) => line.trim());
-    const nextGrid = lines
-      .map((line) =>
-        line
-          .split(/[\s,]+/)
-          .filter(Boolean)
-          .map((value) => value.slice(-1).toLowerCase().replace(/[^a-z]/g, ''))
-      )
-      .filter((row) => row.length);
+    // Unspaced rows (CATS/DOGE/...), spaced letters, and one unspaced
+    // string (CATSDOGEPINSRATE) all parse into the full board (SQ-01).
+    const parsed = parseSquaredlePaste(pastedText, gridSize);
+    if (!parsed) {
+      errorMessage = 'That paste contained no letters — paste rows like CATS / DOGE / PINS / RATE.';
+      return;
+    }
+    if (parsed.length < 3 || parsed.length > 8) {
+      errorMessage = `Pasted board is ${parsed.length}x${parsed.length}; supported sizes are 3x3 to 8x8.`;
+      return;
+    }
 
-    if (!nextGrid.length) return;
-
-    const maxSize = Math.max(nextGrid.length, ...nextGrid.map((row) => row.length));
-    const normalized = Array.from({ length: maxSize }, (_, rowIndex) =>
-      Array.from({ length: maxSize }, (_, colIndex) => nextGrid[rowIndex]?.[colIndex] || '')
-    );
-
-    gridSize = maxSize;
-    grid = normalized;
+    gridSize = parsed.length;
+    grid = parsed;
     result = null;
     highlightedWord = null;
     errorMessage = '';
@@ -93,10 +119,6 @@
     highlightedWord = null;
     errorMessage = '';
     isOfficialPuzzle = false;
-  }
-
-  function hasLetters() {
-    return grid.some((row) => row.some((cell) => cell.trim() !== ''));
   }
 
   async function ensureDictionaryLoaded() {
@@ -124,8 +146,13 @@
   }
 
   async function solveBoard(officialOnly = false) {
-    if (!hasLetters()) {
-      errorMessage = 'Enter some letters in the grid first.';
+    const filled = grid.flat().filter((cell) => cell.trim() !== '').length;
+    if (filled === 0) {
+      errorMessage = 'The grid is empty — type or paste the board letters first, then solve.';
+      return;
+    }
+    if (filled < gridSize * gridSize) {
+      errorMessage = `Fill every cell first: ${filled} of ${gridSize * gridSize} letters entered.`;
       return;
     }
 
@@ -143,13 +170,26 @@
 
       if (officialOnly) {
         const todayPuzzle = await fetchTodayPuzzle();
-        if (todayPuzzle) {
-          officialWords = new Set([...todayPuzzle.words, ...todayPuzzle.bonusWords]);
-          bonusWords = new Set(todayPuzzle.bonusWords);
+        if (!todayPuzzle) {
+          // Never present a full-dictionary solve as "official".
+          errorMessage =
+            "Could not load today's official word list, so there is no official solve to show. Use \"Solve all words\" for a dictionary solve.";
+          return;
         }
+        const todayGrid = todayPuzzle.grid.map((row) => row.join('').toLowerCase()).join('/');
+        const currentGrid = grid.map((row) => row.join('').toLowerCase()).join('/');
+        if (todayGrid !== currentGrid) {
+          errorMessage =
+            "This grid is not today's official board, so the official word list does not apply. Use \"Load today\" for today's board, or \"Solve all words\" for this one.";
+          return;
+        }
+        officialWords = new Set([...todayPuzzle.words, ...todayPuzzle.bonusWords]);
+        bonusWords = new Set(todayPuzzle.bonusWords);
       }
 
-      result = solveSquaredle(grid, 2, officialWords, bonusWords);
+      // Squaredle minimum is 4 letters; 2-3 letter dictionary junk
+      // (QY, QU, MP...) is not playable (SQ-03).
+      result = solveSquaredle(grid, 4, officialWords, bonusWords);
       selectedLength = null;
 
       // Auto-scroll to results section after solving
@@ -242,7 +282,7 @@
     {/if}
 
     {#if errorMessage}
-      <div class="rounded-3xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700 shadow-sm">
+      <div role="alert" class="rounded-3xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700 shadow-sm">
         {errorMessage}
       </div>
     {/if}
@@ -253,7 +293,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold text-slate-900">Puzzle grid</h3>
-              <p class="mt-1 text-sm text-slate-500">Type one letter per cell or paste a full board from the clipboard.</p>
+              <p class="mt-1 text-sm text-slate-500">Type one letter per cell (typing advances automatically) or paste a full board — rows like CATS / DOGE / PINS / RATE, spaced letters, or one unspaced string. Words are 4+ letters, as in the game.</p>
             </div>
             <select bind:value={gridSize} class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 outline-none transition focus:border-red-400" on:change={() => setGridSizeValue(gridSize)}>
               {#each sizeOptions as size}
@@ -271,9 +311,14 @@
                   <div class="relative aspect-square">
                     <input
                       value={cell}
+                      data-squaredle-cell={`${rowIndex}-${colIndex}`}
+                      aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}`}
                       class={`h-full w-full rounded-2xl border-2 text-center text-lg font-black uppercase outline-none transition ${highlighted ? 'border-yellow-400 bg-yellow-300 text-slate-900' : 'border-white/50 bg-white text-slate-900 focus:border-yellow-300'}`}
                       maxlength="1"
-                      on:input={(event) => handleCellInput(rowIndex, colIndex, (event.currentTarget as HTMLInputElement).value)}
+                      autocomplete="off"
+                      autocapitalize="characters"
+                      on:input={(event) => handleCellInput(rowIndex, colIndex, event)}
+                      on:keydown={(event) => handleCellKeydown(rowIndex, colIndex, event)}
                       spellcheck="false"
                     />
                     {#if highlighted}

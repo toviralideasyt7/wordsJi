@@ -181,7 +181,25 @@
         }
 
         function handleLettersInput(value: string) {
-                letters = value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, boardSize * boardSize);
+                const next = value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, boardSize * boardSize);
+                if (next !== letters) {
+                        // Editing the board invalidates the old word list;
+                        // never show stale results against new letters (B-04).
+                        result = null;
+                        selectedWord = null;
+                        selectedCell = null;
+                        statusMessage = null;
+                }
+                letters = next;
+        }
+
+        function handleLettersPaste(event: ClipboardEvent) {
+                // Pasted rows/spaces/newlines: keep only letters, so a
+                // row-form board pastes whole instead of truncating at
+                // the raw maxlength (B-PASTE).
+                event.preventDefault();
+                const text = event.clipboardData?.getData('text') ?? '';
+                handleLettersInput(text);
         }
 
         function handleBoardSizeChange(value: string) {
@@ -379,9 +397,12 @@
                                                 class="mt-2 w-full h-12 rounded-2xl border border-slate-200 bg-white px-4 text-lg tracking-[0.2em] uppercase font-mono text-slate-900"
                                                 placeholder={`Enter ${boardSize * boardSize} letters...`}
                                                 value={letters}
-                                                maxlength={boardSize * boardSize}
                                                 oninput={(event) => handleLettersInput((event.target as HTMLInputElement).value)}
+                                                onpaste={handleLettersPaste}
                                         />
+                                        <span class="mt-1 block text-xs text-slate-500">
+                                                Paste rows or spaced letters — separators are ignored. A Q tile counts as Qu, and also as plain Q for words like QAT.
+                                        </span>
                                 </label>
 
                                 <label class="block">

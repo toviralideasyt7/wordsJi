@@ -7,6 +7,7 @@ const LETTER_FREQUENCY: Record<string, number> = {
 let wordSet: Set<string> | null = null;
 let prefixSet: Set<string> | null = null;
 let wordScores: Map<string, number> | null = null;
+let dictionaryPromise: Promise<number> | null = null;
 
 const DIRECTIONS = [
   [-1, -1], [-1, 0], [-1, 1],
@@ -80,10 +81,70 @@ async function decompressGzip(response: Response): Promise<string> {
   return await fallback.text();
 }
 
+/**
+ * Parse a pasted Squaredle board. Accepts rows of unspaced letters
+ * ("CATS\nDOGE\nPINS\nRATE"), spaced/comma-separated letters, and a single
+ * unspaced string whose length is a perfect square ("CATSDOGEPINSRATE")
+ * or a multiple of the current grid size. Returns a square grid of
+ * lowercase letters, or null when no letters are present.
+ */
+export function parseSquaredlePaste(text: string, currentSize = 5): string[][] | null {
+  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (!lines.length) return null;
+
+  let rows: string[][];
+  if (lines.length === 1) {
+    const letters = lines[0].toLowerCase().replace(/[^a-z]/g, '');
+    if (!letters) return null;
+    const sqrt = Math.sqrt(letters.length);
+    const size = Number.isInteger(sqrt)
+      ? sqrt
+      : letters.length % currentSize === 0
+        ? currentSize
+        : 0;
+    if (!size) {
+      // Not square and not chunkable by the current size: keep it as one
+      // row so the caller can reject it with a size message.
+      rows = [letters.split('')];
+    } else {
+      rows = [];
+      for (let i = 0; i < letters.length; i += size) {
+        rows.push(letters.slice(i, i + size).split(''));
+      }
+    }
+  } else {
+    rows = lines
+      .map((line) =>
+        line
+          .split(/[\s,|]+/)
+          .filter(Boolean)
+          .flatMap((token) => token.toLowerCase().replace(/[^a-z]/g, '').split(''))
+      )
+      .filter((row) => row.length);
+    if (!rows.length) return null;
+  }
+
+  const size = Math.max(rows.length, ...rows.map((row) => row.length));
+  return Array.from({ length: size }, (_, r) =>
+    Array.from({ length: size }, (_, c) => rows[r]?.[c] || '')
+  );
+}
+
 export async function loadDictionary(onProgress?: (progress: number) => void): Promise<number> {
-  if (wordSet) {
+  if (wordSet && prefixSet) {
     return wordSet.size;
   }
+  if (!dictionaryPromise) {
+    dictionaryPromise = loadDictionaryUncached(onProgress).catch((error) => {
+      // A failed load must not brick the solver for the session.
+      dictionaryPromise = null;
+      throw error;
+    });
+  }
+  return dictionaryPromise;
+}
+
+async function loadDictionaryUncached(onProgress?: (progress: number) => void): Promise<number> {
 
   let text = '';
 
@@ -107,18 +168,20 @@ export async function loadDictionary(onProgress?: (progress: number) => void): P
     .map((word) => word.trim().toLowerCase())
     .filter((word) => word.length >= 2 && /^[a-z]+$/.test(word));
 
-  wordSet = new Set(words);
-  prefixSet = new Set();
-  wordScores = new Map();
+  // Build into locals and publish atomically: isDictionaryLoaded() must
+  // never report ready while the prefix set is still incomplete.
+  const nextWordSet = new Set(words);
+  const nextPrefixSet = new Set<string>();
+  const nextWordScores = new Map<string, number>();
 
   let processed = 0;
   const CHUNK_SIZE = 3000;
   for (let i = 0; i < words.length; i++) {
     const word = words[i];
     for (let j = 1; j < word.length; j += 1) {
-      prefixSet.add(word.slice(0, j));
+      nextPrefixSet.add(word.slice(0, j));
     }
-    wordScores.set(word, calculateWordScore(word));
+    nextWordScores.set(word, calculateWordScore(word));
     processed += 1;
 
     if (onProgress && processed % 30000 === 0) {
@@ -131,12 +194,15 @@ export async function loadDictionary(onProgress?: (progress: number) => void): P
     }
   }
 
+  wordSet = nextWordSet;
+  prefixSet = nextPrefixSet;
+  wordScores = nextWordScores;
   onProgress?.(100);
   return wordSet.size;
 }
 
 export function isDictionaryLoaded(): boolean {
-  return wordSet !== null;
+  return wordSet !== null && prefixSet !== null;
 }
 
 export function getDictionarySize(): number {
@@ -215,7 +281,9 @@ function dfs(
 
 export function solveSquaredle(
   grid: string[][],
-  minWordLength = 2,
+  // Squaredle's minimum word length is 4; shorter dictionary entries
+  // (QY, QU, MP, ...) are not playable words.
+  minWordLength = 4,
   officialWords?: Set<string>,
   bonusWords?: Set<string>
 ): SolverResult {
@@ -283,7 +351,12 @@ export function solveSquaredle(
 
 export async function fetchTodayPuzzle(): Promise<OfficialPuzzle | null> {
   try {
-    const response = await fetch('/api/squaredle-today');
+    const response = await fetch('/api/squaredle-today', {
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) {
+      throw new Error(`Squaredle today request failed: ${response.status}`);
+    }
     const data = await response.json();
 
     if (data.success && data.grid) {

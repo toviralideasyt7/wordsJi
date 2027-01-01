@@ -1,0 +1,185 @@
+import { describe, expect, it } from 'vitest';
+import { computeBetweenleSuggestion, validateBetweenleInput } from './betweenle/logic';
+import { solveBoggleWithDictionary } from './boggle-client';
+import { isCompleteEquation, normalizeEquationInput } from './nerdle-input';
+import { solveSearchle } from './searchle/searchleSolver';
+import { parseSquaredlePaste } from './squaredle/client-solver';
+import { computeSwapChain } from './waffle-solver/swaps';
+
+describe('betweenle validation (BT-01/BT-01b/BT-02)', () => {
+	it('rejects equal bounds instead of suggesting the bound itself', () => {
+		expect(validateBetweenleInput('magic', 'magic', '', '')).toMatch(/itself/);
+		const result = computeBetweenleSuggestion('magic', 'magic', '', '');
+		expect(result.suggestionWord).toBe('');
+		expect(result.remaining).toBe(0);
+	});
+
+	it('rejects non-dictionary bounds instead of treating them as full range', () => {
+		expect(validateBetweenleInput('zzzzz', 'qqqqq', '', '')).toMatch(/not in the Betweenle word list/);
+		expect(computeBetweenleSuggestion('zzzzz', 'qqqqq', '', '').suggestionWord).toBe('');
+	});
+
+	it('allows one blank bound and rejects out-of-range percentages', () => {
+		expect(validateBetweenleInput('magic', '', '', '')).toBeNull();
+		expect(validateBetweenleInput('', 'melon', '', '')).toBeNull();
+		expect(validateBetweenleInput('magic', 'melon', '150', '')).toMatch(/between 0 and 100/);
+		expect(validateBetweenleInput('magic', 'melon', '', '-5')).toMatch(/between 0 and 100/);
+		expect(validateBetweenleInput('', '', '', '')).toMatch(/at least one bound/);
+	});
+
+	it('still suggests strictly between valid bounds', () => {
+		const result = computeBetweenleSuggestion('magic', 'melon', '', '');
+		expect(result.suggestionWord > 'magic').toBe(true);
+		expect(result.suggestionWord < 'melon').toBe(true);
+	});
+});
+
+describe('squaredle paste (SQ-01)', () => {
+	it('parses unspaced rows', () => {
+		expect(parseSquaredlePaste('CATS\nDOGE\nPINS\nRATE')).toEqual([
+			['c', 'a', 't', 's'],
+			['d', 'o', 'g', 'e'],
+			['p', 'i', 'n', 's'],
+			['r', 'a', 't', 'e']
+		]);
+	});
+
+	it('parses a single unspaced string as a square board', () => {
+		const grid = parseSquaredlePaste('CATSDOGEPINSRATE');
+		expect(grid).toHaveLength(4);
+		expect(grid?.[1]).toEqual(['d', 'o', 'g', 'e']);
+	});
+
+	it('parses spaced letters and rejects letter-free text', () => {
+		expect(parseSquaredlePaste('C A T\nD O G\nP I N')?.[2]).toEqual(['p', 'i', 'n']);
+		expect(parseSquaredlePaste('123 !!!')).toBeNull();
+		expect(parseSquaredlePaste('')).toBeNull();
+	});
+});
+
+describe('waffle swap chain (WF-SWAPS)', () => {
+	const apply = (board: string, swaps: ReturnType<typeof computeSwapChain>) => {
+		const cells = board.split('');
+		for (const swap of swaps) {
+			[cells[swap.from], cells[swap.to]] = [cells[swap.to], cells[swap.from]];
+		}
+		return cells.join('');
+	};
+
+	it('solves the 2027-01-01 board in the minimum number of swaps', () => {
+		const board = 'BLROEEEGEDTOUEHCEATZR';
+		// Across BARGE/OUTED/ETHER, down BOOZE/RETCH/ELDER, in cell order.
+		const solution = 'BARGEOELOUTEDZCEETHER';
+		expect(solution).toHaveLength(21);
+		expect([...board].sort().join('')).toBe([...solution].sort().join(''));
+		const swaps = computeSwapChain(board, solution);
+		expect(apply(board, swaps)).toBe(solution);
+		// A perfect Waffle score is 10 swaps; this board achieves it.
+		expect(swaps.length).toBe(10);
+	});
+
+	it('handles direct swaps, 3-cycles and already-solved boards', () => {
+		expect(computeSwapChain('ABC', 'ABC')).toEqual([]);
+		expect(computeSwapChain('BAC', 'ABC')).toHaveLength(1);
+		const cycle = computeSwapChain('BCA', 'ABC');
+		expect(cycle).toHaveLength(2);
+		expect(apply('BCA', cycle)).toBe('ABC');
+	});
+
+	it('is optimal against brute force on small duplicate-heavy boards', () => {
+		const brute = (board: string, solution: string): number => {
+			if (board === solution) return 0;
+			const seen = new Map([[board, 0]]);
+			let frontier = [board];
+			while (frontier.length) {
+				const next: string[] = [];
+				for (const state of frontier) {
+					const dist = seen.get(state)!;
+					for (let i = 0; i < state.length; i += 1) {
+						for (let j = i + 1; j < state.length; j += 1) {
+							const cells = state.split('');
+							[cells[i], cells[j]] = [cells[j], cells[i]];
+							const swapped = cells.join('');
+							if (swapped === solution) return dist + 1;
+							if (!seen.has(swapped)) {
+								seen.set(swapped, dist + 1);
+								next.push(swapped);
+							}
+						}
+					}
+				}
+				frontier = next;
+			}
+			return -1;
+		};
+		const boards: Array<[string, string]> = [
+			['AABBC', 'ABCAB'],
+			['EEAEE', 'EAE EE'.replace(' ', '')],
+			['ABCAAB', 'AABCAB'],
+			['CBAABC', 'AABBCC']
+		];
+		for (const [board, solution] of boards) {
+			const swaps = computeSwapChain(board, solution);
+			expect(apply(board, swaps)).toBe(solution);
+			expect(swaps.length).toBe(brute(board, solution));
+		}
+	});
+});
+
+describe('nerdle input normalization (N-04)', () => {
+	it('converts ^2 and x in Maxi instead of dropping them', () => {
+		const result = normalizeEquationInput('3^2+4x7=31', { maxi: true, targetLength: 10 });
+		expect(result.text).toBe('3²+4*7=31');
+		expect(result.text).toHaveLength(9); // one more character completes a Maxi equation
+		expect(isCompleteEquation(result.text, 9)).toBe(true);
+	});
+
+	it('keeps a trailing ^ pending while typing', () => {
+		const pending = normalizeEquationInput('3^', { maxi: true, targetLength: 10 });
+		expect(pending.text).toBe('3^');
+		expect(pending.notice).toMatch(/Type 2 or 3/);
+		expect(normalizeEquationInput('3^3', { maxi: true, targetLength: 10 }).text).toBe('3³');
+	});
+
+	it('reports rejected characters instead of silently dropping them', () => {
+		const result = normalizeEquationInput('3^2=9', { maxi: false, targetLength: 8 });
+		expect(result.text).toBe('32=9');
+		expect(result.notice).toMatch(/only used in Maxi/);
+		expect(normalizeEquationInput('12a34=46', { maxi: false, targetLength: 8 }).notice).toMatch(
+			/not part of a Nerdle equation/
+		);
+		expect(normalizeEquationInput('4×7=28', { maxi: false, targetLength: 6 }).text).toBe('4*7=28');
+		expect(normalizeEquationInput('8÷2=4', { maxi: false, targetLength: 6 }).text).toBe('8/2=4');
+	});
+});
+
+describe('searchle ranking (SE-PCT/SE-LIST)', () => {
+	it('ranks suggestions instead of inventing percentages', () => {
+		const result = solveSearchle('is it safe to kiss a...', []);
+		expect(result.suggestions[0]?.word).toBe('frog');
+		expect(result.suggestions.map((s) => s.score)).toEqual(
+			result.suggestions.map((_, i) => i + 1)
+		);
+		// Completions borrowed from other prompts do not fit this one.
+		const words = result.suggestions.map((s) => s.word);
+		expect(words).not.toContain('travel');
+		expect(words).not.toContain('invest');
+	});
+
+	it('returns an honest empty result for a nonsense prompt', () => {
+		const result = solveSearchle('zzzqqq nonsense prompt xyz...', []);
+		expect(result.suggestions).toEqual([]);
+		expect(result.matchingPuzzlesFound).toBe(0);
+	});
+});
+
+describe('boggle Q tile (B-03)', () => {
+	it('finds both Qu words and plain-Q words', () => {
+		const words = solveBoggleWithDictionary('QATXXXXXX', 3, ['QAT', 'QUA', 'TAX', 'CAT'])
+			.map((w) => w.word)
+			.sort();
+		expect(words).toContain('QAT');
+		expect(words).toContain('QUA');
+		expect(words).not.toContain('CAT');
+	});
+});

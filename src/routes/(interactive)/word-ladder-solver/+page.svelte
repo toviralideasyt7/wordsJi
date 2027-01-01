@@ -75,6 +75,9 @@
                 } else {
                         endWord = normalized;
                 }
+                // Edited inputs invalidate the previous ladders/error.
+                result = null;
+                error = null;
         }
 
         function handleEnter(event: KeyboardEvent) {
@@ -118,13 +121,16 @@
         }
 
         async function solveLadder() {
+                // Clear stale results first so an error is never shown
+                // alongside ladders for different words.
+                result = null;
                 if (!startWord.trim() || !endWord.trim()) {
                         error = 'Please enter both start and end words';
                         return;
                 }
 
                 if (startWord.length !== endWord.length) {
-                        error = 'Start and end words must be the same length';
+                        error = `Start and end words must be the same length (${startWord} has ${startWord.length} letters, ${endWord} has ${endWord.length})`;
                         return;
                 }
 
@@ -166,6 +172,19 @@
                                 mode: 'mixed'
                         });
 
+                        if (solved.solutions.length === 0) {
+                                throw new Error(
+                                        `No word ladder connects "${start}" to "${end}" in the ${getDictionaryLabel(dictionary)} dictionary. Try a different dictionary or check both words.`
+                                );
+                        }
+
+                        // Shortest ladders first (WL-MIXED): the mixed
+                        // sampler interleaves lengths, which buried the
+                        // second 3-step ladder at Answer 8.
+                        const sortedSolutions = [...solved.solutions].sort(
+                                (a, b) => a.length - b.length || a.join(' ').localeCompare(b.join(' '))
+                        );
+
                         result = {
                                 startWord: start,
                                 endWord: end,
@@ -175,8 +194,8 @@
                                 shortestLength: solved.shortestLength,
                                 stepCounts: solved.stepCounts,
                                 truncated: solved.truncated,
-                                solutionsCount: solved.solutions.length,
-                                solutions: solved.solutions
+                                solutionsCount: sortedSolutions.length,
+                                solutions: sortedSolutions
                         };
                 } catch (err) {
                         error = err instanceof Error ? err.message : 'An error occurred';
@@ -294,6 +313,7 @@
                                         <select
                                                 class="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-white px-4 text-slate-900"
                                                 bind:value={dictionary}
+                                                onchange={() => { result = null; error = null; }}
                                         >
                                                 <option value="wordauditor">Our Word List (same as Weaver)</option>
                                                 <option value="twl">OWL2 (US Scrabble)</option>
@@ -316,8 +336,8 @@
                         </div>
 
                         <div class="mt-4 rounded-2xl border border-violet-100 bg-violet-50 px-4 py-3 text-sm text-violet-800">
-                                <p class="font-semibold">Mixed results are enabled by default.</p>
-                                <p class="mt-1">The solver now mixes different step counts together instead of filling the whole list with only one step length first. Manual answer caps like 12 or 18 are supported.</p>
+                                <p class="font-semibold">Shortest ladders are listed first.</p>
+                                <p class="mt-1">Results include a mix of step counts, sorted shortest-first so the best ladders are never buried. Use the step filter after solving to see one length only. Manual answer caps like 12 or 18 are supported.</p>
                                 {#if dictionary === 'wordauditor'}
                                         <p class="mt-2 text-violet-700">Our Word List uses the same local word lists as Weaver for 3 to 12 letter words.</p>
                                 {/if}

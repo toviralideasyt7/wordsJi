@@ -9,6 +9,10 @@
    */
   let { data } = $props();
         import { onMount } from 'svelte';
+        import {
+                isCompleteEquation,
+                normalizeEquationInput as normalizeNerdleInput
+        } from '$lib/nerdle-input';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import {
                 generateHowToSchema,
@@ -17,12 +21,25 @@
                 stripStructuredDataTypes
         } from '$lib/seo';
 
-        type GameMode = 'micro' | 'mini' | 'midi' | 'classic' | 'maxi';
+        type BaseMode = 'micro' | 'mini' | 'midi' | 'classic' | 'maxi';
+        // Mini Bi / Quad / Speed are multi-board games: one guess is played
+        // on every board and each board returns its own feedback. The
+        // solver worker only knows the five single-board modes (verified:
+        // minibi/quad/speed/instant all return "Invalid mode"), so each
+        // board is solved with its base mode and shown separately.
+        type GameMode = BaseMode | 'minibi' | 'quad' | 'speed';
         type Feedback = 0 | 1 | 2;
 
         interface GuessRow {
                 equation: string;
-                feedback: Feedback[];
+                /** feedback[boardIndex][charIndex] */
+                feedback: Feedback[][];
+        }
+
+        interface BoardResult {
+                suggestions: Suggestion[];
+                remaining: number;
+                total: number;
         }
 
         interface Suggestion {
@@ -35,16 +52,20 @@
         const SUPERSCRIPT_3 = '\u00B3';
 
         const MODE_CONFIG = {
-                micro: { length: 5, name: 'Micro', example: '2+1=3', guesses: 6 },
-                mini: { length: 6, name: 'Mini', example: '4*7=28', guesses: 6 },
-                midi: { length: 7, name: 'Midi', example: '6-1*4=2', guesses: 6 },
-                classic: { length: 8, name: 'Classic', example: '43-28=15', guesses: 6 },
-                maxi: { length: 10, name: 'Maxi', example: '239-171=68', guesses: 6 }
+                micro: { length: 5, name: 'Micro', example: '2+1=3', guesses: 6, boards: 1, baseMode: 'micro' },
+                mini: { length: 6, name: 'Mini', example: '4*7=28', guesses: 6, boards: 1, baseMode: 'mini' },
+                midi: { length: 7, name: 'Midi', example: '6-1*4=2', guesses: 6, boards: 1, baseMode: 'midi' },
+                classic: { length: 8, name: 'Classic', example: '43-28=15', guesses: 6, boards: 1, baseMode: 'classic' },
+                maxi: { length: 10, name: 'Maxi', example: '239-171=68', guesses: 6, boards: 1, baseMode: 'maxi' },
+                minibi: { length: 6, name: 'Mini Bi', example: '10/5=2', guesses: 7, boards: 2, baseMode: 'mini' },
+                quad: { length: 8, name: 'Quad', example: '43-28=15', guesses: 10, boards: 4, baseMode: 'classic' },
+                speed: { length: 8, name: 'Speed', example: '43-28=15', guesses: 6, boards: 2, baseMode: 'classic' }
         } as const;
 
+        // Match the game's colours: green = correct, purple = present.
         const FEEDBACK_STYLES = {
-                2: 'bg-teal-500 border-teal-600 text-white',
-                1: 'bg-yellow-400 border-yellow-500 text-slate-950',
+                2: 'bg-green-600 border-green-700 text-white',
+                1: 'bg-purple-500 border-purple-600 text-white',
                 0: 'bg-slate-400 border-slate-500 text-white'
         } as const;
 
@@ -58,9 +79,9 @@
         let guesses = $state<GuessRow[]>([]);
         let currentInput = $state('');
         let copiedEq = $state<string | null>(null);
-        let suggestions = $state<Suggestion[]>([]);
-        let remaining = $state(0);
-        let totalCount = $state(0);
+        let boardResults = $state<BoardResult[]>([]);
+        let suggestionsStale = $state(false);
+        let inputNotice = $state<string | null>(null);
         let isLoading = $state(true);
         let isCalculating = $state(false);
         let isCheckingGuess = $state(false);
@@ -69,13 +90,19 @@
 
         const currentMode = $derived(MODE_CONFIG[mode]);
         const targetLength = $derived(currentMode.length);
+        const boardCount = $derived(currentMode.boards);
         const validChars = $derived(mode === 'maxi' ? VALID_CHARS_MAXI : VALID_CHARS_BASIC);
+        const suggestions = $derived(boardResults[0]?.suggestions ?? []);
+        const remaining = $derived(boardResults[0]?.remaining ?? 0);
+        const totalCount = $derived(boardResults[0]?.total ?? 0);
         const topSuggestion = $derived(suggestions[0] ?? null);
         const moreSuggestions = $derived(suggestions.slice(1));
         const isDuplicateGuess = $derived(
                 currentInput.length > 0 && guesses.some((guess) => guess.equation === currentInput)
         );
-        const canAddGuess = $derived(currentInput.length === targetLength && !isDuplicateGuess);
+        const canAddGuess = $derived(
+                isCompleteEquation(currentInput, targetLength) && !isDuplicateGuess
+        );
         const modeSelectDisabled = $derived(guesses.length > 0 || isLoading || isCalculating);
         const keypadRows = $derived(
                 mode === 'maxi'
@@ -91,6 +118,10 @@
         const inputMessage: { tone: 'info' | 'warning' | 'success'; text: string } = $derived.by(() => {
                 if (currentInput.length === 0) {
                         return { tone: 'info', text: `Enter a ${targetLength}-character equation.` };
+                }
+
+                if (currentInput.endsWith('^')) {
+                        return { tone: 'info', text: 'Type 2 or 3 to finish the power (² or ³).' };
                 }
 
                 if (currentInput.length < targetLength) {
@@ -129,10 +160,12 @@
         }
 
         function normalizeEquationInput(value: string): string {
-                return Array.from(value)
-                        .filter((character) => validChars.includes(character))
-                        .slice(0, targetLength)
-                        .join('');
+                const normalized = normalizeNerdleInput(value, {
+                        maxi: mode === 'maxi',
+                        targetLength
+                });
+                inputNotice = normalized.notice;
+                return normalized.text;
         }
 
         function cycleFeedback(value: Feedback): Feedback {
@@ -149,35 +182,59 @@
 
         async function fetchSuggestions(currentGuesses: GuessRow[], nextMode: GameMode, token: number) {
                 isCalculating = true;
+                const config = MODE_CONFIG[nextMode];
 
                 try {
-                        const response = await fetch(`${NERDLE_SOLVER_API_URL}/solve`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ mode: nextMode, guesses: currentGuesses })
-                        });
-                        const data = await response.json().catch(() => null);
+                        const results = await Promise.all(
+                                Array.from({ length: config.boards }, async (_, boardIndex) => {
+                                        const response = await fetch(`${NERDLE_SOLVER_API_URL}/solve`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({
+                                                        mode: config.baseMode,
+                                                        guesses: currentGuesses.map((guess) => ({
+                                                                equation: guess.equation,
+                                                                feedback: guess.feedback[boardIndex] ??
+                                                                        new Array(config.length).fill(0)
+                                                        }))
+                                                }),
+                                                signal: AbortSignal.timeout(15000)
+                                        });
+                                        const data = await response.json().catch(() => null);
+                                        if (!response.ok || !data?.success) {
+                                                throw new Error(
+                                                        data?.error ??
+                                                                data?.message ??
+                                                                `Solver request failed (${response.status}). Please try again.`
+                                                );
+                                        }
+                                        return {
+                                                suggestions: (data.suggestions ?? []) as Suggestion[],
+                                                remaining: (data.remaining ?? 0) as number,
+                                                total: (data.total ?? 0) as number
+                                        } satisfies BoardResult;
+                                })
+                        );
 
                         if (token !== requestToken || nextMode !== mode) {
                                 return;
                         }
 
-                        if (!response.ok || !data?.success) {
-                                throw new Error(data?.error ?? data?.message ?? 'Failed to calculate suggestions.');
-                        }
-
-                        suggestions = data.suggestions ?? [];
-                        remaining = data.remaining ?? 0;
-                        totalCount = data.total ?? 0;
+                        boardResults = results;
+                        suggestionsStale = false;
                         loadError = null;
                 } catch (error) {
                         if (token !== requestToken || nextMode !== mode) {
                                 return;
                         }
 
-                        suggestions = [];
-                        remaining = 0;
-                        loadError = error instanceof Error ? error.message : 'Failed to calculate suggestions.';
+                        boardResults = [];
+                        loadError =
+                                error instanceof Error && error.name === 'TimeoutError'
+                                        ? 'The solver timed out. Check your connection and press Calculate again.'
+                                        : error instanceof Error
+                                          ? error.message
+                                          : 'Failed to calculate suggestions.';
                 } finally {
                         if (token === requestToken && nextMode === mode) {
                                 isCalculating = false;
@@ -189,12 +246,17 @@
                 const response = await fetch(`${NERDLE_SOLVER_API_URL}/validate`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ mode: nextMode, equation })
+                        body: JSON.stringify({ mode: MODE_CONFIG[nextMode].baseMode, equation }),
+                        signal: AbortSignal.timeout(15000)
                 });
                 const data = await response.json().catch(() => null);
 
                 if (!response.ok || !data?.success) {
-                        throw new Error(data?.error ?? data?.message ?? 'Failed to validate the equation.');
+                        throw new Error(
+                                data?.error ??
+                                        data?.message ??
+                                        `Equation check failed (${response.status}). Please try again.`
+                        );
                 }
 
                 return Boolean(data.valid);
@@ -206,9 +268,9 @@
                 loadError = null;
                 currentInput = '';
                 guesses = [];
-                suggestions = [];
-                remaining = 0;
-                totalCount = 0;
+                boardResults = [];
+                suggestionsStale = false;
+                inputNotice = null;
 
                 try {
                         await fetchSuggestions([], nextMode, token);
@@ -280,10 +342,18 @@
 
                         guesses = [
                                 ...guesses,
-                                { equation, feedback: new Array(nextLength).fill(0) as Feedback[] }
+                                {
+                                        equation,
+                                        feedback: Array.from(
+                                                { length: MODE_CONFIG[nextMode].boards },
+                                                () => new Array(nextLength).fill(0) as Feedback[]
+                                        )
+                                }
                         ];
                         currentInput = '';
+                        inputNotice = null;
                         loadError = null;
+                        suggestionsStale = true;
                 } catch (error) {
                         loadError = error instanceof Error ? error.message : 'Failed to validate the equation.';
                 } finally {
@@ -291,17 +361,23 @@
                 }
         }
 
-        function toggleFeedback(guessIndex: number, charIndex: number) {
+        function toggleFeedback(guessIndex: number, boardIndex: number, charIndex: number) {
                 guesses = guesses.map((guess, index) => {
                         if (index !== guessIndex) return guess;
-                        const nextFeedback = [...guess.feedback];
-                        nextFeedback[charIndex] = cycleFeedback(nextFeedback[charIndex]);
+                        const nextFeedback = guess.feedback.map((boardFeedback, b) => {
+                                if (b !== boardIndex) return boardFeedback;
+                                const next = [...boardFeedback];
+                                next[charIndex] = cycleFeedback(next[charIndex]);
+                                return next;
+                        });
                         return { ...guess, feedback: nextFeedback };
                 });
+                suggestionsStale = true;
         }
 
         function clearInput() {
                 currentInput = '';
+                inputNotice = null;
         }
 
         function handleBackspace() {
@@ -309,7 +385,7 @@
         }
 
         function handleKeypadPress(character: string) {
-                if (currentInput.length >= targetLength) {
+                if (isCompleteEquation(currentInput, targetLength)) {
                         return;
                 }
 
@@ -319,18 +395,22 @@
         function removeLastGuess() {
                 if (guesses.length === 0) return;
                 guesses = guesses.slice(0, -1);
+                suggestionsStale = true;
         }
 
         function resetSolver() {
                 guesses = [];
                 currentInput = '';
+                inputNotice = null;
                 loadError = null;
-                void fetchSuggestions([], mode, requestToken);
+                // New token so an in-flight response cannot overwrite the
+                // fresh board (N-02).
+                void fetchSuggestions([], mode, ++requestToken);
         }
 
         function refreshSolver() {
                 loadError = null;
-                void fetchSuggestions(guesses, mode, requestToken);
+                void fetchSuggestions(guesses, mode, ++requestToken);
         }
 
         function addCurrentGuess() {
@@ -366,6 +446,9 @@
                         if (
                                 event.target instanceof HTMLInputElement ||
                                 event.target instanceof HTMLTextAreaElement ||
+                                event.target instanceof HTMLSelectElement ||
+                                event.target instanceof HTMLButtonElement ||
+                                event.target instanceof HTMLAnchorElement ||
                                 event.ctrlKey ||
                                 event.metaKey ||
                                 event.altKey
@@ -383,7 +466,8 @@
                                 return;
                         }
 
-                        if (validChars.includes(event.key) && currentInput.length < targetLength) {
+                        const typable = [...validChars, 'x', 'X', '^', '\u00D7', '\u00F7'];
+                        if (typable.includes(event.key) && !isCompleteEquation(currentInput, targetLength)) {
                                 handleEquationInput(`${currentInput}${event.key}`);
                         }
                 };
@@ -398,13 +482,13 @@
                         '@type': 'WebApplication',
                         name: 'Nerdle Solver',
                         description:
-                                'Nerdle solver for Micro, Mini, Midi, Classic, and Maxi with direct worker solving and a Wordle-style interface.',
+                                'Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed with direct worker solving and a Wordle-style interface.',
                         url: 'https://wordauditor.com/nerdle-solver',
                         applicationCategory: 'GameApplication',
                         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
                 },
                 generateHowToSchema('How to use the Nerdle solver', [
-                        { name: 'Select your mode', text: 'Choose Micro, Mini, Midi, Classic, or Maxi to match the Nerdle game you are playing.' },
+                        { name: 'Select your mode', text: 'Choose Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, or Speed to match the Nerdle game you are playing.' },
                         { name: 'Enter your guess', text: 'Type or tap the equation you used in Nerdle and add it to the board.' },
                         { name: 'Set the feedback', text: 'Tap each tile to cycle through absent, present, and correct until it matches the result from the game.' },
                         { name: 'Get suggestions', text: 'Click Calculate Best Equation to get entropy-ranked suggestions, then use the top pick as your next guess.' }
@@ -416,7 +500,7 @@
                 ]),
                 generateWebPageSchema(
                         'Nerdle Solver',
-                        'Solve Micro, Mini, Midi, Classic, and Maxi Nerdle with entropy-ranked suggestions and direct worker solving.',
+                        'Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed Nerdle with entropy-ranked suggestions and direct worker solving.',
                         'https://wordauditor.com/nerdle-solver'
                 )
         ];
@@ -429,10 +513,10 @@
 </script>
 
 <svelte:head>
-        <title>Nerdle Solver - Solve Micro, Mini, Midi, Classic and Maxi</title>
+        <title>Nerdle Solver - Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad and Speed</title>
         <meta
                 name="description"
-                content="Use the WordAuditor Nerdle solver for Micro, Mini, Midi, Classic, and Maxi equations, with solving that runs in the browser and Wordle-style clue entry."
+                content="Use the WordAuditor Nerdle solver for Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed equations, with Wordle-style clue entry for every board."
         />
         <link rel="canonical" href="https://wordauditor.com/nerdle-solver" />
         <!--
@@ -473,7 +557,7 @@
                         </p>
                         <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl mb-4">Nerdle Solver</h1>
                         <p class="text-lg text-white/80 max-w-2xl leading-relaxed">
-                                Solve Micro, Mini, Midi, Classic, and Maxi Nerdle with entropy-ranked equation suggestions. Choose a mode, enter your guesses, and get the best next equation.
+                                Solve Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, and Speed Nerdle with entropy-ranked equation suggestions. Choose a mode, enter your guesses, and get the best next equation for every board.
                         </p>
                 </div>
         </section>
@@ -491,7 +575,7 @@
                 <div class="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
                         <h2 class="text-lg font-extrabold tracking-tight text-slate-900">How to use the Nerdle solver</h2>
                         <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
-                                <li>Select your mode — Micro, Mini, Midi, Classic, or Maxi — to match the Nerdle game you are playing.</li>
+                                <li>Select your mode — Micro, Mini, Midi, Classic, Maxi, Mini Bi, Quad, or Speed — to match the Nerdle game you are playing.</li>
                                 <li>Type the equation you used in Nerdle and tap each tile until the feedback matches your game.</li>
                                 <li>Click Calculate Best Equation, then use the top pick as your next guess.</li>
                         </ol>
@@ -537,7 +621,7 @@
                                                                                 disabled={modeSelectDisabled}
                                                                         >
                                                                                 {#each MODE_ENTRIES as [modeKey, config]}
-                                                                                        <option value={modeKey}>{config.name} ({config.length} chars)</option>
+                                                                                        <option value={modeKey}>{config.name} ({config.length} chars{config.boards > 1 ? `, ${config.boards} boards` : ''})</option>
                                                                                 {/each}
                                                                         </select>
                                                                 </div>
@@ -560,6 +644,14 @@
                                                                 Start with an equation like
                                                                 <span class="font-mono font-bold text-slate-900">{currentMode.example}</span>
                                                                 and the worker will return ranked next guesses for the selected mode.
+                                                                {#if boardCount > 1}
+                                                                        {currentMode.name} plays {boardCount} boards at once: enter each guess once, set the feedback for every board, and suggestions are shown per board.
+                                                                {/if}
+                                                        </div>
+                                                        <div class="mt-3 rounded-xl border border-amber-100 bg-amber-50/80 px-4 py-3 text-sm text-slate-600">
+                                                                Instant Nerdle is not covered yet: it gives you part of the equation up front and one guess, which this solver cannot model. Use the
+                                                                <a href="/nerdle-answer-today" class="font-bold text-[#0038ff] underline-offset-4 hover:underline">daily answer page</a>
+                                                                for today's Instant hint.
                                                         </div>
                                                 </div>
                                         </div>
@@ -583,7 +675,7 @@
                                                                 {targetLength} chars
                                                         </span>
                                                         <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700">
-                                                                {remaining.toLocaleString()} remaining
+                                                                {remaining.toLocaleString()} remaining{boardCount > 1 ? ' (board 1)' : ''}
                                                         </span>
                                                 </div>
                                         </div>
@@ -595,7 +687,7 @@
                                                         oninput={handleEquationTextInput}
                                                         placeholder={currentMode.example}
                                                         class="w-full px-6 py-4 text-center text-3xl font-black tracking-widest bg-white rounded-2xl border-[3px] border-slate-300 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-200 transition-all hover:shadow-xl text-slate-900 font-mono"
-                                                        maxlength={targetLength}
+                                                        maxlength={targetLength + 6}
                                                         autocomplete="off"
                                                         autocorrect="off"
                                                         autocapitalize="off"
@@ -614,6 +706,16 @@
                                         <div class={getInputMessageClass(inputMessage.tone)}>
                                                 {inputMessage.text}
                                         </div>
+                                        {#if inputNotice}
+                                                <div class="mt-1 text-center text-sm font-semibold text-amber-700" role="status">
+                                                        {inputNotice}
+                                                </div>
+                                        {/if}
+                                        {#if mode === 'maxi'}
+                                                <div class="mt-1 text-center text-xs text-slate-500">
+                                                        Type ^2 or ^3 for ² / ³, and x for × — both are converted for you.
+                                                </div>
+                                        {/if}
                                         <div class="mt-5 flex justify-center">
                                                 <div class="flex flex-wrap justify-center gap-1.5 rounded-2xl bg-slate-50 px-4 py-4 border border-slate-200">
                                                         {#each Array.from({ length: targetLength }) as _, index}
@@ -678,8 +780,13 @@
                                                                         Set Nerdle Feedback
                                                                 </div>
                                                                 <p class="text-sm text-slate-600">
-                                                                        Tap each tile until it matches the result from the game.
+                                                                        Tap each tile until it matches the result from the game{boardCount > 1 ? ' on every board' : ''}.
                                                                 </p>
+                                                                <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-600">
+                                                                        <span class="inline-flex items-center gap-1.5"><span class="inline-block h-3.5 w-3.5 rounded bg-green-600"></span>Green = correct place</span>
+                                                                        <span class="inline-flex items-center gap-1.5"><span class="inline-block h-3.5 w-3.5 rounded bg-purple-500"></span>Purple = in the equation, wrong place</span>
+                                                                        <span class="inline-flex items-center gap-1.5"><span class="inline-block h-3.5 w-3.5 rounded bg-slate-400"></span>Gray = not in the equation</span>
+                                                                </div>
                                                         </div>
                                                         <button
                                                                 onclick={removeLastGuess}
@@ -691,22 +798,28 @@
                                                 <div class="space-y-4">
                                                         {#each guesses as guess, guessIndex}
                                                                 <div class="rounded-2xl border border-amber-100 bg-white/90 p-4">
-                                                                        <div class="flex justify-center gap-1.5 flex-wrap">
-                                                                                {#each guess.equation.split('') as char, charIndex}
-                                                                                        <button
-                                                                                                type="button"
-                                                                                                onclick={() => toggleFeedback(guessIndex, charIndex)}
-                                                                                                class={getGuessTileClass(targetLength, guess.feedback[charIndex])}
-                                                                                        >
-                                                                                                {char}
-                                                                                        </button>
-                                                                                {/each}
-                                                                        </div>
-                                                                        <div class="mt-2 text-center text-xs text-slate-500">
-                                                                                {#each guess.feedback as value, feedbackIndex}
-                                                                                        <span class="inline-block mx-1">{feedbackIndex + 1}: {feedbackLabel(value)}</span>
-                                                                                {/each}
-                                                                        </div>
+                                                                        {#each guess.feedback as boardFeedback, boardIndex}
+                                                                                {#if boardCount > 1}
+                                                                                        <p class="mb-1 mt-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">Board {boardIndex + 1}</p>
+                                                                                {/if}
+                                                                                <div class="flex justify-center gap-1.5 flex-wrap">
+                                                                                        {#each guess.equation.split('') as char, charIndex}
+                                                                                                <button
+                                                                                                        type="button"
+                                                                                                        aria-label={`Board ${boardIndex + 1}, position ${charIndex + 1}, ${char}, ${feedbackLabel(boardFeedback[charIndex])}. Tap to change.`}
+                                                                                                        onclick={() => toggleFeedback(guessIndex, boardIndex, charIndex)}
+                                                                                                        class={getGuessTileClass(targetLength, boardFeedback[charIndex])}
+                                                                                                >
+                                                                                                        {char}
+                                                                                                </button>
+                                                                                        {/each}
+                                                                                </div>
+                                                                                <div class="mt-2 text-center text-xs text-slate-500">
+                                                                                        {#each boardFeedback as value, feedbackIndex}
+                                                                                                <span class="inline-block mx-1">{feedbackIndex + 1}: {feedbackLabel(value)}</span>
+                                                                                        {/each}
+                                                                                </div>
+                                                                        {/each}
                                                                 </div>
                                                         {/each}
                                                 </div>
@@ -730,8 +843,16 @@
                                 <div class="bg-white p-6 rounded-2xl border border-slate-200">
                                         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                                                 <div>
-                                                        <h3 class="text-2xl font-black text-slate-900">Solver Suggestions</h3>
+                                                        <h3 class="text-2xl font-black text-slate-900">Solver Suggestions{boardCount > 1 ? ' — Board 1' : ''}</h3>
                                                         <p class="text-slate-600 mt-1">{suggestions.length} shown - {remaining.toLocaleString()} possible equations</p>
+                                                        <p class="text-slate-500 mt-1 text-sm">
+                                                                These are the top {suggestions.length} ranked next guesses, not the full candidate list — with {remaining.toLocaleString()} equations left, the answer may not be among them yet. Keep entering feedback to narrow it down.
+                                                        </p>
+                                                        {#if suggestionsStale}
+                                                                <p class="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-800" role="status">
+                                                                        Your guesses/feedback changed since these suggestions were calculated — they are stale. Press Calculate Best Equation for fresh ones.
+                                                                </p>
+                                                        {/if}
                                                 </div>
                                                 <div class="grid grid-cols-2 gap-2 text-center">
                                                         <div class="rounded-xl bg-slate-50 px-4 py-3 border border-slate-200">
@@ -827,6 +948,33 @@
                                                 </div>
                                         {/if}
                                 </div>
+
+                                {#each boardResults.slice(1) as boardResult, extraIndex}
+                                        <div class="bg-white p-6 rounded-2xl border border-slate-200 mt-6">
+                                                <h3 class="text-2xl font-black text-slate-900">Solver Suggestions — Board {extraIndex + 2}</h3>
+                                                <p class="text-slate-600 mt-1">{boardResult.suggestions.length} shown - {boardResult.remaining.toLocaleString()} possible equations on this board</p>
+                                                {#if suggestionsStale}
+                                                        <p class="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-800" role="status">
+                                                                Stale — press Calculate Best Equation after setting feedback for every board.
+                                                        </p>
+                                                {/if}
+                                                <div class="mt-4 space-y-3">
+                                                        {#each boardResult.suggestions as item, index}
+                                                                <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                                                                        <div class="flex items-center gap-3">
+                                                                                <span class="w-10 text-center text-sm font-black text-slate-500">#{index + 1}</span>
+                                                                                <span class="font-mono text-lg font-bold text-slate-900">{item.eq}</span>
+                                                                                <span class="rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600">Entropy {item.entropy.toFixed(2)}</span>
+                                                                        </div>
+                                                                        <div class="flex gap-2">
+                                                                                <button onclick={() => addSuggestedGuess(item.eq)} class="rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 transition-all">Use</button>
+                                                                                <button onclick={() => void copyEquation(item.eq)} class="rounded-lg border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold px-4 py-2 transition-all">{copiedEq === item.eq ? 'Copied' : 'Copy'}</button>
+                                                                        </div>
+                                                                </div>
+                                                        {/each}
+                                                </div>
+                                        </div>
+                                {/each}
                         {/if}
                 </div>
         </div>

@@ -29,6 +29,9 @@
   let isLoading = $state(false);
   let error = $state<string | null>(null);
   let mounted = $state(false);
+  // Sequence token: rapid typing must not let an older load/solve
+  // overwrite the state for the current words (WL-01).
+  let inputToken = 0;
 
   let startInputRef = $state<HTMLInputElement | null>(null);
   let endInputRef = $state<HTMLInputElement | null>(null);
@@ -54,6 +57,7 @@
 
   async function loadWordData(length: number) {
     if (loadedLength === length && ladderIndex) return;
+    const tokenAtStart = inputToken;
     isLoading = true;
     error = null;
 
@@ -63,6 +67,8 @@
         getWordLadderIndexClient(length as WordLengthOption, 'wordauditor', 'lower'),
       ]);
 
+      // A newer input superseded this load; let it own the state.
+      if (tokenAtStart !== inputToken) return;
       wordSet = loadedWords;
       ladderIndex = loadedIndex;
       loadedLength = length;
@@ -85,12 +91,32 @@
   }
 
   async function handleInput() {
+    const token = ++inputToken;
     resultPaths = [];
 
     const s = startWord;
     const e = endWord;
 
     if (s.length === 0 && e.length === 0) return;
+
+    // Load the dictionary for a single entered word too, so its
+    // validity is shown before the second word exists (WL-02).
+    const singleLength =
+      s.length >= MIN_LENGTH && e.length === 0
+        ? s.length
+        : e.length >= MIN_LENGTH && s.length === 0
+          ? e.length
+          : null;
+    if (singleLength !== null) {
+      if (
+        singleLength <= MAX_LENGTH &&
+        WORDAUDITOR_WORD_LENGTHS.includes(singleLength as WordLengthOption) &&
+        (loadedLength !== singleLength || !ladderIndex)
+      ) {
+        await loadWordData(singleLength);
+      }
+      return;
+    }
 
     // Both must be same length and within range to solve
     if (s.length !== e.length || s.length < MIN_LENGTH || s.length > MAX_LENGTH) return;
@@ -100,6 +126,9 @@
     if (loadedLength !== s.length || !ladderIndex) {
       await loadWordData(s.length);
     }
+
+    // Inputs changed while loading: a newer handleInput owns the state.
+    if (token !== inputToken || startWord !== s || endWord !== e) return;
 
     // After loading, check validity and solve
     if (!ladderIndex || !wordSet) return;
@@ -248,6 +277,10 @@
         <p class="text-center text-red-500 text-sm mt-2">
           <span class="font-semibold">"{startWord}"</span> is not in the dictionary.
         </p>
+      {:else if startWordValid && loadedLength === startWord.length}
+        <p class="text-center text-teal-600 text-sm mt-2">
+          <span class="font-semibold">"{startWord}"</span> is a valid dictionary word.
+        </p>
       {/if}
     </div>
 
@@ -268,7 +301,7 @@
               Path {pathIdx + 1} <span class="text-slate-500 text-sm">({path.length - 1} step{path.length - 1 === 1 ? '' : 's'})</span>
             </h3>
             <div class="space-y-2 flex-grow flex flex-col justify-center">
-              {#each path.slice(1) as word, stepIndex}
+              {#each path as word, stepIndex}
                 <div class="overflow-x-auto">
                   <div
                     class="flex min-w-max justify-center gap-1 sm:gap-2 animate-fadeIn"
@@ -338,6 +371,10 @@
       {#if endWordInvalid}
         <p class="text-center text-red-500 text-sm mt-2">
           <span class="font-semibold">"{endWord}"</span> is not in the dictionary.
+        </p>
+      {:else if endWordValid && loadedLength === endWord.length}
+        <p class="text-center text-teal-600 text-sm mt-2">
+          <span class="font-semibold">"{endWord}"</span> is a valid dictionary word.
         </p>
       {/if}
     </div>

@@ -6,6 +6,7 @@
   import { onMount } from 'svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import { generateBreadcrumbSchema, generateHowToSchema, generateSoftwareApplicationSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
+  import { computeSwapChain } from '$lib/waffle-solver/swaps';
 
   let engineReady = $state(false);
   let worker: Worker | null = null;
@@ -20,6 +21,18 @@
   let toastMessage = $state('');
   let toastType = $state<'success' | 'error'>('success');
   let toastVisible = $state(false);
+  // The cell that has keyboard focus / was last clicked. Clicking a
+  // different cell only selects it; clicking the selected cell cycles
+  // its colour (WF-01: click-to-type must not corrupt colours).
+  let selectedCell = $state<number | null>(null);
+  // Whether the cell was already selected when the pointer went down.
+  // Focus fires before click, so click alone cannot tell a first
+  // click-to-select from a second click-to-cycle.
+  let pointerDownWasSelected = false;
+  // Cell armed for colour cycling by a first click. Auto-advance after
+  // typing focuses the next cell without arming it, so clicking that
+  // cell to type there does not cycle its colour either.
+  let armedCell = $state<number | null>(null);
 
   function showToast(message: string, type: 'success' | 'error' = 'success') {
     toastMessage = message;
@@ -81,13 +94,52 @@
     return 0;
   }
 
-  function handleCellChange(pIdx: number, val: string) {
-    board[pIdx] = val.toUpperCase().slice(-1);
+  function focusCell(pIdx: number) {
+    selectedCell = pIdx;
+    armedCell = null;
+    document
+      .querySelector<HTMLInputElement>(`[data-waffle-cell="${pIdx}"]`)
+      ?.focus();
+  }
+
+  function handleCellChange(pIdx: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const letter = input.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1);
+    if (!letter) {
+      // Digits and other non-letters are rejected, not stored.
+      input.value = board[pIdx] ?? '';
+      return;
+    }
+    board[pIdx] = letter;
+    armedCell = null;
     solutions = [];
+    // Auto-advance to the next playable cell.
+    if (pIdx < 20) focusCell(pIdx + 1);
+    else selectedCell = pIdx;
+  }
+
+  function handleCellClick(pIdx: number) {
+    if (pointerDownWasSelected) {
+      toggleStatus(pIdx);
+    } else {
+      selectedCell = pIdx;
+      armedCell = pIdx;
+    }
+    pointerDownWasSelected = false;
+  }
+
+  function handleCellKeydown(pIdx: number, event: KeyboardEvent) {
+    if (event.key === 'Backspace' && !board[pIdx] && pIdx > 0) {
+      event.preventDefault();
+      board[pIdx - 1] = '';
+      solutions = [];
+      focusCell(pIdx - 1);
+    }
   }
 
   function toggleStatus(pIdx: number) {
-    if (solutions.length > 0) return;
+    // Colours stay editable after a solution is shown (WF-02); editing
+    // one clears the now-stale solution instead of locking the board.
     const current = statuses[pIdx];
     if (current === 'none') statuses[pIdx] = 'yellow';
     else if (current === 'yellow') statuses[pIdx] = 'green';
@@ -95,10 +147,24 @@
     solutions = [];
   }
 
+  function cellLabel(pIdx: number): string {
+    const positions: Array<[number, number]> = [
+      [1,1],[1,2],[1,3],[1,4],[1,5],
+      [2,1],[2,3],[2,5],
+      [3,1],[3,2],[3,3],[3,4],[3,5],
+      [4,1],[4,3],[4,5],
+      [5,1],[5,2],[5,3],[5,4],[5,5]
+    ];
+    const [row, col] = positions[pIdx];
+    return `row ${row}, column ${col}`;
+  }
+
   function clearGrid() {
     board = Array(21).fill('');
     statuses = Array(21).fill('none');
     solutions = [];
+    selectedCell = null;
+    armedCell = null;
     showToast('Grid cleared');
   }
 
@@ -146,10 +212,15 @@
       const data = await res.json();
       const puzzle = data.puzzle as string;
       const solution = data.solution as string;
+      if (!/^[A-Z]{21}$/.test(puzzle ?? '') || !/^[A-Z]{21}$/.test(solution ?? '')) {
+        throw new Error('Malformed puzzle payload');
+      }
       const colors = calculateStartingColors(puzzle, solution);
       board = puzzle.split('');
       statuses = colors;
       solutions = [];
+      selectedCell = null;
+      armedCell = null;
       showToast('Puzzle loaded successfully');
     } catch (err) {
       showToast('Failed to load puzzle.', 'error');
@@ -172,6 +243,10 @@
       if (solveTimer) clearTimeout(solveTimer);
       solveTimer = setTimeout(() => {
         solving = false;
+        // Terminate so a late result cannot overwrite the timeout and
+        // the next solve does not queue behind a stuck job.
+        worker?.terminate();
+        worker = null;
         showToast('Solving timed out. Please try again.', 'error');
       }, 20000);
       w.postMessage({ board: [...board], statuses: [...statuses] });
@@ -200,9 +275,9 @@
     generateSoftwareApplicationSchema('Waffle Solver', 'GameApplication'),
     generateHowToSchema('How to use the Waffle Solver', [
       { name: 'Fill the board', text: "Type the letters from your current Waffle grid into the input cells, or click 'Auto Fill Today' to load them automatically." },
-      { name: 'Set the colors', text: 'Click each cell to cycle through white, yellow, and green to match what the Waffle game shows you.' },
+      { name: 'Set the colors', text: 'Click a cell to select it, then click the selected cell again to cycle through white (gray), yellow, and green to match what the Waffle game shows you.' },
       { name: 'Click Solve', text: 'The solver checks every valid arrangement in a background worker and returns all dictionary-valid solutions.' },
-      { name: 'Use the result', text: 'Pick a solution and plan your swaps to reach it in as few moves as possible — ideally 10 for a perfect score.' },
+      { name: 'Use the result', text: 'Follow the minimum swap chain shown under the solved grid — 10 swaps is a perfect score.' },
     ]),
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://wordauditor.com' },
@@ -276,11 +351,19 @@
                     <div class="relative group">
                       <input
                         type="text"
+                        data-waffle-cell={pIdx}
+                        aria-label={`Cell ${cellLabel(pIdx)}, ${statuses[pIdx] === 'none' ? 'gray' : statuses[pIdx]}. Click to select, click again to change colour.`}
                         value={board[pIdx] ? board[pIdx].toUpperCase() : ''}
                         maxlength={1}
-                        oninput={(e) => handleCellChange(pIdx, (e.target as HTMLInputElement).value)}
-                        onclick={() => toggleStatus(pIdx)}
-                        class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl sm:text-3xl font-black rounded-lg sm:rounded-xl transition-all duration-300 focus:outline-none cursor-pointer focus:ring-2 sm:focus:ring-8 focus:ring-amber-500/20 active:scale-90 uppercase {getCellStatusClass(statuses[pIdx], true)}"
+                        autocomplete="off"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        oninput={(e) => handleCellChange(pIdx, e)}
+                        onpointerdown={() => (pointerDownWasSelected = armedCell === pIdx)}
+                        onclick={() => handleCellClick(pIdx)}
+                        onfocus={() => (selectedCell = pIdx)}
+                        onkeydown={(e) => handleCellKeydown(pIdx, e)}
+                        class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl sm:text-3xl font-black rounded-lg sm:rounded-xl transition-all duration-300 focus:outline-none cursor-pointer focus:ring-2 sm:focus:ring-8 focus:ring-amber-500/20 active:scale-90 uppercase {selectedCell === pIdx ? 'ring-4 ring-slate-900/40' : ''} {getCellStatusClass(statuses[pIdx], true)}"
                       />
                     </div>
                   {/if}
@@ -289,6 +372,22 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="max-w-2xl text-center text-sm leading-relaxed text-slate-600">
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
+          <span class="inline-flex items-center gap-2"><span class="inline-block h-4 w-4 rounded bg-teal-500"></span>Green = right letter, right place</span>
+          <span class="inline-flex items-center gap-2"><span class="inline-block h-4 w-4 rounded bg-amber-500"></span>Yellow = in this word, wrong place</span>
+          <span class="inline-flex items-center gap-2"><span class="inline-block h-4 w-4 rounded border-2 border-slate-300 bg-white"></span>White = gray in the game</span>
+        </div>
+        <p class="mt-3">
+          Click a cell to select and type (typing moves to the next cell). Click the
+          <strong>selected</strong> cell again to cycle its colour: white → yellow → green.
+          Copy the colours exactly as the game shows them — including gray for a repeated
+          letter whose other copy is already green or yellow (for example, extra E's are
+          gray when the word's one E is already accounted for). Reasoning from the letters
+          alone often colours duplicates wrong and finds no solution.
+        </p>
       </div>
 
       <!-- Top Controls -->
@@ -360,6 +459,7 @@
 
           <div class="flex flex-wrap justify-center gap-12 sm:gap-16">
             {#each solutions as sol, idx}
+              {@const swaps = computeSwapChain(board.join(''), sol)}
               <div class="flex flex-col items-center gap-6">
                 <div class="inline-block p-4 sm:p-6 rounded-[24px] shadow-sm border-2 sm:border-4 ring-1 bg-teal-50 border-teal-100 ring-teal-200">
                   <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
@@ -386,6 +486,24 @@
                 <span class="px-6 py-2 bg-slate-100 text-slate-600 rounded-xl text-sm font-black uppercase tracking-widest">
                   Option #{idx + 1}
                 </span>
+                <div class="max-w-sm text-left text-sm leading-relaxed text-slate-600">
+                  <p class="font-bold text-slate-800">
+                    Minimum swap chain: {swaps.length} swap{swaps.length === 1 ? '' : 's'}
+                    {swaps.length <= 10 ? '(perfect-score pace)' : ''}
+                  </p>
+                  {#if swaps.length === 0}
+                    <p>The board is already solved.</p>
+                  {:else}
+                    <ol class="mt-2 list-decimal space-y-1 pl-5">
+                      {#each swaps as swap}
+                        <li>
+                          Swap <strong>{swap.fromLetter}</strong> ({cellLabel(swap.from)})
+                          with <strong>{swap.toLetter}</strong> ({cellLabel(swap.to)})
+                        </li>
+                      {/each}
+                    </ol>
+                  {/if}
+                </div>
               </div>
             {/each}
           </div>

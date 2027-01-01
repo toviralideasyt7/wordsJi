@@ -4,6 +4,7 @@
   type BetweenleRuntime = {
     words: string[];
     computeBetweenleSuggestion: typeof import('$lib/betweenle/logic').computeBetweenleSuggestion;
+    validateBetweenleInput: typeof import('$lib/betweenle/logic').validateBetweenleInput;
   };
 
   const EMPTY_RESULT: BetweenleSolverResult = {
@@ -50,7 +51,8 @@
         import('$lib/betweenle/logic')
       ]).then(([dataModule, logicModule]) => ({
         words: dataModule.BETWEENLE_WORDS,
-        computeBetweenleSuggestion: logicModule.computeBetweenleSuggestion
+        computeBetweenleSuggestion: logicModule.computeBetweenleSuggestion,
+        validateBetweenleInput: logicModule.validateBetweenleInput
       }));
     }
     return betweenleRuntimePromise;
@@ -63,6 +65,11 @@
     try {
       betweenleRuntime = await loadBetweenleRuntime();
       return betweenleRuntime;
+    } catch {
+      // Evict the rejected promise so the next click can retry (BT-03).
+      betweenleRuntimePromise = null;
+      formError = 'The solver data failed to load. Check your connection and click Solve again.';
+      return null;
     } finally {
       runtimeLoading = false;
     }
@@ -81,9 +88,22 @@
   // incomplete bounds explains what is missing instead of silently
   // suggesting a word for empty inputs (it returned "LUMPS").
   async function solve(): Promise<void> {
-    await ensureBetweenleRuntime();
-    if (topWord.trim().length !== 5 || bottomWord.trim().length !== 5) {
-      formError = 'Enter both bound words first — the 5-letter word above your guess and the 5-letter word below it.';
+    const runtime = await ensureBetweenleRuntime();
+    if (!runtime) {
+      showSuggestion = false;
+      return;
+    }
+    // One bound may be blank (as the how-it-works copy says); a present
+    // bound must be a real word, bounds must differ, and percentages
+    // must be 0-100 — nothing is silently clamped or guessed at.
+    const validationError = runtime.validateBetweenleInput(
+      topWord,
+      bottomWord,
+      topDistance,
+      bottomDistance
+    );
+    if (validationError) {
+      formError = validationError;
       showSuggestion = false;
       return;
     }
@@ -144,6 +164,7 @@
     topDistance = '';
     bottomDistance = '';
     showSuggestion = false;
+    formError = '';
     copiedWord = '';
     copyFeedback = false;
   }
@@ -294,7 +315,7 @@
             </div>
           {/if}
 
-          {#if result.isSolved && result.suggestionWord}
+          {#if result.isSolved && result.suggestionWord && betweenleRuntime && !betweenleRuntime.validateBetweenleInput(topWord, bottomWord, topDistance, bottomDistance)}
             <div class="rounded-2xl border border-teal-200 bg-teal-50 px-4 py-5 text-center dark:border-teal-900/40 dark:bg-teal-950/30">
               <p class="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">Solved</p>
               <p class="mt-3 text-4xl font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white">{result.suggestionWord}</p>

@@ -223,42 +223,50 @@ class BoggleSolver {
 		}
 
 		const letter = this.board[row][col];
-		const lettersToAdd = letter === 'Q' ? 'QU' : letter;
-		const newWord = currentWord + lettersToAdd;
+		// A Q tile is normally "Qu", but plain-Q words (QAT, QI, QOPH) are
+		// also findable, so try both readings of the tile.
+		const variants = letter === 'Q' ? ['QU', 'Q'] : [letter];
 
-		let currentNode = trieNode;
-		for (const char of lettersToAdd) {
-			if (!currentNode.children.has(char)) {
-				return;
+		for (const lettersToAdd of variants) {
+			const newWord = currentWord + lettersToAdd;
+
+			let currentNode = trieNode;
+			let reachable = true;
+			for (const char of lettersToAdd) {
+				if (!currentNode.children.has(char)) {
+					reachable = false;
+					break;
+				}
+				currentNode = currentNode.children.get(char)!;
 			}
-			currentNode = currentNode.children.get(char)!;
+			if (!reachable) continue;
+
+			visited[row][col] = true;
+			path.push({ row, col });
+
+			if (currentNode.isWord && newWord.length >= this.minWordLength && !foundWords.has(newWord)) {
+				foundWords.set(newWord, {
+					word: newWord,
+					path: [...path],
+					score: calculateScore(newWord.length)
+				});
+			}
+
+			for (const direction of DIRECTIONS) {
+				this.dfs(
+					row + direction.row,
+					col + direction.col,
+					newWord,
+					path,
+					visited,
+					foundWords,
+					currentNode
+				);
+			}
+
+			visited[row][col] = false;
+			path.pop();
 		}
-
-		visited[row][col] = true;
-		path.push({ row, col });
-
-		if (currentNode.isWord && newWord.length >= this.minWordLength && !foundWords.has(newWord)) {
-			foundWords.set(newWord, {
-				word: newWord,
-				path: [...path],
-				score: calculateScore(newWord.length)
-			});
-		}
-
-		for (const direction of DIRECTIONS) {
-			this.dfs(
-				row + direction.row,
-				col + direction.col,
-				newWord,
-				path,
-				visited,
-				foundWords,
-				currentNode
-			);
-		}
-
-		visited[row][col] = false;
-		path.pop();
 	}
 
 	getDictionarySize(): number {
@@ -329,6 +337,12 @@ export async function loadBoggleSolver(): Promise<BoggleSolver> {
 					.map((word) => word.trim().toUpperCase())
 					.filter((word) => word.length >= 3 && word.length <= 15 && /^[A-Z]+$/.test(word));
 				return new BoggleSolver(words, 3);
+			})
+			.catch((error) => {
+				// Do not cache a rejected promise: one transient network
+				// failure must not brick the solver until reload.
+				solverPromise = null;
+				throw error;
 			});
 	}
 
@@ -376,6 +390,15 @@ export function generateRandomBoggleBoard(size: number, diceType: DiceType): str
 	}
 
 	return result;
+}
+
+export function solveBoggleWithDictionary(
+	letters: string,
+	size: number,
+	dictionary: string[]
+): FoundWord[] {
+	const sanitizedLetters = letters.toUpperCase().replace(/[^A-Z]/g, '');
+	return new BoggleSolver(dictionary, 3).solve(parseBoard(sanitizedLetters, size));
 }
 
 export async function solveBoggleBoard(letters: string, size: number): Promise<BoggleSolveResult> {

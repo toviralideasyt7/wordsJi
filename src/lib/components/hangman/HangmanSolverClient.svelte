@@ -38,9 +38,18 @@
     { pattern: '?r?te?', excludedLetters: '', includedLetters: '' }
   ];
 
+  // Any edit invalidates the previous result (H-02): stale candidates
+  // must never sit under a changed pattern.
+  function markStale() {
+    result = null;
+    helperMessage = '';
+  }
+
   onMount(async () => {
     try {
-      const response = await fetch(`${HANGMAN_API}/stats`);
+      const response = await fetch(`${HANGMAN_API}/stats`, {
+        signal: AbortSignal.timeout(10000)
+      });
       if (!response.ok) {
         throw new Error('Could not load word stats');
       }
@@ -75,14 +84,39 @@
   }
 
   async function solve() {
-    if (!pattern.trim()) {
+    const normalizedPattern = pattern.trim().toLowerCase();
+    if (!normalizedPattern) {
+      result = null;
       errorMessage = 'Please enter a pattern with letters and blanks before solving.';
       return;
     }
+    if (!/^[a-z_?\-*]+$/.test(normalizedPattern)) {
+      result = null;
+      errorMessage = 'Pattern can only contain letters and blanks (_ ? - *).';
+      return;
+    }
+    const excluded = [...new Set(excludedLetters.toLowerCase().replace(/[^a-z]/g, ''))].join('');
+    const included = [...new Set(includedLetters.toLowerCase().replace(/[^a-z]/g, ''))].join('');
+    const contradiction = [...included].filter((letter) => excluded.includes(letter));
+    if (contradiction.length) {
+      result = null;
+      errorMessage = `Letter${contradiction.length === 1 ? '' : 's'} ${contradiction.join(', ').toUpperCase()} cannot be both in the word and a wrong letter.`;
+      return;
+    }
+    const excludedKnown = [...excluded].filter((letter) => normalizedPattern.includes(letter));
+    if (excludedKnown.length) {
+      result = null;
+      errorMessage = `Wrong letter${excludedKnown.length === 1 ? '' : 's'} ${excludedKnown.join(', ').toUpperCase()} already appear${excludedKnown.length === 1 ? 's' : ''} in your pattern.`;
+      return;
+    }
+    pattern = normalizedPattern;
+    excludedLetters = excluded;
+    includedLetters = included;
 
     loading = true;
     errorMessage = '';
     helperMessage = '';
+    const startedAt = performance.now();
 
     try {
       const response = await fetch(`${HANGMAN_API}/solve`, {
@@ -91,26 +125,57 @@
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          pattern,
-          excludedLetters,
-          includedLetters
-        })
+          pattern: normalizedPattern,
+          excludedLetters: excluded,
+          includedLetters: included
+        }),
+        signal: AbortSignal.timeout(15000)
       });
 
-      const data = await response.json();
-
+      // Check status before parsing: an HTML error page must not surface
+      // as a raw JSON SyntaxError (H-01).
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to solve hangman pattern');
+        const data = await response.json().catch(() => null);
+        throw new Error(
+          data?.error || `Hangman solver request failed (${response.status}). Please try again.`
+        );
+      }
+      const data = (await response.json()) as SolverResult;
+
+      // Drop abbreviation-style junk (no vowel at all, e.g. CPT/CWT, or
+      // zero recorded frequency) when real candidates remain (H-JUNK).
+      const isJunk = (word: string, frequency?: number) =>
+        !/[aeiouy]/.test(word) || frequency === 0;
+      const keptFrequencies = (data.wordFrequencies ?? []).filter(
+        (entry) => !isJunk(entry.word, entry.frequency)
+      );
+      const keptWords = (data.possibleWords ?? []).filter((word) => !isJunk(word));
+      const filteredCount =
+        (data.wordFrequencies?.length ?? 0) - keptFrequencies.length;
+      if (keptFrequencies.length > 0) {
+        data.wordFrequencies = keptFrequencies;
+        data.possibleWords = keptWords.length ? keptWords : keptFrequencies.map((e) => e.word);
+        data.topWord = keptFrequencies[0].word;
+        data.totalMatches = keptFrequencies.length;
       }
 
       result = data;
+      const roundTripMs = Math.max(1, Math.round(performance.now() - startedAt));
       helperMessage =
         data.totalMatches === 0
           ? 'No exact matches found. Try relaxing your wrong-letter list or pattern.'
-          : `Solved in ${data.elapsed ?? 0} ms using the worker dictionary.`;
+          : `Solved in ${roundTripMs} ms (round trip to the worker dictionary).` +
+            (filteredCount > 0 && keptFrequencies.length > 0
+              ? ` ${filteredCount} abbreviation-style candidate${filteredCount === 1 ? '' : 's'} hidden.`
+              : '');
     } catch (error) {
       result = null;
-      errorMessage = error instanceof Error ? error.message : 'Could not solve this pattern right now.';
+      errorMessage =
+        error instanceof Error && error.name === 'TimeoutError'
+          ? 'The hangman solver timed out. Please try again.'
+          : error instanceof Error
+            ? error.message
+            : 'Could not solve this pattern right now.';
     } finally {
       loading = false;
     }
@@ -186,6 +251,7 @@
                 class="h-12 rounded-2xl border-2 border-slate-200 px-4 font-mono text-base text-slate-900 outline-none transition focus:border-orange-400"
                 placeholder="e.g. h_ll_ or ?pp?e"
                 spellcheck="false"
+                oninput={markStale}
               />
               <span class="text-sm text-slate-500">Use letters for known spots and `_`, `?`, `-`, or `*` for unknown letters.</span>
             </label>
@@ -195,7 +261,7 @@
               <input
                 bind:value={excludedLetters}
                 class="h-12 rounded-2xl border-2 border-slate-200 px-4 font-mono text-base text-slate-900 outline-none transition focus:border-rose-400"
-                oninput={() => (excludedLetters = excludedLetters.toLowerCase().replace(/[^a-z]/g, ''))}
+                oninput={() => { excludedLetters = excludedLetters.toLowerCase().replace(/[^a-z]/g, ''); markStale(); }}
                 placeholder="e.g. abcxyz"
                 spellcheck="false"
               />
@@ -206,7 +272,7 @@
               <input
                 bind:value={includedLetters}
                 class="h-12 rounded-2xl border-2 border-slate-200 px-4 font-mono text-base text-slate-900 outline-none transition focus:border-teal-400"
-                oninput={() => (includedLetters = includedLetters.toLowerCase().replace(/[^a-z]/g, ''))}
+                oninput={() => { includedLetters = includedLetters.toLowerCase().replace(/[^a-z]/g, ''); markStale(); }}
                 placeholder="e.g. ae"
                 spellcheck="false"
               />

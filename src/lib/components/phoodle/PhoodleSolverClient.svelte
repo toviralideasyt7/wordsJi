@@ -10,8 +10,11 @@
 
   interface Suggestion {
     word: string;
-    entropy: number;
-    expected_remaining: number;
+    // Absent for starter suggestions: the WASM solver only computes
+    // entropy/expected-remaining once guesses exist, and invented
+    // starter stats were previously shown as if computed (PH-01).
+    entropy?: number;
+    expected_remaining?: number;
     is_possible_answer: boolean;
     freq_score?: number;
   }
@@ -42,6 +45,29 @@
   let remainingCount = 0;
   let solveTimeMs = 0;
   let copied = false;
+  // The WASM solver accepts any 5 letters (XXXXX included) and exposes
+  // no validity check, so guesses are validated against the site's
+  // 5-letter word list before they are added (PH-02).
+  let validWords: Set<string> | null = null;
+  let validWordsPromise: Promise<Set<string> | null> | null = null;
+
+  function loadValidWords(): Promise<Set<string> | null> {
+    if (validWords) return Promise.resolve(validWords);
+    if (!validWordsPromise) {
+      validWordsPromise = fetch('/words.json', { signal: AbortSignal.timeout(10000) })
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`word list ${response.status}`);
+          const data = (await response.json()) as { words?: string[] };
+          validWords = new Set((data.words ?? []).map((word) => word.toLowerCase()));
+          return validWords;
+        })
+        .catch(() => {
+          validWordsPromise = null; // allow retry on next guess
+          return null;
+        });
+    }
+    return validWordsPromise;
+  }
 
   const RESULT_CLASS: Record<LetterResult, string> = {
     absent: 'bg-slate-400 border-slate-500 text-white',
@@ -78,12 +104,26 @@
     runSolve();
   }
 
-  function addGuess(word = newWord) {
+  async function addGuess(word = newWord) {
     const normalized = word.toLowerCase().trim();
     if (normalized.length !== 5 || !/^[a-z]{5}$/.test(normalized)) {
       errorMessage = 'Enter a valid 5-letter word before adding it.';
       return;
     }
+    if (guesses.some((guess) => guess.word === normalized)) {
+      errorMessage = `"${normalized.toUpperCase()}" is already in your guess list.`;
+      return;
+    }
+    if (guesses.length >= 6) {
+      errorMessage = 'Phoodle allows 6 guesses — remove one or reset to change your list.';
+      return;
+    }
+    const dictionary = await loadValidWords();
+    if (dictionary && !dictionary.has(normalized)) {
+      errorMessage = `"${normalized.toUpperCase()}" is not a valid 5-letter word, so it was not added.`;
+      return;
+    }
+    if (guesses.some((guess) => guess.word === normalized)) return;
 
     guesses = [
       ...guesses,
@@ -105,11 +145,10 @@
 
   function resetSolver() {
     guesses = [];
-    suggestions = starters.map((word, index) => ({
+    // Starters carry no stats: nothing has been computed yet (PH-01).
+    suggestions = starters.map((word) => ({
       word,
-      entropy: 4.2 - index * 0.12,
-      expected_remaining: 140 - index * 10,
-      is_possible_answer: true
+      is_possible_answer: false
     }));
     possibleAnswers = [];
     remainingCount = solver?.word_count() || 0;
@@ -130,7 +169,12 @@
       .map((guess) => `${guess.word.toUpperCase()}: ${guess.result.map((entry) => RESULT_EMOJI[entry]).join('')}`)
       .join('\n');
 
-    await navigator.clipboard.writeText(text);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      errorMessage = 'Clipboard copy failed on this browser.';
+      return;
+    }
     copied = true;
     window.setTimeout(() => {
       copied = false;
@@ -156,10 +200,9 @@
       );
 
       suggestions = result.best_guesses || [];
-      possibleAnswers =
-        result.possible_answers.length > 0 && result.possible_answers.length <= 50
-          ? result.possible_answers
-          : [];
+      // The WASM solver returns at most 50 candidates; the UI labels the
+      // list as the first N of remaining_count when it is truncated.
+      possibleAnswers = result.possible_answers || [];
       remainingCount = result.remaining_count;
       solveTimeMs = result.solve_time_ms;
       errorMessage = '';
@@ -188,6 +231,7 @@
 
         solver = new wasmModule.PhoodleSolver() as WasmSolver;
         starters = solver.get_starters(10);
+        void loadValidWords();
         isReady = true;
         remainingCount = solver.word_count();
         resetSolver();
@@ -374,15 +418,19 @@
                     </div>
                     <div>
                       <p class="font-mono text-lg font-bold uppercase tracking-[0.18em] text-slate-900">{suggestion.word}</p>
-                      {#if suggestion.is_possible_answer}
-                        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Likely answer</p>
+                      {#if !guesses.length}
+                        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-orange-700">Starter</p>
+                      {:else if suggestion.is_possible_answer}
+                        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Possible answer</p>
                       {/if}
                     </div>
                   </div>
-                  <div class="text-right text-xs text-slate-500">
-                    <p>Entropy {suggestion.entropy.toFixed(2)}</p>
-                    <p>~{Math.round(suggestion.expected_remaining)} left</p>
-                  </div>
+                  {#if suggestion.entropy !== undefined && suggestion.expected_remaining !== undefined}
+                    <div class="text-right text-xs text-slate-500">
+                      <p>Entropy {suggestion.entropy.toFixed(2)}</p>
+                      <p>~{Math.round(suggestion.expected_remaining)} left</p>
+                    </div>
+                  {/if}
                 </div>
               </button>
             {/each}
@@ -392,7 +440,13 @@
         {#if possibleAnswers.length}
           <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_24px_70px_rgba(148,163,184,0.12)] sm:p-8">
             <h3 class="text-xl font-bold text-slate-900">Possible answers</h3>
-            <p class="mt-1 text-sm text-slate-500">{possibleAnswers.length} answer candidates fit your current clues.</p>
+            <p class="mt-1 text-sm text-slate-500">
+              {#if remainingCount > possibleAnswers.length}
+                Showing the first {possibleAnswers.length} of {remainingCount.toLocaleString()} candidates that fit your clues — add more feedback to narrow the list.
+              {:else}
+                {possibleAnswers.length} answer candidates fit your current clues.
+              {/if}
+            </p>
 
             <div class="mt-6 flex max-h-72 flex-wrap gap-2 overflow-y-auto pr-1">
               {#each possibleAnswers as answer}
