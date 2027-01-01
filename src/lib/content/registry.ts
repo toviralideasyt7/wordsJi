@@ -7540,7 +7540,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
     key: 'fibble-solver',
     eyebrow: 'Fibble: the game that fibs',
     intro:
-      "A fibble solver beats the Wordle variant that lies to you once per clue. Every row shows the familiar Wordle colors, but exactly one tile per guess is a fib. The solver keeps every word that fits all but one tile of each clue, then ranks probes that expose the lie. Nine guesses give the room to cross-check.",
+      "A fibble solver beats the Wordle variant that lies to you once per clue. Every row shows the familiar Wordle colors, but exactly one tile per guess is a fib. The solver keeps every word that fits all but one tile of each clue, then ranks probes that expose the lie. Eight guesses give the room to cross-check.",
     sections: [
       {
         heading: "The one-lie rule, exactly as it works",
@@ -7559,11 +7559,11 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         ]
       },
       {
-        heading: "The nine-guess budget buys room to probe",
+        heading: "The eight-guess budget buys room to probe",
         paragraphs: [
-          "Fibble gives you nine guesses instead of Wordle's six, and that extra room exists for a reason. The lies eat information, so every guess has to be treated as a probe rather than a shot at the answer.",
-          "A good probe deliberately uses letters whose verdicts stay useful even if one of them is wrong. Because you get nine turns, you can afford the redundancy of replaying a letter, and a repeated letter whose verdict changes tells you exactly which clue lied.",
-          "A good solver ranks words by how well they would separate the remaining candidates under every possible lie placement, not just under the honest reading. That is the difference between guessing and probing, and it is why nine guesses feels generous once you stop spending them carelessly."
+          "Fibble gives you eight guesses instead of Wordle's six, and that extra room exists for a reason. The lies eat information, so every guess has to be treated as a probe rather than a shot at the answer.",
+          "A good probe deliberately uses letters whose verdicts stay useful even if one of them is wrong. Because you get eight turns, you can afford the redundancy of replaying a letter, and a repeated letter whose verdict changes tells you exactly which clue lied.",
+          "A good solver ranks words by how well they would separate the remaining candidates under every possible lie placement, not just under the honest reading. That is the difference between guessing and probing, and it is why eight guesses feels generous once you stop spending them carelessly."
         ],
         list: {
           title: "How to probe a suspected lie",
@@ -7613,10 +7613,10 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         heading: "Fibble mistakes, word lengths, and solver settings",
         paragraphs: [
           "The most common Fibble mistake is treating every clue as gospel, which can derail an entire game. The entire point of the game is that one tile per clue is wrong, so players who commit to the literal reading of an early clue end up chasing an answer that never appears.",
-          "The second mistake is wasting the nine-guess budget. Because the lies eat information, every guess has to earn its keep as a probe. Guessing the first plausible word is how streaks die in Fibble, and a broken streak is the predictable result.",
+          "The second mistake is wasting the eight-guess budget. Because the lies eat information, every guess has to earn its keep as a probe. Guessing the first plausible word is how streaks die in Fibble, and a broken streak is the predictable result.",
           "The third mistake is ignoring the one-lie guarantee. Some players assume the game could lie any number of times and give up on deduction entirely. But the guarantee is what makes the puzzle solvable: every clue is one correction away from truth, and the solver's consistency check exploits exactly that.",
           "The winning pattern is procedural. Log each clue, let the solver keep every candidate consistent with all-but-one-tile of every clue, probe the contested letters, and watch the survivor list converge. Played that way, Fibble is a consistency puzzle rather than a coin flip.",
-          "The fibble solver applies the same lie-tolerance filter at every word length the game uses. A candidate survives a clue if it contradicts at most one tile of it, at any length, so the logic does not change when the board gets longer. For archived puzzles the solver works on any date with the same nine-guess probing discipline."
+          "The fibble solver applies the same lie-tolerance filter at every word length the game uses. A candidate survives a clue if it contradicts at most one tile of it, at any length, so the logic does not change when the board gets longer. For archived puzzles the solver works on any date with the same eight-guess probing discipline."
         ]
       }
     ],
@@ -7635,7 +7635,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: "How many guesses do you get in Fibble?",
         answer:
-          "Nine guesses, three more than standard Wordle. The extra turns exist to make up for the information the lies eat away."
+          "Eight guesses, two more than standard Wordle. The extra turns exist to make up for the information the lies eat away."
       },
       {
         question: "How does the fibble solver deal with the lies?",

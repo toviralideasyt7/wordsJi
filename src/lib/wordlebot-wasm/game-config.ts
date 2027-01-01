@@ -40,7 +40,7 @@ export const WORDLEBOT_GAMES: WordlebotGameConfig[] = [
 		rankingKey: 'Fibble',
 		boards: 1,
 		lengths: [...WORDLEBOT_LETTER_LENGTHS],
-		defaultMax: 9,
+		defaultMax: 8,
 		feedback: 'standard',
 		description: 'Exactly one clue tile can be a lie on each guess.'
 	},
@@ -50,7 +50,7 @@ export const WORDLEBOT_GAMES: WordlebotGameConfig[] = [
 		rankingKey: 'Warmle',
 		boards: 1,
 		lengths: [...WORDLEBOT_LETTER_LENGTHS],
-		defaultMax: 6,
+		defaultMax: 5,
 		feedback: 'warmle',
 		description: "Yellow means the answer's letter is nearby alphabetically.",
 		supportsWarmleDistance: true
@@ -61,7 +61,7 @@ export const WORDLEBOT_GAMES: WordlebotGameConfig[] = [
 		rankingKey: 'Hardle',
 		boards: 1,
 		lengths: [...WORDLEBOT_LETTER_LENGTHS],
-		defaultMax: 8,
+		defaultMax: 10,
 		feedback: 'hardle',
 		description:
 			'Hardle gives only two counts per guess: letters in the correct spot and letters in the wrong spot.'
@@ -153,4 +153,27 @@ export function getBestLengthForWordlebotGame(
 ): number {
 	const lengths = getLengthsForWordlebotGame(slug);
 	return lengths.includes(preferredLength) ? preferredLength : lengths[0];
+}
+
+/**
+ * Max-guesses defaults that shipped before the 2027-01-01 win-loop audit
+ * (Fibble 9 vs the game's 8, Warmle 6 vs 5, Hardle 8 vs 10, Thirdle 3 vs
+ * 6). A saved value equal to the old default was almost certainly never
+ * chosen deliberately, so it migrates to the corrected default; any other
+ * saved value is the user's own setting and is kept.
+ */
+const LEGACY_DEFAULT_MAX: Partial<Record<WordlebotGameSlug, number>> = {
+	fibble: 9,
+	warmle: 6,
+	hardle: 8,
+	thirdle: 3
+};
+
+export function resolveMaxGuesses(
+	slug: WordlebotGameSlug,
+	saved: number | undefined
+): number {
+	const fallback = getWordlebotGame(slug).defaultMax;
+	if (saved === undefined || saved === LEGACY_DEFAULT_MAX[slug]) return fallback;
+	return saved;
 }

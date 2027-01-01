@@ -1,6 +1,7 @@
 import {
         getBestLengthForWordlebotGame,
         getWordlebotGame,
+        resolveMaxGuesses,
         WORDLEBOT_GAMES
 } from './game-config';
 import { getCanucklePagePath, getWordlebotSolverPath } from './routes';
@@ -153,7 +154,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         dataset,
                         bank: saved.bank ?? 'restricted',
                         hardMode: saved.hardMode ?? false,
-                        maxGuesses: saved.maxGuesses ?? gameConfig.defaultMax,
+                        maxGuesses: resolveMaxGuesses(gameSlug, saved.maxGuesses),
                         warmleDistance: saved.warmleDistance ?? 3,
                         turns: saved.turns ?? []
                 };
