@@ -426,7 +426,7 @@ describe('cross-board entropy ranking + common-word preference (win-loop major 5
 			dataset: {
 				...dataset,
 				guesses: [...dataset.guesses, 'SAINT', 'RIVER', 'SIREE', 'RETIE'],
-				restrictedAnswers: [...dataset.restrictedAnswers, 'RIVER']
+				restrictedAnswers: [...dataset.restrictedAnswers, 'RIVER', 'SIREE', 'RETIE']
 			},
 			turns: [
 				{

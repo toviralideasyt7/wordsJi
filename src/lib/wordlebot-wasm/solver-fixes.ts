@@ -453,8 +453,7 @@ function restrictedSet(dataset: SolverDataset): Set<string> {
  * undervalued that and multi-board games were won on the last guess
  * (Quordle 9/9, Octordle 13/13 in the Jan 1 win-loop). Simulation
  * (100 seeded games/board count, EERIE opening, answers from the probable
- * bank): Dordle avg 5.37 -> 5.25, Quordle 7.86 -> 7.63 with wins 97 ->
- * 98/100. See reports/fixes-wordle-winloop.md.
+ * bank) is reported in reports/fixes-wordle-winloop.md.
  *
  * Common-word penalty (bits): probable answers 0, other answer-bank
  * words 0.02, guess-bank-only words 0.06 — obscure probes (VIBEX, ROTCH,
@@ -535,7 +534,13 @@ export function rankSuggestions(
 		for (const word of candidateWords) {
 			for (const char of new Set(word)) frequency[char.charCodeAt(0) - 65]++;
 		}
-		const pool = legalProbes(state.dataset.guesses);
+		// Probes come from the answer bank, not the full guess bank:
+		// guess-bank-only probes (VIBEX/ROTCH/AVIZE/CEORLISH) are obscure,
+		// sometimes rejected by the original, and simulation showed they
+		// do not even pay for themselves (Quordle avg 7.65 -> 7.55 and
+		// wins 97 -> 100/100 with answer-bank probes; Dordle 5.23 -> 5.29,
+		// Octordle 11.81 -> 11.80). Every suggestion is a plausible answer.
+		const pool = legalProbes([...answerPool(state.dataset)]);
 		probes = pool
 			.map((word) => ({
 				word,
