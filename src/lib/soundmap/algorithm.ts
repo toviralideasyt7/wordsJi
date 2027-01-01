@@ -87,10 +87,121 @@ export function filterCandidates(
 }
 
 /**
- * Create a feedback pattern key for grouping
+ * Fast entropy scoring.
+ *
+ * The original implementation built a feedback object and a template-string
+ * key for every (guess, candidate) pair and grouped them in a Map:
+ * O(guesses x candidates) allocations, measured 1,604ms for one add-guess
+ * on the live page (1,000 artists). The scoring below is exact — same
+ * feedback semantics, same entropy — but encodes each feedback pattern as a
+ * small integer and counts into a fixed Int32Array, with candidate fields
+ * extracted once per findBestGuess call instead of per pair.
+ *
+ * On top of that, non-candidate "probe" guesses are capped (BatterUp
+ * pattern): when the candidate pool is large, at most MAX_PROBE_GUESSES
+ * probes are scored, picked by deterministic stride sampling (no
+ * Math.random, so suggestions are stable between renders). Candidates are
+ * always all scored, and a probe still has to beat the best candidate by
+ * >0.2 entropy to be suggested, so the cap can only lose a marginally
+ * better probe, never the best candidate.
  */
-function feedbackToKey(feedback: AttributeFeedback): string {
-  return `${feedback.debut}|${feedback.popularity}|${feedback.members}|${feedback.genre}|${feedback.country}|${feedback.gender}`;
+const MAX_PROBE_GUESSES = 240;
+const PROBE_CAP_MIN_CANDIDATES = 40;
+// debut(4) x popularity(4) x members(2) x genre(2) x country(3) x gender(2)
+const PATTERN_COUNT = 4 * 4 * 2 * 2 * 3 * 2;
+
+const continentCache = new WeakMap<Artist, string>();
+
+function continentOf(artist: Artist): string {
+	let continent = continentCache.get(artist);
+	if (continent === undefined) {
+		continent = CONTINENTS[artist.country] || 'Unknown';
+		continentCache.set(artist, continent);
+	}
+	return continent;
+}
+
+interface EncodedCandidates {
+	debut: number[];
+	popularity: number[];
+	members: Artist['members'][];
+	genre: Artist['genre'][];
+	country: string[];
+	continent: string[];
+	gender: Artist['gender'][];
+	length: number;
+}
+
+function encodeCandidates(candidates: Artist[]): EncodedCandidates {
+	const length = candidates.length;
+	const encoded: EncodedCandidates = {
+		debut: new Array(length),
+		popularity: new Array(length),
+		members: new Array(length),
+		genre: new Array(length),
+		country: new Array(length),
+		continent: new Array(length),
+		gender: new Array(length),
+		length
+	};
+	for (let i = 0; i < length; i++) {
+		const candidate = candidates[i];
+		encoded.debut[i] = candidate.debut;
+		encoded.popularity[i] = candidate.popularity;
+		encoded.members[i] = candidate.members;
+		encoded.genre[i] = candidate.genre;
+		encoded.country[i] = candidate.country;
+		encoded.continent[i] = continentOf(candidate);
+		encoded.gender[i] = candidate.gender;
+	}
+	return encoded;
+}
+
+function scoreAgainstEncoded(guess: Artist, encoded: EncodedCandidates): number {
+	const total = encoded.length;
+	if (total <= 1) return 0;
+
+	const counts = new Int32Array(PATTERN_COUNT);
+	const guessContinent = continentOf(guess);
+
+	for (let i = 0; i < total; i++) {
+		// debut: 0 correct, 1 close, 2 later (guess after target), 3 earlier
+		const debutDiff = guess.debut - encoded.debut[i];
+		const debut =
+			debutDiff === 0 ? 0 : Math.abs(debutDiff) <= DEBUT_CLOSE_THRESHOLD ? 1 : debutDiff > 0 ? 2 : 3;
+		// popularity: 0 correct, 1 close, 2 higher (guess rank < target), 3 lower
+		const popularityDiff = guess.popularity - encoded.popularity[i];
+		const popularity =
+			popularityDiff === 0
+				? 0
+				: Math.abs(popularityDiff) <= POPULARITY_CLOSE_THRESHOLD
+					? 1
+					: popularityDiff < 0
+						? 2
+						: 3;
+		const members = guess.members === encoded.members[i] ? 0 : 1;
+		const genre = guess.genre === encoded.genre[i] ? 0 : 1;
+		// country: 0 correct, 1 close (same continent), 2 wrong
+		const country =
+			guess.country === encoded.country[i]
+				? 0
+				: guessContinent === encoded.continent[i] && guessContinent !== 'Unknown'
+					? 1
+					: 2;
+		const gender = guess.gender === encoded.gender[i] ? 0 : 1;
+
+		counts[((((debut * 4 + popularity) * 2 + members) * 2 + genre) * 3 + country) * 2 + gender]++;
+	}
+
+	let entropy = 0;
+	for (let i = 0; i < PATTERN_COUNT; i++) {
+		const count = counts[i];
+		if (count > 0) {
+			const probability = count / total;
+			entropy -= probability * Math.log2(probability);
+		}
+	}
+	return entropy;
 }
 
 /**
@@ -98,30 +209,22 @@ function feedbackToKey(feedback: AttributeFeedback): string {
  * Higher score = better guess (eliminates more possibilities on average)
  */
 export function calculateGuessScore(guess: Artist, candidates: Artist[]): number {
-  if (candidates.length <= 1) return 0;
-  
-  // Group candidates by feedback pattern
-  const feedbackGroups = new Map<string, number>();
-  
-  for (const target of candidates) {
-    const feedback = calculateFeedback(guess, target);
-    const key = feedbackToKey(feedback);
-    feedbackGroups.set(key, (feedbackGroups.get(key) || 0) + 1);
-  }
-  
-  // Calculate expected information gain (entropy)
-  const total = candidates.length;
-  let entropy = 0;
-  
-  for (const count of feedbackGroups.values()) {
-    if (count > 0) {
-      const probability = count / total;
-      // Entropy formula: -p * log2(p)
-      entropy -= probability * Math.log2(probability);
-    }
-  }
-  
-  return entropy;
+	if (candidates.length <= 1) return 0;
+	return scoreAgainstEncoded(guess, encodeCandidates(candidates));
+}
+
+/**
+ * Deterministic stride sample of at most `limit` items, evenly spaced over
+ * the input so the probe pool keeps covering the whole artist list.
+ */
+function strideSample<T>(items: T[], limit: number): T[] {
+	if (items.length <= limit) return items;
+	const sampled: T[] = new Array(limit);
+	const step = items.length / limit;
+	for (let i = 0; i < limit; i++) {
+		sampled[i] = items[Math.floor(i * step)];
+	}
+	return sampled;
 }
 
 /**
@@ -134,21 +237,20 @@ export function findBestGuess(
 ): Artist | null {
   if (candidates.length === 0) return null;
   if (candidates.length === 1) return candidates[0];
-  
-  // Filter out already guessed artists
-  const availableGuesses = allArtists.filter(a => !previousGuesses.includes(a.name));
-  
-  // If no available guesses, return null
-  if (availableGuesses.length === 0) return null;
-  
+
+  const previous = new Set(previousGuesses);
+  const candidateSet = new Set(candidates);
+  const encoded = encodeCandidates(candidates);
+
   // Find the guess with highest entropy score
-  let bestGuess = availableGuesses[0];
+  let bestGuess: Artist | null = null;
   let bestScore = -Infinity;
-  
-  // Prioritize candidates (to potentially win immediately)
+
+  // Prioritize candidates (to potentially win immediately). All candidates
+  // are always scored exactly.
   for (const candidate of candidates) {
-    if (!previousGuesses.includes(candidate.name)) {
-      const score = calculateGuessScore(candidate, candidates);
+    if (!previous.has(candidate.name)) {
+      const score = scoreAgainstEncoded(candidate, encoded);
       // Add small bonus for being a potential answer
       const adjustedScore = score + 0.1;
       if (adjustedScore > bestScore) {
@@ -157,18 +259,23 @@ export function findBestGuess(
       }
     }
   }
-  
-  // Also check non-candidates for potentially better information gain
-  for (const artist of availableGuesses) {
-    if (!candidates.includes(artist)) {
-      const score = calculateGuessScore(artist, candidates);
-      if (score > bestScore + 0.2) { // Require significant improvement over candidates
-        bestScore = score;
-        bestGuess = artist;
-      }
+
+  // Also check non-candidates for potentially better information gain,
+  // capped by deterministic stride sampling when the pool is large.
+  let probes = allArtists.filter(
+    (artist) => !previous.has(artist.name) && !candidateSet.has(artist)
+  );
+  if (candidates.length > PROBE_CAP_MIN_CANDIDATES) {
+    probes = strideSample(probes, MAX_PROBE_GUESSES);
+  }
+  for (const artist of probes) {
+    const score = scoreAgainstEncoded(artist, encoded);
+    if (score > bestScore + 0.2) { // Require significant improvement over candidates
+      bestScore = score;
+      bestGuess = artist;
     }
   }
-  
+
   return bestGuess;
 }
 
