@@ -4,6 +4,12 @@ import {
         WORDLEBOT_GAMES
 } from './game-config';
 import { getCanucklePagePath, getWordlebotSolverPath } from './routes';
+import {
+        fallbackSuggestions,
+        normalizeSuggestions,
+        solveInTypeScript,
+        zeroCandidateMessage
+} from './solver-fixes';
 import type {
         CanuckleData,
         CanucklePuzzle,
@@ -102,14 +108,29 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                 destroyed = true;
         };
 
-        async function renderSolver(gameSlug: WordlebotGameSlug, preferredLength?: number) {
+        async function renderSolver(requestedGame: WordlebotGameSlug, preferredLength?: number) {
+                // Hub cards link e.g. /spotle-wordle-solver?game=thirdle so the
+                // 3-letter Thirdle mode is reachable without hunting the game
+                // dropdown (which used to navigate back to the same page).
+                const params = new URLSearchParams(window.location.search);
+                const paramGame = params.get('game');
+                const gameSlug: WordlebotGameSlug =
+                        paramGame && WORDLEBOT_GAMES.some((game) => game.slug === paramGame)
+                                ? (paramGame as WordlebotGameSlug)
+                                : requestedGame;
+                const paramLength = Number(params.get('length'));
                 const gameConfig = getWordlebotGame(gameSlug);
-                const wordLength = getBestLengthForWordlebotGame(gameSlug, preferredLength ?? 5);
+                const wordLength = getBestLengthForWordlebotGame(
+                        gameSlug,
+                        Number.isInteger(paramLength) && paramLength > 0
+                                ? paramLength
+                                : (preferredLength ?? 5)
+                );
                 const dataset = await getDatasetForGame(gameSlug, wordLength);
                 if (destroyed) return;
 
                 const storageKey = `wordlebot-wasm:${gameSlug}:${wordLength}`;
-                const saved = readState(storageKey);
+                const saved = readState(storageKey, wordLength, gameConfig.boards);
                 const state: SolverState = {
                         game: gameSlug,
                         gameName: gameConfig.name,
@@ -199,10 +220,13 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                                         <label>
                                                                 Word length
                                                                 <select id="length-select">
-                                                                        ${gameConfig.lengths
+                                                                        ${(state.game === 'spotle' || state.game === 'thirdle'
+                                                                                ? [5, 3]
+                                                                                : gameConfig.lengths
+                                                                        )
                                                                                 .map(
                                                                                         (length) => `
-                                                                                                <option value="${length}" ${length === state.wordLength ? 'selected' : ''}>${length}</option>
+                                                                                                <option value="${length}" ${length === state.wordLength ? 'selected' : ''}>${length}${state.game === 'spotle' && length === 3 ? ' (Thirdle)' : ''}${state.game === 'thirdle' && length === 5 ? ' (Spotle)' : ''}</option>
                                                                                         `
                                                                                 )
                                                                                 .join('')}
@@ -234,9 +258,10 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
 
                                         <section class="guesses-panel">
                                                 <div class="guess-entry">
-                                                        <input id="guess-input" maxlength="${state.wordLength}" autocomplete="off" spellcheck="false" placeholder="ENTER YOUR GUESS" />
+                                                        <input id="guess-input" maxlength="${state.wordLength}" autocomplete="off" autocapitalize="characters" inputmode="text" spellcheck="false" placeholder="ENTER YOUR GUESS" aria-label="Enter your ${state.wordLength}-letter guess" aria-describedby="guess-error" />
                                                         <button id="add-guess" class="main-action" type="button">Add guess</button>
                                                 </div>
+                                                <p id="guess-error" class="guess-error" role="alert" hidden></p>
                                                 <p class="hint-text">${escapeHtml(hintTextForGame(state))}</p>
                                                 <section id="boards" class="boards"></section>
                                                 <div class="next-previous-buttons">
@@ -246,7 +271,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                                 </div>
                                         </section>
 
-                                        <section id="results" class="results-panel">
+                                        <section id="results" class="results-panel" aria-live="polite" aria-busy="false">
                                                 <div class="loading-card"><div class="loading-spinner"></div>Calculating suggestions...</div>
                                         </section>
                                 </div>
@@ -402,6 +427,14 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
 
                 required<HTMLSelectElement>(target, '#length-select').addEventListener('change', (event) => {
                         const length = Number((event.currentTarget as HTMLSelectElement).value);
+                        if (gameConfig.slug === 'spotle' && length === 3) {
+                                window.location.href = '/spotle-wordle-solver?game=thirdle';
+                                return;
+                        }
+                        if (gameConfig.slug === 'thirdle' && length === 5) {
+                                window.location.href = '/spotle-wordle-solver';
+                                return;
+                        }
                         window.location.href = getWordlebotSolverPath(gameConfig.slug, length);
                 });
         }
@@ -443,13 +476,51 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         markResultsDirty(resultsContainer);
                 });
 
+                const guessError = required<HTMLElement>(target, '#guess-error');
+                const showGuessError = (message: string) => {
+                        guessError.textContent = message;
+                        guessError.hidden = false;
+                        guessInput.setAttribute('aria-invalid', 'true');
+                        guessInput.focus();
+                        guessInput.select();
+                };
+                const clearGuessError = () => {
+                        guessError.textContent = '';
+                        guessError.hidden = true;
+                        guessInput.removeAttribute('aria-invalid');
+                };
+
                 required<HTMLButtonElement>(target, '#add-guess').addEventListener('click', () => {
                         const guess = guessInput.value.trim().toUpperCase();
-                        if (!isAllowedGuess(state, state.dataset, guess)) {
-                                guessInput.focus();
-                                guessInput.select();
+                        if (!guess) {
+                                showGuessError(
+                                        `Type a ${state.wordLength}-letter guess first, then click Add guess.`
+                                );
                                 return;
                         }
+                        if (guess.length !== state.wordLength) {
+                                showGuessError(
+                                        `"${guess}" has ${guess.length} letter${guess.length === 1 ? '' : 's'} — this solver needs a ${state.wordLength}-letter word.`
+                                );
+                                return;
+                        }
+                        if (!isAllowedGuess(state, state.dataset, guess)) {
+                                showGuessError(
+                                        `"${guess}" is not in this game's word list, so it cannot be added. Check the spelling or try another word.`
+                                );
+                                return;
+                        }
+                        if (state.turns.some((turn) => turn.guess === guess)) {
+                                showGuessError(`"${guess}" is already on the board.`);
+                                return;
+                        }
+                        if (state.turns.length >= state.maxGuesses) {
+                                showGuessError(
+                                        `You have reached the ${state.maxGuesses}-guess limit. Raise "Max guesses" above, remove the last guess, or reset.`
+                                );
+                                return;
+                        }
+                        clearGuessError();
 
                         state.turns.push({
                                 guess,
@@ -482,6 +553,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
 
                 guessInput.addEventListener('input', () => {
                         guessInput.value = guessInput.value.replace(/[^a-z]/gi, '').toUpperCase().slice(0, state.wordLength);
+                        if (!guessError.hidden) clearGuessError();
                 });
 
                 guessInput.addEventListener('keydown', (event) => {
@@ -524,6 +596,10 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                         next
                                 );
                                 tile.className = `tile color-${next.toLowerCase()}`;
+                                tile.setAttribute(
+                                        'aria-label',
+                                        tileAriaLabel(state, state.turns[turnIndex].guess[letterIndex], next)
+                                );
                                 persistState(storageKey, state);
                                 markResultsDirty(resultsContainer);
                         });
@@ -541,7 +617,13 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                 const wrong = Number(turnRow.querySelector<HTMLSelectElement>('.woodle-wrong')?.value ?? '0');
                                 const cappedWrong = Math.max(0, Math.min(state.wordLength - correct, wrong));
                                 const wrongSelect = turnRow.querySelector<HTMLSelectElement>('.woodle-wrong');
-                                if (wrongSelect && cappedWrong !== wrong) {
+                                if (wrongSelect) {
+                                        // Rebuild so impossible totals (exact 5 +
+                                        // misplaced 5) cannot even be selected.
+                                        wrongSelect.innerHTML = buildCountOptions(
+                                                state.wordLength - correct,
+                                                cappedWrong
+                                        );
                                         wrongSelect.value = String(cappedWrong);
                                 }
                                 state.turns[turnIndex].feedback[boardIndex] = buildWoodleFeedback(
@@ -570,7 +652,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                         <div class="guess-row static-word">
                                                 ${turn.guess
                                                         .split('')
-                                                        .map((letter) => `<span class="tile static-tile">${escapeHtml(letter)}</span>`)
+                                                        .map((letter) => `<span class="tile static-tile" aria-label="${escapeHtml(letter)}">${escapeHtml(letter)}</span>`)
                                                         .join('')}
                                         </div>
                                         <div class="woodle-counts">
@@ -604,6 +686,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                                                 data-turn="${turnIndex}"
                                                                 data-board="${boardIndex}"
                                                                 data-letter="${letterIndex}"
+                                                                aria-label="${escapeHtml(tileAriaLabel(state, letter, color))}"
                                                         >${escapeHtml(letter)}</button>
                                                 `;
                                         })
@@ -612,14 +695,24 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                 `;
         }
 
+        let solveToken = 0;
         async function solveAndRender(state: SolverState, container: HTMLElement) {
+                const token = ++solveToken;
                 container.dataset.initialSolvePending = 'false';
                 container.classList.remove('results-stale');
+                container.setAttribute('aria-busy', 'true');
+                const solveButton = target.querySelector<HTMLButtonElement>('#solve-button');
+                const solveButtonLabel = solveButton?.textContent ?? '';
+                if (solveButton) {
+                        solveButton.disabled = true;
+                        solveButton.textContent = 'calculating…';
+                }
                 container.innerHTML = '<div class="loading-card"><div class="loading-spinner"></div>Calculating suggestions...</div>';
 
-                // Yield to the browser so the loading spinner paints before the synchronous
-                // WASM solve blocks the main thread. Without this the old results stay frozen
-                // on screen until compute finishes, making the tool look unresponsive.
+                // Yield to the browser so the loading spinner paints before the
+                // synchronous solve blocks the main thread. Without this the old
+                // results stay frozen on screen until compute finishes, making
+                // the tool look unresponsive.
                 await new Promise<void>((resolve) => {
                         if ('requestAnimationFrame' in window) {
                                 requestAnimationFrame(() => setTimeout(resolve, 0));
@@ -628,22 +721,43 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         }
                 });
 
-                const key = state.game === 'canuckle' ? 'canuckle' : `len${state.wordLength}`;
-                const solve = await getSolveFunction(key);
-                const response = solve({
-                        game: state.game,
-                        bank: state.bank,
-                        hardMode: state.hardMode,
-                        maxGuesses: state.maxGuesses,
-                        warmleDistance: state.warmleDistance,
-                        turns: state.turns
-                }) as SolverResponse;
+                try {
+                        let response: SolverResponse;
+                        try {
+                                // TypeScript engine first: the WASM xordle filter
+                                // returns zero candidates for every state, and its
+                                // full-game simulation takes ~68s on an 11-letter
+                                // first calculate (22s at 4 letters). The TS engine
+                                // filters identically (QA-verified counts) and ranks
+                                // by expected remaining candidates in milliseconds.
+                                response = solveInTypeScript(state);
+                        } catch {
+                                const key = state.game === 'canuckle' ? 'canuckle' : `len${state.wordLength}`;
+                                const solve = await getSolveFunction(key);
+                                response = solve({
+                                        game: state.game,
+                                        bank: state.bank,
+                                        hardMode: state.hardMode,
+                                        maxGuesses: state.maxGuesses,
+                                        warmleDistance: state.warmleDistance,
+                                        turns: state.turns
+                                }) as SolverResponse;
+                        }
 
-                if (destroyed) return;
+                        if (destroyed || token !== solveToken) return;
 
-                const total = response.totalLikely + response.totalUnlikely;
-                const hasGuesses = state.turns.length > 0;
-                container.innerHTML = `
+                        const normalized = normalizeSuggestions(response.suggestions);
+                        const suggestions = fallbackSuggestions({
+                                ...response,
+                                suggestions: normalized.suggestions
+                        });
+                        const total = response.totalLikely + response.totalUnlikely;
+                        const hasGuesses = state.turns.length > 0;
+                        const emptyMessage =
+                                hasGuesses && total === 0
+                                        ? zeroCandidateMessage(state)
+                                        : 'No guesses available from the current state.';
+                        container.innerHTML = `
                         ${hasGuesses ? `
                                 <h2 class="possibilities total">${total} possibilit${pluralizePossibility(total)}</h2>
                                 <h3 class="possibilities separated">
@@ -653,19 +767,20 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         ` : ''}
                         <h3 class="mini-title">${hasGuesses ? 'Your best possible guesses are:' : 'Best starting words:'}</h3>
                         <ol class="suggestion-list">
-                                ${response.suggestions
+                                ${suggestions
                                         .map(
                                                 (suggestion) => `
                                                         <li class="suggestion-item">
                                                                 <div class="suggestion-word-wrap">
                                                                         <button class="word-button" data-suggestion="${escapeHtml(suggestion.word)}" type="button">${escapeHtml(suggestion.word)}</button>
                                                                 </div>
-                                                                <div class="score-note">${escapeHtml(formatSuggestionScore(suggestion, state, response.boardCount))}</div>
+                                                                <div class="score-note">${escapeHtml(formatSuggestionScore(suggestion, state, response.boardCount, normalized.unit))}</div>
                                                         </li>
                                                 `
                                         )
-                                        .join('') || '<li class="suggestion-item"><div class="score-note">No guesses available from the current state.</div></li>'}
+                                        .join('') || `<li class="suggestion-item"><div class="score-note">${escapeHtml(emptyMessage)}</div></li>`}
                         </ol>
+                        ${hasGuesses && total === 0 ? `<p class="guess-error" role="alert">${escapeHtml(emptyMessage)}</p>` : ''}
                         ${hasGuesses ? `<div class="answers-section">
                                 ${response.likelyAnswers
                                         .map(
@@ -693,16 +808,35 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         </div>` : ''}
                 `;
 
-                container.querySelectorAll<HTMLButtonElement>('.word-button').forEach((button) => {
-                        button.addEventListener('click', () => {
-                                const input = required<HTMLInputElement>(target, '#guess-input');
-                                input.value = button.dataset.suggestion ?? '';
-                                input.focus();
-                                // Auto-submit the guess to the board
-                                required<HTMLButtonElement>(target, '#add-guess').click();
+                        container.querySelectorAll<HTMLButtonElement>('.word-button').forEach((button) => {
+                                button.addEventListener('click', () => {
+                                        const input = required<HTMLInputElement>(target, '#guess-input');
+                                        input.value = button.dataset.suggestion ?? '';
+                                        input.focus();
+                                        // Auto-submit the guess to the board
+                                        required<HTMLButtonElement>(target, '#add-guess').click();
+                                });
                         });
-                });
-
+                } catch (error) {
+                        if (destroyed || token !== solveToken) return;
+                        container.innerHTML = `
+                                <div class="loading-card">
+                                        <p role="alert">The solver could not calculate suggestions${error instanceof Error && error.message ? ` (${escapeHtml(error.message)})` : ''}. Your guesses are still on the board.</p>
+                                        <button id="solve-retry" class="main-action" type="button">Try again</button>
+                                </div>
+                        `;
+                        container
+                                .querySelector<HTMLButtonElement>('#solve-retry')
+                                ?.addEventListener('click', () => void solveAndRender(state, container));
+                } finally {
+                        if (token === solveToken) {
+                                container.setAttribute('aria-busy', 'false');
+                                if (solveButton) {
+                                        solveButton.disabled = false;
+                                        solveButton.textContent = solveButtonLabel;
+                                }
+                        }
+                }
         }
 }
 
@@ -790,14 +924,15 @@ async function getSolveFunction(key: string) {
 export async function preloadSolverAssets(config: WordlebotAppPageConfig) {
         try {
                 if (config.pageType === 'canuckle-daily' || config.pageType === 'canuckle-archive') {
-                        await Promise.all([getSolveFunction('canuckle'), getCanuckleData()]);
+                        await getCanuckleData();
                         return;
                 }
                 const game = config.game;
                 const gameConfig = getWordlebotGame(game);
                 const length = getBestLengthForWordlebotGame(game, config.wordLength ?? gameConfig.lengths[0]);
-                const key = `len${length}`;
-                await Promise.all([getSolveFunction(key), getDatasetForGame(game, length)]);
+                // The TypeScript engine solves from the dataset; the WASM
+                // module is only a fallback and loads on demand if needed.
+                await getDatasetForGame(game, length);
         } catch {
                 // Preload is best-effort; real errors surface when the app actually mounts.
         }
@@ -868,25 +1003,57 @@ function formatCanuckleDate(isoDate: string) {
         }).format(new Date(`${isoDate}T12:00:00Z`));
 }
 
-function readState(key: string) {
+function readState(key: string, wordLength: number, boards: number) {
         try {
-                return JSON.parse(localStorage.getItem(key) ?? '{}') as Partial<SolverState>;
+                const parsed = JSON.parse(localStorage.getItem(key) ?? '{}') as Partial<SolverState>;
+                const turns = Array.isArray(parsed.turns)
+                        ? parsed.turns.filter(
+                                        (turn) =>
+                                                typeof turn?.guess === 'string' &&
+                                                new RegExp(`^[A-Z]{${wordLength}}$`).test(turn.guess) &&
+                                                Array.isArray(turn.feedback) &&
+                                                turn.feedback.length === boards &&
+                                                turn.feedback.every(
+                                                        (feedback) =>
+                                                                typeof feedback === 'string' &&
+                                                                new RegExp(`^[BGYX]{${wordLength}}$`).test(feedback)
+                                                )
+                                )
+                        : [];
+                return {
+                        bank: parsed.bank === 'complete' ? ('complete' as const) : undefined,
+                        hardMode: typeof parsed.hardMode === 'boolean' ? parsed.hardMode : undefined,
+                        maxGuesses:
+                                typeof parsed.maxGuesses === 'number' &&
+                                parsed.maxGuesses >= 3 &&
+                                parsed.maxGuesses <= 21
+                                        ? parsed.maxGuesses
+                                        : undefined,
+                        warmleDistance: [1, 2, 3].includes(parsed.warmleDistance as number)
+                                ? parsed.warmleDistance
+                                : undefined,
+                        turns
+                };
         } catch {
-                return {};
+                return { turns: [] };
         }
 }
 
 function persistState(key: string, state: SolverState) {
-        localStorage.setItem(
-                key,
-                JSON.stringify({
-                        bank: state.bank,
-                        hardMode: state.hardMode,
-                        maxGuesses: state.maxGuesses,
-                        warmleDistance: state.warmleDistance,
-                        turns: state.turns
-                })
-        );
+        try {
+                localStorage.setItem(
+                        key,
+                        JSON.stringify({
+                                bank: state.bank,
+                                hardMode: state.hardMode,
+                                maxGuesses: state.maxGuesses,
+                                warmleDistance: state.warmleDistance,
+                                turns: state.turns
+                        })
+                );
+        } catch {
+                // Private mode / quota: the solver still works for this session.
+        }
 }
 
 function markResultsDirty(container: HTMLElement) {
@@ -913,14 +1080,39 @@ function buildCountOptions(max: number, selected: number) {
 function formatSuggestionScore(
         suggestion: SolverResponse['suggestions'][number],
         state: SolverState,
-        boardCount: number
+        boardCount: number,
+        unit: 'guesses' | 'solve-rate' | 'score' = 'guesses'
 ) {
-        const turnsSoFar = state.turns.length;
+        if (suggestion.note) return suggestion.note;
         if (state.game === 'xordle') return `${suggestion.average.toFixed(3)} merge score`;
-        if (boardCount > 1) return `${suggestion.average.toFixed(3)} guesses`;
-        if (suggestion.wrong > 0) return `${((1 - suggestion.wrong) * 100).toFixed(2)}% solve rate`;
+        // Multi-board WASM averages (61.946 "guesses" for Quordle/Octordle
+        // starters) are not guess counts; label them as the ranking score
+        // they are instead of inventing a unit.
+        if (boardCount > 1) return `${suggestion.average.toFixed(3)} ranking score (lower is better)`;
+        if (unit === 'solve-rate') return `${((1 - suggestion.wrong) * 100).toFixed(2)}% solve rate`;
+        const turnsSoFar = state.turns.length;
         if (turnsSoFar === 0) return `${suggestion.average.toFixed(3)} guesses`;
-        return `${(suggestion.average - turnsSoFar).toFixed(3)} guesses left`;
+        return `${Math.max(1, suggestion.average - turnsSoFar).toFixed(3)} guesses left`;
+}
+
+function tileAriaLabel(state: SolverState, letter: string, color: string) {
+        const meaning =
+                color === 'G'
+                        ? state.game === 'canuckle'
+                                ? 'red, correct letter in the correct place'
+                                : 'green, correct letter in the correct place'
+                        : color === 'Y'
+                          ? state.feedbackMode === 'warmle'
+                                  ? 'yellow, alphabetically close'
+                                  : state.feedbackMode === 'peaks'
+                                    ? 'yellow, answer letter is later in the alphabet'
+                                    : 'yellow, letter is in the word but in a different place'
+                          : color === 'X'
+                            ? 'blank, clue hidden'
+                            : state.feedbackMode === 'peaks'
+                              ? 'gray, answer letter is earlier in the alphabet'
+                              : 'gray, letter is not in the word';
+        return `${letter}, ${meaning}. Tap to change colour.`;
 }
 
 function pluralizePossibility(count: number) {
@@ -946,7 +1138,7 @@ function defaultFeedbackForGame(state: SolverState) {
 }
 
 function colorOrderForGame(state: SolverState) {
-        return state.feedbackMode === 'spotle' ? ['B', 'G', 'Y', 'X'] : ['B', 'G', 'Y'];
+        return state.feedbackMode === 'spotle' ? ['B', 'Y', 'G', 'X'] : ['B', 'Y', 'G'];
 }
 
 function nextColorForGame(state: SolverState, current: string) {
@@ -962,19 +1154,19 @@ function isAllowedGuess(state: SolverState, dataset: SolverDataset, guess: strin
 
 function hintTextForGame(state: SolverState) {
         if (state.game === 'canuckle') {
-                return "Click tiles to cycle gray, red, and yellow after adding each guess. The answer bank uses Canuckle's Canadian-themed list.";
+                return "Click tiles to cycle gray, yellow, and red after adding each guess. The answer bank uses Canuckle's Canadian-themed list.";
         }
         if (state.feedbackMode === 'woodle') {
                 return 'After each guess, set how many letters are exact matches and how many are misplaced.';
         }
         if (state.feedbackMode === 'warmle') {
-                return 'Click tiles to cycle between gray, green, and yellow. Yellow means alphabetically close, not misplaced.';
+                return 'Click tiles to cycle between gray, yellow, and green. Yellow means alphabetically close, not misplaced.';
         }
         if (state.feedbackMode === 'peaks') {
-                return 'Click tiles to cycle between gray, green, and yellow. Gray means the answer letter is earlier; yellow means later.';
+                return 'Click tiles to cycle between gray, yellow, and green. Gray means the answer letter is earlier; yellow means later.';
         }
         if (state.feedbackMode === 'spotle') {
-                return 'Click tiles to cycle gray, green, yellow, and blank after adding each guess.';
+                return 'Click tiles to cycle gray, yellow, green, and blank after adding each guess.';
         }
         if (state.game === 'hardle') {
                 return 'Click tiles to match the clue. Hardle can swap greens and yellows compared with standard Wordle.';
@@ -985,5 +1177,5 @@ function hintTextForGame(state: SolverState) {
         if (state.game === 'xordle') {
                 return 'Click tiles to match the merged clue coming from the two hidden words.';
         }
-        return 'Click tiles to cycle gray, green, and yellow after adding each guess.';
+        return 'Click tiles to cycle gray, yellow, and green after adding each guess.';
 }

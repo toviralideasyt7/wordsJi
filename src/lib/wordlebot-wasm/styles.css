@@ -1343,3 +1343,19 @@ select:focus-visible,
     gap: 6px;
   }
 }
+
+.guess-error {
+  color: #b42318;
+  font-weight: 600;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+.guess-error[hidden] {
+  display: none;
+}
+
+.next-previous-buttons button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

@@ -81,5 +81,11 @@ export function getWordlebotSolverPath(game: WordlebotGameSlug, preferredLength 
                 return getCanucklePagePath('solver');
         }
 
+        if (game === 'thirdle') {
+                // Thirdle shares the Spotle Wordle page; the query param is
+                // what actually switches the solver into 3-letter mode.
+                return '/spotle-wordle-solver?game=thirdle';
+        }
+
         return `/${getVariantRouteForGame(game)}-solver`;
 }

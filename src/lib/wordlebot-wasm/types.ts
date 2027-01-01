@@ -84,6 +84,8 @@ export interface SolverSuggestion {
 	average: number;
 	wrong: number;
 	fullyTested?: boolean;
+	/** Honest metric label computed alongside the suggestion, shown verbatim. */
+	note?: string;
 }
 
 export interface SolverResponse {
