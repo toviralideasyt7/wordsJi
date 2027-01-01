@@ -26,6 +26,76 @@ export function decodeWordList(encoded: string): string[] {
   }
 }
 
+/**
+ * Extract the balanced [...] array starting at `openIndex`, honouring
+ * quoted strings. Returns the inner text, or null if unbalanced.
+ */
+function extractArrayInner(text: string, openIndex: number): string | null {
+  let depth = 0;
+  let inString = false;
+  for (let i = openIndex; i < text.length; i += 1) {
+    const char = text[i];
+    if (inString) {
+      if (char === '\\') i += 1;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') inString = true;
+    else if (char === '[') depth += 1;
+    else if (char === ']') {
+      depth -= 1;
+      if (depth === 0) return text.slice(openIndex + 1, i);
+    }
+  }
+  return null;
+}
+
+function quotedStrings(text: string): string[] {
+  return [...text.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((match) =>
+    match[1].replace(/\\(.)/g, '$1')
+  );
+}
+
+/**
+ * Parse a board array into rows of cells. Shaped boards carry blank
+ * cells inside the row strings ("stpy ", " luqo") — the old parser only
+ * matched all-letter rows, silently dropping partial rows and returning
+ * a truncated 3-row grid that 33/60 official words had no path on
+ * (SQ-OFFICIAL-MISMATCH). Every row is kept; non-letter characters
+ * become '' blank cells and short rows pad with blanks. Nested
+ * per-cell arrays ([["s","t",...],...]) are handled too.
+ */
+export function parseSquaredleBoard(boardText: string): string[][] {
+  // Accept the array with or without its outer brackets.
+  const trimmed = boardText.trim();
+  const boardInner =
+    trimmed.startsWith('[') && extractArrayInner(trimmed, 0) !== null
+      ? extractArrayInner(trimmed, 0)!
+      : trimmed;
+  const toCells = (row: string): string[] =>
+    row.split('').map((char) => (/^[a-zA-Z]$/.test(char) ? char.toLowerCase() : ''));
+
+  let rows: string[][];
+  if (boardInner.includes('[')) {
+    rows = [];
+    let cursor = 0;
+    while (cursor < boardInner.length) {
+      const open = boardInner.indexOf('[', cursor);
+      if (open === -1) break;
+      const inner = extractArrayInner(boardInner, open);
+      if (inner === null) break;
+      const cells = quotedStrings(inner).flatMap(toCells);
+      if (cells.length) rows.push(cells);
+      cursor = open + inner.length + 2;
+    }
+  } else {
+    rows = quotedStrings(boardInner).map(toCells).filter((row) => row.length);
+  }
+
+  const width = Math.max(0, ...rows.map((row) => row.length));
+  return rows.map((row) => [...row, ...Array(Math.max(0, width - row.length)).fill('')]);
+}
+
 export function parsePuzzleConfig(configText: string) {
   let dateStr = new Date().toISOString().split('T')[0];
 
@@ -35,8 +105,23 @@ export function parsePuzzleConfig(configText: string) {
   }
 
   const parsePuzzleData = (dateKey: string) => {
+    // The live config escapes slashes in date keys ("2027\\/01\\/02");
+    // accept the plain form too so a format change cannot blank the grid.
+    // Require the ':' after the key so the gTodayDateStr line (same date,
+    // unescaped, no colon) is never mistaken for the puzzle block.
     const escapedDateKey = dateKey.replace(/\//g, '\\/');
-    const blockStart = configText.indexOf(`"${escapedDateKey}"`);
+    const findBlockStart = (key: string): number => {
+      let from = 0;
+      for (;;) {
+        const at = configText.indexOf(`"${key}"`, from);
+        if (at === -1) return -1;
+        const rest = configText.slice(at + key.length + 2);
+        if (/^\s*:/.test(rest)) return at;
+        from = at + 1;
+      }
+    };
+    const plainStart = findBlockStart(dateKey);
+    const blockStart = plainStart !== -1 ? plainStart : findBlockStart(escapedDateKey);
     if (blockStart === -1) {
       return null;
     }
@@ -45,13 +130,12 @@ export function parsePuzzleConfig(configText: string) {
     const blockEnd = nextBlock > 0 ? nextBlock : configText.length;
     const block = configText.slice(blockStart, blockEnd);
 
-    const boardMatch = block.match(/"board":\s*\[([^\]]+)\]/);
     let board: string[][] = [];
-    if (boardMatch) {
-      const rows = boardMatch[1].match(/"([a-zA-Z]+)"/g);
-      if (rows) {
-        board = rows.map((row) => row.replace(/"/g, '').toLowerCase().split(''));
-      }
+    const boardKey = block.indexOf('"board"');
+    if (boardKey !== -1) {
+      const open = block.indexOf('[', boardKey);
+      const inner = open === -1 ? null : extractArrayInner(block, open);
+      if (inner !== null) board = parseSquaredleBoard(inner);
     }
 
     const wordScoresMatch = block.match(/"wordScores":\s*"([^"]+)"/);

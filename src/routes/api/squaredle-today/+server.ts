@@ -58,7 +58,11 @@ export async function GET() {
     const configText = await response.text();
     const { dateStr, mainPuzzle } = parsePuzzleConfig(configText);
 
-    if (!mainPuzzle) {
+    if (
+      !mainPuzzle ||
+      !mainPuzzle.board.length ||
+      !mainPuzzle.board.flat().some((cell) => /^[a-z]$/.test(cell))
+    ) {
       throw new Error('Could not decode today puzzle config');
     }
 

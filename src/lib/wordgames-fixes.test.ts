@@ -10,6 +10,7 @@ import {
 	SQUAREDLE_BLOCKED
 } from './squaredle/client-solver';
 import { computeSwapChain } from './waffle-solver/swaps';
+import { parsePuzzleConfig, parseSquaredleBoard } from './squaredle/puzzle-decoder';
 
 describe('betweenle validation (BT-01/BT-01b/BT-02)', () => {
 	it('rejects equal bounds instead of suggesting the bound itself', () => {
@@ -251,5 +252,77 @@ describe('squaredle blank cells (SQ-BLANK-CELLS)', () => {
 		];
 		expect(squaredleGridsMatch(typed, api)).toBe(true);
 		expect(squaredleGridsMatch(typed, api.slice(1, 4))).toBe(false);
+	});
+});
+
+describe('squaredle-today API parser (SQ-OFFICIAL-MISMATCH)', () => {
+	// Inverse of decodeWordList (base64, then ROT+12 in the cipher
+	// alphabet) so the fixture carries a real encoded word list.
+	const encodeWordList = (words: string[]): string => {
+		const alphabet = '5pyf0gcrl1a9oe3ui8d2htn67sqjkxbmw4vzPYFGCRLAOEUIDHTNSQJKXBMWVZ';
+		return [...Buffer.from(words.join(','), 'utf8').toString('base64')]
+			.map((char) => {
+				const index = alphabet.indexOf(char);
+				return index === -1 ? char : alphabet[(index + 12) % alphabet.length];
+			})
+			.join('');
+	};
+	const official60 =
+		'cake care carp coke cure curl euro ever keel keto lack lake leek leer luck lure lyre opts oral poet pore pots pour pyre rack rake reel rote rots stop tell tore tote tots tour veer very veto yore your zero curly every leery lever queer quell revel store story tutor uvula ocular racket retell pretzel queerly racquet ukulele eucalyptus'.split(
+			' '
+		);
+
+	it('keeps partial rows with blank placeholders instead of truncating to full rows', () => {
+		const config = [
+			'gTodayDateStr = "2027/01/02";',
+			'var gPuzzleData = {',
+			`"2027/01/02": {"board": ["stpy ", "uzorl", "eteua", "levkc", " luqo"], "wordScores": "${encodeWordList(official60)}", "optionalWordScores": "${encodeWordList(['ackee', 'akee'])}"},`,
+			'"2027/01/02-xp": {"board": ["cats", "doge", "pins", "rate"], "wordScores": "' +
+				encodeWordList(['cats']) +
+				'"}',
+			'};'
+		].join('\n');
+		const { dateStr, mainPuzzle, expressPuzzle } = parsePuzzleConfig(config);
+		expect(dateStr).toBe('2027-01-02');
+		expect(mainPuzzle?.board).toEqual([
+			['s', 't', 'p', 'y', ''],
+			['u', 'z', 'o', 'r', 'l'],
+			['e', 't', 'e', 'u', 'a'],
+			['l', 'e', 'v', 'k', 'c'],
+			['', 'l', 'u', 'q', 'o']
+		]);
+		expect(mainPuzzle?.words).toEqual(official60);
+		expect(mainPuzzle?.bonusWords).toEqual(['ackee', 'akee']);
+		expect(expressPuzzle?.board).toHaveLength(4);
+		// The full shaped grid solves to exactly the 60 official words
+		// (the truncated 3-row grid only reached 57 via Load today).
+		const solved = solveSquaredleWithWords(mainPuzzle!.board, new Set(mainPuzzle!.words), 4);
+		expect(solved.totalWords).toBe(60);
+	});
+
+	it('parses the live escaped-slash date keys', () => {
+		const config =
+			'gTodayDateStr = "2027/01/02"; {"2027\\/01\\/02": {"board": ["stpy ","uzorl","eteua","levkc"," luqo"], "wordScores": "' +
+			encodeWordList(official60) +
+			'"}}';
+		const { mainPuzzle } = parsePuzzleConfig(config);
+		expect(mainPuzzle?.board).toHaveLength(5);
+		expect(mainPuzzle?.board[0]).toEqual(['s', 't', 'p', 'y', '']);
+		expect(mainPuzzle?.words).toEqual(official60);
+	});
+
+	it('parses nested per-cell boards and other blank markers', () => {
+		expect(parseSquaredleBoard('["stpy_","uzorl"]')).toEqual([
+			['s', 't', 'p', 'y', ''],
+			['u', 'z', 'o', 'r', 'l']
+		]);
+		expect(parseSquaredleBoard('[["s","t","p","y",""],["u","z","o","r","l"]]')).toEqual([
+			['s', 't', 'p', 'y', ''],
+			['u', 'z', 'o', 'r', 'l']
+		]);
+		expect(parseSquaredleBoard('"cats","dog"')).toEqual([
+			['c', 'a', 't', 's'],
+			['d', 'o', 'g', '']
+		]);
 	});
 });
