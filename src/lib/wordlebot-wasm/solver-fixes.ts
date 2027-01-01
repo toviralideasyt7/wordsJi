@@ -157,6 +157,27 @@ export function candidateMatchesTurn(
 const FEEDBACK_RANK: Record<string, number> = { B: 0, Y: 1, G: 2 };
 
 /**
+ * Words that can actually be the answer: the complete answer bank plus
+ * any probable answers missing from it (APP at 3 letters, KABOB/KAZOO at
+ * 5). The guess bank is far larger (1,015 vs 570 at 3 letters; 12,973 vs
+ * 4,376 at 5) and full of proper-name/obscure junk that games reject as
+ * guesses and never use as answers (ONO, ONS). Candidates drawn from it
+ * inflated the 3-letter pool to 695 after EEL all-gray and put junk at
+ * the top of the suggestion list. Guess-bank words remain available as
+ * probes and as a fallback when no answer-bank word fits the feedback
+ * (a game whose dictionary differs can still be solved, not dead-ended).
+ */
+const answerPoolSets = new WeakMap<SolverDataset, Set<string>>();
+export function answerPool(dataset: SolverDataset): Set<string> {
+	let pool = answerPoolSets.get(dataset);
+	if (!pool) {
+		pool = new Set([...dataset.completeAnswers, ...dataset.restrictedAnswers]);
+		answerPoolSets.set(dataset, pool);
+	}
+	return pool;
+}
+
+/**
  * Xordle candidates. The merged clue is the per-position max (G > Y > B) of
  * the feedback against each of the two hidden words. A word is a possible
  * secret when some partner word exists whose feedback, merged with this
@@ -196,7 +217,7 @@ export function xordleCandidates(
 	// Words whose own feedback never exceeds the merged clue (a gray tile
 	// means the letter is in neither word; a yellow tile forbids green).
 	const admissible: Scored[] = [];
-	for (const word of dataset.guesses) {
+	for (const word of answerPool(dataset)) {
 		let mask = 0n;
 		let ok = true;
 		const actuals: string[] = [];
@@ -261,18 +282,29 @@ export function filterCandidates(
 
 	const likelyPool = state.bank === 'complete' ? dataset.completeAnswers : dataset.restrictedAnswers;
 	const likelySet = new Set(likelyPool);
+	const answers = answerPool(dataset);
 	const likelyAnswers: string[][] = [];
 	const unlikelyAnswers: string[][] = [];
 	for (let board = 0; board < state.boards; board++) {
-		const likely: string[] = [];
-		const unlikely: string[] = [];
-		for (const word of dataset.guesses) {
-			const consistent = state.turns.every((turn) =>
-				candidateMatchesTurn(state, turn.guess, turn.feedback[board] ?? '', word)
-			);
-			if (!consistent) continue;
-			if (likelySet.has(word)) likely.push(word);
-			else unlikely.push(word);
+		const collect = (pool: Iterable<string>) => {
+			const likely: string[] = [];
+			const unlikely: string[] = [];
+			for (const word of pool) {
+				const consistent = state.turns.every((turn) =>
+					candidateMatchesTurn(state, turn.guess, turn.feedback[board] ?? '', word)
+				);
+				if (!consistent) continue;
+				if (likelySet.has(word)) likely.push(word);
+				else unlikely.push(word);
+			}
+			return { likely, unlikely };
+		};
+		let { likely, unlikely } = collect(answers);
+		if (likely.length + unlikely.length === 0 && state.turns.length > 0) {
+			// No answer-bank word fits: this game's dictionary differs from
+			// ours (3-letter answer ONS is guess-bank only). Fall back to
+			// guess-bank words rather than declaring the board impossible.
+			({ likely, unlikely } = collect(dataset.guesses));
 		}
 		likelyAnswers.push(likely);
 		unlikelyAnswers.push(unlikely);

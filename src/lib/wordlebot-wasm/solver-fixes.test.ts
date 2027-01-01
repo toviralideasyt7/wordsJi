@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+	answerPool,
 	candidateMatchesTurn,
+	filterCandidates,
 	fallbackSuggestions,
 	isAllowedGuess,
 	normalizeSuggestions,
@@ -293,5 +295,50 @@ describe('clue-row acceptance + thirdle validation (win-loop majors 2-3)', () =>
 			})
 		);
 		expect(response.likelyAnswers[0]).toContain('FREAK');
+	});
+});
+
+describe('candidate pool is the answer bank, not the guess bank (win-loop major 4)', () => {
+	// Miniature of the real 3-letter tiers: DAN is answer-bank, ONO/ONS are
+	// guess-bank only (the original rejected ONO; ONS was its answer).
+	const len3: SolverDataset = {
+		length: 3,
+		guesses: ['AND', 'CAB', 'DAN', 'EEL', 'ONO', 'ONS', 'QZX'],
+		restrictedAnswers: ['AND', 'CAB'],
+		completeAnswers: ['AND', 'CAB', 'DAN'],
+		easyRankings: {}
+	};
+	const len3State = (turns: SolverState['turns']) =>
+		state({ game: 'thirdle', wordLength: 3, dataset: len3, turns });
+
+	it('excludes guess-bank junk from possibilities', () => {
+		const { likelyAnswers, unlikelyAnswers } = filterCandidates(
+			len3State([{ guess: 'EEL', feedback: ['BBB'] }])
+		);
+		expect(likelyAnswers[0]).toEqual(['AND', 'CAB']);
+		expect(unlikelyAnswers[0]).toEqual(['DAN']);
+		expect(answerPool(len3).has('ONO')).toBe(false);
+	});
+
+	it('falls back to the guess bank when no answer-bank word fits (ONS)', () => {
+		const { likelyAnswers, unlikelyAnswers } = filterCandidates(
+			len3State([
+				{ guess: 'EEL', feedback: ['BBB'] },
+				{ guess: 'TAD', feedback: ['BBB'] },
+				{ guess: 'BIG', feedback: ['BBB'] },
+				{ guess: 'CON', feedback: ['BYY'] }
+			])
+		);
+		expect(likelyAnswers[0]).toEqual([]);
+		expect(unlikelyAnswers[0]).toEqual(['ONO', 'ONS']);
+	});
+
+	it('keeps probable answers missing from the complete bank', () => {
+		const withApp: SolverDataset = {
+			...len3,
+			guesses: [...len3.guesses, 'APP'],
+			restrictedAnswers: [...len3.restrictedAnswers, 'APP']
+		};
+		expect(answerPool(withApp).has('APP')).toBe(true);
 	});
 });
