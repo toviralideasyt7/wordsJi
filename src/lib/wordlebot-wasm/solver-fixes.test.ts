@@ -4,6 +4,7 @@ import {
 	candidateMatchesTurn,
 	filterCandidates,
 	hardModeBoards,
+	rankSuggestions,
 	fallbackSuggestions,
 	isAllowedGuess,
 	normalizeSuggestions,
@@ -377,5 +378,104 @@ describe('hard-mode legality per board (win-loop minor 6)', () => {
 		};
 		expect(hardModeBoards(state2, 'FUZZY')).toEqual({ legal: 0, unsolved: 1 });
 		expect(hardModeBoards(state2, 'NUDGE')).toEqual({ legal: 1, unsolved: 1 });
+	});
+});
+
+describe('cross-board entropy ranking + common-word preference (win-loop major 5, minor 8)', () => {
+	it('ranks common AND above dictionary-mismatch DAN at 3 letters', () => {
+		// Real probable pool after EEL all-gray (50 words); DAN had the best
+		// raw split and was rejected by the original game.
+		const pool = [
+			'ACT', 'ADD', 'AID', 'AIM', 'AIR', 'AND', 'ANT', 'ANY', 'APP', 'APT',
+			'ARC', 'ARM', 'ART', 'ASH', 'BAD', 'BAG', 'BAN', 'BAR', 'BAT', 'BID',
+			'BIG', 'BIN', 'BUG', 'CAP', 'CAR', 'CAT', 'COD', 'COG', 'DIG', 'DIM',
+			'DOG', 'DRY', 'FAR', 'FIN', 'HAM', 'HUT', 'MAD', 'MAN', 'MAP', 'NOW',
+			'OAK', 'ODD', 'PAD', 'PAY', 'PIN', 'SAD', 'SHY', 'SIT', 'TIN', 'WAX'
+		];
+		const len3: SolverDataset = {
+			length: 3,
+			guesses: [...pool, 'DAN', 'TAD', 'EEL'],
+			restrictedAnswers: pool,
+			completeAnswers: [...pool, 'DAN'],
+			easyRankings: {}
+		};
+		const suggestions = rankSuggestions(
+			state({
+				game: 'thirdle',
+				wordLength: 3,
+				dataset: len3,
+				turns: [{ guess: 'EEL', feedback: ['BBB'] }]
+			}),
+			[pool],
+			[['DAN']]
+		);
+		expect(suggestions[0].word).toBe('AND');
+		expect(suggestions.slice(0, 3).map((suggestion) => suggestion.word)).toEqual([
+			'AND',
+			'PAD',
+			'AID'
+		]);
+	});
+
+	it('hard mode restricts suggestions to guesses legal on every unsolved board', () => {
+		const hardState = state({
+			game: 'quordle',
+			boards: 4,
+			hardMode: true,
+			maxGuesses: 9,
+			dataset: {
+				...dataset,
+				guesses: [...dataset.guesses, 'SAINT', 'RIVER', 'SIREE', 'RETIE'],
+				restrictedAnswers: [...dataset.restrictedAnswers, 'RIVER']
+			},
+			turns: [
+				{
+					guess: 'EERIE',
+					feedback: ['YBYBY', 'YBBBB', 'BBBYB', 'BBYBB']
+				}
+			]
+		});
+		const pools = [
+			['VIPER', 'RIVER', 'PRIDE', 'TRICE', 'BRINE', 'CRIER'],
+			['MATEY', 'EATEN', 'LEANT', 'MEANT', 'NEATH', 'HEART'],
+			['SUSHI', 'SHIRE', 'SHINE', 'SHIRT', 'SHIED', 'SHIES'],
+			['ROTOR', 'MOTOR', 'ROOST', 'ROOTS', 'TORSO', 'ORTS'.padEnd(5, 'X')]
+		];
+		const suggestions = rankSuggestions(hardState, pools, [[], [], [], []]);
+		expect(suggestions.length).toBeGreaterThan(0);
+		for (const suggestion of suggestions) {
+			expect(hardModeBoards(hardState, suggestion.word)).toEqual({
+				legal: 4,
+				unsolved: 4
+			});
+		}
+	});
+
+	it('tight endgame prefers a guess that can solve a board over a pure probe', () => {
+		const tightDataset: SolverDataset = {
+			length: 5,
+			guesses: ['CRANE', 'CRANK', 'SLATE', 'SLANT', 'TRACE'],
+			restrictedAnswers: ['CRANE', 'CRANK', 'SLATE', 'SLANT'],
+			completeAnswers: ['CRANE', 'CRANK', 'SLATE', 'SLANT'],
+			easyRankings: {}
+		};
+		const suggestions = rankSuggestions(
+			state({
+				game: 'dordle',
+				boards: 2,
+				maxGuesses: 7,
+				dataset: tightDataset,
+				turns: Array.from({ length: 5 }, () => ({
+					guess: 'AUDIO',
+					feedback: ['BBBBB', 'BBBBB']
+				}))
+			}),
+			[
+				['CRANE', 'CRANK'],
+				['SLATE', 'SLANT']
+			],
+			[[], []]
+		);
+		expect(['CRANE', 'CRANK', 'SLATE', 'SLANT']).toContain(suggestions[0].word);
 	});
 });

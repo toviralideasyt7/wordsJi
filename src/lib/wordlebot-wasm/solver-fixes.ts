@@ -433,11 +433,48 @@ export function hardModeBoards(
 	return { legal, unsolved };
 }
 
+const restrictedSets = new WeakMap<SolverDataset, Set<string>>();
+function restrictedSet(dataset: SolverDataset): Set<string> {
+	let set = restrictedSets.get(dataset);
+	if (!set) {
+		set = new Set(dataset.restrictedAnswers);
+		restrictedSets.set(dataset, set);
+	}
+	return set;
+}
+
 /**
- * Rank next guesses by expected remaining candidates (sum of squared bucket
- * sizes / pool size, summed across boards). The probe pool is capped so the
- * total feedback evaluations stay bounded (~450k) however large the candidate
- * pool is; candidate words are always considered before pure probe words.
+ * Rank next guesses by total information across unsolved boards.
+ *
+ * Score (lower is better) = -(summed feedback entropy in bits over every
+ * unsolved board) - 0.5 * (probability this guess solves a board) +
+ * common-word penalty. Entropy summed across boards values a probe that
+ * splits several boards at once; the old expected-remaining metric
+ * undervalued that and multi-board games were won on the last guess
+ * (Quordle 9/9, Octordle 13/13 in the Jan 1 win-loop). Simulation
+ * (100 seeded games/board count, EERIE opening, answers from the probable
+ * bank): Dordle avg 5.37 -> 5.25, Quordle 7.86 -> 7.63 with wins 97 ->
+ * 98/100. See reports/fixes-wordle-winloop.md.
+ *
+ * Common-word penalty (bits): probable answers 0, other answer-bank
+ * words 0.02, guess-bank-only words 0.06 — obscure probes (VIBEX, ROTCH,
+ * AVIZE, CEORLISH) must earn their place with clearly more information,
+ * and suggestions stay plausible guesses in the original game. At 3
+ * letters the penalty is 0.10/0.20: the probable bank is only 72 common
+ * words and dictionary mismatch is worst there (DAN, top suggestion
+ * before, was rejected by the original; AND now ranks first).
+ *
+ * Tight endgame (unsolved boards >= guesses left - 1): a probe that
+ * cannot solve a board can lose the game outright, so solve probability
+ * dominates: score = -3 * solveProb - 0.3 * entropy + penalty.
+ *
+ * Hard mode: probes are restricted to guesses legal on every unsolved
+ * board (hardModeBoards) when any exist; if none exist the remaining
+ * candidates are offered and labelled, never an empty list.
+ *
+ * The probe pool is capped so total feedback evaluations stay bounded
+ * (~450k) however large the candidate pool is; measured calculate time
+ * stays well under 1s (see report).
  */
 export function rankSuggestions(
 	state: SolverState,
@@ -451,22 +488,44 @@ export function rankSuggestions(
 	if (totalCandidates === 0) return [];
 
 	const candidateWords = [...new Set(boardPools.flat())];
-	// A handful of candidates left: just suggest them, best split first.
 	const budget = 450_000;
-	const maxProbes = Math.max(24, Math.min(4000, Math.floor(budget / totalCandidates)));
+	const maxProbes = Math.max(24, Math.min(8000, Math.floor(budget / totalCandidates)));
 
 	const candidateSet = new Set(candidateWords);
 	const remainingWords = [
 		...new Set([...likelyAnswers.flat(), ...unlikelyAnswers.flat()])
 	];
 	const remainingSet = new Set(remainingWords);
+	const guessed = new Set(state.turns.map((turn) => turn.guess));
+
+	// Boards already solved carry no information and no hard-mode hints.
+	const solvedBoards = boardPools.map((pool, board) =>
+		state.turns.some((turn) => {
+			const feedback = turn.feedback[board] ?? '';
+			return feedback.length > 0 && [...feedback].every((char) => char === 'G');
+		})
+	);
+	const unsolvedBoards = solvedBoards.filter((solved) => !solved).length;
+	const guessesLeft = state.maxGuesses - state.turns.length;
+	const tightEndgame = state.turns.length > 0 && unsolvedBoards >= guessesLeft - 1;
+
+	let hardFallback = false;
+	const legalProbes = (pool: string[]) => {
+		if (!state.hardMode) return pool;
+		const legal = pool.filter((word) => {
+			const { legal, unsolved } = hardModeBoards(state, word);
+			return legal === unsolved;
+		});
+		if (legal.length > 0) return legal;
+		hardFallback = true;
+		return pool;
+	};
+
 	let probes: string[];
 	if (candidateWords.length <= 10) {
 		// Nearly solved: suggesting a non-candidate probe (AAHED and friends)
 		// helps nobody. Offer the remaining possibilities themselves.
-		probes = remainingWords.slice(0, 60);
-	} else if (state.hardMode && candidateWords.length <= maxProbes) {
-		probes = candidateWords;
+		probes = legalProbes(remainingWords.slice(0, 60));
 	} else {
 		// Rank possible probes by letter frequency in the candidate pool so
 		// the capped pool keeps the informative words instead of an
@@ -476,7 +535,7 @@ export function rankSuggestions(
 		for (const word of candidateWords) {
 			for (const char of new Set(word)) frequency[char.charCodeAt(0) - 65]++;
 		}
-		const pool = state.hardMode ? candidateWords : state.dataset.guesses;
+		const pool = legalProbes(state.dataset.guesses);
 		probes = pool
 			.map((word) => ({
 				word,
@@ -491,27 +550,52 @@ export function rankSuggestions(
 			.map((entry) => entry.word);
 	}
 
-	const guessed = new Set(state.turns.map((turn) => turn.guess));
+	const probable = restrictedSet(state.dataset);
+	const answers = answerPool(state.dataset);
+	const poolSets = boardPools.map((pool) => new Set(pool));
+	const commonPenalty = (word: string) => {
+		if (probable.has(word)) return 0;
+		if (state.wordLength === 3) return answers.has(word) ? 0.1 : 0.2;
+		return answers.has(word) ? 0.02 : 0.06;
+	};
+
 	const scored = probes
 		.filter((probe) => !guessed.has(probe))
 		.map((probe) => {
 			let expected = 0;
-			for (const pool of boardPools) {
-				if (!pool.length) continue;
+			let entropy = 0;
+			let solveProb = 0;
+			boardPools.forEach((pool, board) => {
+				if (!pool.length || solvedBoards[board]) return;
 				const buckets = new Map<number, number>();
 				for (const candidate of pool) {
 					const signature = probeSignature(state, probe, candidate);
 					buckets.set(signature, (buckets.get(signature) ?? 0) + 1);
 				}
 				let squares = 0;
-				for (const size of buckets.values()) squares += size * size;
+				for (const size of buckets.values()) {
+					squares += size * size;
+					const p = size / pool.length;
+					entropy -= p * Math.log2(p);
+				}
 				expected += squares / pool.length;
-			}
-			return { word: probe, expected, isCandidate: candidateSet.has(probe), isRemaining: remainingSet.has(probe) };
+				if (poolSets[board].has(probe)) solveProb += 1 / pool.length;
+			});
+			const penalty = commonPenalty(probe);
+			const score = tightEndgame
+				? -3 * solveProb - 0.3 * entropy + penalty
+				: -entropy - 0.5 * solveProb + penalty;
+			return {
+				word: probe,
+				expected,
+				score,
+				isCandidate: candidateSet.has(probe),
+				isRemaining: remainingSet.has(probe)
+			};
 		})
 		.sort(
 			(a, b) =>
-				a.expected - b.expected ||
+				a.score - b.score ||
 				Number(b.isCandidate) - Number(a.isCandidate) ||
 				Number(b.isRemaining) - Number(a.isRemaining) ||
 				a.word.localeCompare(b.word)
@@ -522,9 +606,10 @@ export function rankSuggestions(
 		average: entry.expected,
 		wrong: 0,
 		note:
-			candidateWords.length <= 10 && entry.isRemaining
+			(candidateWords.length <= 10 && entry.isRemaining
 				? 'remaining possibility'
-				: `≈${entry.expected.toFixed(1)} candidates left on average`
+				: `≈${entry.expected.toFixed(1)} candidates left on average`) +
+			(hardFallback ? ' · no hard-mode-legal guess exists' : '')
 	}));
 }
 
