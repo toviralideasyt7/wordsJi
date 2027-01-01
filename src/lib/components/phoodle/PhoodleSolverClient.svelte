@@ -1,6 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { onVisible } from '$lib/on-visible';
+  import {
+    filterPhoodleStarters,
+    orderPhoodleCandidates,
+    rankPhoodleSuggestions
+  } from '$lib/phoodle-ranking';
+  // ~2,000 common 5-letter words (12KB) as the plausibility set for
+  // candidate ordering / starter filtering (PH-JUNK).
+  import commonWordsText from '$lib/data/betweenle/daily-words.txt?raw';
+
+  const COMMON_WORDS = new Set(
+    commonWordsText.split('\n').map((word) => word.trim().toLowerCase()).filter(Boolean)
+  );
 
   type LetterResult = 'correct' | 'present' | 'absent';
 
@@ -201,10 +213,13 @@
         }))
       );
 
-      suggestions = result.best_guesses || [];
+      // Re-rank by entropy minus frequency penalty: raw entropy put
+      // TEILS ahead of TRIES on a 0.008-bit edge (PH-JUNK).
+      suggestions = rankPhoodleSuggestions(result.best_guesses || []);
       // The WASM solver returns at most 50 candidates; the UI labels the
       // list as the first N of remaining_count when it is truncated.
-      possibleAnswers = result.possible_answers || [];
+      // Common words first — the raw list is alphabetical junk-heavy.
+      possibleAnswers = orderPhoodleCandidates(result.possible_answers || [], COMMON_WORDS);
       remainingCount = result.remaining_count;
       solveTimeMs = result.solve_time_ms;
       errorMessage = '';
@@ -235,7 +250,7 @@
         if (disposed) return;
 
         solver = new wasmModule.PhoodleSolver() as WasmSolver;
-        starters = solver.get_starters(10);
+        starters = filterPhoodleStarters(solver.get_starters(10), COMMON_WORDS);
         void loadValidWords();
         isReady = true;
         remainingCount = solver.word_count();

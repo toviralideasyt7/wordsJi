@@ -16,6 +16,12 @@ import {
 } from './squaredle/client-solver';
 import { computeSwapChain } from './waffle-solver/swaps';
 import { parseWafflePaste } from './waffle-solver/paste';
+import {
+	filterPhoodleStarters,
+	orderPhoodleCandidates,
+	phoodleFreqPenalty,
+	rankPhoodleSuggestions
+} from './phoodle-ranking';
 import { parsePuzzleConfig, parseSquaredleBoard } from './squaredle/puzzle-decoder';
 import {
 	NERDLE_MODE_CONFIG,
@@ -447,5 +453,39 @@ describe('waffle paste (WF-PASTE)', () => {
 		expect(partial?.slice(0, 18).every((cell) => cell === '')).toBe(true);
 		expect(parseWafflePaste('123 !!!')).toBeNull();
 		expect(parseWafflePaste('')).toBeNull();
+	});
+});
+
+describe('phoodle junk re-ranking (PH-JUNK)', () => {
+	// Real WASM output after PIZZA .Y... (2027-01-01 loop, answer CLINK).
+	const wasmBest = [
+		{ word: 'teils', entropy: 5.6752, expected_remaining: 36.89, is_possible_answer: true, freq_score: 30 },
+		{ word: 'tries', entropy: 5.6668, expected_remaining: 38.44, is_possible_answer: true, freq_score: 138 },
+		{ word: 'teins', entropy: 5.6231, expected_remaining: 36.75, is_possible_answer: true, freq_score: 30 },
+		{ word: 'reins', entropy: 5.58, expected_remaining: 36.38, is_possible_answer: true, freq_score: 106 },
+		{ word: 'stire', entropy: 5.5641, expected_remaining: 36.38, is_possible_answer: true, freq_score: 10 },
+		{ word: 'stile', entropy: 5.5257, expected_remaining: 38.29, is_possible_answer: true, freq_score: 57 },
+		{ word: 'cries', entropy: 5.4612, expected_remaining: 42.79, is_possible_answer: true, freq_score: 137 }
+	];
+
+	it('best guess is a plausible common word, not TEILS', () => {
+		const ranked = rankPhoodleSuggestions(wasmBest);
+		expect(ranked[0].word).toBe('tries');
+		expect(ranked.findIndex((entry) => entry.word === 'teils')).toBeGreaterThan(1);
+		expect(phoodleFreqPenalty(30)).toBeGreaterThan(phoodleFreqPenalty(138));
+	});
+
+	it('orders candidates common-first and drops junk starters', () => {
+		const common = new Set(['blind', 'crane', 'trace', 'slate', 'clink']);
+		expect(orderPhoodleCandidates(['beedi', 'benis', 'blimy', 'blind', 'clink'], common)).toEqual([
+			'blind',
+			'clink',
+			'beedi',
+			'benis',
+			'blimy'
+		]);
+		expect(
+			filterPhoodleStarters(['salet', 'crane', 'trace', 'slate', 'prate', 'carle'], common)
+		).toEqual(['crane', 'trace', 'slate']);
 	});
 });
