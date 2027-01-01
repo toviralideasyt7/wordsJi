@@ -81,53 +81,97 @@ async function decompressGzip(response: Response): Promise<string> {
   return await fallback.text();
 }
 
+/** Cell value for a blank/blocked cell (real Squaredle boards are shaped:
+ * 2027-01-01 was STPY_/UZORL/ETEUA/LEVKC/_LUQO, 23 of 25 cells). */
+export const SQUAREDLE_BLOCKED = '#';
+
+function isPlayableCell(cell: string): boolean {
+  return /^[a-z]$/.test(cell);
+}
+
+/**
+ * Normalize any grid (typed, pasted, or from /api/squaredle-today) to
+ * lowercase letters with SQUAREDLE_BLOCKED for every non-letter cell,
+ * padded to a square with blocked cells. Shape-aware comparisons and
+ * pathfinding both go through this so '' / '_' / ' ' blanks agree.
+ */
+export function normalizeSquaredleGrid(grid: string[][]): string[][] {
+  const size = Math.max(grid.length, ...grid.map((row) => row.length), 0);
+  return Array.from({ length: size }, (_, r) =>
+    Array.from({ length: size }, (_, c) => {
+      const cell = (grid[r]?.[c] || '').toLowerCase().trim();
+      return isPlayableCell(cell) ? cell : SQUAREDLE_BLOCKED;
+    })
+  );
+}
+
+/** True when two grids are the same board, blanks included. */
+export function squaredleGridsMatch(a: string[][], b: string[][]): boolean {
+  const na = normalizeSquaredleGrid(a);
+  const nb = normalizeSquaredleGrid(b);
+  return (
+    na.length === nb.length &&
+    na.every((row, r) => row.every((cell, c) => cell === nb[r][c]))
+  );
+}
+
+function pasteRowCells(line: string): string[] {
+  const trimmed = line.trim();
+  // Spaced single cells: "S T P Y _" (blank markers survive as tokens).
+  if (/^[a-zA-Z_#](\s+[,|]?\s*[a-zA-Z_#])+$/.test(trimmed)) {
+    return trimmed
+      .split(/[\s,|]+/)
+      .filter(Boolean)
+      .map((token) => (/^[a-zA-Z]$/.test(token) ? token.toLowerCase() : SQUAREDLE_BLOCKED));
+  }
+  // Unspaced row: "STPY_" / "_LUQO" / "STPY" (short rows pad blocked).
+  return trimmed
+    .replace(/[,|\s]+/g, '')
+    .split('')
+    .filter((char) => /[a-zA-Z_#]/.test(char))
+    .map((char) => (/^[a-zA-Z]$/.test(char) ? char.toLowerCase() : SQUAREDLE_BLOCKED));
+}
+
 /**
  * Parse a pasted Squaredle board. Accepts rows of unspaced letters
- * ("CATS\nDOGE\nPINS\nRATE"), spaced/comma-separated letters, and a single
- * unspaced string whose length is a perfect square ("CATSDOGEPINSRATE")
- * or a multiple of the current grid size. Returns a square grid of
- * lowercase letters, or null when no letters are present.
+ * ("CATS\nDOGE\nPINS\nRATE"), shaped rows with blank cells marked
+ * "_" or "#" ("STPY_\nUZORL\nETEUA\nLEVKC\n_LUQO"), spaced/comma-
+ * separated letters, and a single unspaced string whose length is a
+ * perfect square ("CATSDOGEPINSRATE", blanks included) or a multiple
+ * of the current grid size. Short rows pad with blocked cells.
+ * Returns a square grid of lowercase letters / SQUAREDLE_BLOCKED, or
+ * null when no letters are present.
  */
 export function parseSquaredlePaste(text: string, currentSize = 5): string[][] | null {
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const lines = text.split(/\r?\n/).filter((line) => /[a-zA-Z]/.test(line));
   if (!lines.length) return null;
 
   let rows: string[][];
   if (lines.length === 1) {
-    const letters = lines[0].toLowerCase().replace(/[^a-z]/g, '');
-    if (!letters) return null;
-    const sqrt = Math.sqrt(letters.length);
+    const cells = pasteRowCells(lines[0]);
+    if (!cells.some(isPlayableCell)) return null;
+    const sqrt = Math.sqrt(cells.length);
     const size = Number.isInteger(sqrt)
       ? sqrt
-      : letters.length % currentSize === 0
+      : cells.length % currentSize === 0
         ? currentSize
         : 0;
     if (!size) {
       // Not square and not chunkable by the current size: keep it as one
       // row so the caller can reject it with a size message.
-      rows = [letters.split('')];
+      rows = [cells];
     } else {
       rows = [];
-      for (let i = 0; i < letters.length; i += size) {
-        rows.push(letters.slice(i, i + size).split(''));
+      for (let i = 0; i < cells.length; i += size) {
+        rows.push(cells.slice(i, i + size));
       }
     }
   } else {
-    rows = lines
-      .map((line) =>
-        line
-          .split(/[\s,|]+/)
-          .filter(Boolean)
-          .flatMap((token) => token.toLowerCase().replace(/[^a-z]/g, '').split(''))
-      )
-      .filter((row) => row.length);
-    if (!rows.length) return null;
+    rows = lines.map(pasteRowCells).filter((row) => row.length);
+    if (!rows.length || !rows.flat().some(isPlayableCell)) return null;
   }
 
-  const size = Math.max(rows.length, ...rows.map((row) => row.length));
-  return Array.from({ length: size }, (_, r) =>
-    Array.from({ length: size }, (_, c) => rows[r]?.[c] || '')
-  );
+  return normalizeSquaredleGrid(rows);
 }
 
 export async function loadDictionary(onProgress?: (progress: number) => void): Promise<number> {
@@ -279,30 +323,35 @@ function dfs(
   visited[row][col] = false;
 }
 
-export function solveSquaredle(
+/**
+ * Solve a (possibly shaped) grid against an explicit word set. Blocked /
+ * blank cells are never entered and never stepped on, so words whose
+ * only path crosses a blank are not found. Pure: no dictionary load,
+ * which also makes the official-words solve instant.
+ */
+export function solveSquaredleWithWords(
   grid: string[][],
-  // Squaredle's minimum word length is 4; shorter dictionary entries
-  // (QY, QU, MP, ...) are not playable words.
+  targetWords: Set<string>,
   minWordLength = 4,
-  officialWords?: Set<string>,
   bonusWords?: Set<string>
 ): SolverResult {
   const startedAt = performance.now();
-
-  if (!wordSet || !prefixSet) {
-    throw new Error('Dictionary not loaded. Call loadDictionary first.');
-  }
 
   if (!grid.length || !grid[0]?.length) {
     return { words: [], totalWords: 0, byLength: {}, executionTime: 0 };
   }
 
-  const rows = grid.length;
-  const cols = grid[0].length;
+  const normalizedGrid = grid.map((row) =>
+    row.map((cell) => {
+      const value = (cell || '').toLowerCase().trim();
+      return isPlayableCell(value) ? value : '';
+    })
+  );
+  const rows = normalizedGrid.length;
+  const cols = Math.max(...normalizedGrid.map((row) => row.length));
   const foundWords = new Map<string, FoundWord>();
-  const normalizedGrid = grid.map((row) => row.map((cell) => (cell || '').toLowerCase().trim()));
-  const targetWords = officialWords || wordSet;
-  const targetPrefixes = officialWords ? buildPrefixSet(officialWords) : prefixSet;
+  const targetPrefixes =
+    targetWords === wordSet && prefixSet ? prefixSet : buildPrefixSet(targetWords);
 
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
@@ -347,6 +396,20 @@ export function solveSquaredle(
     byLength,
     executionTime: performance.now() - startedAt
   };
+}
+
+export function solveSquaredle(
+  grid: string[][],
+  // Squaredle's minimum word length is 4; shorter dictionary entries
+  // (QY, QU, MP, ...) are not playable words.
+  minWordLength = 4,
+  officialWords?: Set<string>,
+  bonusWords?: Set<string>
+): SolverResult {
+  if (!officialWords && (!wordSet || !prefixSet)) {
+    throw new Error('Dictionary not loaded. Call loadDictionary first.');
+  }
+  return solveSquaredleWithWords(grid, officialWords || wordSet!, minWordLength, bonusWords);
 }
 
 export async function fetchTodayPuzzle(): Promise<OfficialPuzzle | null> {

@@ -4,8 +4,11 @@
     getDictionarySize,
     isDictionaryLoaded,
     loadDictionary,
+    normalizeSquaredleGrid,
     parseSquaredlePaste,
     solveSquaredle,
+    squaredleGridsMatch,
+    SQUAREDLE_BLOCKED,
     type FoundWord,
     type SolverResult
   } from '$lib/squaredle/client-solver';
@@ -52,29 +55,54 @@
       ?.focus();
   }
 
-  function handleCellInput(row: number, col: number, event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const letter = input.value.toLowerCase().replace(/[^a-z]/g, '').slice(-1);
-    if (!letter) {
-      // Digits/non-letters are rejected; restore what the cell held.
-      input.value = grid[row][col] || '';
-      return;
-    }
+  function setCell(row: number, col: number, value: string) {
     grid = grid.map((currentRow, rowIndex) =>
       rowIndex !== row
         ? currentRow
-        : currentRow.map((cell, colIndex) => (colIndex !== col ? cell : letter))
+        : currentRow.map((cell, colIndex) => (colIndex !== col ? cell : value))
     );
     result = null;
     highlightedWord = null;
     errorMessage = '';
     isOfficialPuzzle = false;
-    // Auto-advance across the row, then to the next row.
+  }
+
+  function advanceFrom(row: number, col: number) {
     if (col + 1 < gridSize) focusCell(row, col + 1);
     else if (row + 1 < gridSize) focusCell(row + 1, 0);
   }
 
+  function handleCellInput(row: number, col: number, event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    // Real boards are shaped: space / _ / # marks a blank (blocked) cell.
+    if (/[\s_#]/.test(input.value)) {
+      setCell(row, col, SQUAREDLE_BLOCKED);
+      advanceFrom(row, col);
+      return;
+    }
+    const letter = input.value.toLowerCase().replace(/[^a-z]/g, '').slice(-1);
+    if (!letter) {
+      // Digits/non-letters are rejected; restore what the cell held.
+      input.value = grid[row][col] === SQUAREDLE_BLOCKED ? '' : grid[row][col] || '';
+      return;
+    }
+    setCell(row, col, letter);
+    // Auto-advance across the row, then to the next row.
+    advanceFrom(row, col);
+  }
+
+  // Double-click toggles a cell blank/blocked (shaped boards).
+  function toggleBlocked(row: number, col: number) {
+    setCell(row, col, grid[row][col] === SQUAREDLE_BLOCKED ? '' : SQUAREDLE_BLOCKED);
+  }
+
   function handleCellKeydown(row: number, col: number, event: KeyboardEvent) {
+    if (event.key === ' ' || event.key === '_' || event.key === '#') {
+      event.preventDefault();
+      setCell(row, col, SQUAREDLE_BLOCKED);
+      advanceFrom(row, col);
+      return;
+    }
     if (event.key !== 'Backspace') return;
     // Handle deletion here: the input handler restores the letter on
     // empty input (digit rejection), which would undo a Backspace.
@@ -158,17 +186,22 @@
   }
 
   async function solveBoard(officialOnly = false) {
-    const filled = grid.flat().filter((cell) => cell.trim() !== '').length;
-    if (filled === 0) {
+    const letters = grid.flat().filter((cell) => /^[a-z]$/.test(cell)).length;
+    const unfilled = grid.flat().filter((cell) => cell === '').length;
+    if (letters === 0) {
       errorMessage = 'The grid is empty — type or paste the board letters first, then solve.';
       return;
     }
-    if (filled < gridSize * gridSize) {
-      errorMessage = `Fill every cell first: ${filled} of ${gridSize * gridSize} letters entered.`;
+    if (unfilled > 0) {
+      // Blank cells are legal (shaped boards) but must be marked, so an
+      // untouched cell is not silently treated as blocked.
+      errorMessage = `${unfilled} cell${unfilled === 1 ? ' is' : 's are'} still empty — fill ${unfilled === 1 ? 'it' : 'them'}, or mark blank cells with space / _ (double-click toggles a blank). ${letters} of ${gridSize * gridSize} cells have letters.`;
       return;
     }
 
-    if (!(await ensureDictionaryLoaded())) {
+    // Official solve uses the official word list only — no 1.1MB
+    // dictionary download needed for it.
+    if (!officialOnly && !(await ensureDictionaryLoaded())) {
       return;
     }
 
@@ -188,9 +221,7 @@
             "Could not load today's official word list, so there is no official solve to show. Use \"Solve all words\" for a dictionary solve.";
           return;
         }
-        const todayGrid = todayPuzzle.grid.map((row) => row.join('').toLowerCase()).join('/');
-        const currentGrid = grid.map((row) => row.join('').toLowerCase()).join('/');
-        if (todayGrid !== currentGrid) {
+        if (!squaredleGridsMatch(grid, todayPuzzle.grid)) {
           errorMessage =
             "This grid is not today's official board, so the official word list does not apply. Use \"Load today\" for today's board, or \"Solve all words\" for this one.";
           return;
@@ -225,8 +256,8 @@
         throw new Error('Could not load today\'s Squaredle puzzle.');
       }
 
-      gridSize = puzzle.grid.length;
-      grid = puzzle.grid;
+      grid = normalizeSquaredleGrid(puzzle.grid);
+      gridSize = grid.length;
       result = null;
       highlightedWord = null;
       isOfficialPuzzle = true;
@@ -305,7 +336,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold text-slate-900">Puzzle grid</h3>
-              <p class="mt-1 text-sm text-slate-500">Type one letter per cell (typing advances automatically) or paste a full board — rows like CATS / DOGE / PINS / RATE, spaced letters, or one unspaced string. Words are 4+ letters, as in the game.</p>
+              <p class="mt-1 text-sm text-slate-500">Type one letter per cell (typing advances automatically) or paste a full board — rows like CATS / DOGE / PINS / RATE, spaced letters, or one unspaced string. Shaped boards: mark blank cells with space or _ (double-click toggles a blank); paste keeps _ blanks, e.g. STPY_ / UZORL / ETEUA / LEVKC / _LUQO. Words are 4+ letters, as in the game.</p>
             </div>
             <select bind:value={gridSize} class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 outline-none transition focus:border-red-400" on:change={() => setGridSizeValue(gridSize)}>
               {#each sizeOptions as size}
@@ -320,17 +351,21 @@
                 {#each row as cell, colIndex}
                   {@const highlighted = isHighlighted(rowIndex, colIndex)}
                   {@const pathIndex = getPathIndex(rowIndex, colIndex)}
+                  {@const blocked = cell === SQUAREDLE_BLOCKED}
                   <div class="relative aspect-square">
                     <input
-                      value={cell}
+                      value={blocked ? '' : cell}
+                      placeholder={blocked ? '·' : ''}
                       data-squaredle-cell={`${rowIndex}-${colIndex}`}
-                      aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}`}
-                      class={`h-full w-full rounded-2xl border-2 text-center text-lg font-black uppercase outline-none transition ${highlighted ? 'border-yellow-400 bg-yellow-300 text-slate-900' : 'border-white/50 bg-white text-slate-900 focus:border-yellow-300'}`}
+                      aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}${blocked ? ', blank cell' : ''}`}
+                      title={blocked ? 'Blank cell — double-click to unmark' : 'Double-click to mark blank'}
+                      class={`h-full w-full rounded-2xl border-2 text-center text-lg font-black uppercase outline-none transition ${highlighted ? 'border-yellow-400 bg-yellow-300 text-slate-900' : blocked ? 'border-slate-700 bg-slate-800 text-slate-500 placeholder:text-slate-500 focus:border-yellow-300' : 'border-white/50 bg-white text-slate-900 focus:border-yellow-300'}`}
                       maxlength="1"
                       autocomplete="off"
                       autocapitalize="characters"
                       on:input={(event) => handleCellInput(rowIndex, colIndex, event)}
                       on:keydown={(event) => handleCellKeydown(rowIndex, colIndex, event)}
+                      on:dblclick={() => toggleBlocked(rowIndex, colIndex)}
                       spellcheck="false"
                     />
                     {#if highlighted}

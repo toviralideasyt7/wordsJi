@@ -3,7 +3,12 @@ import { computeBetweenleSuggestion, validateBetweenleInput } from './betweenle/
 import { solveBoggleWithDictionary } from './boggle-client';
 import { isCompleteEquation, normalizeEquationInput } from './nerdle-input';
 import { solveSearchle } from './searchle/searchleSolver';
-import { parseSquaredlePaste } from './squaredle/client-solver';
+import {
+	parseSquaredlePaste,
+	solveSquaredleWithWords,
+	squaredleGridsMatch,
+	SQUAREDLE_BLOCKED
+} from './squaredle/client-solver';
 import { computeSwapChain } from './waffle-solver/swaps';
 
 describe('betweenle validation (BT-01/BT-01b/BT-02)', () => {
@@ -193,5 +198,58 @@ describe('boggle Q tile (B-03)', () => {
 		expect(words).toContain('QAT');
 		expect(words).toContain('QUA');
 		expect(words).not.toContain('CAT');
+	});
+});
+
+describe('squaredle blank cells (SQ-BLANK-CELLS)', () => {
+	// Real 2027-01-01 board (Phoenix) / 2027-01-02 JST API date.
+	const boardText = 'STPY_\nUZORL\nETEUA\nLEVKC\n_LUQO';
+	const official60 =
+		'cake care carp coke cure curl euro ever keel keto lack lake leek leer luck lure lyre opts oral poet pore pots pour pyre rack rake reel rote rots stop tell tore tote tots tour veer very veto yore your zero curly every leery lever queer quell revel store story tutor uvula ocular racket retell pretzel queerly racquet ukulele eucalyptus'.split(
+			' '
+		);
+
+	it('pastes a shaped board with _ blanks, spaced blanks, and one-string form', () => {
+		const grid = parseSquaredlePaste(boardText);
+		expect(grid).toHaveLength(5);
+		expect(grid?.[0]).toEqual(['s', 't', 'p', 'y', SQUAREDLE_BLOCKED]);
+		expect(grid?.[4]).toEqual([SQUAREDLE_BLOCKED, 'l', 'u', 'q', 'o']);
+		expect(parseSquaredlePaste('S T P Y _\nU Z O R L\nE T E U A\nL E V K C\n_ L U Q O')).toEqual(grid);
+		expect(parseSquaredlePaste('STPY_UZORLETEUALEVKC_LUQO')).toEqual(grid);
+		// Short rows pad blocked instead of shifting letters.
+		expect(parseSquaredlePaste('STPY\nUZORL\nETEUA\nLEVKC\nLUQO')?.[0][4]).toBe(SQUAREDLE_BLOCKED);
+	});
+
+	it('pathfinding excludes blanks: all 60 official words found, dummy-X words not', () => {
+		const grid = parseSquaredlePaste(boardText)!;
+		const result = solveSquaredleWithWords(grid, new Set(official60), 4);
+		expect(official60).toHaveLength(60);
+		expect(result.totalWords).toBe(60);
+		expect(result.words.map((w) => w.word).sort()).toEqual([...official60].sort());
+		// Words only reachable through a dummy X in the blank corners.
+		const withJunk = solveSquaredleWithWords(
+			grid,
+			new Set([...official60, 'keryx', 'calyx', 'xyla', 'oryx', 'telex']),
+			4
+		);
+		expect(withJunk.totalWords).toBe(60);
+		for (const word of result.words) {
+			for (const step of word.path) {
+				expect(grid[step.row][step.col]).not.toBe(SQUAREDLE_BLOCKED);
+			}
+		}
+	});
+
+	it('shape-aware grid match treats _ / space / empty blanks as equal', () => {
+		const typed = parseSquaredlePaste(boardText)!;
+		const api = [
+			['s', 't', 'p', 'y', ''],
+			['u', 'z', 'o', 'r', 'l'],
+			['e', 't', 'e', 'u', 'a'],
+			['l', 'e', 'v', 'k', 'c'],
+			[' ', 'l', 'u', 'q', 'o']
+		];
+		expect(squaredleGridsMatch(typed, api)).toBe(true);
+		expect(squaredleGridsMatch(typed, api.slice(1, 4))).toBe(false);
 	});
 });
