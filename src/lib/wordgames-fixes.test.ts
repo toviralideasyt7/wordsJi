@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { computeBetweenleSuggestion, validateBetweenleInput } from './betweenle/logic';
 import { solveBoggleWithDictionary } from './boggle-client';
 import { isCompleteEquation, normalizeEquationInput } from './nerdle-input';
-import { solveSearchle } from './searchle/searchleSolver';
+import {
+	getSearchlePromptSuggestions,
+	normalizeSearchlePrompt,
+	searchleFeedbackPattern,
+	solveSearchle
+} from './searchle/searchleSolver';
 import {
 	parseSquaredlePaste,
 	solveSquaredleWithWords,
@@ -354,5 +359,69 @@ describe('nerdle instant clue mode (ND-INSTANT-UI)', () => {
 		expect(nerdleDefaultFeedback('instant', 1)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
 		expect(nerdleDefaultFeedback('classic', 0)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
 		expect(nerdleDefaultFeedback('micro', 0)).toHaveLength(5);
+	});
+});
+
+describe('searchle prompt matching (SE-PROMPT-NO-MATCH)', () => {
+	it('solves the 2027-01-01 prompt in every format variant', () => {
+		for (const variant of [
+			'why does my hair smell like',
+			'why does my hair smell like...',
+			'Why does my hair smell like...?',
+			'why does my hair smell like ___',
+			'  WHY   does my hair smell like … '
+		]) {
+			const result = solveSearchle(variant, []);
+			expect(result.matchKind).toBe('exact');
+			expect(result.suggestions[0]?.word).toBe('vinegar');
+		}
+	});
+
+	it('normalizes punctuation, apostrophes and markers', () => {
+		expect(normalizeSearchlePrompt("Why can't I own a...?")).toBe('why cant i own a');
+		expect(normalizeSearchlePrompt('why can’t i own a ___')).toBe('why cant i own a');
+		expect(solveSearchle('why cant i own a', []).suggestions[0]?.word).toBe('tank');
+	});
+
+	it('fuzzy-matches a typo / partial prompt to the closest known prompt', () => {
+		const typo = solveSearchle('why does my hair smel like...', []);
+		expect(typo.matchKind).toBe('fuzzy');
+		expect(typo.matchedPrompt).toContain('hair smell');
+		expect(typo.suggestions[0]?.word).toBe('vinegar');
+		expect(getSearchlePromptSuggestions('why does my hair smel')).toContain(
+			'why does my hair smell like...'
+		);
+		// Known prompts still work (live probes).
+		expect(solveSearchle('is it safe to kiss a...', []).suggestions[0]?.word).toBe('frog');
+		expect(solveSearchle('do cows have...', []).suggestions[0]?.word).toBe('horns');
+	});
+
+	it('keeps an honest no-match for unrelated prompts', () => {
+		const result = solveSearchle('zzzqqq nonsense prompt xyz...', []);
+		expect(result.matchKind).toBe('none');
+		expect(result.matchedPrompt).toBeNull();
+		expect(result.suggestions).toEqual([]);
+	});
+
+	it('filters by positional feedback, incl. off-list guesses (SE-FEEDBACK-OFFLIST)', () => {
+		// Live loop: POPCORN .....YY, BURNING ..YYY.Y, answer VINEGAR.
+		expect(searchleFeedbackPattern('popcorn', 'vinegar')).toEqual([
+			'absent', 'absent', 'absent', 'absent', 'absent', 'partial', 'partial'
+		]);
+		const afterPopcorn = solveSearchle('why does my hair smell like...', [
+			{
+				word: 'popcorn',
+				feedback: ['absent', 'absent', 'absent', 'absent', 'absent', 'partial', 'partial']
+			}
+		]);
+		expect(afterPopcorn.suggestions.map((entry) => entry.word)).toContain('vinegar');
+		// A green in the wrong place for vinegar rules it out positionally.
+		const wrongGreen = solveSearchle('why does my hair smell like...', [
+			{
+				word: 'popcorn',
+				feedback: ['correct', 'absent', 'absent', 'absent', 'absent', 'partial', 'partial']
+			}
+		]);
+		expect(wrongGreen.suggestions.map((entry) => entry.word)).not.toContain('vinegar');
 	});
 });

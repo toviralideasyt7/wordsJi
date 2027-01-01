@@ -9,6 +9,7 @@
   import {
     type SearchleFeedback,
     type SearchleGuess,
+    type SearchleMatchKind,
     type SearchleSuggestion
   } from '$lib/searchle/searchleSolver';
 
@@ -53,6 +54,9 @@
   // Prompt the current suggestions/guesses belong to; editing away from
   // it clears them instead of leaving a stale list on screen (SE-LIST).
   let solvedPrompt = $state('');
+  let matchKind = $state<SearchleMatchKind>('none');
+  let matchedPrompt = $state<string | null>(null);
+  let manualGuess = $state('');
   const dailyPuzzle = $derived(data.dailyPuzzle);
 
 
@@ -135,6 +139,9 @@
     possibleWords = 0;
     error = null;
     solvedPrompt = '';
+    matchKind = 'none';
+    matchedPrompt = null;
+    manualGuess = '';
   }
 
   function handlePromptInput(event: Event) {
@@ -166,9 +173,15 @@
       suggestions = result.suggestions;
       possibleWords = result.totalWords;
       solvedPrompt = prompt.trim();
-      if (result.suggestions.length === 0) {
-        error =
-          'No matching Searchle prompt found. Check the prompt wording — copy it exactly as the game shows it, with ... for the missing word.';
+      matchKind = result.matchKind;
+      matchedPrompt = result.matchedPrompt;
+      if (result.matchKind === 'none' || result.suggestions.length === 0) {
+        // Honest dead-end with the dataset's daily date shown, plus
+        // free guess entry below so the game can still be tracked.
+        const dailyNote = dailyPuzzle.prompt
+          ? `The solver's daily prompt is dated ${dailyPuzzle.date} ("${dailyPuzzle.prompt}").`
+          : `The solver's daily prompt is dated ${dailyPuzzle.date}.`;
+        error = `No matching Searchle prompt found in the solver dataset, so there are no completions to filter for this prompt yet. ${dailyNote} If your game shows a different prompt it may be newer than the dataset — check the wording, or record your guesses below while you play.`;
       }
     } catch {
       error = 'Failed to get suggestions';
@@ -188,6 +201,23 @@
   function selectWord(word: string) {
     currentGuess = word;
     letterStates = word.split('').map(() => 'unknown');
+  }
+
+  // SE-FEEDBACK-OFFLIST: a user's own guess (not in the suggestion
+  // list) must be enterable with its feedback, not only listed words.
+  function addManualGuess() {
+    const word = manualGuess.toLowerCase().replace(/[^a-z]/g, '');
+    if (word.length < 2) {
+      error = 'Enter your guess word (letters only) before adding its feedback.';
+      return;
+    }
+    if (guesses.some((guess) => guess.word === word)) {
+      error = `"${word.toUpperCase()}" is already in your guess list.`;
+      return;
+    }
+    error = null;
+    manualGuess = '';
+    selectWord(word);
   }
 
   function toggleLetterState(index: number) {
@@ -222,6 +252,13 @@
 
     currentGuess = '';
     letterStates = [];
+
+    // Unknown prompt: no completions exist to filter, so the guess is
+    // recorded for tracking and the honest no-match message stays.
+    if (matchKind === 'none') {
+      return;
+    }
+
     isLoading = true;
 
     try {
@@ -234,6 +271,8 @@
       const result = runtime.solveSearchle(prompt.trim(), previousGuesses);
       suggestions = result.suggestions;
       possibleWords = result.totalWords;
+      matchKind = result.matchKind;
+      matchedPrompt = result.matchedPrompt;
       if (result.suggestions.length === 0) {
         error = 'No completions fit that feedback — check the letter colours and try again.';
       }
@@ -552,6 +591,37 @@
               {/if}
             </button>
           {/each}
+        </div>
+      </div>
+    {/if}
+
+    {#if solvedPrompt && matchKind === 'fuzzy' && matchedPrompt && !isSolved}
+      <div class="mb-6 bg-amber-50 border border-amber-200 rounded-2xl">
+        <div class="py-4 px-5 text-center text-amber-800 text-sm">
+          Closest known prompt: <strong>"{matchedPrompt}"</strong> — suggestions below are for that prompt. If yours differs, check the wording.
+        </div>
+      </div>
+    {/if}
+
+    {#if solvedPrompt && !isSolved}
+      <div class="mb-6 bg-white border border-slate-200 rounded-2xl">
+        <div class="px-6 py-5">
+          <h3 class="text-sm font-medium text-slate-500 mb-3 text-center">
+            Played a different guess? Enter it here to add its feedback
+          </h3>
+          <div class="flex justify-center gap-3">
+            <input
+              type="text"
+              bind:value={manualGuess}
+              onkeydown={(event) => event.key === 'Enter' && addManualGuess()}
+              placeholder="Your guess, e.g. POPCORN"
+              aria-label="Your own guess word"
+              class="w-56 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-2.5 font-mono uppercase focus:border-purple-400 focus:outline-none"
+            />
+            <button type="button" onclick={addManualGuess} class="px-4 py-2.5 rounded-xl bg-purple-500 text-white hover:bg-purple-600">
+              Add guess
+            </button>
+          </div>
         </div>
       </div>
     {/if}

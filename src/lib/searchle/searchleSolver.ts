@@ -22,48 +22,94 @@ interface SearchleSolverPuzzle {
   guesses?: string[];
 }
 
-const SEARCHLE_SOLVER_PUZZLES: SearchleSolverPuzzle[] = (rawAllSearches as SearchleSolverPuzzle[]).map(
-  (entry) => ({
-    text: entry.text,
-    answer: entry.answer,
-    luckyGuess: entry.luckyGuess,
-    guesses: Array.isArray(entry.guesses) ? entry.guesses : []
-  })
-);
+// The bundled dataset repeats many prompts (609 rows, 415 unique
+// texts); dedupe by prompt+answer so match counts and ordering are
+// honest. Same prompt with a different answer is a real variant and
+// is kept. Note the daily rotation pool (searchleData.ts) is a
+// separate stale snapshot — verified newer prompts (e.g. 2027-01-01
+// "why does my hair smell like" -> vinegar) are added here for the
+// solver without shifting that pool's day-index rotation.
+const SEARCHLE_SOLVER_PUZZLES: SearchleSolverPuzzle[] = (() => {
+  const seen = new Set<string>();
+  const puzzles: SearchleSolverPuzzle[] = [];
+  for (const entry of rawAllSearches as SearchleSolverPuzzle[]) {
+    const key = `${entry.text.toLowerCase()}|${entry.answer.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    puzzles.push({
+      text: entry.text,
+      answer: entry.answer,
+      luckyGuess: entry.luckyGuess,
+      guesses: Array.isArray(entry.guesses) ? entry.guesses : []
+    });
+  }
+  return puzzles;
+})();
 
 export const SEARCHLE_SOLVER_PUZZLE_COUNT = SEARCHLE_SOLVER_PUZZLES.length;
 
-function normalizeSearchlePrompt(value: string): string {
-  return value.toLowerCase().replace(/\.\.\./g, '').trim().replace(/\s+/g, ' ');
+/**
+ * Normalize a prompt for matching: case, curly apostrophes, missing-
+ * word markers (... / ___ / …), and punctuation are all presentation,
+ * not identity — "Why does my hair smell like...?", "why does my
+ * hair smell like ___" and the dataset text must agree. Apostrophes
+ * drop entirely so "cant" matches "can't".
+ */
+export function normalizeSearchlePrompt(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\.\.\.|\u2026|_{2,}/g, ' ')
+    .replace(/'/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+export type SearchleMatchKind = 'exact' | 'prefix' | 'fuzzy' | 'none';
+
+/**
+ * Match tier for a query against one dataset prompt, lower is better:
+ * 0 exact, 1 prefix either way, 2 substring, 3 every query token
+ * matches a prompt token (exact or as a prefix — partial last word
+ * while typing), 4 high token overlap (>= 80% and >= 3 tokens, one
+ * typo'd word). -1 = no match. Fuzzy tiers exist so a near-miss
+ * prompt ranks its closest known prompt instead of dead-ending,
+ * while unrelated prompts still return an honest no-match.
+ */
+function promptMatchTier(normalizedQuery: string, normalizedText: string): number {
+  if (!normalizedQuery) return -1;
+  if (normalizedText === normalizedQuery) return 0;
+  if (normalizedText.startsWith(normalizedQuery) || normalizedQuery.startsWith(normalizedText)) {
+    return 1;
+  }
+  if (normalizedText.includes(normalizedQuery)) return 2;
+
+  const queryTokens = normalizedQuery.split(' ');
+  const textTokens = normalizedText.split(' ');
+  const tokenMatches = (token: string) =>
+    textTokens.some((textToken) => textToken === token || textToken.startsWith(token) || token.startsWith(textToken));
+  const matched = queryTokens.filter(tokenMatches).length;
+  if (matched === queryTokens.length && queryTokens.length >= 2) return 3;
+  if (matched >= 3 && matched / Math.max(queryTokens.length, textTokens.length) >= 0.8) return 4;
+  return -1;
 }
 
 export function getSearchlePromptSuggestions(partialPrompt: string, limit = 8): string[] {
   const normalizedPrompt = normalizeSearchlePrompt(partialPrompt);
   if (!normalizedPrompt) return [];
 
-  const rankedMatches = SEARCHLE_SOLVER_PUZZLES
-    .map((puzzle) => {
-      const normalizedText = normalizeSearchlePrompt(puzzle.text);
-      let rank = -1;
-
-      if (normalizedText === normalizedPrompt) {
-        rank = 0;
-      } else if (normalizedText.startsWith(normalizedPrompt)) {
-        rank = 1;
-      } else if (normalizedPrompt.startsWith(normalizedText)) {
-        rank = 2;
-      } else if (normalizedText.includes(normalizedPrompt)) {
-        rank = 3;
-      }
-
-      return rank === -1
-        ? null
-        : {
-            prompt: `${puzzle.text}...`,
-            rank,
-            lengthDiff: Math.abs(normalizedText.length - normalizedPrompt.length)
-          };
-    })
+  const rankedMatches = SEARCHLE_SOLVER_PUZZLES.map((puzzle) => {
+    const normalizedText = normalizeSearchlePrompt(puzzle.text);
+    const rank = promptMatchTier(normalizedPrompt, normalizedText);
+    return rank === -1
+      ? null
+      : {
+          prompt: `${puzzle.text}...`,
+          rank,
+          lengthDiff: Math.abs(normalizedText.length - normalizedPrompt.length)
+        };
+  })
     .filter((entry): entry is { prompt: string; rank: number; lengthDiff: number } => entry !== null)
     .sort((a, b) => {
       if (a.rank !== b.rank) return a.rank - b.rank;
@@ -146,18 +192,62 @@ function calculateEntropy(word: string, allWords: string[]): number {
   return entropy;
 }
 
-function findMatchingPuzzles(partialPrompt: string): SearchleSolverPuzzle[] {
-  const promptLower = normalizeSearchlePrompt(partialPrompt);
-  if (!promptLower) return [];
+function findMatchingPuzzles(partialPrompt: string): {
+  puzzles: SearchleSolverPuzzle[];
+  matchKind: SearchleMatchKind;
+} {
+  const normalizedPrompt = normalizeSearchlePrompt(partialPrompt);
+  if (!normalizedPrompt) return { puzzles: [], matchKind: 'none' };
 
-  return SEARCHLE_SOLVER_PUZZLES.filter((puzzle) => {
-    const textLower = normalizeSearchlePrompt(puzzle.text);
-    return (
-      textLower.startsWith(promptLower) ||
-      promptLower.startsWith(textLower) ||
-      textLower.includes(promptLower)
-    );
-  }).slice(0, 50);
+  const scored = SEARCHLE_SOLVER_PUZZLES.map((puzzle) => ({
+    puzzle,
+    tier: promptMatchTier(normalizedPrompt, normalizeSearchlePrompt(puzzle.text))
+  })).filter((entry) => entry.tier !== -1);
+  if (!scored.length) return { puzzles: [], matchKind: 'none' };
+
+  // Only the best tier contributes completions: an exact prompt must
+  // not borrow completions from merely similar prompts, and a fuzzy
+  // prompt uses its closest known prompt(s) only.
+  const bestTier = Math.min(...scored.map((entry) => entry.tier));
+  const puzzles = scored
+    .filter((entry) => entry.tier === bestTier)
+    .map((entry) => entry.puzzle)
+    .slice(0, 50);
+  const matchKind: SearchleMatchKind =
+    bestTier === 0 ? 'exact' : bestTier <= 2 ? 'prefix' : 'fuzzy';
+  return { puzzles, matchKind };
+}
+
+/**
+ * Wordle-pattern feedback for a guess against a candidate answer.
+ * Searchle colours are positional (green = right letter/right place,
+ * yellow = in the word/wrong place), so filtering must be too — the
+ * old includes-only filter kept candidates the colours had ruled out.
+ */
+export function searchleFeedbackPattern(
+  guess: string,
+  candidate: string
+): Array<'correct' | 'partial' | 'absent'> {
+  const guessLower = guess.toLowerCase();
+  const candidateLower = candidate.toLowerCase();
+  const pattern: Array<'correct' | 'partial' | 'absent'> = new Array(guessLower.length).fill('absent');
+  const remaining = new Map<string, number>();
+  for (let i = 0; i < guessLower.length; i += 1) {
+    if (guessLower[i] === candidateLower[i]) {
+      pattern[i] = 'correct';
+    } else if (candidateLower[i]) {
+      remaining.set(candidateLower[i], (remaining.get(candidateLower[i]) ?? 0) + 1);
+    }
+  }
+  for (let i = 0; i < guessLower.length; i += 1) {
+    if (pattern[i] === 'correct') continue;
+    const count = remaining.get(guessLower[i]) ?? 0;
+    if (count > 0) {
+      pattern[i] = 'partial';
+      remaining.set(guessLower[i], count - 1);
+    }
+  }
+  return pattern;
 }
 
 function filterWordsByFeedback(
@@ -165,46 +255,53 @@ function filterWordsByFeedback(
   guess: string,
   feedback: SearchleFeedback[]
 ): string[] {
+  const guessLower = guess.toLowerCase().replace(/[^a-z]/g, '');
   return words.filter((word) => {
     const wordLower = word.toLowerCase();
-    const guessLower = guess.toLowerCase();
-
-    for (let i = 0; i < feedback.length; i += 1) {
-      if (i >= guessLower.length) continue;
-      const letter = guessLower[i];
-      const state = feedback[i];
-
-      if (state === 'correct') {
-        if (!wordLower.includes(letter)) return false;
-      } else if (state === 'absent') {
-        if (wordLower.includes(letter)) return false;
-      } else if (state === 'partial') {
-        if (!wordLower.includes(letter)) return false;
-      }
+    // Same-length single-word candidate: exact positional pattern
+    // ('unknown' tiles are wildcards while feedback is being set).
+    if (wordLower.length === guessLower.length && !wordLower.includes(' ')) {
+      const pattern = searchleFeedbackPattern(guessLower, wordLower);
+      return feedback.every((state, i) => state === 'unknown' || pattern[i] === state);
     }
-    return true;
+    // Different length / multi-word completion: letter-presence counts.
+    const presentLetters = new Map<string, number>();
+    feedback.forEach((state, i) => {
+      if (state === 'correct' || state === 'partial') {
+        presentLetters.set(guessLower[i], (presentLetters.get(guessLower[i]) ?? 0) + 1);
+      }
+    });
+    for (const [letter, needed] of presentLetters) {
+      const have = [...wordLower].filter((char) => char === letter).length;
+      if (have < needed) return false;
+    }
+    return feedback.every((state, i) => {
+      if (state !== 'absent') return true;
+      const letter = guessLower[i];
+      if (presentLetters.has(letter)) return true;
+      return !wordLower.includes(letter);
+    });
   });
 }
 
 export function solveSearchle(
   prompt: string,
   previousGuesses: SearchleGuess[]
-): { suggestions: SearchleSuggestion[]; totalWords: number; matchingPuzzlesFound: number } {
+): {
+  suggestions: SearchleSuggestion[];
+  totalWords: number;
+  matchingPuzzlesFound: number;
+  matchKind: SearchleMatchKind;
+  matchedPrompt: string | null;
+} {
   const guessedWords = new Set(previousGuesses.map((g) => g.word.toLowerCase()));
-  const allMatchingPuzzles = findMatchingPuzzles(prompt);
-  // An exact prompt match is a known puzzle: completions from other,
-  // merely similar prompts (travel / invest / eat sushi for
-  // "is it safe to kiss a...") do not fit it and must not be suggested.
-  const normalizedPrompt = normalizeSearchlePrompt(prompt);
-  const exactPuzzles = allMatchingPuzzles.filter(
-    (puzzle) => normalizeSearchlePrompt(puzzle.text) === normalizedPrompt
-  );
-  const matchingPuzzles = exactPuzzles.length > 0 ? exactPuzzles : allMatchingPuzzles;
+  // Best-tier matches only: an exact prompt must not borrow
+  // completions from merely similar prompts (travel / invest for
+  // "is it safe to kiss a..."), a fuzzy prompt uses its closest known
+  // prompt, and an unrelated prompt gets an honest empty result
+  // instead of confident completions borrowed from elsewhere.
+  const { puzzles: matchingPuzzles, matchKind } = findMatchingPuzzles(prompt);
   const promptOrdering = getPromptMatchOrdering(prompt, matchingPuzzles);
-
-  // No word-overlap fallback: a prompt that matches no known puzzle gets
-  // an honest empty result (the UI shows a no-match message) instead of
-  // confident completions borrowed from unrelated prompts.
   let possibleAnswers: string[] = [];
   for (const puzzle of matchingPuzzles) {
     possibleAnswers.push(...getOrderedPuzzleWords(puzzle));
@@ -265,6 +362,8 @@ export function solveSearchle(
   return {
     suggestions,
     totalWords: possibleAnswers.length,
-    matchingPuzzlesFound: matchingPuzzles.length
+    matchingPuzzlesFound: matchingPuzzles.length,
+    matchKind,
+    matchedPrompt: matchingPuzzles[0] ? `${matchingPuzzles[0].text}...` : null
   };
 }

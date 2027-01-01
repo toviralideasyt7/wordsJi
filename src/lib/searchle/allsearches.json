@@ -607,5 +607,6 @@
   {"text":"fifa is","answer":"rigged","luckyGuess":"ending","guesses":["corrupt","broken","scripted","trash","finished"]},
   {"text":"my dog is so","answer":"needy","luckyGuess":"happy","guesses":["annoying","clingy","cute","weird","lazy"]},
   {"text":"will i die if i drink","answer":"shampoo","luckyGuess":"whiskey","guesses":["bleach","pee","seawater","hand sanitizer","mouthwash"]},
-  {"text":"why do cats","answer":"meow","luckyGuess":"purr","guesses":["knead","hate water","sleep so much","stare at walls","bite"]}
+  {"text":"why do cats","answer":"meow","luckyGuess":"purr","guesses":["knead","hate water","sleep so much","stare at walls","bite"]},
+  {"text":"why does my hair smell like","answer":"vinegar","luckyGuess":"","guesses":[]}
 ]
