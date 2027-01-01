@@ -23,11 +23,13 @@
 
   let searchTerm = $state('');
   let selectedCountry = $state<CountryData | null>(null);
-  let hemisphereDiff = $state<DiffType>('EQUAL');
-  let continentHit = $state(true);
-  let avgTemperatureDiff = $state<DiffType>('EQUAL');
-  let populationDiff = $state<DiffType>('EQUAL');
-  let coordinatesDiff = $state<DirectionType>('N');
+  // Feedback starts unset: nothing is pre-selected, so adding a clue can
+  // never silently filter on Same/N defaults the user did not choose.
+  let hemisphereDiff = $state<DiffType | ''>('');
+  let continentHit = $state<boolean | null>(null);
+  let avgTemperatureDiff = $state<DiffType | ''>('');
+  let populationDiff = $state<DiffType | ''>('');
+  let coordinatesDiff = $state<DirectionType | ''>('');
   let hints = $state<CountryHint[]>([]);
 
   const countryMatches = $derived(
@@ -36,7 +38,7 @@
       : countries
           .filter(
             (country) =>
-              country.country.toLowerCase().includes(searchTerm.toLowerCase()) &&
+              normalizeSearch(country.country).includes(normalizeSearch(searchTerm)) &&
               !hints.some((hint) => hint.country.id === country.id)
           )
           .slice(0, 8)
@@ -65,34 +67,43 @@
     ])
   ]);
 
+  function normalizeSearch(value: string): string {
+    return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  const feedbackComplete = $derived(
+    hemisphereDiff !== '' && continentHit !== null && avgTemperatureDiff !== '' &&
+    populationDiff !== '' && coordinatesDiff !== ''
+  );
+
   function selectCountry(country: CountryData) {
     selectedCountry = country;
     searchTerm = country.country;
   }
 
   function addHint() {
-    if (!selectedCountry) return;
+    if (!selectedCountry || !feedbackComplete) return;
 
     hints = [
       ...hints,
       {
         id: `${selectedCountry.id}-${Date.now()}`,
         country: selectedCountry,
-        hemisphereDiff,
-        continentHit,
-        avgTemperatureDiff,
-        populationDiff,
-        coordinatesDiff
+        hemisphereDiff: hemisphereDiff as DiffType,
+        continentHit: continentHit as boolean,
+        avgTemperatureDiff: avgTemperatureDiff as DiffType,
+        populationDiff: populationDiff as DiffType,
+        coordinatesDiff: coordinatesDiff as DirectionType
       }
     ];
 
     searchTerm = '';
     selectedCountry = null;
-    hemisphereDiff = 'EQUAL';
-    continentHit = true;
-    avgTemperatureDiff = 'EQUAL';
-    populationDiff = 'EQUAL';
-    coordinatesDiff = 'N';
+    hemisphereDiff = '';
+    continentHit = null;
+    avgTemperatureDiff = '';
+    populationDiff = '';
+    coordinatesDiff = '';
   }
 
   function removeHint(id: string) {
@@ -103,11 +114,11 @@
     searchTerm = '';
     selectedCountry = null;
     hints = [];
-    hemisphereDiff = 'EQUAL';
-    continentHit = true;
-    avgTemperatureDiff = 'EQUAL';
-    populationDiff = 'EQUAL';
-    coordinatesDiff = 'N';
+    hemisphereDiff = '';
+    continentHit = null;
+    avgTemperatureDiff = '';
+    populationDiff = '';
+    coordinatesDiff = '';
   }
 </script>
 
@@ -154,7 +165,7 @@
       <article class="rounded-3xl bg-white shadow-sm border border-slate-200 p-8 space-y-5">
         <div>
           <label for="countryle-guess-country" class="block text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Guessed country</label>
-          <input id="countryle-guess-country" class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 " bind:value={searchTerm} placeholder="Type a country name..." />
+          <input id="countryle-guess-country" class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 " value={searchTerm} oninput={(event) => { searchTerm = (event.currentTarget as HTMLInputElement).value; if (selectedCountry && selectedCountry.country !== searchTerm) selectedCountry = null; }} placeholder="Type a country name..." />
           {#if countryMatches.length > 0 && !selectedCountry}
             <div class="mt-3 rounded-2xl border border-slate-200 overflow-hidden">
               {#each countryMatches as country}
@@ -192,13 +203,14 @@
             <p class="text-sm font-semibold text-slate-700">Continent</p>
             <div class="mt-2 flex gap-2">
               <button type="button" class={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${continentHit ? 'bg-teal-600 text-white' : 'border border-slate-300 text-slate-700'}`} onclick={() => (continentHit = true)}>Same</button>
-              <button type="button" class={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${!continentHit ? 'bg-rose-600 text-white' : 'border border-slate-300 text-slate-700'}`} onclick={() => (continentHit = false)}>Different</button>
+              <button type="button" class={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${continentHit === false ? 'bg-rose-600 text-white' : 'border border-slate-300 text-slate-700'}`} onclick={() => (continentHit = false)}>Different</button>
             </div>
           </div>
 
           <div>
             <p class="text-sm font-semibold text-slate-700">Temperature</p>
             <select class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 " bind:value={avgTemperatureDiff}>
+              <option value="" disabled>Select temperature feedback</option>
               <option value="MORE">Hotter</option>
               <option value="LITTLE_MORE">A bit hotter</option>
               <option value="EQUAL">Same</option>
@@ -210,6 +222,7 @@
           <div>
             <p class="text-sm font-semibold text-slate-700">Population</p>
             <select class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 " bind:value={populationDiff}>
+              <option value="" disabled>Select population feedback</option>
               <option value="MORE">Larger</option>
               <option value="LITTLE_MORE">A bit larger</option>
               <option value="EQUAL">Same</option>
@@ -228,7 +241,10 @@
           </div>
         </div>
 
-        <button type="button" class="rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-500 disabled:opacity-50" onclick={addHint} disabled={!selectedCountry}>Add Clue</button>
+        <button type="button" class="rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-500 disabled:opacity-50" onclick={addHint} disabled={!selectedCountry || !feedbackComplete}>Add Clue</button>
+        {#if selectedCountry && !feedbackComplete}
+          <p class="text-sm text-slate-500">Set all five feedback fields (hemisphere, continent, temperature, population, direction) to add this clue.</p>
+        {/if}
       </article>
 
       <article class="rounded-3xl bg-white shadow-sm border border-slate-200 p-8 space-y-6">
@@ -257,7 +273,7 @@
 
         <div>
           <h2 class="text-2xl font-black text-slate-900">Possible Answers</h2>
-          <p class="mt-2 text-sm text-slate-500">{filteredResults.length} matches</p>
+          <p class="mt-2 text-sm text-slate-500">{filteredResults.length} exact match{filteredResults.length === 1 ? '' : 'es'}{filteredResults.length > 30 ? ' — showing the first 30' : ''}</p>
           <div class="mt-4 max-h-[32rem] space-y-3 overflow-y-auto pr-1">
             {#if filteredResults.length === 0 && hints.length > 0}
               <p class="text-slate-600">No countries match the current clue set.</p>
@@ -269,7 +285,6 @@
                       <p class="font-semibold text-slate-900">{index + 1}. {result.country.country}</p>
                       <p class="mt-1 text-sm text-slate-600">{result.country.continent} · {result.country.hemisphere}</p>
                     </div>
-                    <span class="text-sm font-semibold text-slate-500">Score {result.score.toFixed(0)}</span>
                   </div>
                   {#if selectedCountry}
                     <p class="mt-3 text-xs text-slate-500">

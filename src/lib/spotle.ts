@@ -192,9 +192,51 @@ export function getDefaultSpotleFeedback(): SpotleGuessFeedback {
 	};
 }
 
-export function getNextSpotleFeedback(current: SpotleFeedback): SpotleFeedback {
-	const cycle: SpotleFeedback[] = ['gray', 'green', 'yellow'];
+// Country/genre/gender are single categorical values: the game has no
+// "close" state for them that this dataset can reproduce (no related-genre
+// or neighbouring-country mapping exists in the data), so yellow is not
+// offered for those tiles instead of being entered and then ignored.
+export const SPOTLE_CATEGORICAL_KEYS = ['country', 'genre', 'gender'] as const;
+
+export function getNextSpotleFeedback(
+	current: SpotleFeedback,
+	key?: keyof SpotleGuessFeedback
+): SpotleFeedback {
+	const cycle: SpotleFeedback[] =
+		key && (SPOTLE_CATEGORICAL_KEYS as readonly string[]).includes(key)
+			? ['gray', 'green']
+			: ['gray', 'green', 'yellow'];
 	return cycle[(cycle.indexOf(current) + 1) % cycle.length] ?? 'gray';
+}
+
+function spotleArtistDedupeKey(artist: SpotleArtist): string {
+	const base = artist.artist
+		.normalize('NFKD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replace(/\(.*?\)/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]/g, '');
+	return `${artist.index}:${base}`;
+}
+
+/**
+ * The upstream pool contains duplicate rows for the same artist (same rank
+ * index and attributes, one copy with a mangled name and no Spotify URI,
+ * e.g. BLACKPINK / The Marias). Keep one row per artist, preferring the
+ * complete, unmangled copy.
+ */
+export function dedupeSpotleArtists(artists: SpotleArtist[]): SpotleArtist[] {
+	const byKey = new Map<string, SpotleArtist>();
+	const quality = (artist: SpotleArtist) =>
+		(artist.uri ? 2 : 0) + (/[\uFFFD?]/.test(artist.artist) ? 0 : 1);
+	for (const artist of artists) {
+		const key = spotleArtistDedupeKey(artist);
+		const existing = byKey.get(key);
+		if (!existing || quality(artist) > quality(existing)) {
+			byKey.set(key, artist);
+		}
+	}
+	return [...byKey.values()].sort((a, b) => a.index - b.index);
 }
 
 export function getNextSpotleArrow(current: SpotleArrowDirection): SpotleArrowDirection {
@@ -254,16 +296,31 @@ export function matchesSpotleFeedback(artist: SpotleArtist, guess: SpotleGuess):
 	if (feedback.country === 'gray' && artist.country === guessedArtist.country) {
 		return false;
 	}
+	// Yellow is not offered for categorical tiles in the UI; if it is ever
+	// present it still means close-but-not-equal, never "ignore this tile".
+	if (feedback.country === 'yellow' && artist.country === guessedArtist.country) {
+		return false;
+	}
 	if (feedback.genre === 'green' && artist.genre !== guessedArtist.genre) {
 		return false;
 	}
 	if (feedback.genre === 'gray' && artist.genre === guessedArtist.genre) {
 		return false;
 	}
+	// Yellow is not offered for categorical tiles in the UI; if it is ever
+	// present it still means close-but-not-equal, never "ignore this tile".
+	if (feedback.genre === 'yellow' && artist.genre === guessedArtist.genre) {
+		return false;
+	}
 	if (feedback.gender === 'green' && artist.gender !== guessedArtist.gender) {
 		return false;
 	}
 	if (feedback.gender === 'gray' && artist.gender === guessedArtist.gender) {
+		return false;
+	}
+	// Yellow is not offered for categorical tiles in the UI; if it is ever
+	// present it still means close-but-not-equal, never "ignore this tile".
+	if (feedback.gender === 'yellow' && artist.gender === guessedArtist.gender) {
 		return false;
 	}
 
@@ -292,5 +349,7 @@ export function matchesSpotleFeedback(artist: SpotleArtist, guess: SpotleGuess):
 }
 
 export function filterSpotleCandidates(artists: SpotleArtist[], guesses: SpotleGuess[]): SpotleArtist[] {
-	return artists.filter((artist) => guesses.every((guess) => matchesSpotleFeedback(artist, guess)));
+	return dedupeSpotleArtists(artists).filter((artist) =>
+		guesses.every((guess) => matchesSpotleFeedback(artist, guess))
+	);
 }

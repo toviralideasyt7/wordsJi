@@ -33,6 +33,8 @@ export function calculateFeedback(guess: Artist, target: Artist): AttributeFeedb
   };
 }
 
+// Direction labels describe the GUESS relative to the answer:
+// 'earlier' = the guess debuted earlier than the answer, 'later' = after it.
 function getDebutFeedback(guess: number, target: number): FeedbackType {
   if (guess === target) return 'correct';
   const diff = Math.abs(guess - target);
@@ -40,6 +42,8 @@ function getDebutFeedback(guess: number, target: number): FeedbackType {
   return guess > target ? 'later' : 'earlier';
 }
 
+// 'higher' = the guess ranks higher (smaller rank number, more popular)
+// than the answer; 'lower' = the guess ranks lower than the answer.
 function getPopularityFeedback(guess: number, target: number): FeedbackType {
   if (guess === target) return 'correct';
   const diff = Math.abs(guess - target);

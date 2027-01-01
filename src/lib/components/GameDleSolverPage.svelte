@@ -2,6 +2,7 @@
         import { onMount } from 'svelte';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { GAME_SOLVER_CONFIGS, getSolverCrossLinks } from '$lib/game-dle/config';
+        import { filterGameDleCandidates } from '$lib/game-dle/filter';
         import { gameSolverSeoContent } from '$lib/game-dle/seo-content';
         import type {
                 AttributeConfig,
@@ -19,7 +20,10 @@
 
         let { gameKey }: { gameKey: SolverGameKey } = $props();
 
-        const standardStates: FeedbackState[] = [null, 'green', 'yellow_up', 'red'];
+        // Yellow (partial) only exists for list attributes; scalar attributes
+        // are match/wrong, numeric attributes add higher/lower.
+        const arrayStates: FeedbackState[] = [null, 'green', 'yellow_up', 'red'];
+        const scalarStates: FeedbackState[] = [null, 'green', 'red'];
         const numericStates: FeedbackState[] = [null, 'green', 'yellow_up', 'yellow_down', 'red'];
 
         let characters = $state<CharacterRecord[]>([]);
@@ -84,53 +88,6 @@
                 void loadCharacters(config.dataFile);
         });
 
-        function normalizeValue(value: unknown, attr: AttributeConfig): string | number | string[] {
-                if (value === null || value === undefined) {
-                        return attr.type === 'array' ? ['None'] : 'None';
-                }
-
-                if (Array.isArray(value)) {
-                        if (value.length === 0) {
-                                return ['None'];
-                        }
-                        return value.map((entry) => {
-                                if (entry === null || entry === undefined) {
-                                        return 'None';
-                                }
-                                if (typeof entry === 'object') {
-                                        const nameField = (entry as { name?: unknown }).name;
-                                        return nameField ? String(nameField) : JSON.stringify(entry);
-                                }
-                                return String(entry);
-                        });
-                }
-
-                if (typeof value === 'number') {
-                        return value;
-                }
-
-                if (attr.key === 'release_date' && typeof value === 'string') {
-                        return value.split('-')[0] ?? value;
-                }
-
-                return String(value);
-        }
-
-        function toNumber(value: string | number | string[]): number | null {
-                if (typeof value === 'number') {
-                        return Number.isFinite(value) ? value : null;
-                }
-                if (typeof value === 'string') {
-                        const parsed = Number.parseInt(value, 10);
-                        return Number.isNaN(parsed) ? null : parsed;
-                }
-                return null;
-        }
-
-        function hasIntersection(left: string[], right: string[]): boolean {
-                return left.some((value) => right.includes(value));
-        }
-
         const suggestions = $derived.by(() => {
                 const query = searchQuery.trim().toLowerCase();
                 if (!query) {
@@ -146,76 +103,9 @@
                         .slice(0, 10);
         });
 
-        const candidates = $derived.by(() => {
-                if (guesses.length === 0) {
-                        return characters;
-                }
-
-                return characters.filter((character) => {
-                        for (const guess of guesses) {
-                                for (const attr of config.attributes) {
-                                        const feedback = guess.feedback[attr.key];
-                                        if (!feedback) {
-                                                continue;
-                                        }
-
-                                        const guessedValue = normalizeValue(guess.character[attr.key], attr);
-                                        const candidateValue = normalizeValue(character[attr.key], attr);
-                                        const isNumeric = attr.type === 'number' || attr.key === 'release_date';
-
-                                        if (feedback === 'green') {
-                                                if (attr.type === 'array') {
-                                                        if (
-                                                                !hasIntersection(guessedValue as string[], candidateValue as string[])
-                                                        ) {
-                                                                return false;
-                                                        }
-                                                } else if (candidateValue !== guessedValue) {
-                                                        return false;
-                                                }
-                                        }
-
-                                        if (feedback === 'red') {
-                                                if (attr.type === 'array') {
-                                                        if (
-                                                                hasIntersection(guessedValue as string[], candidateValue as string[])
-                                                        ) {
-                                                                return false;
-                                                        }
-                                                } else if (candidateValue === guessedValue) {
-                                                        return false;
-                                                }
-                                        }
-
-                                        if (feedback === 'yellow_up') {
-                                                if (isNumeric) {
-                                                        const guessNumber = toNumber(guessedValue);
-                                                        const candidateNumber = toNumber(candidateValue);
-                                                        if (guessNumber !== null && candidateNumber !== null && candidateNumber <= guessNumber) {
-                                                                return false;
-                                                        }
-                                                } else if (attr.type === 'array') {
-                                                        if (
-                                                                !hasIntersection(guessedValue as string[], candidateValue as string[])
-                                                        ) {
-                                                                return false;
-                                                        }
-                                                }
-                                        }
-
-                                        if (feedback === 'yellow_down' && isNumeric) {
-                                                const guessNumber = toNumber(guessedValue);
-                                                const candidateNumber = toNumber(candidateValue);
-                                                if (guessNumber !== null && candidateNumber !== null && candidateNumber >= guessNumber) {
-                                                        return false;
-                                                }
-                                        }
-                                }
-                        }
-
-                        return true;
-                });
-        });
+        const candidates = $derived(
+                filterGameDleCandidates(characters, config.attributes, guesses)
+        );
 
         const guessedNames = $derived.by(() => {
                 return new Set(
@@ -269,8 +159,9 @@
                 showHowTo = false;
         }
 
-        function cycleFeedback(current: FeedbackState, isNumeric: boolean): FeedbackState {
-                const states = isNumeric ? numericStates : standardStates;
+        function cycleFeedback(current: FeedbackState, attr: AttributeConfig): FeedbackState {
+                const isNumeric = attr.type === 'number' || attr.key === 'release_date';
+                const states = isNumeric ? numericStates : attr.type === 'array' ? arrayStates : scalarStates;
                 const currentIndex = states.findIndex((item) => item === current);
                 const nextIndex = (currentIndex + 1) % states.length;
                 return states[nextIndex] ?? null;
@@ -676,7 +567,7 @@
                                                                                                                                 handleFeedback(
                                                                                                                                         guessIndex,
                                                                                                                                         attr.key,
-                                                                                                                                        cycleFeedback(feedback, isNumeric)
+                                                                                                                                        cycleFeedback(feedback, attr)
                                                                                                                                 )}
                                                                                                                         class={`rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${getFeedbackButtonClass(feedback)}`}
                                                                                                                 >

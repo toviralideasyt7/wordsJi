@@ -52,17 +52,6 @@ function getSeededRandom(seed: string): () => number {
   return seedrandom(seed);
 }
 
-function isDirectionMatch(actual: WorldleDirection, expected: WorldleDirection): boolean {
-  if (actual === expected) {
-    return true;
-  }
-
-  const actualIndex = WORLDLE_DIRECTIONS.indexOf(actual);
-  const expectedIndex = WORLDLE_DIRECTIONS.indexOf(expected);
-  const diff = Math.abs(actualIndex - expectedIndex);
-  return diff === 1 || diff === 7;
-}
-
 export function getCurrentWorldleDateString(now: Date = new Date()): string {
   return getPuzzleWindow('worldle', { now }).effectivePuzzleDate;
 }
@@ -178,7 +167,8 @@ export function calculateDirection(
   toLon: number,
 ): WorldleDirection {
   const latDelta = toLat - fromLat;
-  const lonDelta = toLon - fromLon;
+  // Wrap across the dateline so e.g. Fiji -> Samoa heads east, not west.
+  const lonDelta = ((toLon - fromLon + 540) % 360) - 180;
   const angle = Math.atan2(latDelta, lonDelta) * (180 / Math.PI);
   const normalized = (angle + 360) % 360;
   const directionIndex = Math.round(normalized / 45) % 8;
@@ -239,7 +229,6 @@ export function solveWorldle(
 
   for (const country of countries) {
     let isValid = true;
-    let totalScore = 0;
     let totalDistance = 0;
 
     for (const hint of hints) {
@@ -260,45 +249,36 @@ export function solveWorldle(
         country.latitude,
         country.longitude,
       );
-      const distanceMatch = Math.abs(actualDistance - hint.distance) <= hint.distance * 0.5 + 500;
-      const directionMatch = isDirectionMatch(actualDirection, hint.direction);
 
-      if (!distanceMatch && !directionMatch) {
+      // Exact feedback consistency: the entered distance AND direction must
+      // both reproduce exactly for a candidate to stay. No OR-logic, no
+      // distance tolerance, no adjacent-sector direction tolerance.
+      if (actualDistance !== hint.distance || actualDirection !== hint.direction) {
+        isValid = false;
+        break;
+      }
+      if (
+        typeof hint.proximity === 'number' &&
+        calculateProximity(actualDistance) !== hint.proximity
+      ) {
         isValid = false;
         break;
       }
 
-      const distanceScore = Math.max(
-        0,
-        100 - (Math.abs(actualDistance - hint.distance) / Math.max(hint.distance, 1)) * 100,
-      );
-      const directionScore = directionMatch ? 100 : 50;
-      const proximityScore =
-        typeof hint.proximity === 'number'
-          ? Math.max(0, 100 - Math.abs(calculateProximity(actualDistance) - hint.proximity))
-          : 75;
-
-      totalScore += (distanceScore + directionScore + proximityScore) / 3;
       totalDistance += actualDistance;
     }
 
     if (isValid) {
       results.push({
         country,
-        matchScore: totalScore / hints.length,
+        matchScore: 100,
         averageDistance: totalDistance / hints.length,
       });
     }
   }
 
   return results
-    .sort((left, right) => {
-      if (right.matchScore !== left.matchScore) {
-        return right.matchScore - left.matchScore;
-      }
-
-      return left.averageDistance - right.averageDistance;
-    })
+    .sort((left, right) => left.country.name.localeCompare(right.country.name))
     .slice(0, maxResults);
 }
 

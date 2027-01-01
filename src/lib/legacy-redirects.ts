@@ -29,9 +29,9 @@ const EXACT_CANONICAL_REDIRECTS: Record<string, string> = {
 	// redirects, on the owner's instruction.
 };
 
-const LEGACY_GAME_ALIASES: Record<string, string> = {
-	sportle: 'spotle'
-};
+// No sportle->spotle alias: Sportle (sports) and Spotle (Spotify artists)
+// are different games. Legacy sportle paths go to the solver hub below.
+const LEGACY_GAME_ALIASES: Record<string, string> = {};
 
 const todayRouteByGame = Object.entries(TODAY_ROUTE_GAME_MAP).reduce<Record<string, string>>(
 	(routes, [pathname, game]) => {
@@ -114,6 +114,9 @@ function getTodayRouteForLegacyGame(game: string): string | null {
 }
 
 export function getLegacyTodayRedirect(pathname: string): string | null {
+	if (/^\/sportle(?:[-/]|$)/i.test(pathname)) {
+		return '/solver';
+	}
 	if (pathname in EXACT_CANONICAL_REDIRECTS) {
 		return EXACT_CANONICAL_REDIRECTS[pathname];
 	}

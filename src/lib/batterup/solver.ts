@@ -209,85 +209,35 @@ export function filterPlayers(
 	guessPlayer: Player,
 	result: GuessResult
 ): Player[] {
-	const guessTensDigit = getTensDigit(guessPlayer.jersey_number);
-	const guessDiv = getTeamDivision(guessPlayer.team_name);
-	const guessLeague = getLeague(guessDiv);
-	const guessAge = calculateAge(guessPlayer.birth_date);
-	const guessPos = guessPlayer.position[0];
-
+	// Exact feedback consistency: a candidate stays only if the feedback the
+	// game would give for this guess against that candidate is identical to
+	// the entered colours on every tile. In particular yellow always means
+	// close-but-NOT-equal (exact age/jersey/etc. would have scored green),
+	// and white excludes both exact and close.
 	return remaining.filter((p) => {
 		if (p.player_id === guessPlayer.player_id) return false;
-
-		// Jersey # (green=exact, yellow=same tens digit, white=DIFFERENT tens digit)
-		if (result.jersey === 'green') {
-			if (p.jersey_number !== guessPlayer.jersey_number) return false;
-		} else if (result.jersey === 'yellow') {
-			// Same tens digit (but not exact - already excluded above)
-			if (getTensDigit(p.jersey_number) !== guessTensDigit) return false;
-		} else {
-			// White: tens digit MUST be different
-			if (getTensDigit(p.jersey_number) === guessTensDigit) return false;
-		}
-
-		// Team (green=exact, white=different team, never yellow)
-		if (result.team === 'green') {
-			if (p.team_name !== guessPlayer.team_name) return false;
-		} else {
-			// White: NOT on the same team
-			if (p.team_name === guessPlayer.team_name) return false;
-		}
-
-		// Division (green=exact div, yellow=same league different div, white=different league)
-		if (result.div === 'green') {
-			if (getTeamDivision(p.team_name) !== guessDiv) return false;
-		} else if (result.div === 'yellow') {
-			// Same league but DIFFERENT division
-			const pLeague = getLeague(getTeamDivision(p.team_name));
-			if (pLeague !== guessLeague) return false;
-			if (getTeamDivision(p.team_name) === guessDiv) return false;
-		} else {
-			// White: entirely different league
-			if (getLeague(getTeamDivision(p.team_name)) === guessLeague) return false;
-		}
-
-		// Born (green=exact, white=different country, never yellow)
-		if (result.born === 'green') {
-			if (p.born !== guessPlayer.born) return false;
-		} else {
-			// White: different birth country
-			if (p.born === guessPlayer.born) return false;
-		}
-
-		// Age (green=exact, yellow=within 2, white=outside 2)
-		const pAge = calculateAge(p.birth_date);
-		if (result.age === 'green') {
-			if (pAge !== guessAge) return false;
-		} else if (result.age === 'yellow') {
-			if (Math.abs(pAge - guessAge) > 2) return false;
-		} else {
-			// White: age is NOT within 2 years (and not exact)
-			if (Math.abs(pAge - guessAge) <= 2) return false;
-		}
-
-		// Position (green=exact, yellow=same category different pos, white=diff category AND diff pos)
-		if (result.pos === 'green') {
-			if (p.position[0] !== guessPos) return false;
-		} else if (result.pos === 'yellow') {
-			// Same category (INF or OF) but different specific position
-			const sameCat =
-				(isINF(guessPos) && isINF(p.position[0])) || (isOF(guessPos) && isOF(p.position[0]));
-			if (!sameCat) return false;
-			if (p.position[0] === guessPos) return false; // exact would be green
-		} else {
-			// White: NOT same position AND NOT same category
-			if (p.position[0] === guessPos) return false; // exact would be green
-			const sameCat =
-				(isINF(guessPos) && isINF(p.position[0])) || (isOF(guessPos) && isOF(p.position[0]));
-			if (sameCat) return false;
-		}
-
-		return true;
+		const actual = compareGuess(guessPlayer, p);
+		return (
+			actual.jersey === result.jersey &&
+			actual.team === result.team &&
+			actual.div === result.div &&
+			actual.born === result.born &&
+			actual.age === result.age &&
+			actual.pos === result.pos
+		);
 	});
+}
+
+/**
+ * Recompute the candidate pool from the full player list and the current
+ * guess list. Removing a guess therefore restores every player that only
+ * that guess had eliminated (filtering is never irreversible).
+ */
+export function filterPlayersByGuesses(allPlayers: Player[], guesses: GuessEntry[]): Player[] {
+	return guesses.reduce(
+		(remaining, entry) => filterPlayers(remaining, entry.guess, entry.result),
+		[...allPlayers]
+	);
 }
 
 // ============================

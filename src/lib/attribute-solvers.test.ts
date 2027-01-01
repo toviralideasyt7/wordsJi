@@ -1,0 +1,339 @@
+import { describe, expect, it } from 'vitest';
+
+import { filterCountriesByHints, getAllCountries, type CountryHint } from './countryle';
+import { solveWorldle } from './worldle/logic';
+import type { WorldleCountry } from './worldle/types';
+import worldleCountries from './data/worldle/countries.json';
+import {
+	dedupeSpotleArtists,
+	filterSpotleCandidates,
+	getDefaultSpotleFeedback,
+	getNextSpotleFeedback,
+	type SpotleArtist
+} from './spotle';
+import {
+	compareGuess,
+	filterPlayers,
+	filterPlayersByGuesses,
+	type Player
+} from './batterup/solver';
+import { filterCharacters, recomputeMarveldle } from './marveldle/solver';
+import {
+	cycleTileColor,
+	getComicsTiles,
+	type CharacterData,
+	type TileColor
+} from './marveldle/types';
+import marvelComics from './data/marveldle-comics.json';
+import marvelMcu from './data/marveldle-mcu.json';
+import { GAME_SOLVER_CONFIGS } from './game-dle/config';
+import { filterGameDleCandidates } from './game-dle/filter';
+import type { CharacterRecord, FeedbackState } from './game-dle/types';
+import { calculateFeedback, filterCandidates } from './soundmap/algorithm';
+import type { Artist } from './soundmap/types';
+
+describe('worldle exact distance+direction (France -> Estonia, 2051km NE)', () => {
+	it('keeps only Estonia and drops OR/tolerance survivors like Belarus', () => {
+		const countries = worldleCountries as WorldleCountry[];
+		const france = countries.find((c) => c.name === 'France')!;
+		const results = solveWorldle(
+			countries,
+			[{ country: france, distance: 2051, direction: 'NE', proximity: 90 }],
+			Number.POSITIVE_INFINITY
+		);
+		expect(results.map((r) => r.country.name)).toEqual(['Estonia']);
+	});
+});
+
+describe('countryle exact direction sector (France -> Djibouti, SE)', () => {
+	it('keeps Djibouti, drops adjacent-sector Score-90 countries, total 26', () => {
+		const countries = getAllCountries();
+		const france = countries.find((c) => c.country === 'France')!;
+		const hint: CountryHint = {
+			id: 'france',
+			country: france,
+			hemisphereDiff: 'EQUAL',
+			continentHit: false,
+			avgTemperatureDiff: 'MORE',
+			populationDiff: 'LESS',
+			coordinatesDiff: 'SE'
+		};
+		const names = filterCountriesByHints(countries, [hint]).map((r) => r.country.country);
+		expect(names).toContain('Djibouti');
+		for (const inconsistent of ['Algeria', 'Benin', 'Burkina Faso', 'Cambodia', 'France']) {
+			expect(names).not.toContain(inconsistent);
+		}
+		expect(names).toHaveLength(26);
+	});
+});
+
+function gameDleCase(
+	game: keyof typeof GAME_SOLVER_CONFIGS,
+	guess: CharacterRecord,
+	candidates: CharacterRecord[],
+	feedback: Record<string, FeedbackState>
+): string[] {
+	const config = GAME_SOLVER_CONFIGS[game];
+	return filterGameDleCandidates(candidates, config.attributes, [
+		{ character: guess, feedback, collapsed: false }
+	]).map((c) => String(c[config.nameKey]));
+}
+
+describe('game-dle array attributes: green=set-equal, yellow=intersects-not-equal, red=disjoint', () => {
+	it('loldle Veigar -> Galio: Ekko (positions superset) is out under green', () => {
+		const veigar = {
+			championName: 'Veigar', gender: 'Male', positions: ['Middle'], species: ['Yordle'],
+			resource: 'Mana', range_type: ['Ranged'], regions: ['Runeterra', 'Bandle City', 'Shadow Isles'],
+			release_date: '2009-07-24'
+		};
+		const galio = {
+			championName: 'Galio', gender: 'Male', positions: ['Middle'], species: ['Golem'],
+			resource: 'Mana', range_type: ['Melee'], regions: ['Demacia'], release_date: '2010-08-10'
+		};
+		const ekko = {
+			championName: 'Ekko', gender: 'Male', positions: ['Jungle', 'Middle'], species: ['Human'],
+			resource: 'Mana', range_type: ['Melee'], regions: ['Zaun'], release_date: '2015-05-29'
+		};
+		const names = gameDleCase('loldle', veigar, [veigar, galio, ekko], {
+			gender: 'green', positions: 'green', species: 'red', resource: 'green',
+			range_type: 'red', regions: 'red', release_date: 'yellow_up'
+		});
+		expect(names).toEqual(['Galio']);
+	});
+
+	it('dotadle Crystal Maiden -> Mirana: Windranger lane superset is out under green', () => {
+		const cm = {
+			championName: 'Crystal Maiden', gender: 'Female', attribute: 'Intelligence',
+			lane: ['Support', 'Hard Support'], rangeType: ['Ranged'], species: ['Human'],
+			complexity: 'Easy', releaseYear: 2004
+		};
+		const mirana = { ...cm, championName: 'Mirana', attribute: 'Agility', complexity: 'Medium', releaseYear: 2006 };
+		const windranger = {
+			...cm, championName: 'Windranger', attribute: 'Universal',
+			lane: ['Midlane', 'Offlane', 'Support'], complexity: 'Medium', releaseYear: 2008
+		};
+		const names = gameDleCase('dotadle', cm, [cm, mirana, windranger], {
+			gender: 'green', attribute: 'red', lane: 'green', rangeType: 'green',
+			species: 'green', complexity: 'red', releaseYear: 'yellow_up'
+		});
+		expect(names).toEqual(['Mirana']);
+	});
+
+	it('narutodle Haku -> Sasori: unknown-age candidates cannot survive yellow_up age', () => {
+		const haku = {
+			championName: 'Haku', gender: 'Male', affiliations: ['Kiri'], ninjaRank: 'None',
+			age: 15, debut: 15, classifications: ['Mercenary Ninja'],
+			natureTypes: ['Wind', 'Water'], status: 'Deceased'
+		};
+		const sasori = {
+			championName: 'Sasori', gender: 'Male', affiliations: ['Suna', 'Akatsuki'], ninjaRank: 'None',
+			age: 35, debut: 247, classifications: ['Missing-nin'], natureTypes: ['None'], status: 'Deceased'
+		};
+		const indra = {
+			championName: 'Indra Otsutsuki', gender: 'Male', affiliations: ['None'], ninjaRank: 'None',
+			age: null, debut: 462, classifications: ['None'], natureTypes: ['Fire', 'Lightning'], status: 'Deceased'
+		};
+		const names = gameDleCase('narutodle', haku, [haku, sasori, indra], {
+			gender: 'green', affiliations: 'red', ninjaRank: 'green', age: 'yellow_up',
+			debut: 'yellow_up', classifications: 'red', natureTypes: 'red', status: 'green'
+		});
+		expect(names).toEqual(['Sasori']);
+	});
+
+	it('onepiecedle Luffy -> Kuzan: identical haki set is out under yellow (partial)', () => {
+		const luffy = {
+			championName: 'Monkey D. Luffy', gender: 'Male', affiliation: 'Straw Hat Pirates',
+			origin: 'East Blue', status: 'Alive', height: 174, bounty: 3000000000, debut: 1,
+			haki: ['Conqueror', 'Observation', 'Armament'], devilFruitType: 'Paramecia'
+		};
+		const kuzan = {
+			championName: 'Kuzan', gender: 'Male', affiliation: 'Blackbeard Pirates',
+			origin: 'South Blue', status: 'Alive', height: 298, bounty: 0, debut: 303,
+			haki: ['Observation', 'Armament'], devilFruitType: 'Logia'
+		};
+		const rayleigh = {
+			championName: 'Silvers Rayleigh', gender: 'Male', affiliation: 'Roger Pirates',
+			origin: 'Unknown', status: 'Alive', height: 188, bounty: 0, debut: 19,
+			haki: ['Conqueror', 'Observation', 'Armament'], devilFruitType: 'None'
+		};
+		const names = gameDleCase('onepiecedle', luffy, [luffy, kuzan, rayleigh], {
+			gender: 'green', affiliation: 'red', origin: 'red', status: 'green',
+			height: 'yellow_up', bounty: 'yellow_down', debut: 'yellow_up',
+			haki: 'yellow_up', devilFruitType: 'red'
+		});
+		expect(names).toEqual(['Kuzan']);
+	});
+
+	it('pokedle Exeggcute -> Wigglytuff: Mr-mime colour superset is out under green', () => {
+		const exeggcute = {
+			championName: 'Exeggcute', type1: 'Grass', type2: 'Psychic', habitat: 'Forest',
+			color: ['Pink'], evolutionStage: 1, height: 4, weight: 25
+		};
+		const wigglytuff = {
+			championName: 'Wigglytuff', type1: 'Normal', type2: 'None', habitat: 'Grassland',
+			color: ['Pink'], evolutionStage: 3, height: 10, weight: 120
+		};
+		const mrMime = {
+			championName: 'Mr-mime', type1: 'Psychic', type2: 'None', habitat: 'Urban',
+			color: ['Pink', 'White'], evolutionStage: 2, height: 13, weight: 545
+		};
+		const names = gameDleCase('pokedle', exeggcute, [exeggcute, wigglytuff, mrMime], {
+			type1: 'red', type2: 'red', habitat: 'red', color: 'green',
+			evolutionStage: 'yellow_up', height: 'yellow_up', weight: 'yellow_up'
+		});
+		expect(names).toEqual(['Wigglytuff']);
+	});
+
+	it('smashdle Mario -> Young Link: Ness identical games set is out under yellow', () => {
+		const mario = {
+			championName: 'Mario', gender: 'Male', universe: ['Mario'],
+			games: ['64', 'Melee', 'Brawl', '3DS/Wii U'], availability: 'Starter',
+			weight: 98, jump_number: 2, species: ['Human'], originDate: 1981
+		};
+		const youngLink = {
+			championName: 'Young Link', gender: 'Male', universe: ['The Legend of Zelda'],
+			games: ['Melee'], availability: 'Unlockable', weight: 88, jump_number: 2,
+			species: ['Human'], originDate: 1998
+		};
+		const ness = {
+			championName: 'Ness', gender: 'Male', universe: ['EarthBound'],
+			games: ['64', 'Melee', 'Brawl', '3DS/Wii U'], availability: 'Unlockable',
+			weight: 94, jump_number: 2, species: ['Human'], originDate: 1994
+		};
+		const names = gameDleCase('smashdle', mario, [mario, youngLink, ness], {
+			gender: 'green', universe: 'red', games: 'yellow_up', availability: 'red',
+			weight: 'yellow_down', jump_number: 'green', species: 'green', originDate: 'yellow_up'
+		});
+		expect(names).toEqual(['Young Link']);
+	});
+});
+
+describe('marveldle miss (none) tiles enterable and filtering', () => {
+	it('cycle reaches miss before exact, and untouched is distinct', () => {
+		const tiles = getComicsTiles({
+			id: 'x', name: 'X', gender: 'Male', type: 'Hero', species: ['Human'],
+			powerTypes: ['Flight'], origin: 'Earth', keywords: [], apparitionYear: 1963
+		});
+		const species = tiles.find((t) => t.key === 'species')!;
+		expect(species.color).toBe('unset');
+		expect(cycleTileColor(species)).toBe('none');
+		expect(cycleTileColor({ ...species, color: 'none' })).toBe('exact');
+		expect(cycleTileColor({ ...species, color: 'exact' })).toBe('partial');
+		const gender = tiles.find((t) => t.key === 'gender')!;
+		expect(cycleTileColor({ ...gender, color: 'none' })).toBe('exact');
+		expect(cycleTileColor({ ...gender, color: 'exact' })).toBe('unset');
+	});
+
+	it('Iron Man + Doctor Doom vs Master Mold leaves exactly the 5 consistent', () => {
+		const pool = marvelComics as CharacterData[];
+		const byName = (name: string) => pool.find((c) => c.name === name)!;
+		const entry = (name: string, colors: Record<string, TileColor>) => ({
+			character: byName(name),
+			tiles: getComicsTiles(byName(name)).map((t) => ({ ...t, color: colors[t.key] ?? 'unset' }))
+		});
+		const guesses = [
+			entry('Iron Man', {
+				gender: 'exact', type: 'none', species: 'none',
+				powerTypes: 'partial', origin: 'exact', apparitionYear: 'upper'
+			}),
+			entry('Doctor Doom', {
+				gender: 'exact', type: 'exact', species: 'none',
+				powerTypes: 'partial', origin: 'exact', apparitionYear: 'upper'
+			})
+		];
+		const remaining = filterCharacters(pool, guesses, guesses.map((g) => g.character.id));
+		expect(remaining.map((c) => c.name).sort()).toEqual(
+			['Arnim Zola', 'Bastion', 'Master Mold', 'Nimrod', 'Ultron'].sort()
+		);
+		// Removing the second guess recomputes from the full pool.
+		const afterRemove = recomputeMarveldle(pool, [guesses[0]]);
+		expect(afterRemove.remaining.map((c) => c.name)).toContain('Master Mold');
+		expect(afterRemove.remaining.length).toBeGreaterThan(remaining.length);
+	});
+
+	it('MCU pool contains Leapfrog with answer-page attributes', () => {
+		const pool = marvelMcu as CharacterData[];
+		const leapfrog = pool.find((c) => c.name === 'Leapfrog');
+		expect(leapfrog).toMatchObject({
+			id: 'leapfrog', gender: 'Male', type: 'Vigilante',
+			species: ['Human'], powerTypes: ['Flight'], origin: 'Earth'
+		});
+	});
+});
+
+describe('batterup yellow means close-but-not-equal', () => {
+	const player = (over: Partial<Player>): Player => ({
+		player_name: 'P', player_id: '0', team_name: 'Angels', born: 'USA',
+		birth_date: '1991-08-07', position: ['RF'], debut: 2011, jersey_number: 27, ...over
+	});
+	it('exact age / exact jersey are out under yellow; remove-guess restores pool', () => {
+		const guess = player({ player_name: 'Guess', player_id: '1' });
+		const exactAge = player({ player_name: 'ExactAge', player_id: '2', team_name: 'White Sox', jersey_number: 34 });
+		const closeAge = player({
+			player_name: 'CloseAge', player_id: '3', team_name: 'Yankees',
+			birth_date: '1992-08-07', jersey_number: 99
+		});
+		const result = compareGuess(guess, closeAge);
+		expect(result.age).toBe('yellow');
+		const pool = [guess, exactAge, closeAge];
+		expect(filterPlayers(pool, guess, result).map((p) => p.player_name)).toEqual(['CloseAge']);
+		// Yellow jersey: same tens digit but not the exact number.
+		const jerseyYellow = { ...result, jersey: 'yellow' as const, age: 'green' as const };
+		const sameTens = player({ player_name: 'SameTens', player_id: '4', team_name: 'Yankees', jersey_number: 24 });
+		expect(
+			filterPlayers([guess, exactAge, sameTens], guess, jerseyYellow).map((p) => p.player_name)
+		).toEqual(['SameTens']);
+		// Recompute-from-guesses: removing the only guess restores everyone.
+		expect(filterPlayersByGuesses(pool, [{ guess, result }])).toHaveLength(1);
+		expect(filterPlayersByGuesses(pool, [])).toHaveLength(3);
+	});
+});
+
+describe('spotle categorical yellow + duplicate artists', () => {
+	const artist = (over: Partial<SpotleArtist>): SpotleArtist => ({
+		index: 0, artist: 'A', country: 'gb', genre: 'Rock', gender: 'm',
+		group_size: 4, debut_album_year: 1963, ...over
+	});
+	it('yellow is not offered for country/genre/gender and never ignored if present', () => {
+		expect(getNextSpotleFeedback('gray', 'country')).toBe('green');
+		expect(getNextSpotleFeedback('green', 'genre')).toBe('gray');
+		expect(getNextSpotleFeedback('green', 'gender')).toBe('gray');
+		expect(getNextSpotleFeedback('green', 'listener_rank')).toBe('yellow');
+
+		const guess = artist({ artist: 'The Beatles', index: 10 });
+		const sameCountry = artist({ artist: 'SameCountry', index: 500 });
+		const otherCountry = artist({ artist: 'OtherCountry', index: 501, country: 'se' });
+		const feedback = { ...getDefaultSpotleFeedback(), country: 'yellow' as const };
+		const names = filterSpotleCandidates([sameCountry, otherCountry], [{ artist: guess, feedback }])
+			.map((a) => a.artist);
+		expect(names).not.toContain('SameCountry');
+	});
+
+	it('dedupes mangled duplicate rows, preferring the complete copy', () => {
+		const mangled = artist({ index: 145, artist: 'BLACKPINK (????)', country: 'kr', genre: 'Pop', gender: 'f' });
+		const complete = artist({
+			index: 145, artist: 'BLACKPINK (블랙핑크)', country: 'kr', genre: 'Pop', gender: 'f',
+			uri: 'spotify:artist:41MozSoPIsD1dJM0CLPjZF'
+		});
+		const deduped = dedupeSpotleArtists([mangled, complete]);
+		expect(deduped).toHaveLength(1);
+		expect(deduped[0].uri).toBeTruthy();
+	});
+});
+
+describe('soundmap direction labels describe the guess', () => {
+	it('Beatles (1963) vs ABBA (1973): debut earlier, and filtering keeps ABBA only', () => {
+		const beatles: Artist = {
+			name: 'The Beatles', debut: 1963, popularity: 10, members: 'Group',
+			genre: 'Rock', country: 'GB', gender: 'Male'
+		};
+		const abba: Artist = {
+			name: 'ABBA', debut: 1973, popularity: 90, members: 'Group',
+			genre: 'Pop', country: 'SE', gender: 'Mixed'
+		};
+		const feedback = calculateFeedback(beatles, abba);
+		expect(feedback.debut).toBe('earlier'); // guess debuted earlier than answer
+		expect(filterCandidates([beatles, abba], [{ artist: beatles, feedback }]).map((a) => a.name))
+			.toEqual(['ABBA']);
+	});
+});

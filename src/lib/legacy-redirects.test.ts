@@ -26,9 +26,9 @@ describe('getLegacyTodayRedirect', () => {
 	});
 
 	it('maps known legacy aliases onto the canonical live route', () => {
-		expect(getLegacyTodayRedirect('/sportle-answer-for-december-06-2025')).toBe(
-			'/spotle-answer-today'
-		);
+		// Sportle (sports) must never land on Spotle (Spotify artists).
+		expect(getLegacyTodayRedirect('/sportle-answer-for-december-06-2025')).toBe('/solver');
+		expect(getLegacyTodayRedirect('/sportle-solver')).toBe('/solver');
 		expect(getLegacyTodayRedirect('/canuckle')).toBe('/canuckle-answer-today');
 		expect(getLegacyTodayRedirect('/5-letter-wordle-solver')).toBe('/wordle-solver');
 	});

@@ -32,10 +32,11 @@ export function filterCharacters(
 	let candidates = allChars.filter((c) => !excludeIds.includes(c.id));
 
 	for (const guess of guesses) {
-		const char = guess.character;
 		candidates = candidates.filter((c) => {
 			for (const tile of guess.tiles) {
-				if (tile.color === 'none') continue;
+				// Only untouched tiles are ignored. 'none' is the entered
+				// no-match (miss) feedback and must eliminate.
+				if (tile.color === 'unset') continue;
 
 				const charVal = tile.isArray
 					? ((c as unknown as Record<string, unknown>)[tile.key] as string[])
@@ -46,19 +47,26 @@ export function filterCharacters(
 					const cArr = (charVal as string[]) || [];
 					const gArr = (guessVal as string[]) || [];
 					const overlap = arrayOverlap(cArr, gArr);
+					// exact = identical set; partial = intersects but not
+					// identical; none = no intersection at all.
 					if (tile.color === 'exact' && !arrayMatch(cArr, gArr)) return false;
-					if (tile.color === 'partial' && overlap === 0) return false;
+					if (tile.color === 'partial' && (overlap === 0 || arrayMatch(cArr, gArr))) return false;
+					if (tile.color === 'none' && overlap > 0) return false;
+					if (tile.color === 'upper' || tile.color === 'lower') return false;
 				} else if (tile.isNumeric) {
 					const cNum = (charVal as number) || 0;
 					const gNum = (guessVal as number) || 0;
 					if (tile.color === 'exact' && cNum !== gNum) return false;
 					if (tile.color === 'upper' && cNum <= gNum) return false;
 					if (tile.color === 'lower' && cNum >= gNum) return false;
+					if ((tile.color === 'none' || tile.color === 'partial') && cNum === gNum) return false;
 				} else {
 					if (tile.color === 'exact' && charVal !== guessVal) return false;
-					if (tile.color === 'partial') {
-						// For string fields, partial = same category but not exact (no filterable rule)
-					}
+					// Miss (and partial, which single-value tiles do not offer)
+					// both mean the candidate value is not the guessed value.
+					if ((tile.color === 'none' || tile.color === 'partial') && charVal === guessVal)
+						return false;
+					if (tile.color === 'upper' || tile.color === 'lower') return false;
 				}
 			}
 			return true;
@@ -66,6 +74,22 @@ export function filterCharacters(
 	}
 
 	return candidates;
+}
+
+/**
+ * Recompute candidates + suggestions from the full pool and the current
+ * guess list, so removing a guess restores whoever only it eliminated.
+ */
+export function recomputeMarveldle(
+	allChars: CharacterData[],
+	guesses: GuessEntry[]
+): { remaining: CharacterData[]; suggestions: SuggestionScore[] } {
+	const excluded = guesses.map((g) => g.character.id);
+	const remaining = filterCharacters(allChars, guesses, excluded);
+	return {
+		remaining,
+		suggestions: guesses.length > 0 ? getSuggestions(remaining, guesses, 15) : []
+	};
 }
 
 export interface SuggestionScore {
@@ -173,15 +197,15 @@ export function matchesConstraint(
 	}
 	if (gr.species !== 'None') {
 		const overlap = (char.species || []).filter((s) => (guessed.species || []).includes(s));
-		if (gr.species === 'Exact' && overlap.length !== (guessed.species || []).length) return false;
+		if (gr.species === 'Exact' && !arrayMatch(char.species || [], guessed.species || [])) return false;
 		if (gr.species === 'None' && overlap.length > 0) return false;
-		if (gr.species === 'Partial' && overlap.length === 0) return false;
+		if (gr.species === 'Partial' && (overlap.length === 0 || arrayMatch(char.species || [], guessed.species || []))) return false;
 	}
 	if (gr.powerTypes !== 'None') {
 		const overlap = (char.powerTypes || []).filter((p) => (guessed.powerTypes || []).includes(p));
-		if (gr.powerTypes === 'Exact' && overlap.length !== (guessed.powerTypes || []).length) return false;
+		if (gr.powerTypes === 'Exact' && !arrayMatch(char.powerTypes || [], guessed.powerTypes || [])) return false;
 		if (gr.powerTypes === 'None' && overlap.length > 0) return false;
-		if (gr.powerTypes === 'Partial' && overlap.length === 0) return false;
+		if (gr.powerTypes === 'Partial' && (overlap.length === 0 || arrayMatch(char.powerTypes || [], guessed.powerTypes || []))) return false;
 	}
 	if (gr.origin !== 'None') {
 		if (gr.origin === 'Exact' && char.origin !== guessed.origin) return false;
@@ -197,10 +221,13 @@ export function matchesConstraint(
 		const overlap = (char.appearanceTypes || []).filter((t) =>
 			(guessed.appearanceTypes || []).includes(t)
 		);
-		if (gr.appearanceTypes === 'Exact' && overlap.length !== (guessed.appearanceTypes || []).length)
+		if (
+			gr.appearanceTypes === 'Exact' &&
+			!arrayMatch(char.appearanceTypes || [], guessed.appearanceTypes || [])
+		)
 			return false;
 		if (gr.appearanceTypes === 'None' && overlap.length > 0) return false;
-		if (gr.appearanceTypes === 'Partial' && overlap.length === 0) return false;
+		if (gr.appearanceTypes === 'Partial' && (overlap.length === 0 || arrayMatch(char.appearanceTypes || [], guessed.appearanceTypes || []))) return false;
 	}
 	return true;
 }

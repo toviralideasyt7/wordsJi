@@ -52,7 +52,7 @@ export const directionLabels: Record<DirectionType, string> = {
   EQUAL: 'Exact'
 };
 
-export const directionOptions: DirectionType[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+export const directionOptions: DirectionType[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'EQUAL'];
 
 export function getAllCountries(): CountryData[] {
   return [...(countriesData.countries ?? [])].sort((left, right) =>
@@ -140,24 +140,23 @@ export function filterCountriesByHints(
   const results: { country: CountryData; score: number }[] = [];
 
   for (const candidate of allCountries) {
-    let totalScore = 0;
     let matchesAll = true;
 
     for (const hint of hints) {
-      let hintScore = 0;
-
+      // A guessed country cannot be the answer unless the game reported the
+      // exact-match (EQUAL) direction for it.
+      if (candidate.id === hint.country.id && hint.coordinatesDiff !== 'EQUAL') {
+        matchesAll = false;
+        break;
+      }
       if (getHemisphereDiff(hint.country.hemisphere, candidate.hemisphere) !== hint.hemisphereDiff) {
         matchesAll = false;
         break;
       }
-      hintScore += 20;
-
       if (getContinentHit(hint.country.continent, candidate.continent) !== hint.continentHit) {
         matchesAll = false;
         break;
       }
-      hintScore += 20;
-
       if (
         getTemperatureDiff(hint.country.avgTemperature, candidate.avgTemperature) !==
         hint.avgTemperatureDiff
@@ -165,41 +164,24 @@ export function filterCountriesByHints(
         matchesAll = false;
         break;
       }
-      hintScore += 20;
-
       if (getPopulationDiff(hint.country.population, candidate.population) !== hint.populationDiff) {
         matchesAll = false;
         break;
       }
-      hintScore += 20;
-
-      const expectedDirection = calculateDirection(hint.country.coordinates, candidate.coordinates);
-      const directions: DirectionType[] = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-      const selectedIndex = directions.indexOf(hint.coordinatesDiff);
-      const actualIndex = directions.indexOf(expectedDirection);
-      const directionDiff = Math.min(
-        Math.abs(selectedIndex - actualIndex),
-        8 - Math.abs(selectedIndex - actualIndex)
-      );
-
-      if (directionDiff > 1) {
+      // Exact direction sector only: adjacent sectors (the old +/-1 / Score
+      // 90 behaviour) contradict the entered clue and must not survive.
+      if (calculateDirection(hint.country.coordinates, candidate.coordinates) !== hint.coordinatesDiff) {
         matchesAll = false;
         break;
       }
-
-      hintScore += directionDiff === 0 ? 20 : 10;
-      totalScore += hintScore;
     }
 
     if (matchesAll) {
-      results.push({ country: candidate, score: totalScore / hints.length });
+      results.push({ country: candidate, score: 100 });
     }
   }
 
-  return results.sort((left, right) => {
-    if (right.score !== left.score) return right.score - left.score;
-    return left.country.country.localeCompare(right.country.country);
-  });
+  return results.sort((left, right) => left.country.country.localeCompare(right.country.country));
 }
 
 export function formatPopulation(value: number): string {

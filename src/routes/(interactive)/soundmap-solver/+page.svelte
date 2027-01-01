@@ -123,10 +123,10 @@
         > = {
                 correct: { label: 'Correct', className: 'bg-teal-500 text-white', icon: 'OK' },
                 close: { label: 'Close', className: 'bg-amber-500 text-white', icon: '~' },
-                earlier: { label: 'Earlier', className: 'bg-blue-500 text-white', icon: 'v' },
-                later: { label: 'Later', className: 'bg-blue-500 text-white', icon: '^' },
-                higher: { label: 'Higher', className: 'bg-purple-500 text-white', icon: '^' },
-                lower: { label: 'Lower', className: 'bg-purple-500 text-white', icon: 'v' },
+                earlier: { label: 'Guess earlier', className: 'bg-blue-500 text-white', icon: 'v' },
+                later: { label: 'Guess later', className: 'bg-blue-500 text-white', icon: '^' },
+                higher: { label: 'Guess rank higher', className: 'bg-purple-500 text-white', icon: '^' },
+                lower: { label: 'Guess rank lower', className: 'bg-purple-500 text-white', icon: 'v' },
                 wrong: { label: 'Wrong', className: 'bg-slate-400 text-white', icon: 'X' }
         };
 
@@ -397,7 +397,7 @@
                                                 {/if}
                                                 <div class="flex items-center justify-between mb-2">
                                                         <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Year</p>
-                                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Earlier / Later</p>
+                                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Guess debuted earlier / later than the answer</p>
                                                 </div>
                                                 <div class="flex items-center gap-3">
                                                         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
@@ -427,7 +427,7 @@
                                                 {/if}
                                                 <div class="flex items-center justify-between mb-2">
                                                         <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Popularity</p>
-                                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Higher / Lower</p>
+                                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Guess rank higher / lower than the answer</p>
                                                 </div>
                                                 <div class="flex items-center gap-3">
                                                         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>

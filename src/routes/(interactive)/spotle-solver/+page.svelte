@@ -10,6 +10,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                 COUNTRY_NAMES,
                 GENDER_NAMES,
                 SPOTLE_ATTRIBUTES,
+                dedupeSpotleArtists,
                 filterSpotleCandidates,
                 getDefaultSpotleFeedback,
                 getNextSpotleArrow,
@@ -47,12 +48,12 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                 throw new Error(`Spotle data fetch failed: ${response.status}`);
                         }
                         const payload = await response.json();
-                        artists = payload.artists ?? [];
+                        artists = dedupeSpotleArtists(payload.artists ?? []);
                         dataLoaded = true;
                 } catch (error) {
                         console.error('Spotle data load error', error);
-                        loadError = 'The Spotle artist database could not load right now. Try reloading the page.';
-                        dataLoaded = true;
+                        loadError = 'The Spotle artist database could not load right now.';
+                        // Leave dataLoaded false so the retry button can reload.
                 } finally {
                         dataLoading = false;
                 }
@@ -200,7 +201,12 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
 
         <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
 
-                {#if !dataLoaded}
+                {#if !dataLoaded && loadError}
+                        <div class="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center" role="alert">
+                                <p class="text-sm font-semibold text-rose-700">{loadError}</p>
+                                <button type="button" onclick={() => void loadSpotleData()} class="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-rose-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-rose-700">Retry loading artist database</button>
+                        </div>
+                {:else if !dataLoaded}
                         <div class="rounded-3xl border border-slate-200 bg-white p-8 text-center">
                                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-teal-600">Loading</p>
                                 <h2 class="mt-3 text-2xl font-black text-slate-900">Spotle solver database</h2>
@@ -228,6 +234,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                 value={searchQuery}
                                                                 oninput={(event) => {
                                                                         searchQuery = (event.currentTarget as HTMLInputElement).value;
+                                                                        if (selectedArtist && selectedArtist.artist !== searchQuery) selectedArtist = null;
                                                                         showDropdown = true;
                                                                 }}
                                                                 onfocus={() => (showDropdown = true)}
@@ -274,7 +281,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                                                                                 onclick={() => {
                                                                                                         currentFeedback = {
                                                                                                                 ...currentFeedback,
-                                                                                                                [attr.key]: getNextSpotleFeedback(currentFeedback[attr.key] as any)
+                                                                                                                [attr.key]: getNextSpotleFeedback(currentFeedback[attr.key] as any, attr.key)
                                                                                                         };
                                                                                                 }}
                                                                                                 class={`mt-1 w-full h-6 rounded-lg text-[10px] font-bold ${

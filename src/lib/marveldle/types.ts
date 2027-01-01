@@ -36,7 +36,10 @@ export const UPSTREAM_MODE: Record<MarveldleMode, 'comics' | 'audiovisual'> = {
 	mcu: 'audiovisual'
 };
 
-export type TileColor = 'none' | 'exact' | 'partial' | 'upper' | 'lower';
+// 'unset' = tile not entered yet (ignored). 'none' = the game's brown
+// no-match tile, which IS entered feedback and filters hard. The two were
+// previously conflated, making miss tiles unenterable.
+export type TileColor = 'unset' | 'none' | 'exact' | 'partial' | 'upper' | 'lower';
 
 export interface TileState {
 	key: string;
@@ -54,24 +57,24 @@ export interface GuessEntry {
 
 export function getComicsTiles(c: CharacterData): TileState[] {
 	return [
-		{ key: 'gender', label: 'Gender', value: c.gender, color: 'none' },
-		{ key: 'type', label: 'Type', value: c.type, color: 'none' },
-		{ key: 'species', label: 'Species', value: c.species || [], color: 'none', isArray: true },
-		{ key: 'powerTypes', label: 'Powers', value: c.powerTypes || [], color: 'none', isArray: true },
-		{ key: 'origin', label: 'Origin', value: c.origin, color: 'none' },
-		{ key: 'apparitionYear', label: 'Year', value: c.apparitionYear || 0, color: 'none', isNumeric: true }
+		{ key: 'gender', label: 'Gender', value: c.gender, color: 'unset' },
+		{ key: 'type', label: 'Type', value: c.type, color: 'unset' },
+		{ key: 'species', label: 'Species', value: c.species || [], color: 'unset', isArray: true },
+		{ key: 'powerTypes', label: 'Powers', value: c.powerTypes || [], color: 'unset', isArray: true },
+		{ key: 'origin', label: 'Origin', value: c.origin, color: 'unset' },
+		{ key: 'apparitionYear', label: 'Year', value: c.apparitionYear || 0, color: 'unset', isNumeric: true }
 	];
 }
 
 export function getMCUTiles(c: CharacterData): TileState[] {
 	return [
-		{ key: 'gender', label: 'Gender', value: c.gender, color: 'none' },
-		{ key: 'type', label: 'Type', value: c.type, color: 'none' },
-		{ key: 'species', label: 'Species', value: c.species || [], color: 'none', isArray: true },
-		{ key: 'powerTypes', label: 'Powers', value: c.powerTypes || [], color: 'none', isArray: true },
-		{ key: 'origin', label: 'Origin', value: c.origin, color: 'none' },
-		{ key: 'appearanceTypes', label: 'Appearances', value: c.appearanceTypes || [], color: 'none', isArray: true },
-		{ key: 'affiliations', label: 'Teams', value: c.affiliations || [], color: 'none', isArray: true }
+		{ key: 'gender', label: 'Gender', value: c.gender, color: 'unset' },
+		{ key: 'type', label: 'Type', value: c.type, color: 'unset' },
+		{ key: 'species', label: 'Species', value: c.species || [], color: 'unset', isArray: true },
+		{ key: 'powerTypes', label: 'Powers', value: c.powerTypes || [], color: 'unset', isArray: true },
+		{ key: 'origin', label: 'Origin', value: c.origin, color: 'unset' },
+		{ key: 'appearanceTypes', label: 'Appearances', value: c.appearanceTypes || [], color: 'unset', isArray: true },
+		{ key: 'affiliations', label: 'Teams', value: c.affiliations || [], color: 'unset', isArray: true }
 	];
 }
 
@@ -93,6 +96,7 @@ export const TILE_COLORS: {
 	symbol: string;
 	description: string;
 }[] = [
+	{ value: 'unset', bgHex: '#64748B', label: 'Untouched', symbol: '–', description: 'Not entered yet' },
 	{ value: 'none', bgHex: '#A52A2A', label: 'None', symbol: '✕', description: 'No match at all' },
 	{ value: 'exact', bgHex: '#008000', label: 'Exact', symbol: '✓', description: 'Exact match' },
 	{ value: 'partial', bgHex: '#FF8C00', label: 'Partial', symbol: '◐', description: 'Some items match, but not all' },
@@ -103,23 +107,25 @@ export const TILE_COLORS: {
 /** Get color hex for a given TileColor */
 export function getColorHex(color: TileColor): string {
 	const found = TILE_COLORS.find((c) => c.value === color);
-	return found ? found.bgHex : '#A52A2A';
+	return found ? found.bgHex : '#64748B';
 }
 
 export function cycleTileColor(tile: TileState): TileColor {
-	if (tile.isNumeric) {
-		const order: TileColor[] = ['none', 'exact', 'upper', 'lower'];
-		const idx = order.indexOf(tile.color);
-		return order[(idx + 1) % order.length];
-	}
-	const order: TileColor[] = ['none', 'exact', 'partial'];
+	// Year tile: exact / higher / lower (the game gives an arrow, not a miss).
+	// List tiles: miss / exact / partial. Single-value tiles: miss / exact
+	// (no partial exists for gender/type/origin in the game).
+	const order: TileColor[] = tile.isNumeric
+		? ['unset', 'exact', 'upper', 'lower']
+		: tile.isArray
+			? ['unset', 'none', 'exact', 'partial']
+			: ['unset', 'none', 'exact'];
 	const idx = order.indexOf(tile.color);
 	return order[(idx + 1) % order.length];
 }
 
 /**
  * Lazy-load the character database for a mode. The full DBs (458 comics +
- * 338 MCU entries) are split out of the initial page bundle and fetched
+ * 339 MCU entries) are split out of the initial page bundle and fetched
  * only when the solver mounts.
  */
 export async function loadCharacters(mode: MarveldleMode): Promise<CharacterData[]> {

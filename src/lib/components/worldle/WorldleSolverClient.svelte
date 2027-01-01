@@ -54,11 +54,22 @@
       .slice(0, 8);
   });
 
-  onMount(async () => {
-    const module = await import('$lib/data/worldle/countries.json');
-    countries = module.default as WorldleCountry[];
-    countriesLoaded = true;
-  });
+  let loadError = $state('');
+
+  async function loadCountries(): Promise<void> {
+    loadError = '';
+    try {
+      const module = await import('$lib/data/worldle/countries.json');
+      countries = module.default as WorldleCountry[];
+      countriesLoaded = true;
+      recomputeResults();
+    } catch (error) {
+      console.error('Failed to load Worldle country data', error);
+      loadError = 'Country data could not load. Check your connection and try again.';
+    }
+  }
+
+  onMount(() => void loadCountries());
 
   async function selectCountry(country: WorldleCountry): Promise<void> {
     selectedCountry = country;
@@ -137,7 +148,8 @@
   }
 
   function recomputeResults(): void {
-    results = solveWorldle(countries, hints, 24);
+    // Keep the true total; the grid below shows at most 24 cards and says so.
+    results = solveWorldle(countries, hints, Number.POSITIVE_INFINITY);
   }
 </script>
 
@@ -150,7 +162,7 @@
         </p>
         <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-4xl">Find the country from Worldle clues</h2>
         <p class="mt-4 max-w-xl text-base leading-7 text-sky-50/90 sm:text-lg">
-          Add the countries you guessed in Worldle, then match the game&apos;s distance and compass clues. The solver filters the full country list directly in your browser and ranks the most likely answers.
+          Add the countries you guessed in Worldle, then match the game&apos;s distance and compass clues. The solver filters the full country list directly in your browser, keeping only countries whose distance and direction reproduce your clues exactly.
         </p>
 
         <div class="mt-8 rounded-3xl bg-white/10 p-5 backdrop-blur-sm">
@@ -263,7 +275,10 @@
           </div>
 
           <p class="text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {#if countriesLoaded}
+            {#if loadError}
+              <span class="font-semibold text-rose-600 dark:text-rose-400">{loadError}</span>
+              <button class="ml-2 font-semibold underline" onclick={() => void loadCountries()} type="button">Retry</button>
+            {:else if countriesLoaded}
               The solver is ready with {countries.length} countries.
             {:else}
               Loading country data for the solver...
@@ -327,7 +342,10 @@
       <div class="flex items-center justify-between gap-4">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Possible answers</p>
-          <h3 class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{results.length} matches</h3>
+          <h3 class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{results.length} match{results.length === 1 ? '' : 'es'}</h3>
+          {#if results.length > 24}
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Showing the first 24 of {results.length} exact matches. Add another hint to narrow the list.</p>
+          {/if}
         </div>
         <a
           class="rounded-2xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-sky-600 dark:hover:bg-sky-500"
@@ -343,11 +361,11 @@
         </div>
       {:else if results.length === 0}
         <div class="mt-6 rounded-3xl border border-amber-200 bg-amber-50 px-6 py-8 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
-          No countries match the current combination closely enough. Double-check the direction arrow and exact distance shown by Worldle.
+          No countries match the current combination exactly. Double-check the direction arrow and exact distance shown by Worldle.
         </div>
       {:else}
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          {#each results as result, index}
+          {#each results.slice(0, 24) as result, index}
             <article class="rounded-3xl border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-white hover:shadow-lg dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-sky-500 dark:hover:bg-slate-900">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-600 text-sm font-bold text-white">

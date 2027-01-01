@@ -4657,6 +4657,29 @@
     ]
   },
   {
+    "id": "leapfrog",
+    "name": "Leapfrog",
+    "gender": "Male",
+    "type": "Vigilante",
+    "species": [
+      "Human"
+    ],
+    "powerTypes": [
+      "Flight"
+    ],
+    "origin": "Earth",
+    "actorName": "Brandon Stanley",
+    "appearanceTypes": [
+      "Series"
+    ],
+    "affiliations": [
+      "None"
+    ],
+    "keywords": [
+      "frog"
+    ]
+  },
+  {
     "id": "lewiswilson",
     "name": "Lewis Wilson",
     "gender": "Male",
