@@ -33,6 +33,7 @@
         let showSuggestions = $state(false);
         let guesses = $state<GuessFeedback[]>([]);
         let showHowTo = $state(true);
+        let showAllCandidates = $state(false);
 
         const config = $derived(GAME_SOLVER_CONFIGS[gameKey]);
         const seoContent = $derived(gameSolverSeoContent[gameKey]);
@@ -120,6 +121,15 @@
                         const candidateName = candidate[config.nameKey];
                         return typeof candidateName === 'string' ? !guessedNames.has(candidateName) : true;
                 })
+        );
+
+        // Cap rendered candidate buttons (was up to ~173 DOM buttons before
+        // any guess); full count stays in the heading, rest behind Show all.
+        const CANDIDATE_RENDER_CAP = 50;
+        const visibleCandidates = $derived(
+                showAllCandidates
+                        ? remainingCandidates
+                        : remainingCandidates.slice(0, CANDIDATE_RENDER_CAP)
         );
 
         const progress = $derived.by(() => {
@@ -611,7 +621,7 @@
                                         <div class="max-h-[540px] overflow-y-auto pr-1">
                                                 {#if remainingCandidates.length > 0}
                                                         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
-                                                                {#each remainingCandidates as candidate}
+                                                                {#each visibleCandidates as candidate}
                                                                         <button
                                                                                 type="button"
                                                                                 onclick={() => handleSelectCharacter(candidate)}
@@ -631,6 +641,17 @@
                                                                         </button>
                                                                 {/each}
                                                         </div>
+                                                        {#if remainingCandidates.length > CANDIDATE_RENDER_CAP}
+                                                                <button
+                                                                        type="button"
+                                                                        onclick={() => (showAllCandidates = !showAllCandidates)}
+                                                                        class="mt-3 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                                                                >
+                                                                        {showAllCandidates
+                                                                                ? 'Show fewer'
+                                                                                : `Show all ${remainingCandidates.length} candidates`}
+                                                                </button>
+                                                        {/if}
                                                 {:else}
                                                         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
                                                                 <p class="text-slate-800 font-semibold">No candidates match current feedback.</p>
