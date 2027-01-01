@@ -1,5 +1,6 @@
 import { getWordleLengthPageConfig } from '$lib/wordlebot-wasm/route-config';
 import { getMainDailyDateKey } from '$lib/main-daily-date';
+import { getSolverArticle } from '$lib/server/solver-article';
 
 /**
  * Server-only load, on purpose.
@@ -12,10 +13,12 @@ import { getMainDailyDateKey } from '$lib/main-daily-date';
  * browser as prerendered data.
  */
 export function load() {
+	const config = {
+		...getWordleLengthPageConfig(5),
+		dataUpdated: getMainDailyDateKey()
+	};
 	return {
-		config: {
-			...getWordleLengthPageConfig(5),
-			dataUpdated: getMainDailyDateKey()
-		}
+		config,
+		article: getSolverArticle(config)
 	};
 }

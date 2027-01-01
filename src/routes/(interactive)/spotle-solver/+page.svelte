@@ -1,10 +1,11 @@
-﻿<script lang="ts">
+<script lang="ts">
+  // Article arrives from the server load (see +page.server.ts) instead of importing the registry.
+  let { data } = $props();
         import { onMount } from 'svelte';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { generateBreadcrumbSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
 import AuthorCard from '$lib/components/AuthorCard.svelte';
   import StaticArticle from '$lib/components/StaticArticle.svelte';
-  import { ARTICLE_CONTENT } from '$lib/content/registry';
   import { SATWIK_SAMANTA_AUTHOR_NAME, SATWIK_SAMANTA_AUTHOR_IMAGE, SATWIK_SAMANTA_AUTHOR_DESCRIPTION } from '$lib/authors';
         import {
                 COUNTRY_NAMES,
@@ -481,7 +482,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
         
 
     <div class="mt-12">
-      <StaticArticle content={ARTICLE_CONTENT['spotle-solver']} />
+      <StaticArticle content={data.article} />
 
       <AuthorCard
         name={SATWIK_SAMANTA_AUTHOR_NAME}

@@ -9,43 +9,26 @@
         import { getWordlebotGame } from '$lib/wordlebot-wasm/game-config';
         import { getCanucklePagePath } from '$lib/wordlebot-wasm/routes';
         import type { WordlebotPageConfig } from '$lib/wordlebot-wasm/types';
-        import { ARTICLE_CONTENT } from '$lib/content/registry';
+        import type { StaticArticleContent } from '$lib/content/registry';
         import {
                 SATWIK_SAMANTA_AUTHOR_DESCRIPTION,
                 SATWIK_SAMANTA_AUTHOR_IMAGE,
                 SATWIK_SAMANTA_AUTHOR_NAME
         } from '$lib/authors';
 
-        let { config }: { config: WordlebotPageConfig } = $props();
+        // Article arrives from the route's server load ($lib/server/solver-article)
+        // instead of importing the content registry client-side.
+        let {
+                config,
+                article
+        }: { config: WordlebotPageConfig; article?: StaticArticleContent } = $props();
 
         let structuredData = $derived(getWordlebotStructuredData(config));
-        const SOLVER_ARTICLE_KEYS: Record<string, string> = {
-                canuckle: 'canuckle-solver',
-                hardle: 'hardle-solver',
-                warmle: 'warmle-solver',
-                woodle: 'woodle-solver',
-                'w-peaks': 'w-peaks-solver',
-                xordle: 'xordle-solver',
-                fibble: 'fibble-solver',
-                dordle: 'dordle-solver',
-                quordle: 'quordle-solver',
-                octordle: 'octordle-solver',
-                spotle: 'spotle-wordle-solver'
-        };
 
         let isWordleLengthPage = $derived(
                 config.appConfig.pageType === 'solver' && config.appConfig.game === 'wordle'
         );
         let isCanuckleTodayPage = $derived(config.appConfig.pageType === 'canuckle-daily');
-        let solverArticleKey = $derived(
-                config.appConfig.pageType === 'solver'
-                        ? config.appConfig.game === 'wordle' &&
-                          config.appConfig.wordLength &&
-                          config.appConfig.wordLength !== 5
-                                ? 'all-wordle-solver'
-                                : (SOLVER_ARTICLE_KEYS[config.appConfig.game] ?? 'wordle-solver')
-                        : null
-        );
         let isCanuckleArchivePage = $derived(config.appConfig.pageType === 'canuckle-archive');
         let isCanuckleSolverPage = $derived(
                 config.appConfig.pageType === 'solver' && config.appConfig.game === 'canuckle'
@@ -89,9 +72,7 @@
         /** The date the solver datasets were last rolled forward, from the loader. */
         let dataUpdated = $derived(config.dataUpdated ?? null);
 
-        let solverArticleContent = $derived(
-                solverArticleKey ? ARTICLE_CONTENT[solverArticleKey] : undefined
-        );
+        let solverArticleContent = $derived(article);
 </script>
 
 <svelte:head>

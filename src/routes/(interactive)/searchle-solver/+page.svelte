@@ -1,7 +1,6 @@
-﻿<script lang="ts">
+<script lang="ts">
   import AuthorCard from '$lib/components/AuthorCard.svelte';
   import StaticArticle from '$lib/components/StaticArticle.svelte';
-  import { ARTICLE_CONTENT } from '$lib/content/registry';
   import { SATWIK_SAMANTA_AUTHOR_NAME, SATWIK_SAMANTA_AUTHOR_IMAGE, SATWIK_SAMANTA_AUTHOR_DESCRIPTION } from '$lib/authors';
   import { onMount } from 'svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
@@ -31,6 +30,7 @@
   let { data } = $props<{
     data: {
       dailyPuzzle: SearchleDailyPuzzle;
+      article: import('$lib/content/registry').StaticArticleContent;
     };
   }>();
 
@@ -621,7 +621,7 @@
   </div>
 
     <div class="mt-12">
-      <StaticArticle content={ARTICLE_CONTENT['searchle-solver']} />
+      <StaticArticle content={data.article} />
 
       <AuthorCard
         name={SATWIK_SAMANTA_AUTHOR_NAME}
