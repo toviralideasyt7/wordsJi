@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
 
   const HANGMAN_API = 'https://hangman-solver.wordapi.workers.dev';
 
@@ -29,7 +28,8 @@
   let copiedWord: string | null = null;
   let errorMessage = '';
   let helperMessage = '';
-  let statsLoading = true;
+  let statsLoading = false;
+  let statsRequested = false;
 
   const examples = [
     { pattern: 'h_ll_', excludedLetters: '', includedLetters: '' },
@@ -45,7 +45,13 @@
     helperMessage = '';
   }
 
-  onMount(async () => {
+  // Stats are decorative (dictionary size copy) and cost a 0.4-0.8s worker
+  // call, so they no longer load onMount. They load once, lazily, on first
+  // solver intent (focus/pointer in the solver card) or first solve.
+  async function loadStats() {
+    if (statsRequested) return;
+    statsRequested = true;
+    statsLoading = true;
     try {
       const response = await fetch(`${HANGMAN_API}/stats`, {
         signal: AbortSignal.timeout(10000)
@@ -63,7 +69,7 @@
     } finally {
       statsLoading = false;
     }
-  });
+  }
 
   function loadExample(example: (typeof examples)[number]) {
     pattern = example.pattern;
@@ -84,6 +90,7 @@
   }
 
   async function solve() {
+    void loadStats();
     const normalizedPattern = pattern.trim().toLowerCase();
     if (!normalizedPattern) {
       result = null;
@@ -228,7 +235,7 @@
             <p class="mt-3 text-2xl font-black text-slate-900">{stats.totalWords.toLocaleString()}</p>
             <p class="mt-1 text-sm text-slate-600">words available across {stats.wordsByLength.length} word lengths</p>
           {:else}
-            <p class="mt-3 text-sm font-medium text-slate-600">Stats unavailable</p>
+            <p class="mt-3 text-sm font-medium text-slate-600">{statsRequested ? 'Stats unavailable' : 'Stats load when you start solving'}</p>
           {/if}
         </div>
       </div>
@@ -238,6 +245,8 @@
       <div class="space-y-8">
         <form
           class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_24px_70px_rgba(148,163,184,0.12)] sm:p-8"
+          onfocusin={() => void loadStats()}
+          onpointerdown={() => void loadStats()}
           onsubmit={(event) => {
             event.preventDefault();
             void solve();
