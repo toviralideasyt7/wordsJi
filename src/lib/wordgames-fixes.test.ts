@@ -15,6 +15,7 @@ import {
 	SQUAREDLE_BLOCKED
 } from './squaredle/client-solver';
 import { computeSwapChain } from './waffle-solver/swaps';
+import { parseWafflePaste } from './waffle-solver/paste';
 import { parsePuzzleConfig, parseSquaredleBoard } from './squaredle/puzzle-decoder';
 import {
 	NERDLE_MODE_CONFIG,
@@ -423,5 +424,28 @@ describe('searchle prompt matching (SE-PROMPT-NO-MATCH)', () => {
 			}
 		]);
 		expect(wrongGreen.suggestions.map((entry) => entry.word)).not.toContain('vinegar');
+	});
+});
+
+describe('waffle paste (WF-PASTE)', () => {
+	const board = 'BLROEEEGEDTOUEHCEATZR'; // 2027-01-01 daily
+
+	it('distributes a 21-letter string across all cells', () => {
+		expect(parseWafflePaste(board)?.join('')).toBe(board);
+		expect(parseWafflePaste(board.toLowerCase())?.join('')).toBe(board);
+		expect(parseWafflePaste('BLROE\nEEG\nEDTOU\nEHC\nEATZR')?.join('')).toBe(board);
+	});
+
+	it('accepts a 5x5 grid with marked holes and a 25-letter string', () => {
+		expect(parseWafflePaste('BLROE\nE_E_G\nEDTOU\nE_H_C\nEATZR')?.join('')).toBe(board);
+		expect(parseWafflePaste('BLROEEXEXGEDTOUEXHXCEATZR')?.join('')).toBe(board);
+	});
+
+	it('fills partial pastes from the start cell and rejects letter-free text', () => {
+		const partial = parseWafflePaste('ABC', 18);
+		expect(partial?.slice(18)).toEqual(['A', 'B', 'C']);
+		expect(partial?.slice(0, 18).every((cell) => cell === '')).toBe(true);
+		expect(parseWafflePaste('123 !!!')).toBeNull();
+		expect(parseWafflePaste('')).toBeNull();
 	});
 });

@@ -8,6 +8,7 @@
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import { generateBreadcrumbSchema, generateHowToSchema, generateSoftwareApplicationSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
   import { computeSwapChain } from '$lib/waffle-solver/swaps';
+  import { parseWafflePaste } from '$lib/waffle-solver/paste';
 
   let engineReady = $state(false);
   let worker: Worker | null = null;
@@ -117,6 +118,31 @@
     // Auto-advance to the next playable cell.
     if (pIdx < 20) focusCell(pIdx + 1);
     else selectedCell = pIdx;
+  }
+
+  // WF-PASTE: distribute a pasted board across all cells instead of
+  // filling only the focused cell. A full board replaces the grid; a
+  // partial string fills from the focused cell onward, keeping the
+  // letters before it.
+  function handlePaste(pIdx: number, event: ClipboardEvent) {
+    const text = event.clipboardData?.getData('text') || '';
+    const letters = text.replace(/[^a-zA-Z]/g, '');
+    if (letters.length <= 1) return; // single letter: normal input path
+    event.preventDefault();
+    const parsed = parseWafflePaste(text, pIdx);
+    if (!parsed) {
+      showToast('That paste contained no letters.', 'error');
+      return;
+    }
+    const isFullBoard = parsed.every(Boolean);
+    board = isFullBoard
+      ? parsed
+      : board.map((cell, index) => (index < pIdx ? cell : parsed[index] || cell));
+    solutions = [];
+    armedCell = null;
+    const filled = board.filter(Boolean).length;
+    showToast(filled === 21 ? 'Board pasted — mark the colours, then Solve.' : `Pasted ${filled} of 21 letters.`);
+    if (filled < 21) focusCell(board.findIndex((cell) => !cell));
   }
 
   function handleCellClick(pIdx: number) {
@@ -369,6 +395,7 @@
                         onclick={() => handleCellClick(pIdx)}
                         onfocus={() => (selectedCell = pIdx)}
                         onkeydown={(e) => handleCellKeydown(pIdx, e)}
+                        onpaste={(e) => handlePaste(pIdx, e)}
                         class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl sm:text-3xl font-black rounded-lg sm:rounded-xl transition-all duration-300 focus:outline-none cursor-pointer focus:ring-2 sm:focus:ring-8 focus:ring-amber-500/20 active:scale-90 uppercase {selectedCell === pIdx ? 'ring-4 ring-slate-900/40' : ''} {getCellStatusClass(statuses[pIdx], true)}"
                       />
                     </div>
@@ -387,7 +414,8 @@
           <span class="inline-flex items-center gap-2"><span class="inline-block h-4 w-4 rounded border-2 border-slate-300 bg-white"></span>White = gray in the game</span>
         </div>
         <p class="mt-3">
-          Click a cell to select and type (typing moves to the next cell). Click the
+          Click a cell to select and type (typing moves to the next cell), or paste the
+          whole 21-letter board into any cell. Click the
           <strong>selected</strong> cell again to cycle its colour: white → yellow → green.
           Copy the colours exactly as the game shows them — including gray for a repeated
           letter whose other copy is already green or yellow (for example, extra E's are
