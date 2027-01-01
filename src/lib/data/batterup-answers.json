@@ -1962,5 +1962,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2024/2024-08/31/a1f635ad-35fae3da-f2e3c3fb-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2026-12-31",
     "fetchedAt": "2026-12-31T01:06:42.544Z"
+  },
+  "2027-01-01": {
+    "date": "2027-01-01",
+    "gameNumber": 1048,
+    "player": {
+      "player_name": "Derek Hill",
+      "player_id": "33721",
+      "team_name": "Phillies",
+      "born": "USA",
+      "birth_date": "1995-12-30",
+      "position": [
+        "CF"
+      ],
+      "debut": 2020,
+      "jersey_number": 49
+    },
+    "videoDescription": "[09/18/26 : PHI 3 - 6 NYM] Derek Hill belts a solo home run to left field to cut the Phillies' 6-3 deficit in the top of the 7th inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/18/b3022e12-f4e6ec1a-61ba9b20-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2027-01-01",
+    "fetchedAt": "2027-01-01T13:53:35.411Z"
   }
 }
