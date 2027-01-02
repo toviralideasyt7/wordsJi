@@ -18,10 +18,11 @@ export interface PhoodleSuggestionLike {
 
 /** Entropy penalty in bits by WASM freq_score tier. */
 export function phoodleFreqPenalty(freqScore: number | undefined): number {
-	if (freqScore === undefined) return 0.04;
+	// Loop-3 stronger prune: 0.12 still let junk tail the best list.
+	if (freqScore === undefined) return 0.1;
 	if (freqScore >= 100) return 0;
-	if (freqScore >= 50) return 0.04;
-	return 0.12;
+	if (freqScore >= 50) return 0.08;
+	return 0.25;
 }
 
 export function rankPhoodleSuggestions<T extends PhoodleSuggestionLike>(suggestions: T[]): T[] {
@@ -51,4 +52,21 @@ export function orderPhoodleCandidates(candidates: string[], commonWords: Set<st
 export function filterPhoodleStarters(starters: string[], commonWords: Set<string>): string[] {
 	const common = starters.filter((word) => commonWords.has(word.toLowerCase()));
 	return common.length >= 3 ? common : starters;
+}
+
+/**
+ * Order candidates by real frequency rank (common-words.txt), junk
+ * absent from the list last. The 2,000-word daily set could not
+ * separate FIZZY (rank 24,473, the Jan 2 answer) from BIZZO (absent):
+ * both were "not common" and alphabetical order put BIZZO first.
+ */
+export function orderPhoodleCandidatesByRank(
+	candidates: string[],
+	ranks: Map<string, number>
+): string[] {
+	return [...candidates].sort((a, b) => {
+		const rankA = ranks.get(a.toUpperCase()) ?? Number.POSITIVE_INFINITY;
+		const rankB = ranks.get(b.toUpperCase()) ?? Number.POSITIVE_INFINITY;
+		return rankA - rankB || a.localeCompare(b);
+	});
 }

@@ -31,6 +31,16 @@ export function parseCommonWordRanks(content: string): Map<string, number> {
  * words in the top 14 from 9 to 0. The UI also sections obscure words
  * separately at the bottom.
  */
+/**
+ * Archaic forms the frequency corpus ranks as common (WEREN at #618,
+ * still #11 on the Jan 2 daily board) but modern games reject. Treated
+ * as obscure for ranking/labelling, not deleted.
+ */
+export const BOGGLE_ARCHAIC_WORDS = new Set([
+	'WEREN', 'HATH', 'DOTH', 'THOU', 'THEE', 'THY', 'THINE', 'ERE', 'OER', 'NEER',
+	'WHENCE', 'HENCE', 'THENCE', 'UNTO', 'AMIDST', 'WHILST', 'AMONGST', 'BETWIXT'
+]);
+
 export function compareBoggleWords(left: FoundWord, right: FoundWord): number {
 	const adjusted = (w: FoundWord) => w.word.length - (w.freqRank === undefined ? 2 : 0);
 	if (adjusted(right) !== adjusted(left)) return adjusted(right) - adjusted(left);
@@ -274,7 +284,9 @@ class BoggleSolver {
 			path.push({ row, col });
 
 			if (currentNode.isWord && newWord.length >= this.minWordLength && !foundWords.has(newWord)) {
-				const freqRank = this.commonRanks.get(newWord);
+				const freqRank = BOGGLE_ARCHAIC_WORDS.has(newWord)
+					? undefined
+					: this.commonRanks.get(newWord);
 				foundWords.set(newWord, {
 					word: newWord,
 					path: [...path],

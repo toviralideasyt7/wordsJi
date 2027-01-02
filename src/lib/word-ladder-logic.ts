@@ -1,3 +1,5 @@
+import { isProfaneWord } from './profanity';
+
 export type SolutionMode = 'short' | 'medium' | 'big' | 'all' | 'mixed';
 
 export interface WordLadderIndex {
@@ -35,6 +37,15 @@ function sortByObscurity(index: WordLadderIndex, solutions: string[][]): string[
 export interface SolveWordLadderOptions {
 	maxSolutions?: number;
 	mode?: SolutionMode;
+	/**
+	 * Weaver (loop-3): search only frequency-ranked common words (plus
+	 * the typed start/end) so every rung is a real word the original
+	 * accepts. Shortest-in-junk-dictionary ladders (HONED>HOAED>HOARD>
+	 * HEARD>REARD>READD>READY) are rejected rung by rung; a longer
+	 * real-word ladder wins. Falls back to the full dictionary when no
+	 * common-only path exists.
+	 */
+	commonOnly?: boolean;
 }
 
 export interface SolveWordLadderResult {
@@ -89,8 +100,13 @@ export function buildWordLadderIndex(words: Iterable<string>, ranks?: Map<string
 	};
 }
 
-export function getWordLadderNeighbors(index: WordLadderIndex, word: string): string[] {
-	const cached = index.neighborCache.get(word);
+export function getWordLadderNeighbors(
+	index: WordLadderIndex,
+	word: string,
+	allowProfane = false
+): string[] {
+	const cacheKey = allowProfane ? `${word}\0profane-ok` : word;
+	const cached = index.neighborCache.get(cacheKey);
 	if (cached) {
 		return cached;
 	}
@@ -103,14 +119,17 @@ export function getWordLadderNeighbors(index: WordLadderIndex, word: string): st
 		if (!bucket) continue;
 
 		for (const candidate of bucket) {
-			if (candidate !== word) {
+			// WL-PROFANITY: never route a ladder through profanity the
+			// daily game rejects (QUIT>SUIT>SHIT>...), unless the user
+			// typed a profane start/end themselves.
+			if (candidate !== word && (allowProfane || !isProfaneWord(candidate))) {
 				neighbors.add(candidate);
 			}
 		}
 	}
 
 	const orderedNeighbors = Array.from(neighbors).sort((left, right) => compareByRank(index, left, right));
-	index.neighborCache.set(word, orderedNeighbors);
+	index.neighborCache.set(cacheKey, orderedNeighbors);
 	return orderedNeighbors;
 }
 
@@ -138,7 +157,8 @@ function findAllShortestPaths(
 	index: WordLadderIndex,
 	start: string,
 	end: string,
-	maxSolutions: number
+	maxSolutions: number,
+	allowProfane = false
 ): { solutions: string[][]; distance: number } | null {
 	const parents = new Map<string, Set<string>>();
 	const distance = new Map<string, number>();
@@ -156,7 +176,7 @@ function findAllShortestPaths(
 			continue;
 		}
 
-		for (const neighbor of getWordLadderNeighbors(index, current)) {
+		for (const neighbor of getWordLadderNeighbors(index, current, allowProfane)) {
 			const nextDistance = currentDistance + 1;
 			const knownDistance = distance.get(neighbor);
 
@@ -211,7 +231,7 @@ function findAllShortestPaths(
 	};
 }
 
-function buildDistanceMapToEnd(index: WordLadderIndex, end: string): Map<string, number> {
+function buildDistanceMapToEnd(index: WordLadderIndex, end: string, allowProfane = false): Map<string, number> {
 	const distances = new Map<string, number>();
 	const queue: string[] = [end];
 
@@ -221,7 +241,7 @@ function buildDistanceMapToEnd(index: WordLadderIndex, end: string): Map<string,
 		const current = queue.shift()!;
 		const currentDistance = distances.get(current)!;
 
-		for (const neighbor of getWordLadderNeighbors(index, current)) {
+		for (const neighbor of getWordLadderNeighbors(index, current, allowProfane)) {
 			if (distances.has(neighbor)) continue;
 			distances.set(neighbor, currentDistance + 1);
 			queue.push(neighbor);
@@ -238,7 +258,8 @@ function collectPathsOfExactStepCount(
 	targetSteps: number,
 	distanceToEnd: Map<string, number>,
 	maxSolutions: number,
-	existingSolutions: Set<string>
+	existingSolutions: Set<string>,
+	allowProfane = false
 ): string[][] {
 	const paths: string[][] = [];
 	const visited = new Set<string>([start]);
@@ -260,7 +281,7 @@ function collectPathsOfExactStepCount(
 
 		if (stepsUsed >= targetSteps) return;
 
-		const orderedNeighbors = getWordLadderNeighbors(index, current)
+		const orderedNeighbors = getWordLadderNeighbors(index, current, allowProfane)
 			.filter((neighbor) => !visited.has(neighbor) && distanceToEnd.has(neighbor))
 			.sort((left, right) => {
 				const leftDistance = distanceToEnd.get(left)!;
@@ -369,8 +390,22 @@ export function solveWordLadderWithIndex(
 		};
 	}
 
+	const allowProfane = isProfaneWord(start) || isProfaneWord(end);
+	// Weaver commonOnly: restrict intermediates to frequency-ranked
+	// words. Start/end always allowed (the user typed them, and HONED
+	// itself ranks low). No common path -> full dictionary fallback.
+	let searchIndex = index;
+	if (options.commonOnly && index.ranks && index.ranks.size > 0) {
+		const commonWords = [...index.wordSet].filter(
+			(word) => word === start || word === end || index.ranks!.has(word)
+		);
+		const commonIndex = buildWordLadderIndex(commonWords, index.ranks);
+		if (findAllShortestPaths(commonIndex, start, end, 1, allowProfane)) {
+			searchIndex = commonIndex;
+		}
+	}
 	const internalCollectionLimit = mode === 'short' ? maxSolutions : getInternalCollectionLimit(maxSolutions);
-	const shortest = findAllShortestPaths(index, start, end, internalCollectionLimit);
+	const shortest = findAllShortestPaths(searchIndex, start, end, internalCollectionLimit, allowProfane);
 	if (!shortest) {
 		return {
 			solutions: [],
@@ -383,7 +418,7 @@ export function solveWordLadderWithIndex(
 
 	const shortestLength = shortest.distance + 1;
 	if (mode === 'short') {
-		const limitedSolutions = sortByObscurity(index, shortest.solutions).slice(0, maxSolutions);
+		const limitedSolutions = sortByObscurity(searchIndex, shortest.solutions).slice(0, maxSolutions);
 		const stepCounts = Array.from(
 			new Set(limitedSolutions.map((solution) => solution.length - 1))
 		).sort((left, right) => left - right);
@@ -398,26 +433,27 @@ export function solveWordLadderWithIndex(
 	}
 
 	const stepBuckets = new Map<number, string[][]>();
-	stepBuckets.set(shortest.distance, sortByObscurity(index, shortest.solutions));
+	stepBuckets.set(shortest.distance, sortByObscurity(searchIndex, shortest.solutions));
 
 	const solutionKeys = new Set(shortest.solutions.map((solution) => solution.join(',')));
-	const distanceToEnd = buildDistanceMapToEnd(index, end);
+	const distanceToEnd = buildDistanceMapToEnd(searchIndex, end, allowProfane);
 	const maxSteps = getModeMaxSteps(mode, shortest.distance, index.wordLength, maxSolutions);
 	let reachedInternalLimit = shortest.solutions.length >= internalCollectionLimit;
 
 	for (let targetSteps = shortest.distance + 1; targetSteps <= maxSteps; targetSteps += 1) {
 		const extraSolutions = collectPathsOfExactStepCount(
-			index,
+			searchIndex,
 			start,
 			end,
 			targetSteps,
 			distanceToEnd,
 			internalCollectionLimit,
-			solutionKeys
+			solutionKeys,
+			allowProfane
 		);
 
 		if (extraSolutions.length > 0) {
-			stepBuckets.set(targetSteps, sortByObscurity(index, extraSolutions));
+			stepBuckets.set(targetSteps, sortByObscurity(searchIndex, extraSolutions));
 		}
 
 		if (extraSolutions.length >= internalCollectionLimit) {

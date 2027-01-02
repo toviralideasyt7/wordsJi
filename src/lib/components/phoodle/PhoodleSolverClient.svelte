@@ -4,6 +4,7 @@
   import {
     filterPhoodleStarters,
     orderPhoodleCandidates,
+    orderPhoodleCandidatesByRank,
     rankPhoodleSuggestions
   } from '$lib/phoodle-ranking';
   // ~2,000 common 5-letter words (12KB) as the plausibility set for
@@ -63,6 +64,9 @@
   // no validity check, so guesses are validated against the site's
   // 5-letter word list before they are added (PH-02).
   let validWords: Set<string> | null = null;
+  // Frequency ranks for candidate ordering (BIZZO junk sinks below
+  // FIZZY); loaded lazily, daily-words set is the fallback.
+  let commonRanks: Map<string, number> | null = null;
   let validWordsPromise: Promise<Set<string> | null> | null = null;
 
   function loadValidWords(): Promise<Set<string> | null> {
@@ -219,7 +223,9 @@
       // The WASM solver returns at most 50 candidates; the UI labels the
       // list as the first N of remaining_count when it is truncated.
       // Common words first — the raw list is alphabetical junk-heavy.
-      possibleAnswers = orderPhoodleCandidates(result.possible_answers || [], COMMON_WORDS);
+      possibleAnswers = commonRanks
+        ? orderPhoodleCandidatesByRank(result.possible_answers || [], commonRanks)
+        : orderPhoodleCandidates(result.possible_answers || [], COMMON_WORDS);
       remainingCount = result.remaining_count;
       solveTimeMs = result.solve_time_ms;
       errorMessage = '';
@@ -252,6 +258,19 @@
         solver = new wasmModule.PhoodleSolver() as WasmSolver;
         starters = filterPhoodleStarters(solver.get_starters(10), COMMON_WORDS);
         void loadValidWords();
+        void fetch('/common-words.txt')
+          .then((r) => (r.ok ? r.text() : ''))
+          .then((text) => {
+            if (!text) return;
+            const ranks = new Map<string, number>();
+            for (const line of text.split('\n')) {
+              const word = line.trim().toUpperCase();
+              if (word && !ranks.has(word)) ranks.set(word, ranks.size);
+            }
+            commonRanks = ranks;
+            if (guesses.length) runSolve();
+          })
+          .catch(() => {});
         isReady = true;
         remainingCount = solver.word_count();
         resetSolver();

@@ -295,3 +295,54 @@ describe('minesweeper MS-PROB-ALL / MS-INCONSISTENT', () => {
 		expect(solveMinesweeperJS(board, 10).inconsistent).toBeFalsy();
 	});
 });
+
+describe('loop-3 board replay fixes', () => {
+	it('word-ladder QUIT->REAL: no profanity rung in any shown ladder (WL-PROFANITY)', () => {
+		const words = JSON.parse(readFileSync('static/4letterwords.json', 'utf8')).words as string[];
+		const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
+		const index = buildWordLadderIndex(words.map((w) => w.toUpperCase()), ranks);
+		const result = solveWordLadderWithIndex(index, 'QUIT', 'REAL', { maxSolutions: 10, mode: 'mixed' });
+		expect(result.solutions.length).toBeGreaterThan(0);
+		expect(result.solutions.flat()).not.toContain('SHIT');
+		// Clean par ladder from the video segment is reachable.
+		expect(result.solutions[0].length).toBeLessThanOrEqual(7);
+	});
+
+	it('weaver HONED->READY: commonOnly ladders use only real ranked words', () => {
+		const words = JSON.parse(readFileSync('static/words.json', 'utf8')).words as string[];
+		const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
+		const lowerRanks = new Map([...ranks].map(([w, r]) => [w.toLowerCase(), r]));
+		const index = buildWordLadderIndex(words.map((w) => w.toLowerCase()), lowerRanks);
+		const junk = solveWordLadderWithIndex(index, 'honed', 'ready', { maxSolutions: 5, mode: 'short' });
+		const clean = solveWordLadderWithIndex(index, 'honed', 'ready', {
+			maxSolutions: 5, mode: 'short', commonOnly: true
+		});
+		expect(clean.solutions.length).toBeGreaterThan(0);
+		for (const path of clean.solutions) {
+			for (const rung of path.slice(1, -1)) {
+				expect(lowerRanks.has(rung), `${rung} must be a ranked real word`).toBe(true);
+			}
+			expect(path).not.toContain('hoaed');
+			expect(path).not.toContain('reard');
+		}
+		// The junk shortest ladder is shorter; the playable one is the
+		// real-word ladder the video won with (12 moves) or better.
+		expect(clean.solutions[0].length - 1).toBeLessThanOrEqual(12);
+		expect(junk.solutions[0].length).toBeLessThan(clean.solutions[0].length);
+	});
+
+	it('boggle WEREN archaic form sinks below common words and is labelled obscure', () => {
+		const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
+		// Jan 2 daily board HNEP/TAEA/WRTB/EWZC; WEREN was #11.
+		const dictionary = ['BENEATH', 'ENTREAT', 'REPEAT', 'REPENT', 'PATENT', 'BERTHA', 'WEREN', 'WERE', 'HERE', 'THERE', 'WHERE', 'ENTER', 'HEART', 'EARTH', 'BREATH', 'WREATH'];
+		const found = solveBoggleWithDictionary('HNEPTAEAWRTBEWZC', 4, dictionary, ranks);
+		const weren = found.find((w) => w.word === 'WEREN');
+		if (weren) {
+			expect(weren.common).toBe(false);
+			const commonFivePlus = found.filter((w) => w.common && w.word.length >= 5);
+			for (const word of commonFivePlus) {
+				expect(found.indexOf(word)).toBeLessThan(found.indexOf(weren));
+			}
+		}
+	});
+});

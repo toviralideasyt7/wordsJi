@@ -138,6 +138,9 @@
     resultPaths = solveWordLadderWithIndex(ladderIndex, s, e, {
       maxSolutions: MAX_PATHS_TO_SHOW,
       mode: 'short',
+      // Real words only: shortest junk-dictionary ladders are rejected
+      // rung by rung by Weaver (HOAED/REARD, 2027-01-02).
+      commonOnly: true,
     }).solutions;
   }
 

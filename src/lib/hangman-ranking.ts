@@ -76,18 +76,8 @@ export function rankHangmanLetters(
 	return scores.sort((a, b) => b.score - a.score || a.letter.localeCompare(b.letter));
 }
 
-/** Profanity kept out of displayed top answers (H-PROFANITY). */
-const PROFANITY = new Set([
-	'fuck', 'fucks', 'fucked', 'fucker', 'fucking', 'shit', 'shits', 'shitty',
-	'bitch', 'bitches', 'cunt', 'cunts', 'nigger', 'niggers', 'nigga', 'niggas',
-	'faggot', 'faggots', 'whore', 'whores', 'slut', 'sluts', 'bastard', 'bastards',
-	'dick', 'dicks', 'pussy', 'cock', 'cocks', 'asshole', 'assholes', 'motherfucker',
-	'motherfuckers', 'wanker', 'wankers', 'bollocks', 'prick', 'pricks', 'twat', 'twats'
-]);
-
-export function isProfaneWord(word: string): boolean {
-	return PROFANITY.has(word.toLowerCase());
-}
+export { isProfaneWord } from './profanity';
+import { isProfaneWord } from './profanity';
 
 export function filterProfanity<T extends { word: string }>(entries: T[]): T[] {
 	const kept = entries.filter((entry) => !isProfaneWord(entry.word));

@@ -19,6 +19,7 @@ import { parseWafflePaste } from './waffle-solver/paste';
 import {
 	filterPhoodleStarters,
 	orderPhoodleCandidates,
+	orderPhoodleCandidatesByRank,
 	phoodleFreqPenalty,
 	rankPhoodleSuggestions
 } from './phoodle-ranking';
@@ -487,5 +488,21 @@ describe('phoodle junk re-ranking (PH-JUNK)', () => {
 		expect(
 			filterPhoodleStarters(['salet', 'crane', 'trace', 'slate', 'prate', 'carle'], common)
 		).toEqual(['crane', 'trace', 'slate']);
+	});
+});
+
+describe('loop-3 phoodle candidate prune (PH-JUNK residual)', () => {
+	it('BIZZO sinks below FIZZY/DIZZY by frequency rank', async () => {
+		const { readFileSync } = await import('node:fs');
+		const ranks = new Map<string, number>();
+		for (const line of readFileSync('static/common-words.txt', 'utf8').split('\n')) {
+			const word = line.trim().toUpperCase();
+			if (word && !ranks.has(word)) ranks.set(word, ranks.size);
+		}
+		// Jan 2 candidates after PIZZA .GGG. / DIZZY .GGGG.
+		const ordered = orderPhoodleCandidatesByRank(['bizzo', 'fizzy', 'dizzy', 'tizzy'], ranks);
+		expect(ordered[0]).toBe('dizzy');
+		expect(ordered.indexOf('fizzy')).toBeLessThan(ordered.indexOf('bizzo'));
+		expect(ordered[ordered.length - 1]).toBe('bizzo');
 	});
 });
