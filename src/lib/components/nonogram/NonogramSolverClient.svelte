@@ -58,6 +58,7 @@
   let speedMs = $state(500);
   let solveTimeMs = $state<number | null>(null);
   let stepsTruncated = $state(false);
+  let multipleSolutions = $state<boolean | undefined>(undefined);
   // Prefilled clues are a labelled sample, not the user's puzzle.
   let sampleLabel = $state<string | null>(SAMPLE_NAMES[0]);
 
@@ -78,24 +79,28 @@
     return numbers;
   }
 
+  // NG-ENTRY-HANG: parse each clue line exactly once per keystroke and run
+  // only the cheap shape/fit validation here. No solving or arrangement
+  // enumeration ever happens on the entry path; the grid preview keys clue
+  // chips by index (duplicate clue values like "2 2 2" previously crashed
+  // the keyed each block and blanked the page while typing).
   const parsed = $derived.by(() => {
-    const rowClues: Clues = [];
-    const colClues: Clues = [];
-    const rowErrors = rowTexts.map((t) => parseLine(t) === null);
-    const colErrors = colTexts.map((t) => parseLine(t) === null);
+    const rowParsed = rowTexts.map(parseLine);
+    const colParsed = colTexts.map(parseLine);
+    const rowErrors = rowParsed.map((line) => line === null);
+    const colErrors = colParsed.map((line) => line === null);
+    const rowClues = rowParsed.map((line) => line ?? [0]);
+    const colClues = colParsed.map((line) => line ?? [0]);
 
     if (rowErrors.some(Boolean) || colErrors.some(Boolean)) {
-      return { ok: false as const, rowErrors, colErrors, error: 'Some clue fields contain invalid numbers. Use whole numbers separated by spaces.' };
+      return { ok: false as const, rowErrors, colErrors, rowClues, colClues, error: 'Some clue fields contain invalid numbers. Use whole numbers separated by spaces.' };
     }
-    for (const t of rowTexts) rowClues.push(parseLine(t) as number[]);
-    for (const t of colTexts) colClues.push(parseLine(t) as number[]);
-
     const puzzle: NonogramPuzzle = { rows, cols, rowClues, colClues };
     const validationError = validatePuzzle(puzzle);
     if (validationError) {
-      return { ok: false as const, rowErrors, colErrors, error: validationError };
+      return { ok: false as const, rowErrors, colErrors, rowClues, colClues, error: validationError };
     }
-    return { ok: true as const, rowErrors, colErrors, puzzle };
+    return { ok: true as const, rowErrors, colErrors, rowClues, colClues, puzzle };
   });
 
   const canSolve = $derived(parsed.ok && !solving);
@@ -106,8 +111,8 @@
       : (solution ?? createEmptyGrid(rows, cols))
   );
 
-  const displayRowClues = $derived(parsed.ok ? parsed.puzzle.rowClues : rowTexts.map((t) => parseLine(t) ?? [0]));
-  const displayColClues = $derived(parsed.ok ? parsed.puzzle.colClues : colTexts.map((t) => parseLine(t) ?? [0]));
+  const displayRowClues = $derived(parsed.rowClues);
+  const displayColClues = $derived(parsed.colClues);
 
   const changedCells = $derived.by(() => {
     const set = new Set<string>();
@@ -125,6 +130,7 @@
     autoplay = false;
     solveTimeMs = null;
     stepsTruncated = false;
+    multipleSolutions = undefined;
     error = null;
   }
 
@@ -173,6 +179,7 @@
       solution = response.solution;
       steps = response.steps;
       stepsTruncated = response.stepsTruncated ?? false;
+      multipleSolutions = response.multipleSolutions;
       solveTimeMs = response.solveTimeMs;
       error = response.error ?? null;
       solving = false;
@@ -297,6 +304,13 @@
         >
           Cancel solving
         </button>
+      {/if}
+      {#if multipleSolutions}
+        <p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+          Heads up: these clues have <strong>more than one valid solution</strong>, so the picture below is
+          just one of them. A well-posed nonogram has exactly one — double-check the clues if your
+          puzzle is meant to be unique.
+        </p>
       {/if}
       {#if solveTimeMs !== null && !error}
         <p class="mt-3 text-sm text-slate-500">

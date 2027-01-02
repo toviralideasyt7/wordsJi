@@ -46,7 +46,19 @@
         aria-label="Decrease {s.label}"
         class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-lg font-bold text-slate-700 hover:bg-slate-200 disabled:opacity-40"
       >−</button>
-      <span class="w-8 text-center font-mono text-base font-bold text-slate-800">{s.value}</span>
+      <input
+        type="number"
+        min={s.min}
+        max={s.max}
+        value={s.value}
+        disabled={solving}
+        aria-label="{s.label} count"
+        onchange={(e) => {
+          const n = Number((e.currentTarget as HTMLInputElement).value);
+          if (Number.isInteger(n)) s.onChange(Math.min(s.max, Math.max(s.min, n)));
+        }}
+        class="w-14 rounded-lg border border-slate-200 px-1 py-1 text-center font-mono text-base font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-200"
+      />
       <button
         type="button"
         onclick={() => s.onChange(Math.min(s.max, s.value + 1))}

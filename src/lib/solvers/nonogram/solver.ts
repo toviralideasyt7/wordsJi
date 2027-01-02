@@ -161,6 +161,99 @@ export function findDeterminedCells(
   return determined;
 }
 
+
+/**
+ * DP line solver (NG-DAILY-CAP / speed): decides, for every cell, whether it
+ * can be FILLED and/or BLANK in some completion of the line, in
+ * O(length x clues x run) instead of enumerating arrangements (which is
+ * exponential for sparse 25-30 cell lines and needed a budget bail-out).
+ * Returns determined cells, or null when the line has no completion.
+ */
+export function solveLineDP(
+  clues: number[],
+  currentLine: CellState[]
+): { index: number; value: CellState }[] | null {
+  const blocks = clues.length === 1 && clues[0] === 0 ? [] : clues;
+  const n = currentLine.length;
+  // State before consuming cell i: (k, run) where k = current block index,
+  // run = cells of block k already placed (0 = between blocks, next filled
+  // cell starts block k; run === blocks[k] = block finished, next cell must
+  // be blank unless k is the last block and the line ends).
+  type State = number;
+  const key = (k: number, run: number): State => k * 64 + run;
+  const decode = (state: State): [number, number] => [Math.floor(state / 64), state % 64];
+  const transitions = (k: number, run: number): Array<{ value: CellState; k: number; run: number }> => {
+    const out: Array<{ value: CellState; k: number; run: number }> = [];
+    if (run === 0) {
+      // Blank between blocks.
+      out.push({ value: BLANK, k, run: 0 });
+      // Start block k.
+      if (k < blocks.length) out.push({ value: FILLED, k, run: 1 });
+    } else if (run < blocks[k]) {
+      out.push({ value: FILLED, k, run: run + 1 });
+    } else {
+      // Block k complete: mandatory blank separator (or trailing blanks).
+      out.push({ value: BLANK, k: k + 1, run: 0 });
+    }
+    return out;
+  };
+  const isAccepting = (k: number, run: number): boolean =>
+    (k === blocks.length && run === 0) ||
+    (k === blocks.length - 1 && run === blocks[k]) ||
+    (blocks.length === 0 && k === 0 && run === 0);
+
+  // Forward reachable states per position.
+  const forward: Array<Set<State>> = [new Set([key(0, 0)])];
+  for (let i = 0; i < n; i++) {
+    const next = new Set<State>();
+    for (const state of forward[i]) {
+      const [k, run] = decode(state);
+      for (const t of transitions(k, run)) {
+        if (currentLine[i] === UNKNOWN || currentLine[i] === t.value) next.add(key(t.k, t.run));
+      }
+    }
+    forward.push(next);
+  }
+  if (![...forward[n]].some((state) => { const [k, run] = decode(state); return isAccepting(k, run); })) {
+    return null;
+  }
+  // Backward: states at position i that can still reach an accepting end.
+  const backward: Array<Set<State>> = Array.from({ length: n + 1 }, () => new Set<State>());
+  for (const state of forward[n]) {
+    const [k, run] = decode(state);
+    if (isAccepting(k, run)) backward[n].add(state);
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    for (const state of forward[i]) {
+      const [k, run] = decode(state);
+      for (const t of transitions(k, run)) {
+        if ((currentLine[i] === UNKNOWN || currentLine[i] === t.value) && backward[i + 1].has(key(t.k, t.run))) {
+          backward[i].add(state);
+          break;
+        }
+      }
+    }
+  }
+  const determined: { index: number; value: CellState }[] = [];
+  for (let i = 0; i < n; i++) {
+    if (currentLine[i] !== UNKNOWN) continue;
+    let canFill = false;
+    let canBlank = false;
+    for (const state of backward[i]) {
+      const [k, run] = decode(state);
+      for (const t of transitions(k, run)) {
+        if (!backward[i + 1].has(key(t.k, t.run))) continue;
+        if (t.value === FILLED) canFill = true;
+        else canBlank = true;
+      }
+    }
+    if (canFill && !canBlank) determined.push({ index: i, value: FILLED });
+    else if (canBlank && !canFill) determined.push({ index: i, value: BLANK });
+    else if (!canFill && !canBlank) return null;
+  }
+  return determined;
+}
+
 /**
  * Solve a single line and return determined cells
  */
@@ -168,16 +261,9 @@ export function solveLine(
   clues: number[],
   currentLine: CellState[]
 ): { index: number; value: CellState }[] {
-  const length = currentLine.length;
-  
-  // Generate all possible arrangements
-  const allArrangements = generateLineArrangements(clues, length);
-  
-  // Filter by current known state
-  const validArrangements = filterValidArrangements(allArrangements, currentLine);
-  
-  // Find cells that are determined
-  return findDeterminedCells(validArrangements, length, currentLine);
+  // DP instead of arrangement enumeration: same determined cells, but
+  // polynomial, so 25x30 daily grids stay fast (NG-DAILY-CAP).
+  return solveLineDP(clues, currentLine) ?? [];
 }
 
 /**
@@ -211,22 +297,13 @@ export function hasContradiction(
 ): boolean {
   const rows = grid.length;
   const cols = grid[0].length;
-
-  // Check rows
   for (let r = 0; r < rows; r++) {
-    const arrangements = generateLineArrangements(rowClues[r], cols);
-    const valid = filterValidArrangements(arrangements, grid[r]);
-    if (valid.length === 0) return true;
+    if (solveLineDP(rowClues[r], grid[r]) === null) return true;
   }
-
-  // Check columns
   for (let c = 0; c < cols; c++) {
     const colLine = grid.map(row => row[c]);
-    const arrangements = generateLineArrangements(colClues[c], rows);
-    const valid = filterValidArrangements(arrangements, colLine);
-    if (valid.length === 0) return true;
+    if (solveLineDP(colClues[c], colLine) === null) return true;
   }
-
   return false;
 }
 
@@ -241,73 +318,53 @@ export function propagate(
 ): { grid: Grid; progress: boolean } {
   const rows = grid.length;
   const cols = grid[0].length;
-  let currentGrid = copyGrid(grid);
-  let madeProgress = true;
+  const currentGrid = copyGrid(grid);
   let totalProgress = false;
-
-  while (madeProgress) {
-    madeProgress = false;
-
-    // Process rows
-    for (let r = 0; r < rows; r++) {
+  // Worklist: only re-solve lines touched by a change (25x30 daily grids
+  // made the old full-rescan loop the dominant cost).
+  const rowQueue = new Set<number>(Array.from({ length: rows }, (_, r) => r));
+  const colQueue = new Set<number>(Array.from({ length: cols }, (_, c) => c));
+  while (rowQueue.size > 0 || colQueue.size > 0) {
+    for (const r of [...rowQueue]) {
+      rowQueue.delete(r);
       const determined = solveLine(rowClues[r], currentGrid[r]);
-      
       if (determined.length > 0) {
-        madeProgress = true;
         totalProgress = true;
-        
-        const cells = determined.map(d => ({
-          row: r,
-          col: d.index,
-          value: d.value
-        }));
-
         for (const d of determined) {
           currentGrid[r][d.index] = d.value;
+          colQueue.add(d.index);
         }
-
         if (onStep) {
           onStep({
             type: 'line',
             description: `Row ${r + 1}: Determined ${determined.length} cell(s)`,
-            cells,
+            cells: determined.map(d => ({ row: r, col: d.index, value: d.value })),
             gridSnapshot: copyGrid(currentGrid)
           });
         }
       }
     }
-
-    // Process columns
-    for (let c = 0; c < cols; c++) {
+    for (const c of [...colQueue]) {
+      colQueue.delete(c);
       const colLine = currentGrid.map(row => row[c]);
       const determined = solveLine(colClues[c], colLine);
-      
       if (determined.length > 0) {
-        madeProgress = true;
         totalProgress = true;
-        
-        const cells = determined.map(d => ({
-          row: d.index,
-          col: c,
-          value: d.value
-        }));
-
         for (const d of determined) {
           currentGrid[d.index][c] = d.value;
+          rowQueue.add(d.index);
         }
-
         if (onStep) {
           onStep({
             type: 'line',
             description: `Column ${c + 1}: Determined ${determined.length} cell(s)`,
-            cells,
+            cells: determined.map(d => ({ row: d.index, col: c, value: d.value })),
             gridSnapshot: copyGrid(currentGrid)
           });
         }
       }
     }
   }
-
   return { grid: currentGrid, progress: totalProgress };
 }
 
@@ -319,36 +376,22 @@ export function findBestGuessCell(
   rowClues: Clues,
   colClues: Clues
 ): { row: number; col: number } | null {
+  void rowClues; void colClues;
   const rows = grid.length;
   const cols = grid[0].length;
-  
+  const rowUnknown = grid.map(row => row.filter(cell => cell === UNKNOWN).length);
+  const colUnknown = Array.from({ length: cols }, (_, c) =>
+    grid.reduce((sum, row) => sum + (row[c] === UNKNOWN ? 1 : 0), 0));
   let bestCell: { row: number; col: number } | null = null;
   let minOptions = Infinity;
-
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       if (grid[r][c] === UNKNOWN) {
-        // Count valid arrangements for this cell's row and column
-        const rowArrangements = filterValidArrangements(
-          generateLineArrangements(rowClues[r], cols),
-          grid[r]
-        );
-        const colLine = grid.map(row => row[c]);
-        const colArrangements = filterValidArrangements(
-          generateLineArrangements(colClues[c], rows),
-          colLine
-        );
-        
-        const options = Math.max(1, Math.min(rowArrangements.length, colArrangements.length));
-        
-        if (options < minOptions) {
-          minOptions = options;
-          bestCell = { row: r, col: c };
-        }
+        const options = rowUnknown[r] + colUnknown[c];
+        if (options < minOptions) { minOptions = options; bestCell = { row: r, col: c }; }
       }
     }
   }
-
   return bestCell;
 }
 
@@ -581,13 +624,13 @@ function cluesMatch(a: number[], b: number[]): boolean {
  * The original solver above is reproduced verbatim from
  * sujitbhai7710/nonogram-solver, with four marked call sites inside
  * generateLineArrangements (memo lookup/store + budget counting). This section
- * adds the safety rails: a 20×20 grid cap, a per-line arrangement budget with
+ * adds the safety rails: a 30x30 grid cap, a per-line arrangement budget with
  * a graceful "too complex" error instead of a frozen tab, a bounded memo
  * cache, and a hardened entry point that clears per-solve state.
  * ════════════════════════════════════════════════════════════════════════════ */
 
-/** Largest grid dimension the solver will accept (20×20 = 400 cells). */
-export const MAX_GRID_DIMENSION = 20;
+/** Largest grid dimension the solver will accept (30x30 = 900 cells; daily puzzles run ~25x30). */
+export const MAX_GRID_DIMENSION = 30;
 
 /** Default per-line arrangement budget before the solver gives up gracefully. */
 export const DEFAULT_LINE_ARRANGEMENT_BUDGET = 250_000;
@@ -712,6 +755,45 @@ export function validatePuzzle(puzzle: NonogramPuzzle): string | null {
   return null;
 }
 
+
+/**
+ * Count solutions up to `limit` (NG-AMBIG): propagate, branch on the first
+ * unknown cell. Bounded by node budget + deadline so a hard 30x30 puzzle
+ * returns `exhausted: true` instead of hanging the worker; the caller then
+ * simply does not claim uniqueness either way.
+ */
+export function countSolutionsCapped(
+  puzzle: NonogramPuzzle,
+  limit = 2,
+  options: { maxNodes?: number; deadlineMs?: number } = {}
+): { count: number; exhausted: boolean } {
+  const maxNodes = options.maxNodes ?? 4000;
+  const deadline = Date.now() + (options.deadlineMs ?? 5000);
+  let count = 0;
+  let nodes = 0;
+  let exhausted = false;
+  const search = (grid: Grid): void => {
+    if (count >= limit || exhausted) return;
+    if (++nodes > maxNodes || Date.now() > deadline) { exhausted = true; return; }
+    const { grid: propagated } = propagate(grid, puzzle.rowClues, puzzle.colClues);
+    if (hasContradiction(propagated, puzzle.rowClues, puzzle.colClues)) return;
+    if (isGridSolved(propagated)) {
+      if (validateSolution(propagated, puzzle.rowClues, puzzle.colClues)) count += 1;
+      return;
+    }
+    const cell = findBestGuessCell(propagated, puzzle.rowClues, puzzle.colClues);
+    if (!cell) return;
+    for (const value of [FILLED, BLANK] as CellState[]) {
+      const next = copyGrid(propagated);
+      next[cell.row][cell.col] = value;
+      search(next);
+      if (count >= limit || exhausted) return;
+    }
+  };
+  search(createEmptyGrid(puzzle.rows, puzzle.cols));
+  return { count, exhausted };
+}
+
 // ── Hardened entry point ─────────────────────────────────────────────────────
 
 export interface HardenedSolveOptions {
@@ -728,6 +810,8 @@ export interface HardenedSolveResult extends SolveResult {
   stepsTruncated?: boolean;
   /** Wall-clock solve time in milliseconds. */
   solveTimeMs?: number;
+  /** True when at least two different solutions fit the clues (NG-AMBIG). */
+  multipleSolutions?: boolean;
 }
 
 /**
@@ -781,7 +865,15 @@ export function solveNonogramHardened(
       stepsTruncated = true;
     }
 
-    return { ...result, steps, stepsTruncated, solveTimeMs };
+    // NG-AMBIG: warn when the clues admit more than one picture. Bounded
+    // count; if the budget runs out we claim nothing either way.
+    let multipleSolutions: boolean | undefined;
+    if (result.solved && result.solution) {
+      const counted = countSolutionsCapped(puzzle, 2, { deadlineMs: 4000 });
+      if (counted.count >= 2) multipleSolutions = true;
+      else if (!counted.exhausted && counted.count === 1) multipleSolutions = false;
+    }
+    return { ...result, steps, stepsTruncated, solveTimeMs, multipleSolutions };
   } catch (error) {
     if (error instanceof LineBudgetExceededError) {
       return {

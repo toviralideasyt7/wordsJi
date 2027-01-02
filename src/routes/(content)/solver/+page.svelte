@@ -64,7 +64,7 @@
     { name: 'Batter Up Solver', href: '/batterup-solver', description: 'Six-column entropy solver for the daily MLB player guessing game.', color: 'bg-blue-600', icon: 'Bu', isPopular: true },
     { name: 'Marveldle Solver', href: '/marveldle-solver', description: 'Constraint solver for Marveldle Comics and MCU modes with full character data.', color: 'bg-red-600', icon: 'Mv', isPopular: true },
     { name: 'Terminus Solver', href: '/terminus-solver', description: 'Calculate the Terminus code from the three whiteboard symbols in BO6 Zombies.', color: 'bg-amber-600', icon: 'Tm' },
-    { name: 'Nonogram Solver', href: '/nonogram-solver', description: 'Solve Picross puzzles up to 20x20 with constraint propagation, right in your browser.', color: 'bg-slate-600', icon: 'Ng' },
+    { name: 'Nonogram Solver', href: '/nonogram-solver', description: 'Solve Picross puzzles up to 30x30 with constraint propagation, right in your browser.', color: 'bg-slate-600', icon: 'Ng' },
   ];
 
   const solverGroups: { title: string; blurb: string; hrefs: string[] }[] = [

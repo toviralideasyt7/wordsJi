@@ -32,6 +32,7 @@ export interface NonogramWorkerResponse {
   steps: SolveStep[];
   stepsTruncated?: boolean;
   solveTimeMs: number;
+  multipleSolutions?: boolean;
 }
 
 self.onmessage = (event: MessageEvent<NonogramWorkerRequest>) => {
@@ -53,6 +54,7 @@ self.onmessage = (event: MessageEvent<NonogramWorkerRequest>) => {
       (result.solved && !valid ? 'The solver produced a grid that does not match the clues.' : undefined),
     steps: result.steps,
     stepsTruncated: result.stepsTruncated,
+    multipleSolutions: result.multipleSolutions,
     solveTimeMs: result.solveTimeMs ?? 0
   };
 

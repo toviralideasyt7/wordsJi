@@ -12,10 +12,10 @@ const NONOGRAM_SOLVER_ARTICLE: StaticArticleContent = {
   key: 'nonogram-solver',
   eyebrow: 'Picross · Griddlers · Hanjie Solver',
   intro:
-    'This nonogram solver takes your row and column clues and fills in the picture for you, cell by cell. Type the numbers from your puzzle into the clue fields, hit solve, and watch the grid resolve. It handles Picross, Griddlers and Hanjie puzzles up to 20 by 20, and the solving log shows every deduction it made along the way.',
+    'This nonogram solver takes your row and column clues and fills in the picture for you, cell by cell. Type the numbers from your puzzle into the clue fields, hit solve, and watch the grid resolve. It handles Picross, Griddlers and Hanjie puzzles up to 30 by 30, and the solving log shows every deduction it made along the way.',
   keyTakeaways: [
     'Enter row and column clues as space-separated numbers; 0 marks an empty line.',
-    'Grids up to 20 by 20 solve in the background without freezing the page.',
+    'Grids up to 30 by 30 solve in the background without freezing the page.',
     'The solving log replays every deduction, guess and backtrack step by step.'
   ],
   sections: [
@@ -37,7 +37,7 @@ const NONOGRAM_SOLVER_ARTICLE: StaticArticleContent = {
       heading: 'Getting clean results from your clues',
       paragraphs: [
         'The solver is only as good as the clues you type. Double-check any line it flags as impossible: a common slip is miscounting a run or forgetting that separate numbers need at least one blank cell between them.',
-        'Very sparse clues on a large grid give the solver too many arrangements to enumerate, so the page caps grids at 20 by 20 and declines puzzles it cannot enumerate in reasonable time. If you see the "too complex" message, try a smaller version of the puzzle first.'
+        'Daily puzzles around 25 by 30 fit: grids cap at 30 by 30, line solving uses dynamic programming instead of enumerating arrangements, and solving runs in a background worker with a 30-second stop, so a pathological puzzle gets a plain-language message instead of freezing your tab.'
       ],
       callout: {
         title: 'Tip for paper puzzles',
@@ -59,7 +59,7 @@ const NONOGRAM_SOLVER_ARTICLE: StaticArticleContent = {
     {
       question: 'What size puzzles can the solver handle?',
       answer:
-        'Grids up to 20 by 20. Larger or very loosely-clued puzzles make the line-by-line enumeration explode, so the solver refuses those with a plain-language message instead of freezing your tab.'
+        'Grids up to 30 by 30, solved in a background worker. If a puzzle is too hard to finish in 30 seconds, solving stops with a plain-language message instead of freezing your tab, and puzzles with more than one valid picture are flagged.'
     },
     {
       question: 'Does the solver show how it reached the answer?',

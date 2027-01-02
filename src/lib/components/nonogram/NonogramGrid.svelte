@@ -41,7 +41,7 @@
         <div
           class="flex flex-col items-center justify-end border-b-2 px-0.5 pb-1 font-mono text-[10px] leading-tight text-slate-600 sm:text-xs {c > 0 && c % 5 === 0 ? 'border-l-2 border-l-slate-400' : 'border-l border-l-slate-200'}"
         >
-          {#each clues as clue (clue)}
+          {#each clues as clue, clueIndex (clueIndex)}
             <span class={clue === 0 ? 'text-slate-300' : ''}>{clue}</span>
           {/each}
         </div>

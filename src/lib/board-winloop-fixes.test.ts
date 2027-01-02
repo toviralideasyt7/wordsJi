@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'vitest';
+import {
+	BLANK,
+	FILLED,
+	MAX_GRID_DIMENSION,
+	UNKNOWN,
+	computeLineClues,
+	countSolutionsCapped,
+	generateLineArrangements,
+	solveLineDP,
+	solveNonogramHardened,
+	validatePuzzle,
+	validateSolution,
+	type CellState,
+	type Grid,
+	type NonogramPuzzle
+} from '$lib/solvers/nonogram/solver';
+
+describe('nonogram NG-ENTRY-HANG / NG-DAILY-CAP / NG-AMBIG', () => {
+	it('cap is 30 so a 25x30 daily fits, 31 is refused', () => {
+		expect(MAX_GRID_DIMENSION).toBe(30);
+		const daily: NonogramPuzzle = {
+			rows: 25,
+			cols: 30,
+			rowClues: Array.from({ length: 25 }, () => [0]),
+			colClues: Array.from({ length: 30 }, () => [0])
+		};
+		expect(validatePuzzle(daily)).toBeNull();
+		expect(validatePuzzle({ ...daily, rows: 31, rowClues: Array.from({ length: 31 }, () => [0]) })).toMatch(/30/);
+	});
+
+	it('DP line solver matches arrangement enumeration on random lines', () => {
+		let seed = 42;
+		const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+		for (let trial = 0; trial < 300; trial++) {
+			const length = 5 + Math.floor(rand() * 10);
+			const picture: CellState[] = Array.from({ length }, () => (rand() < 0.45 ? FILLED : BLANK));
+			const clues = computeLineClues(picture);
+			const partial = picture.map((cell) => (rand() < 0.5 ? UNKNOWN : cell)) as CellState[];
+			const dp = solveLineDP(clues, partial);
+			const arrangements = generateLineArrangements(clues, length).filter((a) =>
+				a.every((v, i) => partial[i] === UNKNOWN || partial[i] === v)
+			);
+			if (arrangements.length === 0) {
+				expect(dp).toBeNull();
+				continue;
+			}
+			const expected = partial
+				.map((cell, i) => ({ cell, i }))
+				.filter(({ cell, i }) => cell === UNKNOWN && arrangements.every((a) => a[i] === arrangements[0][i]))
+				.map(({ i }) => ({ index: i, value: arrangements[0][i] }));
+			expect(dp).toEqual(expected);
+		}
+	});
+
+	it('sparse 30-cell line solves by DP instantly (enumeration would explode)', () => {
+		const line = Array(30).fill(UNKNOWN) as CellState[];
+		const started = performance.now();
+		const determined = solveLineDP([1, 1, 1, 1, 1, 1], line);
+		expect(performance.now() - started).toBeLessThan(50);
+		expect(determined).toEqual([]);
+		expect(solveLineDP([30], line)).toHaveLength(30);
+		expect(solveLineDP([2, 2, 2], Array(10).fill(UNKNOWN) as CellState[])).not.toBeNull();
+	});
+
+	it('solves a real-shaped 25x30 puzzle and validates against its clues', () => {
+		const rows = 25;
+		const cols = 30;
+		const picture: Grid = Array.from({ length: rows }, (_, r) =>
+			Array.from({ length: cols }, (_, c) =>
+				r === 0 || c === 0 || r === rows - 1 || c === cols - 1 || r === c || (r > 5 && r < 12 && c > 18 && c < 26)
+					? FILLED
+					: BLANK
+			)
+		);
+		const puzzle: NonogramPuzzle = {
+			rows,
+			cols,
+			rowClues: picture.map(computeLineClues),
+			colClues: Array.from({ length: cols }, (_, c) => computeLineClues(picture.map((row) => row[c])))
+		};
+		const started = performance.now();
+		const result = solveNonogramHardened(puzzle);
+		const ms = performance.now() - started;
+		expect(result.solved).toBe(true);
+		expect(result.solution && validateSolution(result.solution, puzzle.rowClues, puzzle.colClues)).toBe(true);
+		expect(ms).toBeLessThan(10000);
+	});
+
+	it('flags the ambiguous 5x5 from the QA report, and unique puzzles as unique', () => {
+		const ambiguous: NonogramPuzzle = {
+			rows: 5,
+			cols: 5,
+			rowClues: [[1], [1], [0], [0], [0]],
+			colClues: [[1], [1], [0], [0], [0]]
+		};
+		expect(countSolutionsCapped(ambiguous, 2).count).toBe(2);
+		expect(solveNonogramHardened(ambiguous).multipleSolutions).toBe(true);
+		const unique: NonogramPuzzle = {
+			rows: 3,
+			cols: 3,
+			rowClues: [[3], [1], [3]],
+			colClues: [[1, 1], [3], [1, 1]]
+		};
+		expect(solveNonogramHardened(unique).multipleSolutions).toBe(false);
+	});
+
+	it('entry parse+validate for 55 clue lines stays far under a frame per keystroke', () => {
+		const rowTexts = Array(25).fill('2 1 5 3');
+		const colTexts = Array(30).fill('2 2 2');
+		const parse = (t: string) => t.trim().split(/[\s,]+/).map(Number);
+		const started = performance.now();
+		for (let k = 0; k < 1000; k++) {
+			const puzzle: NonogramPuzzle = {
+				rows: 25,
+				cols: 30,
+				rowClues: rowTexts.map(parse),
+				colClues: colTexts.map(parse)
+			};
+			validatePuzzle(puzzle);
+		}
+		expect((performance.now() - started) / 1000).toBeLessThan(2);
+	});
+});

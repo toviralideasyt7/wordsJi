@@ -16,12 +16,12 @@
 
   const pageTitle = 'Nonogram Solver - Solve Picross Puzzles Instantly';
   const pageDescription =
-    'Paste your nonogram clues into the grid and watch the solver fill in the picture. Handles Picross, Griddlers and Hanjie puzzles up to 20 by 20, free.';
+    'Paste your nonogram clues into the grid and watch the solver fill in the picture. Handles Picross, Griddlers and Hanjie puzzles up to 30 by 30, free.';
   const pageUrl = 'https://wordauditor.com/nonogram-solver';
 
   const schemas = JSON.stringify([
     generateHowToSchema('How to use the nonogram solver', [
-      { name: 'Set the grid size', text: 'Use the row and column steppers to match your puzzle, up to 20 by 20.' },
+      { name: 'Set the grid size', text: 'Use the row and column steppers to match your puzzle, up to 30 by 30.' },
       { name: 'Enter the clues', text: 'Type each row and column clue as space-separated numbers, using 0 for empty lines. Or load one of the sample puzzles.' },
       { name: 'Solve and replay', text: 'Hit Solve puzzle, then scrub the solving log to step through every deduction, guess and backtrack.' }
     ]),
@@ -69,7 +69,7 @@
       </p>
       <h1 class="mt-4 text-3xl font-black text-slate-900 sm:text-4xl lg:text-5xl">Nonogram Solver</h1>
       <p class="mt-3 max-w-2xl text-lg text-slate-600 leading-relaxed">
-        Enter your Picross clues and get the finished picture in seconds, with a step-by-step replay of every deduction. Free, up to 20 by 20.
+        Enter your Picross clues and get the finished picture in seconds, with a step-by-step replay of every deduction. Free, up to 30 by 30.
       </p>
     </div>
   </section>

@@ -25,12 +25,13 @@
     <legend class="text-sm font-bold uppercase tracking-wider text-slate-500">
       Row clues <span class="font-normal normal-case text-slate-400">({rows} rows)</span>
     </legend>
-    <div class="mt-2 space-y-1.5">
+    <div class="mt-2 max-h-[32rem] space-y-1.5 overflow-y-auto pr-1">
       {#each rowTexts as text, i (i)}
         <div class="flex items-center gap-2">
           <span class="w-6 shrink-0 text-right font-mono text-xs text-slate-400">{i + 1}</span>
           <input
             type="text"
+            inputmode="numeric"
             value={text}
             oninput={(e) => onRowInput(i, (e.currentTarget as HTMLInputElement).value)}
             placeholder="e.g. 3 1 2"
@@ -47,12 +48,13 @@
     <legend class="text-sm font-bold uppercase tracking-wider text-slate-500">
       Column clues <span class="font-normal normal-case text-slate-400">({cols} columns)</span>
     </legend>
-    <div class="mt-2 space-y-1.5">
+    <div class="mt-2 max-h-[32rem] space-y-1.5 overflow-y-auto pr-1">
       {#each colTexts as text, i (i)}
         <div class="flex items-center gap-2">
           <span class="w-6 shrink-0 text-right font-mono text-xs text-slate-400">{i + 1}</span>
           <input
             type="text"
+            inputmode="numeric"
             value={text}
             oninput={(e) => onColInput(i, (e.currentTarget as HTMLInputElement).value)}
             placeholder="e.g. 3 1 2"
