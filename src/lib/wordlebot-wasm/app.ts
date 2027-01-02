@@ -8,7 +8,7 @@ import { getCanucklePagePath, getWordlebotSolverPath } from './routes';
 import {
         fallbackSuggestions,
         isAllowedGuess,
-        normalizeSuggestions,
+        orderSuggestionsForDisplay,
         shouldUseWasmFallback,
         solveInTypeScript,
         zeroCandidateMessage
@@ -735,6 +735,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
 
                 try {
                         let response: SolverResponse;
+                        let engine: 'typescript' | 'wasm' = 'typescript';
                         try {
                                 // TypeScript engine first: the WASM xordle filter
                                 // returns zero candidates for every state, and its
@@ -770,6 +771,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                 const key = state.game === 'canuckle' ? 'canuckle' : `len${state.wordLength}`;
                                 const solve = await getSolveFunction(key);
                                 const fallbackStarted = performance.now();
+                                engine = 'wasm';
                                 response = solve({
                                         game: state.game,
                                         bank: state.bank,
@@ -788,7 +790,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
 
                         if (destroyed || token !== solveToken) return;
 
-                        const normalized = normalizeSuggestions(response.suggestions);
+                        const normalized = orderSuggestionsForDisplay(response.suggestions, engine);
                         const suggestions = fallbackSuggestions({
                                 ...response,
                                 suggestions: normalized.suggestions

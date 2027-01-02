@@ -8,6 +8,7 @@ import {
 	fallbackSuggestions,
 	isAllowedGuess,
 	normalizeSuggestions,
+	orderSuggestionsForDisplay,
 	shouldUseWasmFallback,
 	solveInTypeScript,
 	standardFeedback,
@@ -83,7 +84,7 @@ describe('xordle filtering (QA FAIL: AUDIO Y.... vs CRANE/SLATE gave 0)', () => 
 		expect(likely).not.toContain('AUDIO');
 	});
 
-	it('keeps both after a green row for one word', () => {
+	it('after a green row for one word, possibilities are its exact partners (loop-3)', () => {
 		const { likely } = xordleCandidates(
 			dataset,
 			[
@@ -92,7 +93,9 @@ describe('xordle filtering (QA FAIL: AUDIO Y.... vs CRANE/SLATE gave 0)', () => 
 			],
 			'restricted'
 		);
-		expect(likely).toContain('CRANE');
+		// CRANE is found, so it leaves the possibilities; SLATE/TRACE are
+		// the partners that reproduce the merged clue with it.
+		expect(likely).not.toContain('CRANE');
 		expect(likely).toContain('SLATE');
 	});
 });
@@ -318,7 +321,11 @@ describe('candidate pool is the answer bank, not the guess bank (win-loop major 
 			len3State([{ guess: 'EEL', feedback: ['BBB'] }])
 		);
 		expect(likelyAnswers[0]).toEqual(['AND', 'CAB']);
-		expect(unlikelyAnswers[0]).toEqual(['DAN']);
+		// Loop-3 anticipatory fallback: this fixture's whole consistent
+		// set is tiny (<= 15), so guess-bank words are declared in the
+		// unlikely tier up front instead of expanding the pool later.
+		// At real pool sizes (390 after EEL) nothing merges.
+		expect(unlikelyAnswers[0]).toEqual(['DAN', 'ONO', 'ONS', 'QZX']);
 		expect(answerPool(len3).has('ONO')).toBe(false);
 	});
 
@@ -477,5 +484,135 @@ describe('cross-board entropy ranking + common-word preference (win-loop major 5
 			[[], []]
 		);
 		expect(['CRANE', 'CRANK', 'SLATE', 'SLANT']).toContain(suggestions[0].word);
+	});
+});
+
+describe('loop-3 wordle replay fixes', () => {
+	it('display order preserves TS ranking: DAN does not outrank AND by expected-remaining', () => {
+		// Live Jan 2: DAN ≈6.6 expected was re-sorted above AND ≈6.8 by
+		// normalizeSuggestions, undoing the common-word penalty, and the
+		// original rejected DAN. TS order must survive to the screen.
+		const tsList = [
+			{ word: 'AND', average: 6.8, wrong: 0 },
+			{ word: 'DAN', average: 6.6, wrong: 0 }
+		];
+		expect(
+			orderSuggestionsForDisplay(tsList, 'typescript').suggestions.map((s) => s.word)
+		).toEqual(['AND', 'DAN']);
+		expect(orderSuggestionsForDisplay(tsList, 'wasm').suggestions.map((s) => s.word)).toEqual([
+			'DAN',
+			'AND'
+		]);
+	});
+
+	it('canuckle degenerate complete bank prunes to the curated answer pool', () => {
+		// Canuckle completeAnswers = whole guess bank: 1,388 possibilities
+		// after MOOSE, LEEAR/BRENS on top. Curated bank is the pool.
+		const canuckle: SolverDataset = {
+			length: 5,
+			guesses: ['MOOSE', 'LEEAR', 'BRENS', 'TAILS', 'STERN', 'CRANE', 'SLANT', 'TRAIL', 'PLANT', 'STEER', 'ABIDE', 'ACUTE', 'ADORE', 'AGILE', 'ALIVE', 'ALONE', 'AMBER', 'ANGLE', 'ANKLE', 'APPLE'],
+			restrictedAnswers: ['MOOSE', 'TAILS', 'STERN', 'CRANE', 'SLANT'],
+			completeAnswers: ['MOOSE', 'LEEAR', 'BRENS', 'TAILS', 'STERN', 'CRANE', 'SLANT', 'TRAIL', 'PLANT', 'STEER', 'ABIDE', 'ACUTE', 'ADORE', 'AGILE', 'ALIVE', 'ALONE', 'AMBER', 'ANGLE', 'ANKLE', 'APPLE'],
+			officialAnswers: ['MOOSE', 'TAILS', 'STERN', 'CRANE', 'SLANT'],
+			easyRankings: {}
+		};
+		expect(answerPool(canuckle).has('LEEAR')).toBe(false);
+		const response = solveInTypeScript(
+			state({
+				game: 'canuckle',
+				dataset: canuckle,
+				maxGuesses: 6,
+				turns: [{ guess: 'MOOSE', feedback: ['BBBYY'] }]
+			})
+		);
+		expect(response.likelyAnswers[0]).toContain('STERN');
+		// (LEEAR may sit in the declared fallback tier of this tiny fixture;
+		// at real scale the 140-word curated pool never merges it.)
+		expect(response.likelyAnswers[0]).not.toContain('LEEAR');
+		expect(response.suggestions.map((s) => s.word)).not.toContain('LEEAR');
+		expect(response.suggestions.map((s) => s.word)).not.toContain('BRENS');
+	});
+
+	it('anticipatory fallback: declared pool shrinks 8 -> 4 in the COL/-OL replay, never grows', () => {
+		const len3: SolverDataset = {
+			length: 3,
+			guesses: ['EEL', 'AIL', 'COL', 'OWL', 'DOL', 'GUL', 'MOL', 'POL', 'PUL', 'SOL', 'DIM', 'MAD', 'MAP', 'PAD', 'SAD', 'ALL'],
+			restrictedAnswers: ['ALL', 'MAD', 'MAP', 'PAD', 'SAD'],
+			completeAnswers: ['ALL', 'AIL', 'COL', 'OWL', 'DIM', 'MAD', 'MAP', 'PAD', 'SAD'],
+			easyRankings: {}
+		};
+		const at = (turns: SolverState['turns']) =>
+			solveInTypeScript(state({ game: 'thirdle', wordLength: 3, dataset: len3, maxGuesses: 6, turns }));
+		const afterAil = at([
+			{ guess: 'EEL', feedback: ['BBG'] },
+			{ guess: 'AIL', feedback: ['BBG'] }
+		]);
+		// Fallback tier already declared (SOL included) before it is needed.
+		expect(afterAil.unlikelyAnswers[0]).toContain('SOL');
+		const afterCol = at([
+			{ guess: 'EEL', feedback: ['BBG'] },
+			{ guess: 'AIL', feedback: ['BBG'] },
+			{ guess: 'COL', feedback: ['BGG'] }
+		]);
+		expect(afterCol.totalLikely + afterCol.totalUnlikely).toBeLessThan(
+			afterAil.totalLikely + afterAil.totalUnlikely
+		);
+		expect(afterCol.unlikelyAnswers[0]).toEqual(expect.arrayContaining(['DOL', 'MOL', 'POL', 'SOL']));
+		// Family endgame: top suggestion is a distinguishing probe, not a
+		// one-by-one family member.
+		expect(['DOL', 'MOL', 'POL', 'SOL']).not.toContain(afterCol.suggestions[0].word);
+	});
+
+	it('xordle found word: only exact partners remain, JUICE next after APPLE', () => {
+		const xordleDataset: SolverDataset = {
+			length: 5,
+			guesses: ['CIDER', 'SLATE', 'APPLE', 'APPLY', 'JUICE', 'JUICY', 'ICILY'],
+			restrictedAnswers: ['APPLE', 'APPLY', 'JUICE', 'JUICY', 'ICILY'],
+			completeAnswers: ['APPLE', 'APPLY', 'JUICE', 'JUICY', 'ICILY'],
+			easyRankings: {}
+		};
+		const { likely } = xordleCandidates(
+			xordleDataset,
+			[
+				{ guess: 'CIDER', feedback: ['YYBYB'] },
+				{ guess: 'APPLE', feedback: ['GGGGG'] }
+			],
+			'restricted'
+		);
+		expect(likely).toContain('JUICE');
+		expect(likely).not.toContain('APPLE');
+		expect(likely).not.toContain('APPLY');
+	});
+
+	it('quordle Jan 2: BERRY is listed on board 4 every round and declared counts sum', () => {
+		// Driver retro-check claimed BERRY missing rounds 1-5; the engine
+		// lists it first on board 4 (driver mapped answers to wrong
+		// boards). Lock the invariant: true candidate listed, declared
+		// total = sum of listed board lists.
+		const quordleDataset: SolverDataset = {
+			length: 5,
+			guesses: ['EERIE', 'SLANT', 'DOCKS', 'FITCH', 'HITCH', 'BERRY', 'MERRY', 'FERRY', 'PERRY', 'CACAO', 'LODGE', 'PITCH'],
+			restrictedAnswers: ['BERRY', 'MERRY', 'FERRY', 'CACAO', 'LODGE', 'PITCH'],
+			completeAnswers: ['BERRY', 'MERRY', 'FERRY', 'PERRY', 'CACAO', 'LODGE', 'PITCH'],
+			easyRankings: {}
+		};
+		const rounds: SolverState['turns'] = [
+			{ guess: 'EERIE', feedback: ['BBBBB', 'BBBBG', 'BBBYB', 'BGGBB'] },
+			{ guess: 'SLANT', feedback: ['BBYBB', 'BYBBB', 'BBBBY', 'BBBBB'] },
+			{ guess: 'DOCKS', feedback: ['BYGBB', 'YGBBB', 'BBYBB', 'BBBBB'] },
+			{ guess: 'FITCH', feedback: ['BBBYB', 'BBBBB', 'BGGGG', 'BBBBB'] },
+			{ guess: 'HITCH', feedback: ['BBBYB', 'BBBBB', 'BGGGG', 'BBBBB'] }
+		];
+		for (let i = 0; i < rounds.length; i++) {
+			const response = solveInTypeScript(
+				state({ game: 'quordle' as never, boards: 4, dataset: quordleDataset, maxGuesses: 9, turns: rounds.slice(0, i + 1) })
+			);
+			expect(response.likelyAnswers[3]).toContain('BERRY');
+			const listed = [...response.likelyAnswers, ...response.unlikelyAnswers].reduce(
+				(sum, list) => sum + list.length,
+				0
+			);
+			expect(response.totalLikely + response.totalUnlikely).toBe(listed);
+		}
 	});
 });

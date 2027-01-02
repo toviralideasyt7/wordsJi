@@ -171,7 +171,20 @@ const answerPoolSets = new WeakMap<SolverDataset, Set<string>>();
 export function answerPool(dataset: SolverDataset): Set<string> {
 	let pool = answerPoolSets.get(dataset);
 	if (!pool) {
-		pool = new Set([...dataset.completeAnswers, ...dataset.restrictedAnswers]);
+		// Degenerate complete bank (Canuckle: completeAnswers is the whole
+		// 13,012-word guess bank, restricted/official only 1,706): treating
+		// it as the answer pool gave 1,388 possibilities after MOOSE and
+		// obscure top suggestions (LEEAR/BRENS) with only the 0.02 penalty.
+		// When the complete bank prunes nothing, the curated/official bank
+		// is the answer pool; guess-bank words still arrive via the
+		// small-pool fallback in filterCandidates.
+		const degenerate =
+			dataset.guesses.length > 0 &&
+			dataset.completeAnswers.length >= dataset.guesses.length * 0.9 &&
+			dataset.restrictedAnswers.length < dataset.completeAnswers.length * 0.5;
+		pool = degenerate
+			? new Set([...dataset.restrictedAnswers, ...(dataset.officialAnswers ?? [])])
+			: new Set([...dataset.completeAnswers, ...dataset.restrictedAnswers]);
 		answerPoolSets.set(dataset, pool);
 	}
 	return pool;
@@ -251,9 +264,38 @@ export function xordleCandidates(
 	}
 	const fullMask = slots.length ? (1n << BigInt(slots.length)) - 1n : 0n;
 
+	// A merged all-green row means that guess IS one secret. From then on
+	// the only possibilities are its exact partners: words whose merged
+	// feedback with the found word reproduces every clue. Without this,
+	// APPLY (partner-compatible with some other word, not with the found
+	// APPLE) was suggested after APPLE was found on 2027-01-02, burning
+	// the guess JUICE needed.
+	const foundWords = turns
+		.filter((turn) => {
+			const entered = turn.feedback[0] ?? '';
+			return entered.length > 0 && [...entered].every((char) => char === 'G');
+		})
+		.map((turn) => turn.guess);
+	const mergedMatches = (a: string, b: string) =>
+		turns.every((turn) => {
+			const entered = turn.feedback[0] ?? '';
+			const fa = standardFeedback(turn.guess, a);
+			const fb = standardFeedback(turn.guess, b);
+			for (let i = 0; i < entered.length; i++) {
+				const merged =
+					(FEEDBACK_RANK[fa[i]] ?? 0) >= (FEEDBACK_RANK[fb[i]] ?? 0) ? fa[i] : fb[i];
+				if (merged !== entered[i]) return false;
+			}
+			return true;
+		});
+
 	const likely: string[] = [];
 	const unlikely: string[] = [];
 	for (const entry of admissible) {
+		if (foundWords.length > 0) {
+			if (foundWords.includes(entry.word)) continue;
+			if (!foundWords.every((found) => mergedMatches(found, entry.word))) continue;
+		}
 		const needed = fullMask & ~entry.mask;
 		let hasPartner = false;
 		for (const [mask, group] of partnerGroups) {
@@ -300,11 +342,27 @@ export function filterCandidates(
 			return { likely, unlikely };
 		};
 		let { likely, unlikely } = collect(answers);
-		if (likely.length + unlikely.length === 0 && state.turns.length > 0) {
-			// No answer-bank word fits: this game's dictionary differs from
-			// ours (3-letter answer ONS is guess-bank only). Fall back to
-			// guess-bank words rather than declaring the board impossible.
-			({ likely, unlikely } = collect(dataset.guesses));
+		if (state.turns.length > 0 && state.boards === 1 && likely.length + unlikely.length <= 15) {
+			// Anticipatory fallback (loop-3): when the answer tier is small,
+			// also list guess-bank-only words that fit, provided the whole
+			// consistent set is small (<= 15). The reported 3-letter game
+			// declared 2 possibilities (COL/OWL), then COL .GG exhausted
+			// the answer bank and the pool GREW to 4 (DOL/MOL/POL/SOL).
+			// Listing the fallback tier as soon as it is small makes the
+			// declared pool shrink monotonically from there (8 -> 4 in
+			// that replay) instead of expanding mid-game. Ranking still
+			// uses the answer tier while it is non-empty (rankSuggestions),
+			// so the extra unlikely words do not pollute suggestions.
+			// Answer tier empty always falls back, however large, rather
+			// than declaring the board impossible (ONS/SOL answers).
+			const fallback = collect(dataset.guesses);
+			if (
+				likely.length + unlikely.length === 0 ||
+				fallback.likely.length + fallback.unlikely.length <= 15
+			) {
+				likely = [...new Set([...likely, ...fallback.likely])];
+				unlikely = [...new Set([...unlikely, ...fallback.unlikely])];
+			}
 		}
 		likelyAnswers.push(likely);
 		unlikelyAnswers.push(unlikely);
@@ -459,9 +517,11 @@ function restrictedSet(dataset: SolverDataset): Set<string> {
  * words 0.02, guess-bank-only words 0.06 — obscure probes (VIBEX, ROTCH,
  * AVIZE, CEORLISH) must earn their place with clearly more information,
  * and suggestions stay plausible guesses in the original game. At 3
- * letters the penalty is 0.10/0.20: the probable bank is only 72 common
- * words and dictionary mismatch is worst there (DAN, top suggestion
- * before, was rejected by the original; AND now ranks first).
+ * letters the penalty is 0.18/0.28: the probable bank is only 72 common
+ * words and dictionary mismatch is worst there (DAN was rejected by the
+ * original twice on camera; AND ranks first and DAN sinks down the list.
+ * Simulation: 0.18 keeps the 72/72 restricted and 400/569 complete win
+ * rates of 0.10, while 0.25 dropped complete-bank wins to 378/569).
  *
  * Tight endgame (unsolved boards >= guesses left - 1): a probe that
  * cannot solve a board can lose the game outright, so solve probability
@@ -480,20 +540,42 @@ export function rankSuggestions(
 	likelyAnswers: string[][],
 	unlikelyAnswers: string[][]
 ): SolverSuggestion[] {
-	const boardPools = likelyAnswers.map((likely, index) =>
-		likely.length ? likely : (unlikelyAnswers[index] ?? [])
-	);
+	// Ranking pool per board: probable answers if any, else the
+	// answer-bank unlikely tier. Guess-bank-only words merged into the
+	// unlikely list by the anticipatory fallback are declared
+	// possibilities, not ranking candidates, while an answer-bank word
+	// still fits — including them changed PAW-family suggestions for the
+	// worse in simulation. Only when the answer tier is empty does the
+	// fallback tier become the ranking pool.
+	const answerTier = answerPool(state.dataset);
+	const boardPools = likelyAnswers.map((likely, index) => {
+		if (likely.length) return likely;
+		const unlikely = unlikelyAnswers[index] ?? [];
+		const answerUnlikely = unlikely.filter((word) => answerTier.has(word));
+		return answerUnlikely.length ? answerUnlikely : unlikely;
+	});
 	const totalCandidates = boardPools.reduce((sum, pool) => sum + pool.length, 0);
 	if (totalCandidates === 0) return [];
 
 	const candidateWords = [...new Set(boardPools.flat())];
+	// Remaining words for the small-pool branch: answer-tier words, plus
+	// fallback words only on boards whose answer tier is empty.
+	const remainingAnswerTier = [
+		...new Set(
+			likelyAnswers.flatMap((likely, index) => {
+				const unlikely = unlikelyAnswers[index] ?? [];
+				const answerUnlikely = unlikely.filter((word) => answerTier.has(word));
+				return likely.length || answerUnlikely.length
+					? [...likely, ...answerUnlikely]
+					: unlikely;
+			})
+		)
+	];
 	const budget = 450_000;
 	const maxProbes = Math.max(24, Math.min(8000, Math.floor(budget / totalCandidates)));
 
 	const candidateSet = new Set(candidateWords);
-	const remainingWords = [
-		...new Set([...likelyAnswers.flat(), ...unlikelyAnswers.flat()])
-	];
+	const remainingWords = remainingAnswerTier;
 	const remainingSet = new Set(remainingWords);
 	const guessed = new Set(state.turns.map((turn) => turn.guess));
 
@@ -506,7 +588,18 @@ export function rankSuggestions(
 	);
 	const unsolvedBoards = solvedBoards.filter((solved) => !solved).length;
 	const guessesLeft = state.maxGuesses - state.turns.length;
-	const tightEndgame = state.turns.length > 0 && unsolvedBoards >= guessesLeft - 1;
+	// Tight endgame, unless a board's pool is larger than the guesses
+	// left: then guessing family members one by one cannot guarantee a
+	// win and a distinguishing probe (one that splits the family by its
+	// varying letter) is worth more than solve probability. Simulation
+	// (3-letter, EEL opening): small-pool probes + this exception took
+	// restricted-bank wins 70/72 -> 72/72 and complete-bank 375/569 ->
+	// 400/569; PAW and the -OL family stop burning guesses one by one.
+	const familyEndgame = boardPools.some(
+		(pool, board) => !solvedBoards[board] && pool.length > Math.max(guessesLeft, 0)
+	);
+	const tightEndgame =
+		state.turns.length > 0 && unsolvedBoards >= guessesLeft - 1 && !familyEndgame;
 
 	let hardFallback = false;
 	const legalProbes = (pool: string[]) => {
@@ -522,9 +615,22 @@ export function rankSuggestions(
 
 	let probes: string[];
 	if (candidateWords.length <= 10) {
-		// Nearly solved: suggesting a non-candidate probe (AAHED and friends)
-		// helps nobody. Offer the remaining possibilities themselves.
-		probes = legalProbes(remainingWords.slice(0, 60));
+		// Nearly solved: remaining possibilities plus answer-bank probes.
+		// A probe only outranks a candidate when it splits the pool
+		// genuinely better (entropy + solve-probability scoring): with
+		// 1-2 candidates left a candidate always wins, but a 4-word
+		// family (DOL/MOL/POL/SOL) is split by a distinguishing-letter
+		// probe instead of guessing members one by one and losing.
+		// Single-board only: on multi-board games the other boards'
+		// candidates already act as family probes, and unrestricted
+		// probes displaced FITCH with HEFTY in the Jan 2 Quordle replay.
+		// With 1-2 candidates a candidate always outranks a probe, so
+		// probes would only pad the list with junk (ABACK after JUICE).
+		probes = legalProbes(
+			state.boards === 1 && candidateWords.length >= 3
+				? [...new Set([...remainingWords, ...answerTier])]
+				: remainingWords.slice(0, 60)
+		);
 	} else {
 		// Rank possible probes by letter frequency in the candidate pool so
 		// the capped pool keeps the informative words instead of an
@@ -557,10 +663,83 @@ export function rankSuggestions(
 
 	const probable = restrictedSet(state.dataset);
 	const answers = answerPool(state.dataset);
+
+	// Xordle merged-clue endgame (loop-3): the secret is a PAIR, so score
+	// probes by the entropy of the MERGED feedback over candidate pairs,
+	// not by single-word feedback. Single-word scoring is A-family-heavy
+	// (many candidates share A/E patterns) and ranked JUICE below
+	// ALIKE/AGILE/APPLY on 2027-01-02. Pair scoring values a probe that
+	// separates pairs, and solve probability is the fraction of pairs
+	// containing the probe. Bounded: pool <= 90 (<= 4,005 pairs), probes
+	// capped by the same frequency ordering as the generic branch.
+	if (state.game === 'xordle' && candidateWords.length >= 2 && candidateWords.length <= 90) {
+		const pairPool = candidateWords;
+		const pairs: Array<[string, string]> = [];
+		for (let i = 0; i < pairPool.length; i++) {
+			for (let j = i + 1; j < pairPool.length; j++) pairs.push([pairPool[i], pairPool[j]]);
+		}
+		if (pairs.length > 0) {
+			const frequency = new Array(26).fill(0);
+			for (const word of pairPool) {
+				for (const char of new Set(word)) frequency[char.charCodeAt(0) - 65]++;
+			}
+			const probePool = [...new Set([...pairPool, ...answers])]
+				.map((word) => ({
+					word,
+					score: [...new Set(word)].reduce(
+						(sum, char) => sum + (frequency[char.charCodeAt(0) - 65] ?? 0),
+						0
+					)
+				}))
+				.sort((a, b) => b.score - a.score || a.word.localeCompare(b.word))
+				.slice(0, 160)
+				.map((entry) => entry.word)
+				.filter((word) => !guessed.has(word));
+			const pairScored = probePool
+				.map((probe) => {
+					const buckets = new Map<number, number>();
+					let containing = 0;
+					for (const [a, b] of pairs) {
+						if (probe === a || probe === b) containing++;
+						const ca = feedbackCode(probe, a);
+						const cb = feedbackCode(probe, b);
+						// Merged signature: per-position max digit (B<Y<G).
+						let merged = 0;
+						let da = ca;
+						let db = cb;
+						const digits: number[] = [];
+						for (let i = 0; i < probe.length; i++) {
+							digits.push(Math.max(da % 3, db % 3));
+							da = Math.floor(da / 3);
+							db = Math.floor(db / 3);
+						}
+						for (let i = digits.length - 1; i >= 0; i--) merged = merged * 3 + digits[i];
+						buckets.set(merged, (buckets.get(merged) ?? 0) + 1);
+					}
+					let entropy = 0;
+					let squares = 0;
+					for (const size of buckets.values()) {
+						const p = size / pairs.length;
+						entropy -= p * Math.log2(p);
+						squares += size * size;
+					}
+					const penalty = probable.has(probe) ? 0 : answers.has(probe) ? 0.02 : 0.06;
+					const score = -entropy - 0.5 * (containing / pairs.length) + penalty;
+					return { word: probe, expected: squares / pairs.length, score };
+				})
+				.sort((a, b) => a.score - b.score || a.word.localeCompare(b.word));
+			return pairScored.slice(0, 10).map((entry) => ({
+				word: entry.word,
+				average: entry.expected,
+				wrong: 0,
+				note: `≈${entry.expected.toFixed(1)} word pairs left on average`
+			}));
+		}
+	}
 	const poolSets = boardPools.map((pool) => new Set(pool));
 	const commonPenalty = (word: string) => {
 		if (probable.has(word)) return 0;
-		if (state.wordLength === 3) return answers.has(word) ? 0.1 : 0.2;
+		if (state.wordLength === 3) return answers.has(word) ? 0.18 : 0.28;
 		return answers.has(word) ? 0.02 : 0.06;
 	};
 
@@ -651,6 +830,33 @@ export function solveInTypeScript(state: SolverState): SolverResponse {
  * drop the placeholder solve rate (every entry identical, e.g. 0.10%), and
  * never mix units inside one list. Returns the unit the list should use.
  */
+/**
+ * Order suggestions for display by engine. The TypeScript engine's list
+ * is already ranked by its full score (entropy + solve probability +
+ * common-word penalty); re-sorting it by the displayed expected-remaining
+ * metric alone undid the penalty — DAN (6.6 expected, rejected by the
+ * original) outranked AND (6.8) on camera, and LEEAR/JUICE ordering
+ * suffered the same way. Only WASM lists, which arrive unsorted with
+ * placeholder metrics, get normalizeSuggestions.
+ */
+export function orderSuggestionsForDisplay(
+	suggestions: SolverSuggestion[],
+	engine: 'typescript' | 'wasm'
+): { suggestions: SolverSuggestion[]; unit: 'guesses' | 'solve-rate' | 'score' } {
+	if (engine === 'typescript') {
+		const seen = new Set<string>();
+		return {
+			suggestions: suggestions.filter((suggestion) => {
+				if (seen.has(suggestion.word)) return false;
+				seen.add(suggestion.word);
+				return Number.isFinite(suggestion.average);
+			}),
+			unit: 'guesses'
+		};
+	}
+	return normalizeSuggestions(suggestions);
+}
+
 export function normalizeSuggestions(
 	suggestions: SolverSuggestion[]
 ): { suggestions: SolverSuggestion[]; unit: 'guesses' | 'solve-rate' | 'score' } {
