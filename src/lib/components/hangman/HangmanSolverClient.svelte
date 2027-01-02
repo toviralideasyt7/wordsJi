@@ -1,5 +1,16 @@
 <script lang="ts">
-  import { filterProfanity, isProfaneWord, rankHangmanLetters } from '$lib/hangman-ranking';
+  import {
+    capDisclosure,
+    cycleHangmanLetter,
+    filterProfanity,
+    filterRevealedLeakage,
+    hangmanLetterState,
+    isProfaneWord,
+    letterStatsFromCandidates,
+    rankLetterStats,
+    type HangmanLetterStat,
+    type RankedHangmanLetter
+  } from '$lib/hangman-ranking';
 
   const HANGMAN_API = 'https://hangman-solver.wordapi.workers.dev';
 
@@ -7,8 +18,13 @@
     suggestedLetter: string;
     possibleWords: string[];
     wordFrequencies: { word: string; frequency: number }[];
-    letterProbabilities: { letter: string; probability: number; count: number; infoGain: number }[];
+    letterProbabilities: HangmanLetterStat[];
+    /** Full-set stats for every unguessed letter (worker loop-4+). */
+    letterStats?: HangmanLetterStat[];
     totalMatches: number;
+    /** possibleWords/wordFrequencies are capped at matchLimit. */
+    listedMatches?: number;
+    matchLimit?: number;
     pattern: string;
     entropy: number;
     topWord: string | null;
@@ -24,6 +40,10 @@
   let excludedLetters = '';
   let includedLetters = '';
   let result: SolverResult | null = null;
+  // Letter recommendations split by information: discriminating letters
+  // ranked best-first, guaranteed letters (in every match) separate.
+  let discriminatingLetters: RankedHangmanLetter[] = [];
+  let guaranteedLetters: RankedHangmanLetter[] = [];
   let stats: WordStats | null = null;
   let loading = false;
   let copiedWord: string | null = null;
@@ -43,6 +63,8 @@
   // must never sit under a changed pattern.
   function markStale() {
     result = null;
+    discriminatingLetters = [];
+    guaranteedLetters = [];
     helperMessage = '';
   }
 
@@ -77,6 +99,8 @@
     excludedLetters = example.excludedLetters;
     includedLetters = example.includedLetters;
     result = null;
+    discriminatingLetters = [];
+    guaranteedLetters = [];
     errorMessage = '';
     helperMessage = '';
   }
@@ -86,8 +110,26 @@
     excludedLetters = '';
     includedLetters = '';
     result = null;
+    discriminatingLetters = [];
+    guaranteedLetters = [];
     errorMessage = '';
     helperMessage = '';
+  }
+
+  // A-Z guessed-letter grid: click cycles unknown -> correct (in the
+  // word, position unknown) -> wrong -> unknown. Letters already
+  // revealed in the pattern are shown locked.
+  $: gridLetters = 'abcdefghijklmnopqrstuvwxyz'.split('').map((letter) => ({
+    letter,
+    state: hangmanLetterState(letter, pattern, includedLetters, excludedLetters)
+  }));
+
+  function toggleGridLetter(letter: string) {
+    const next = cycleHangmanLetter(letter, pattern, includedLetters, excludedLetters);
+    if (!next) return;
+    includedLetters = next.includedLetters;
+    excludedLetters = next.excludedLetters;
+    markStale();
   }
 
   async function solve() {
@@ -150,47 +192,75 @@
       }
       const data = (await response.json()) as SolverResult;
 
+      // Revealed-letter leakage guard: blanks cannot contain a letter
+      // already shown in the pattern or a wrong letter. The worker
+      // enforces this; re-checking keeps a stale worker honest.
+      const listedBefore = data.wordFrequencies?.length ?? 0;
+      data.wordFrequencies = filterRevealedLeakage(
+        data.wordFrequencies ?? [],
+        normalizedPattern,
+        excluded,
+        included
+      );
+      data.possibleWords = filterRevealedLeakage(
+        (data.possibleWords ?? []).map((word) => ({ word })),
+        normalizedPattern,
+        excluded,
+        included
+      ).map((entry) => entry.word);
+      const leakedCount = listedBefore - data.wordFrequencies.length;
+
       // Drop abbreviation-style junk (no vowel at all, e.g. CPT/CWT, or
       // zero recorded frequency) when real candidates remain (H-JUNK).
+      // totalMatches stays the worker's full match count — the listed
+      // words are a capped top-N subset and the UI discloses that.
       const isJunk = (word: string, frequency?: number) =>
         !/[aeiouy]/.test(word) || frequency === 0;
-      const keptFrequencies = (data.wordFrequencies ?? []).filter(
+      const keptFrequencies = data.wordFrequencies.filter(
         (entry) => !isJunk(entry.word, entry.frequency)
       );
-      const keptWords = (data.possibleWords ?? []).filter((word) => !isJunk(word));
-      const filteredCount =
-        (data.wordFrequencies?.length ?? 0) - keptFrequencies.length;
+      const keptWords = data.possibleWords.filter((word) => !isJunk(word));
+      const filteredCount = data.wordFrequencies.length - keptFrequencies.length;
       if (keptFrequencies.length > 0) {
         data.wordFrequencies = keptFrequencies;
         data.possibleWords = keptWords.length ? keptWords : keptFrequencies.map((e) => e.word);
         data.topWord = keptFrequencies[0].word;
-        data.totalMatches = keptFrequencies.length;
       }
 
       // H-PROFANITY: keep profanity out of the displayed top answers.
-      data.wordFrequencies = filterProfanity(data.wordFrequencies ?? []);
-      data.possibleWords = (data.possibleWords ?? []).filter((word) => !isProfaneWord(word));
+      data.wordFrequencies = filterProfanity(data.wordFrequencies);
+      data.possibleWords = data.possibleWords.filter((word) => !isProfaneWord(word));
       if (data.topWord && isProfaneWord(data.topWord)) {
         data.topWord = data.wordFrequencies[0]?.word ?? null;
       }
-      // H-SUGGEST-LOSE: override the worker's max-entropy suggestion with
-      // frequency-weighted coverage over its own top candidates (see
-      // hangman-ranking.ts). The worker letter stays as a fallback when
-      // there are no candidates to rank.
-      const letterRanking = rankHangmanLetters(
-        data.wordFrequencies,
-        normalizedPattern,
-        excluded
+
+      // Letter stats cover the FULL match set with honest counts (in X
+      // of Y matches). Prefer the worker's full letterStats; fall back
+      // to its top-10 probabilities (also full-set counts), or compute
+      // exactly from the listed candidates when every match is listed.
+      const guessed = new Set([...normalizedPattern.replace(/[^a-z]/g, ''), ...included, ...excluded]);
+      let stats: HangmanLetterStat[] = (data.letterStats ?? data.letterProbabilities ?? []).filter(
+        (entry) => !guessed.has(entry.letter)
       );
-      if (letterRanking.length > 0) {
-        data.suggestedLetter = letterRanking[0].letter;
-        data.entropy = letterRanking[0].entropy;
-        data.letterProbabilities = letterRanking.slice(0, 10).map((entry) => ({
-          letter: entry.letter,
-          probability: entry.hitProbability,
-          count: Math.round(entry.hitProbability * data.totalMatches),
-          infoGain: entry.entropy
-        }));
+      if (!data.letterStats && data.totalMatches > 0 && data.totalMatches <= listedBefore) {
+        stats = letterStatsFromCandidates(
+          data.wordFrequencies,
+          normalizedPattern,
+          excluded,
+          included
+        );
+      }
+      // Best next guess = best discriminating letter (popularity-
+      // weighted likelihood + information gain). Guaranteed letters
+      // are safe but split nothing, so they are listed separately and
+      // only suggested when nothing discriminating remains.
+      const ranked = rankLetterStats(stats, data.totalMatches);
+      discriminatingLetters = ranked.discriminating;
+      guaranteedLetters = ranked.guaranteed;
+      const best = discriminatingLetters[0] ?? guaranteedLetters[0];
+      if (best) {
+        data.suggestedLetter = best.letter;
+        data.entropy = best.infoGain;
       }
 
       result = data;
@@ -200,7 +270,10 @@
           ? 'No exact matches found. Try relaxing your wrong-letter list or pattern.'
           : `Solved in ${roundTripMs} ms (round trip to the worker dictionary).` +
             (filteredCount > 0 && keptFrequencies.length > 0
-              ? ` ${filteredCount} abbreviation-style candidate${filteredCount === 1 ? '' : 's'} hidden.`
+              ? ` ${filteredCount} abbreviation-style candidate${filteredCount === 1 ? '' : 's'} hidden from the list.`
+              : '') +
+            (leakedCount > 0
+              ? ` ${leakedCount} listed candidate${leakedCount === 1 ? '' : 's'} removed for repeating a revealed letter in a blank.`
               : '');
     } catch (error) {
       result = null;
@@ -250,7 +323,7 @@
           </p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Hangman Solver</h2>
           <p class="mt-4 text-base leading-8 text-slate-600">
-            Enter your known pattern, wrong letters, and included letters. The dictionary runs inside a separate worker so it never has to load in the browser, and the suggested letter is the one most likely to be in the word, weighted by how common the matching answers are.
+            Enter your known pattern and mark the letters you have guessed. The dictionary runs inside a separate worker so it never has to load in the browser. Letter stats cover every match, and the suggested letter balances how likely it is to be in the word (weighted by how common the matching answers are) with how well it splits the remaining matches.
           </p>
         </div>
 
@@ -289,7 +362,7 @@
                 spellcheck="false"
                 oninput={markStale}
               />
-              <span class="text-sm text-slate-500">Use letters for known spots and `_`, `?`, `-`, or `*` for unknown letters.</span>
+              <span class="text-sm text-slate-500">Use letters for known spots and `_`, `?`, `-`, or `*` for unknown letters. A blank cannot contain a letter already shown in the pattern — a correct guess reveals every copy.</span>
             </label>
 
             <label class="grid gap-2">
@@ -304,7 +377,7 @@
             </label>
 
             <label class="grid gap-2">
-              <span class="text-base font-semibold text-slate-900">Letters in word, unknown position</span>
+              <span class="text-base font-semibold text-slate-900">Letters guessed correct, position unknown</span>
               <input
                 bind:value={includedLetters}
                 class="h-12 rounded-2xl border-2 border-slate-200 px-4 font-mono text-base text-slate-900 outline-none transition focus:border-teal-400"
@@ -313,6 +386,36 @@
                 spellcheck="false"
               />
             </label>
+          </div>
+
+          <div class="mt-6">
+            <p class="text-base font-semibold text-slate-900">Guessed letters</p>
+            <p class="mt-1 text-sm text-slate-500">
+              Tap a letter to cycle it: unknown &rarr; <span class="font-semibold text-teal-700">correct</span> &rarr;
+              <span class="font-semibold text-rose-700">wrong</span> &rarr; unknown. Letters shown in your pattern are locked in.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Mark guessed letters">
+              {#each gridLetters as entry}
+                <button
+                  type="button"
+                  disabled={entry.state === 'revealed'}
+                  aria-label={`${entry.letter.toUpperCase()}: ${entry.state}`}
+                  title={entry.state === 'revealed' ? 'Already revealed in your pattern' : `Mark ${entry.letter.toUpperCase()} correct or wrong`}
+                  class={`h-10 w-10 rounded-xl border-2 font-mono text-sm font-bold uppercase transition ${
+                    entry.state === 'revealed'
+                      ? 'cursor-not-allowed border-teal-600 bg-teal-600 text-white'
+                      : entry.state === 'correct'
+                        ? 'border-teal-500 bg-teal-50 text-teal-700 hover:border-teal-600'
+                        : entry.state === 'wrong'
+                          ? 'border-rose-300 bg-rose-50 text-rose-400 line-through hover:border-rose-400'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-orange-300 hover:text-orange-700'
+                  }`}
+                  onclick={() => toggleGridLetter(entry.letter)}
+                >
+                  {entry.letter}
+                </button>
+              {/each}
+            </div>
           </div>
 
           <div class="mt-6 flex flex-wrap gap-3">
@@ -370,6 +473,9 @@
                     <h3 class="text-4xl font-black uppercase tracking-[0.22em] sm:text-5xl">{result.topWord}</h3>
                     <p class="mt-2 text-sm text-violet-100">
                       Ranked first by popularity among {result.totalMatches.toLocaleString()} matches
+                      {#if capDisclosure(result.wordFrequencies.length, result.totalMatches)}
+                        — only the top {result.wordFrequencies.length.toLocaleString()} are listed below
+                      {/if}
                     </p>
                   </div>
                   <button
@@ -388,14 +494,24 @@
                 <h3 class="text-lg font-bold text-slate-900">Best next guess</h3>
                 <div class="mt-4 flex items-center justify-between gap-4 rounded-3xl bg-orange-50 p-4">
                   <div>
-                    <p class="text-sm font-medium text-orange-700">Suggested letter</p>
+                    <p class="text-sm font-medium text-orange-700">
+                      {discriminatingLetters.length > 0 ? 'Best discriminating letter' : 'Suggested letter'}
+                    </p>
                     <p class="mt-1 text-4xl font-black uppercase text-slate-900">{result.suggestedLetter || '—'}</p>
                   </div>
                   <div class="text-right text-sm text-slate-600">
-                    <p>Entropy: {result.entropy.toFixed(2)}</p>
+                    {#if discriminatingLetters[0]}
+                      <p>in {discriminatingLetters[0].count.toLocaleString()} of {result.totalMatches.toLocaleString()} matches ({Math.round(discriminatingLetters[0].probability * 100)}%)</p>
+                      <p class="mt-1">split {discriminatingLetters[0].infoGain.toFixed(2)} bits</p>
+                    {:else if guaranteedLetters.length > 0}
+                      <p>In every match — safe, splits nothing</p>
+                    {/if}
                     <p class="mt-1">Matches: {result.totalMatches.toLocaleString()}</p>
                   </div>
                 </div>
+                {#if result.totalMatches === 1}
+                  <p class="mt-3 text-sm font-medium text-teal-700">Only one match left — that is your word.</p>
+                {/if}
               </article>
 
               <article class="rounded-[2rem] border border-slate-200 bg-white p-6">
@@ -412,6 +528,9 @@
                   {/if}
                 </div>
 
+                {#if capDisclosure(result.wordFrequencies.length, result.totalMatches)}
+                  <p class="mt-3 text-sm text-slate-500">{capDisclosure(result.wordFrequencies.length, result.totalMatches)}</p>
+                {/if}
                 {#if result.wordFrequencies.length > 0}
                   <div class="mt-4 flex max-h-72 flex-wrap gap-2 overflow-y-auto pr-1">
                     {#each result.wordFrequencies as wordFreq, index}
@@ -435,16 +554,38 @@
 
             <section class="rounded-[2rem] border border-slate-200 bg-white p-6">
               <h3 class="text-lg font-bold text-slate-900">Best letters to guess next</h3>
-              <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                {#each result.letterProbabilities as entry}
-                  <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{entry.letter}</p>
-                    <p class="mt-2 text-2xl font-black text-slate-900">{Math.round(entry.probability * 100)}% likely</p>
-                    <p class="mt-1 text-xs text-slate-500">in ~{entry.count.toLocaleString()} matches</p>
-                    <p class="mt-2 text-xs font-medium text-indigo-600">split {entry.infoGain.toFixed(2)} bits</p>
-                  </div>
-                {/each}
-              </div>
+              <p class="mt-2 text-sm text-slate-500">
+                Counts cover all {result.totalMatches.toLocaleString()} matches. Ranking weighs how likely a letter is
+                (popularity-weighted) against how well it splits the matches.
+              </p>
+              {#if discriminatingLetters.length > 0}
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {#each discriminatingLetters.slice(0, 10) as entry}
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{entry.letter}</p>
+                      <p class="mt-2 text-2xl font-black text-slate-900">in {entry.count.toLocaleString()} of {result.totalMatches.toLocaleString()}</p>
+                      <p class="mt-1 text-xs text-slate-500">
+                        {Math.round(entry.probability * 100)}% of matches{#if entry.weightedProbability !== undefined}
+                          · {Math.round(entry.weightedProbability * 100)}% popularity-weighted{/if}
+                      </p>
+                      <p class="mt-2 text-xs font-medium text-indigo-600">split {entry.infoGain.toFixed(2)} bits</p>
+                    </div>
+                  {/each}
+                </div>
+              {:else if guaranteedLetters.length === 0}
+                <p class="mt-4 text-sm text-slate-500">No unguessed letters left in the matches.</p>
+              {/if}
+              {#if guaranteedLetters.length > 0}
+                <div class="mt-5 rounded-3xl border border-teal-200 bg-teal-50 p-4">
+                  <p class="text-sm font-semibold text-teal-800">
+                    In every match — safe guess, but no information:
+                    <span class="font-mono uppercase">{guaranteedLetters.map((entry) => entry.letter).join(' ')}</span>
+                  </p>
+                  <p class="mt-1 text-xs text-teal-700">
+                    These letters cannot be wrong, but they do not narrow the matches down, so they are not ranked as best guesses.
+                  </p>
+                </div>
+              {/if}
             </section>
           </div>
         {/if}
@@ -460,11 +601,11 @@
             </div>
             <div class="rounded-2xl bg-rose-50 p-4">
               <p class="text-sm font-semibold text-rose-700">2. Exclude wrong letters</p>
-              <p class="mt-2 text-sm leading-7 text-slate-600">Wrong guesses are removed from all blank positions so the candidate list narrows quickly.</p>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Wrong guesses are removed from all blank positions, and blanks never repeat a letter already revealed in the pattern, so the candidate list narrows quickly.</p>
             </div>
             <div class="rounded-2xl bg-teal-50 p-4">
-              <p class="text-sm font-semibold text-teal-700">3. Use included letters</p>
-              <p class="mt-2 text-sm leading-7 text-slate-600">If you know a letter exists but not its position, add it here so the solver keeps only valid words.</p>
+              <p class="text-sm font-semibold text-teal-700">3. Mark correct letters</p>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Tap letters in the grid (or type them) to mark guesses correct or wrong. Correct letters are kept in every match and never suggested again.</p>
             </div>
           </div>
         </section>

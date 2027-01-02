@@ -70,7 +70,7 @@
       </p>
       <h1 class="mt-4 text-3xl font-black text-slate-900 sm:text-4xl lg:text-5xl">Hangman Solver</h1>
       <p class="mt-3 max-w-2xl text-lg text-slate-600 leading-relaxed">
-        Enter the letter pattern, mark wrong guesses and known letters, and get entropy-ranked word suggestions and the best next letter to try.
+        Enter the letter pattern, mark your correct and wrong guesses, and get popularity-ranked word suggestions, honest letter counts over every match, and the best next letter to try.
       </p>
     </div>
   </section>
