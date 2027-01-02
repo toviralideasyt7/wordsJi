@@ -1982,5 +1982,25 @@
     "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-09/18/b3022e12-f4e6ec1a-61ba9b20-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
     "sourceDate": "2027-01-01",
     "fetchedAt": "2027-01-01T13:53:35.411Z"
+  },
+  "2027-01-02": {
+    "date": "2027-01-02",
+    "gameNumber": 1049,
+    "player": {
+      "player_name": "Wade Meckler",
+      "player_id": "4424090",
+      "team_name": "Angels",
+      "born": "USA",
+      "birth_date": "2000-04-21",
+      "position": [
+        "LF"
+      ],
+      "debut": 2023,
+      "jersey_number": 53
+    },
+    "videoDescription": "[05/30/26 : LAA 14 - 3 TB] Wade Meckler hits his first career grand slam to right field, giving the Angels a strong early 4-0 lead over the Rays in only the 1st inning.",
+    "rawVideo": "https://mlb-cuts-diamond.mlb.com/FORGE/2026/2026-05/30/a5a7f510-56338480-2788b69f-csvm-diamondgcp-asset_1280x720_59_16000K.mp4",
+    "sourceDate": "2027-01-02",
+    "fetchedAt": "2027-01-02T01:06:10.673Z"
   }
 }
