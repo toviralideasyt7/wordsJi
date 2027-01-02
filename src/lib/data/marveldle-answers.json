@@ -5431,5 +5431,59 @@
       ]
     },
     "solvedAt": "2027-01-01T15:25:52.736Z"
+  },
+  "2027-01-02": {
+    "date": "2027-01-02",
+    "dateId": "1/2/2027 12:00:00 AM",
+    "comics": {
+      "id": "blackpanther",
+      "name": "Black Panther",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Human"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Agility",
+        "Resistance",
+        "Regeneration",
+        "Technological"
+      ],
+      "origin": "Earth",
+      "apparitionYear": 1966,
+      "firstApparitionComicTitle": "Fantastic Four #52",
+      "keywords": [
+        "t'challa",
+        "panther"
+      ]
+    },
+    "mcu": {
+      "id": "kingo",
+      "name": "Kingo",
+      "gender": "Male",
+      "type": "Superhero",
+      "species": [
+        "Eternal"
+      ],
+      "powerTypes": [
+        "Strength",
+        "Energy",
+        "Resistance",
+        "Regeneration"
+      ],
+      "origin": "WorldForge",
+      "actorName": "Kumail Nanjiani",
+      "appearanceTypes": [
+        "Movie"
+      ],
+      "affiliations": [
+        "Eternals"
+      ],
+      "keywords": [
+        "kingo"
+      ]
+    },
+    "solvedAt": "2027-01-02T06:05:40.030Z"
   }
 }
