@@ -1,6 +1,6 @@
 {
   "game": "globle",
-  "generatedAt": "2027-01-01T07:01:52.526Z",
+  "generatedAt": "2027-01-02T06:11:42.768Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -1080,6 +1080,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2027-01-02": {
+      "vowel_hint": "It contains 3 vowels.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "I",
+      "ends_with": "D",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1170,6 +1182,7 @@
     "2026-12-29": "The Globle puzzle for December 29, 2026 (2026-12-29) is live with today's answer confirmed. The answer runs 8 characters, starting with K and ending with I — see the letter hints above before you peek.",
     "2026-12-30": "The Globle puzzle for December 30, 2026 (2026-12-30) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with N — see the letter hints above before you peek.",
     "2026-12-31": "The Globle puzzle for December 31, 2026 (2026-12-31) is live with today's answer confirmed. The answer runs 7 characters, starting with F and ending with D — see the letter hints above before you peek.",
-    "2027-01-01": "The Globle puzzle for January 1, 2027 (2027-01-01) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with N — see the letter hints above before you peek."
+    "2027-01-01": "The Globle puzzle for January 1, 2027 (2027-01-01) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with N — see the letter hints above before you peek.",
+    "2027-01-02": "The Globle puzzle for January 2, 2027 (2027-01-02) is live with today's answer confirmed. The answer runs 7 characters, starting with I and ending with D — see the letter hints above before you peek."
   }
 }
