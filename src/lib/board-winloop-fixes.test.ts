@@ -157,3 +157,51 @@ describe('boggle B-JUNK', () => {
 		expect(commonBytes).toBeLessThan(dictBytes / 10);
 	});
 });
+
+import { filterProfanity, rankHangmanLetters } from '$lib/hangman-ranking';
+
+describe('hangman H-SUGGEST-LOSE / H-PROFANITY', () => {
+	it('opening suggestion is a high-coverage letter, not the worker entropy pick A', () => {
+		// Real top candidates + frequencies from the live worker, 2027-01-01.
+		const candidates = [
+			{ word: 'really', frequency: 1174710 },
+			{ word: 'people', frequency: 885915 },
+			{ word: 'little', frequency: 869522 },
+			{ word: 'please', frequency: 842120 },
+			{ word: 'should', frequency: 823711 },
+			{ word: 'before', frequency: 578606 },
+			{ word: 'better', frequency: 520328 },
+			{ word: 'things', frequency: 503642 },
+			{ word: 'always', frequency: 503417 },
+			{ word: 'around', frequency: 471463 }
+		];
+		const ranking = rankHangmanLetters(candidates, '______', '');
+		// Top-10 truncation: L edges E here; with the worker's full top-100
+		// the live simulation picks E first, then L (see report).
+		expect(['e', 'l']).toContain(ranking[0].letter);
+		expect(ranking[0].hitProbability).toBeGreaterThan(0.5);
+		expect(ranking.findIndex((r) => r.letter === 'a')).toBeGreaterThanOrEqual(2);
+	});
+
+	it('late PUZZLE state suggests a PUZZLE letter (P/Z), and never a known/excluded letter', () => {
+		const candidates = [
+			{ word: 'jungle', frequency: 100000 },
+			{ word: 'puzzle', frequency: 90000 },
+			{ word: 'hustle', frequency: 80000 },
+			{ word: 'puddle', frequency: 70000 },
+			{ word: 'muzzle', frequency: 60000 },
+			{ word: 'guzzle', frequency: 50000 },
+			{ word: 'nuzzle', frequency: 40000 }
+		];
+		const ranking = rankHangmanLetters(candidates, '_u__le', 'iabrcd');
+		expect(['p', 'z']).toContain(ranking[0].letter);
+		expect(ranking.map((r) => r.letter)).not.toContain('u');
+		expect(ranking.map((r) => r.letter)).not.toContain('a');
+	});
+
+	it('profanity is filtered from top answers but list never blanks', () => {
+		const entries = [{ word: 'pulled' }, { word: 'fucked' }, { word: 'sudden' }];
+		expect(filterProfanity(entries).map((e) => e.word)).toEqual(['pulled', 'sudden']);
+		expect(filterProfanity([{ word: 'fucked' }])).toHaveLength(1);
+	});
+});

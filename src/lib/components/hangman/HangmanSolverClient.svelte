@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { filterProfanity, isProfaneWord, rankHangmanLetters } from '$lib/hangman-ranking';
 
   const HANGMAN_API = 'https://hangman-solver.wordapi.workers.dev';
 
@@ -166,6 +167,32 @@
         data.totalMatches = keptFrequencies.length;
       }
 
+      // H-PROFANITY: keep profanity out of the displayed top answers.
+      data.wordFrequencies = filterProfanity(data.wordFrequencies ?? []);
+      data.possibleWords = (data.possibleWords ?? []).filter((word) => !isProfaneWord(word));
+      if (data.topWord && isProfaneWord(data.topWord)) {
+        data.topWord = data.wordFrequencies[0]?.word ?? null;
+      }
+      // H-SUGGEST-LOSE: override the worker's max-entropy suggestion with
+      // frequency-weighted coverage over its own top candidates (see
+      // hangman-ranking.ts). The worker letter stays as a fallback when
+      // there are no candidates to rank.
+      const letterRanking = rankHangmanLetters(
+        data.wordFrequencies,
+        normalizedPattern,
+        excluded
+      );
+      if (letterRanking.length > 0) {
+        data.suggestedLetter = letterRanking[0].letter;
+        data.entropy = letterRanking[0].entropy;
+        data.letterProbabilities = letterRanking.slice(0, 10).map((entry) => ({
+          letter: entry.letter,
+          probability: entry.hitProbability,
+          count: Math.round(entry.hitProbability * data.totalMatches),
+          infoGain: entry.entropy
+        }));
+      }
+
       result = data;
       const roundTripMs = Math.max(1, Math.round(performance.now() - startedAt));
       helperMessage =
@@ -223,7 +250,7 @@
           </p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Hangman Solver</h2>
           <p class="mt-4 text-base leading-8 text-slate-600">
-            Enter your known pattern, wrong letters, and included letters. The same entropy-based Hangman logic from the original project runs inside a separate worker so the dictionary never has to load in the browser.
+            Enter your known pattern, wrong letters, and included letters. The dictionary runs inside a separate worker so it never has to load in the browser, and the suggested letter is the one most likely to be in the word, weighted by how common the matching answers are.
           </p>
         </div>
 
@@ -407,14 +434,14 @@
             </section>
 
             <section class="rounded-[2rem] border border-slate-200 bg-white p-6">
-              <h3 class="text-lg font-bold text-slate-900">Entropy-ranked letter suggestions</h3>
+              <h3 class="text-lg font-bold text-slate-900">Best letters to guess next</h3>
               <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {#each result.letterProbabilities as entry}
                   <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{entry.letter}</p>
-                    <p class="mt-2 text-2xl font-black text-slate-900">{Math.round(entry.probability * 100)}%</p>
-                    <p class="mt-1 text-xs text-slate-500">{entry.count} words</p>
-                    <p class="mt-2 text-xs font-medium text-indigo-600">info gain {entry.infoGain.toFixed(3)}</p>
+                    <p class="mt-2 text-2xl font-black text-slate-900">{Math.round(entry.probability * 100)}% likely</p>
+                    <p class="mt-1 text-xs text-slate-500">in ~{entry.count.toLocaleString()} matches</p>
+                    <p class="mt-2 text-xs font-medium text-indigo-600">split {entry.infoGain.toFixed(2)} bits</p>
                   </div>
                 {/each}
               </div>
