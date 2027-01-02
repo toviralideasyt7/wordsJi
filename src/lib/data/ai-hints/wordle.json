@@ -1,6 +1,6 @@
 {
   "game": "wordle",
-  "generatedAt": "2027-01-01T16:39:14.283Z",
+  "generatedAt": "2027-01-02T16:32:01.555Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1089,6 +1089,18 @@
       "difficulty": 3,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy: common letters, no repeats, standard length."
+    },
+    "2027-01-03": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "Y",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1180,6 +1192,7 @@
     "2026-12-30": "The Wordle puzzle for December 30, 2026 (#2020) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with D — see the letter hints above before you peek.",
     "2026-12-31": "The Wordle puzzle for December 31, 2026 (#2021) is live with today's answer confirmed. The answer runs 5 characters, starting with S and ending with Y — see the letter hints above before you peek.",
     "2027-01-01": "The Wordle puzzle for January 1, 2027 (#2022) is live with today's answer confirmed. The answer runs 5 characters, starting with L and ending with C — see the letter hints above before you peek.",
-    "2027-01-02": "The Wordle puzzle for January 2, 2027 (#2023) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with S — see the letter hints above before you peek."
+    "2027-01-02": "The Wordle puzzle for January 2, 2027 (#2023) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with S — see the letter hints above before you peek.",
+    "2027-01-03": "The Wordle puzzle for January 3, 2027 (#2024) is live with today's answer confirmed. The answer runs 5 characters, starting with B and ending with Y — see the letter hints above before you peek."
   }
 }

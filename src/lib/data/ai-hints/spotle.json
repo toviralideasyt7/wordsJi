@@ -1,6 +1,6 @@
 {
   "game": "spotle",
-  "generatedAt": "2027-01-01T16:39:13.940Z",
+  "generatedAt": "2027-01-02T16:32:01.384Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 7 vowels.",
@@ -1083,6 +1083,18 @@
       "difficulty": 5,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 9 letters."
+    },
+    "2027-01-03": {
+      "vowel_hint": "It contains 5 vowels.",
+      "repeat_hint": "4 letters appear more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "S",
+      "definition": "",
+      "difficulty": 5,
+      "difficulty_label": "Normal",
+      "difficulty_reason": "Normal because of a repeated letter hides one of the slots; it runs long at 16 letters."
     }
   },
   "prose": {
@@ -1174,6 +1186,7 @@
     "2026-12-30": "The Spotle puzzle for December 30, 2026 (Day 1748) is live with today's answer confirmed. The answer runs 10 characters, starting with F and ending with N — see the letter hints above before you peek.",
     "2026-12-31": "The Spotle puzzle for December 31, 2026 (Day 1749) is live with today's answer confirmed. The answer runs 11 characters, starting with C and ending with H — see the letter hints above before you peek.",
     "2027-01-01": "The Spotle puzzle for January 1, 2027 (Day 1750) is live with today's answer confirmed. The answer runs 4 characters, starting with A and ending with A — see the letter hints above before you peek.",
-    "2027-01-02": "The Spotle puzzle for January 2, 2027 (Day 1751) is live with today's answer confirmed. The answer runs 9 characters, starting with R and ending with D — see the letter hints above before you peek."
+    "2027-01-02": "The Spotle puzzle for January 2, 2027 (Day 1751) is live with today's answer confirmed. The answer runs 9 characters, starting with R and ending with D — see the letter hints above before you peek.",
+    "2027-01-03": "The Spotle puzzle for January 3, 2027 (Day 1752) is live with today's answer confirmed. The answer runs 16 characters, starting with P and ending with S — see the letter hints above before you peek."
   }
 }

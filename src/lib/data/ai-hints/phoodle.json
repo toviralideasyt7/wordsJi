@@ -1,6 +1,6 @@
 {
   "game": "phoodle",
-  "generatedAt": "2027-01-01T16:39:24.069Z",
+  "generatedAt": "2027-01-02T16:32:11.885Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 1 vowel.",
@@ -1089,6 +1089,18 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Normal because of rare letter Z; a repeated letter hides one of the slots."
+    },
+    "2027-01-03": {
+      "vowel_hint": "It contains 1 vowel.",
+      "repeat_hint": "There are zero repeated letters.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "P",
+      "ends_with": "H",
+      "definition": "",
+      "difficulty": 3,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy: common letters, no repeats, standard length."
     }
   },
   "prose": {
@@ -1180,6 +1192,7 @@
     "2026-12-30": "The Phoodle puzzle for December 30, 2026 (2026-12-30) is live with today's answer confirmed. The answer runs 5 characters, starting with G and ending with Y — see the letter hints above before you peek.",
     "2026-12-31": "The Phoodle puzzle for December 31, 2026 (2026-12-31) is live with today's answer confirmed. The answer runs 5 characters, starting with T and ending with R — see the letter hints above before you peek.",
     "2027-01-01": "The Phoodle puzzle for January 1, 2027 (2027-01-01) is live with today's answer confirmed. The answer runs 5 characters, starting with C and ending with K — see the letter hints above before you peek.",
-    "2027-01-02": "The Phoodle puzzle for January 2, 2027 (2027-01-02) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with Y — see the letter hints above before you peek."
+    "2027-01-02": "The Phoodle puzzle for January 2, 2027 (2027-01-02) is live with today's answer confirmed. The answer runs 5 characters, starting with F and ending with Y — see the letter hints above before you peek.",
+    "2027-01-03": "The Phoodle puzzle for January 3, 2027 (2027-01-03) is live with today's answer confirmed. The answer runs 5 characters, starting with P and ending with H — see the letter hints above before you peek."
   }
 }

@@ -1,6 +1,6 @@
 {
   "game": "nerdle",
-  "generatedAt": "2027-01-01T16:39:14.245Z",
+  "generatedAt": "2027-01-02T16:32:01.622Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 0 vowels.",
@@ -1417,6 +1417,22 @@
       "difficulty": 6,
       "difficulty_label": "Normal",
       "difficulty_reason": "Scored from operators, number size, and equation length."
+    },
+    "2027-01-03": {
+      "kind": "math",
+      "operator_hint": "Uses multiplication.",
+      "length_hint": "The equation is 8 characters long.",
+      "result_hint": "The result is a 3-digit number and odd.",
+      "riddle": "",
+      "starts_with": "9",
+      "ends_with": "7",
+      "vowel_hint": "",
+      "repeat_hint": "",
+      "clue1": "",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Scored from operators, number size, and equation length."
     }
   },
   "prose": {
@@ -1508,6 +1524,7 @@
     "2026-12-30": "The Nerdle puzzle for December 30, 2026 (#1806) is live with today's equation confirmed. The equation runs 8 characters using multiplication — see the math hints above before you peek.",
     "2026-12-31": "The Nerdle puzzle for December 31, 2026 (#1807) is live with today's equation confirmed. The equation runs 8 characters using subtraction — see the math hints above before you peek.",
     "2027-01-01": "The Nerdle puzzle for January 1, 2027 (#1808) is live with today's equation confirmed. The equation runs 8 characters using subtraction and division — see the math hints above before you peek.",
-    "2027-01-02": "The Nerdle puzzle for January 2, 2027 (#1809) is live with today's equation confirmed. The equation runs 8 characters using division and subtraction — see the math hints above before you peek."
+    "2027-01-02": "The Nerdle puzzle for January 2, 2027 (#1809) is live with today's equation confirmed. The equation runs 8 characters using division and subtraction — see the math hints above before you peek.",
+    "2027-01-03": "The Nerdle puzzle for January 3, 2027 (#1810) is live with today's equation confirmed. The equation runs 8 characters using multiplication — see the math hints above before you peek."
   }
 }

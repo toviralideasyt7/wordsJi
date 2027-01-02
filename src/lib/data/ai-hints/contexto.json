@@ -1,6 +1,6 @@
 {
   "game": "contexto",
-  "generatedAt": "2027-01-01T16:39:24.527Z",
+  "generatedAt": "2027-01-02T16:32:11.561Z",
   "hints": {
     "2026-10-06": {
       "vowel_hint": "It contains 4 vowels.",
@@ -1085,6 +1085,18 @@
       "difficulty": 4,
       "difficulty_label": "Easy",
       "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
+    },
+    "2027-01-03": {
+      "vowel_hint": "It contains 2 vowels.",
+      "repeat_hint": "1 letter appears more than once.",
+      "riddle": "",
+      "clue1": "",
+      "starts_with": "B",
+      "ends_with": "R",
+      "definition": "",
+      "difficulty": 4,
+      "difficulty_label": "Easy",
+      "difficulty_reason": "Easy because of a repeated letter hides one of the slots."
     }
   },
   "prose": {
@@ -1176,6 +1188,7 @@
     "2026-12-30": "The Contexto puzzle for December 30, 2026 (#1564) is live with today's answer confirmed. The answer runs 5 characters, starting with H and ending with E — see the letter hints above before you peek.",
     "2026-12-31": "The Contexto puzzle for December 31, 2026 (#1565) is live with today's answer confirmed. The answer runs 9 characters, starting with C and ending with N — see the letter hints above before you peek.",
     "2027-01-01": "The Contexto puzzle for January 1, 2027 (#1566) is live with today's answer confirmed. The answer runs 4 characters, starting with H and ending with E — see the letter hints above before you peek.",
-    "2027-01-02": "The Contexto puzzle for January 2, 2027 (#1567) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek."
+    "2027-01-02": "The Contexto puzzle for January 2, 2027 (#1567) is live with today's answer confirmed. The answer runs 6 characters, starting with D and ending with T — see the letter hints above before you peek.",
+    "2027-01-03": "The Contexto puzzle for January 3, 2027 (#1568) is live with today's answer confirmed. The answer runs 6 characters, starting with B and ending with R — see the letter hints above before you peek."
   }
 }
