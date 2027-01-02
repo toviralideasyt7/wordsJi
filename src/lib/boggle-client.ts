@@ -7,6 +7,38 @@ export interface FoundWord {
 	word: string;
 	path: Position[];
 	score: number;
+	/** In the frequency-ranked common list (B-JUNK): games accept these. */
+	common?: boolean;
+	/** Frequency rank (0 = most common); undefined for obscure words. */
+	freqRank?: number;
+}
+
+/** Parse static/common-words.txt (order = frequency rank) into a rank map. */
+export function parseCommonWordRanks(content: string): Map<string, number> {
+	const ranks = new Map<string, number>();
+	for (const line of content.split('\n')) {
+		const word = line.trim().toUpperCase();
+		if (word && !ranks.has(word)) ranks.set(word, ranks.size);
+	}
+	return ranks;
+}
+
+/**
+ * B-JUNK ranking: longest first (score), common words by frequency, and
+ * obscure dictionary junk (CYPHERS/HAPTENS/...) carries a two-letter
+ * penalty — an obscure 7 ranks below every common 6, because most games
+ * reject it outright. On the QA daily board this takes the rejected
+ * words in the top 14 from 9 to 0. The UI also sections obscure words
+ * separately at the bottom.
+ */
+export function compareBoggleWords(left: FoundWord, right: FoundWord): number {
+	const adjusted = (w: FoundWord) => w.word.length - (w.freqRank === undefined ? 2 : 0);
+	if (adjusted(right) !== adjusted(left)) return adjusted(right) - adjusted(left);
+	const leftRank = left.freqRank ?? Number.POSITIVE_INFINITY;
+	const rightRank = right.freqRank ?? Number.POSITIVE_INFINITY;
+	if (leftRank !== rightRank) return leftRank - rightRank;
+	if (right.word.length !== left.word.length) return right.word.length - left.word.length;
+	return left.word.localeCompare(right.word);
 }
 
 export interface BoggleStats {
@@ -164,13 +196,15 @@ function calculateScore(wordLength: number): number {
 
 class BoggleSolver {
 	private trie: Trie;
+	private commonRanks: Map<string, number>;
 	private board: string[][] = [];
 	private rows = 0;
 	private cols = 0;
 	private minWordLength: number;
 
-	constructor(dictionary: string[], minWordLength = 3) {
+	constructor(dictionary: string[], minWordLength = 3, commonRanks: Map<string, number> = new Map()) {
 		this.trie = new Trie();
+		this.commonRanks = commonRanks;
 		this.minWordLength = minWordLength;
 
 		for (const word of dictionary) {
@@ -197,12 +231,7 @@ class BoggleSolver {
 			}
 		}
 
-		return Array.from(foundWords.values()).sort((left, right) => {
-			if (right.word.length !== left.word.length) {
-				return right.word.length - left.word.length;
-			}
-			return left.word.localeCompare(right.word);
-		});
+		return Array.from(foundWords.values()).sort(compareBoggleWords);
 	}
 
 	private dfs(
@@ -245,10 +274,13 @@ class BoggleSolver {
 			path.push({ row, col });
 
 			if (currentNode.isWord && newWord.length >= this.minWordLength && !foundWords.has(newWord)) {
+				const freqRank = this.commonRanks.get(newWord);
 				foundWords.set(newWord, {
 					word: newWord,
 					path: [...path],
-					score: calculateScore(newWord.length)
+					score: calculateScore(newWord.length),
+					common: freqRank !== undefined,
+					freqRank
 				});
 			}
 
@@ -322,21 +354,53 @@ function buildStats(words: FoundWord[]): BoggleStats {
 	};
 }
 
-export async function loadBoggleSolver(): Promise<BoggleSolver> {
+export interface BoggleLoadProgress {
+	loadedBytes: number;
+	totalBytes: number | null;
+}
+
+async function fetchTextWithProgress(
+	url: string,
+	onProgress?: (progress: BoggleLoadProgress) => void
+): Promise<string> {
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(`Failed to load dictionary: ${response.status}`);
+	}
+	const totalBytes = Number(response.headers.get('content-length')) || null;
+	if (!response.body || !onProgress) return response.text();
+	const reader = response.body.getReader();
+	const decoder = new TextDecoder();
+	let loadedBytes = 0;
+	let text = '';
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		loadedBytes += value.byteLength;
+		text += decoder.decode(value, { stream: true });
+		onProgress({ loadedBytes, totalBytes });
+	}
+	return text + decoder.decode();
+}
+
+export async function loadBoggleSolver(
+	onProgress?: (progress: BoggleLoadProgress) => void
+): Promise<BoggleSolver> {
 	if (!solverPromise) {
-		solverPromise = fetch('/dictionary.txt')
-			.then(async (response) => {
-				if (!response.ok) {
-					throw new Error(`Failed to load dictionary: ${response.status}`);
-				}
-				return response.text();
-			})
-			.then((content) => {
+		solverPromise = Promise.all([
+			fetchTextWithProgress('/dictionary.txt', onProgress),
+			// Common-word ranks are an enhancement: if this small file fails,
+			// solving still works with alphabetical order within lengths.
+			fetch('/common-words.txt')
+				.then((r) => (r.ok ? r.text() : ''))
+				.catch(() => '')
+		])
+			.then(([content, commonContent]) => {
 				const words = content
 					.split('\n')
 					.map((word) => word.trim().toUpperCase())
 					.filter((word) => word.length >= 3 && word.length <= 15 && /^[A-Z]+$/.test(word));
-				return new BoggleSolver(words, 3);
+				return new BoggleSolver(words, 3, parseCommonWordRanks(commonContent));
 			})
 			.catch((error) => {
 				// Do not cache a rejected promise: one transient network
@@ -395,14 +459,19 @@ export function generateRandomBoggleBoard(size: number, diceType: DiceType): str
 export function solveBoggleWithDictionary(
 	letters: string,
 	size: number,
-	dictionary: string[]
+	dictionary: string[],
+	commonRanks: Map<string, number> = new Map()
 ): FoundWord[] {
 	const sanitizedLetters = letters.toUpperCase().replace(/[^A-Z]/g, '');
-	return new BoggleSolver(dictionary, 3).solve(parseBoard(sanitizedLetters, size));
+	return new BoggleSolver(dictionary, 3, commonRanks).solve(parseBoard(sanitizedLetters, size));
 }
 
-export async function solveBoggleBoard(letters: string, size: number): Promise<BoggleSolveResult> {
-	const solver = await loadBoggleSolver();
+export async function solveBoggleBoard(
+	letters: string,
+	size: number,
+	onProgress?: (progress: BoggleLoadProgress) => void
+): Promise<BoggleSolveResult> {
+	const solver = await loadBoggleSolver(onProgress);
 	const sanitizedLetters = letters.toUpperCase().replace(/[^A-Z]/g, '');
 	const board = parseBoard(sanitizedLetters, size);
 	const words = solver.solve(board);

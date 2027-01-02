@@ -7,7 +7,7 @@
         import { onMount } from 'svelte';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { generateBreadcrumbSchema, generateHowToSchema, generateWebPageSchema, stripStructuredDataTypes } from '$lib/seo';
-        import { generateRandomBoggleBoard, solveBoggleBoard } from '$lib/boggle-client';
+        import { compareBoggleWords, generateRandomBoggleBoard, solveBoggleBoard } from '$lib/boggle-client';
 
         interface Position {
                 row: number;
@@ -18,6 +18,8 @@
                 word: string;
                 path: Position[];
                 score: number;
+                common?: boolean;
+                freqRank?: number;
         }
 
         interface Stats {
@@ -63,6 +65,7 @@
         let diceType = $state<DiceType>('revised');
         let result = $state<SolveResult | null>(null);
         let isLoading = $state(false);
+        let loadProgress = $state<number | null>(null);
         let isGenerating = $state(false);
         let sortBy = $state<SortBy>('length');
         let selectedWord = $state<FoundWord | null>(null);
@@ -82,7 +85,8 @@
                 if (sortBy === 'alpha') {
                         words.sort((left, right) => left.word.localeCompare(right.word));
                 } else {
-                        words.sort((left, right) => right.word.length - left.word.length || left.word.localeCompare(right.word));
+                        // B-JUNK: common words first within each length.
+                        words.sort(compareBoggleWords);
                 }
 
                 if (cell) {
@@ -92,9 +96,10 @@
                 return words;
         });
 
+        const obscureWords = $derived(filteredWords.filter((word) => word.common === false));
         const groupedWords = $derived.by(() => {
                 const groups: Record<number, FoundWord[]> = {};
-                for (const word of filteredWords) {
+                for (const word of filteredWords.filter((word) => word.common !== false)) {
                         const length = word.word.length;
                         if (!groups[length]) {
                                 groups[length] = [];
@@ -160,7 +165,11 @@
                 statusMessage = null;
 
                 try {
-                        const data = await solveBoggleBoard(lettersToUse, sizeToUse);
+                        const data = await solveBoggleBoard(lettersToUse, sizeToUse, (progress) => {
+                                loadProgress = progress.totalBytes
+                                        ? Math.min(100, Math.round((progress.loadedBytes / progress.totalBytes) * 100))
+                                        : null;
+                        });
                         result = data;
                         selectedWord = null;
                         selectedCell = null;
@@ -178,6 +187,7 @@
                         setStatus('error', 'Error', error instanceof Error ? error.message : 'Failed to connect to solver');
                 } finally {
                         isLoading = false;
+                        loadProgress = null;
                 }
         }
 
@@ -437,10 +447,18 @@
                                                         : 'bg-teal-600 hover:bg-teal-700'
                                         }`}
                                 >
-                                        {isLoading ? 'Solving...' : 'Solve'}
+                                        {isLoading ? (loadProgress !== null && loadProgress < 100 ? `Loading dictionary ${loadProgress}%` : 'Solving...') : 'Solve'}
                                 </button>
                         </div>
 
+                        {#if isLoading && loadProgress !== null}
+                                <div class="mt-4" role="progressbar" aria-valuenow={loadProgress} aria-valuemin="0" aria-valuemax="100" aria-label="Dictionary loading">
+                                        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                                                <div class="h-full bg-teal-500 transition-all" style="width: {loadProgress}%"></div>
+                                        </div>
+                                        <p class="mt-1 text-xs text-slate-500">Loading the word dictionary ({loadProgress}%) — first solve only, then it is cached.</p>
+                                </div>
+                        {/if}
                         {#if boardSize !== 4 && diceType !== 'none'}
                                 <div class="mt-4 rounded-2xl bg-teal-50 border border-teal-100 px-4 py-3 text-sm text-teal-700">
                                         Using weighted letter distribution based on Boggle dice frequency for better word formation on non-4x4 boards.
@@ -596,7 +614,36 @@
                                                                                                 class={`h-8 px-3 rounded-xl text-xs font-mono border transition-colors ${
                                                                                                         selectedWord?.word === word.word
                                                                                                                 ? 'bg-teal-500 border-teal-500 text-white'
-                                                                                                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                                                                                                : word.common === false
+                                                                                                                  ? 'bg-white border-dashed border-slate-300 text-slate-400 hover:bg-slate-50'
+                                                                                                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                                                                                }`}
+                                                                                        >
+                                                                                                {word.word} <span class="opacity-70">+{word.score}</span>{#if word.common === false}<span class="opacity-60"> obscure</span>{/if}
+                                                                                        </button>
+                                                                                {/each}
+                                                                        </div>
+                                                                </div>
+                                                        {/each}
+                                                        {#if obscureWords.length > 0}
+                                                                <div class="mb-5">
+                                                                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                                                                                <span class="px-3 py-1 rounded-full bg-slate-100 border border-dashed border-slate-300 text-xs font-semibold text-slate-500">
+                                                                                        Obscure dictionary words
+                                                                                </span>
+                                                                                <span class="text-xs text-slate-500">{obscureWords.length} words — many Boggle games reject these, so common words are listed first above.</span>
+                                                                        </div>
+                                                                        <div class="flex flex-wrap gap-2">
+                                                                                {#each obscureWords as word}
+                                                                                        <button
+                                                                                                type="button"
+                                                                                                onclick={() => {
+                                                                                                        selectedWord = selectedWord?.word === word.word ? null : word;
+                                                                                                }}
+                                                                                                class={`h-8 px-3 rounded-xl text-xs font-mono border border-dashed transition-colors ${
+                                                                                                        selectedWord?.word === word.word
+                                                                                                                ? 'bg-teal-500 border-teal-500 text-white'
+                                                                                                                : 'bg-white border-slate-300 text-slate-400 hover:bg-slate-50'
                                                                                                 }`}
                                                                                         >
                                                                                                 {word.word} <span class="opacity-70">+{word.score}</span>
@@ -604,7 +651,7 @@
                                                                                 {/each}
                                                                         </div>
                                                                 </div>
-                                                        {/each}
+                                                        {/if}
                                                 </div>
                                         {:else}
                                                 <div class="p-10 text-center text-slate-500">

@@ -45,6 +45,9 @@
 /dictionary.txt
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+/common-words.txt
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 /squaredle/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 

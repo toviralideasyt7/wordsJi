@@ -122,3 +122,38 @@ describe('nonogram NG-ENTRY-HANG / NG-DAILY-CAP / NG-AMBIG', () => {
 		expect((performance.now() - started) / 1000).toBeLessThan(2);
 	});
 });
+
+import { readFileSync } from 'node:fs';
+import { parseCommonWordRanks, solveBoggleWithDictionary } from '$lib/boggle-client';
+
+describe('boggle B-JUNK', () => {
+	const dictionary = readFileSync('static/dictionary.txt', 'utf8').split('\n');
+	const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
+	const board = 'AAYWTPHCSERTEWNS';
+	const rejected = ['CYPHERS', 'HAPTENS', 'WESTERS', 'YAPSTER', 'APERCH', 'APHETA', 'CHAPES', 'CHERTS', 'CHYPRE'];
+
+	it('daily board: junk sinks below every common word of its length', () => {
+		const before = solveBoggleWithDictionary(board, 4, dictionary);
+		const after = solveBoggleWithDictionary(board, 4, dictionary, ranks);
+		expect(after.length).toBe(before.length);
+		const top14Before = before.slice(0, 14).map((w) => w.word);
+		const top14After = after.slice(0, 14).map((w) => w.word);
+		// QA evidence: 9 of the old top 14 were rejected by the game.
+		expect(top14Before.filter((w) => rejected.includes(w)).length).toBe(9);
+		expect(top14After.filter((w) => rejected.includes(w)).length).toBe(0);
+		expect(after.slice(0, 5).map((w) => w.word)).toEqual(['CHAPTERS', 'WESTERNS', 'WESTERN', 'CHAPTER', 'PATENTS']);
+		expect(after.slice(0, 14).every((w) => w.common)).toBe(true);
+		// Obscure words are demoted and labelled, not deleted.
+		for (const word of rejected) {
+			const found = after.find((w) => w.word === word);
+			expect(found?.common).toBe(false);
+		}
+	});
+
+	it('common list is a small fraction of the full dictionary', () => {
+		const dictBytes = readFileSync('static/dictionary.txt').byteLength;
+		const commonBytes = readFileSync('static/common-words.txt').byteLength;
+		expect(ranks.size).toBeGreaterThan(30000);
+		expect(commonBytes).toBeLessThan(dictBytes / 10);
+	});
+});
