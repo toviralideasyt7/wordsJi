@@ -210,8 +210,7 @@
 
   function updateMessageFromResult(result: SolverResult, allMoves = false): void {
     if (result.inconsistent) {
-      message =
-        'This board cannot be right: a number has more flags around it than its value, or needs more mines than it has hidden neighbours. Check the numbers and flags you entered.';
+      message = `This board cannot be right: ${result.inconsistentReason ?? 'a number cannot be satisfied by its neighbours. Check the numbers and flags you entered.'}`;
       return;
     }
     if (result.safeCells.length > 0 || result.mineCells.length > 0) {
@@ -224,14 +223,14 @@
       }
       message = `${allMoves ? 'All moves found! ' : ''}${parts.join(' | ')}. Replace green flags with actual numbers and solve again!${
         !allMoves && result.probabilityCells.length > 0
-          ? ` Cells marked "?" are the safest guesses for the rest.`
+          ? ` The ${result.probabilityCells.length} cells marked with a percentage are the safest guesses for the rest (that % is the chance each is safe).`
           : ''
       }`;
       return;
     }
 
     if (!allMoves && result.probabilityCells.length > 0) {
-      message = `No definite solution found. ${result.probabilityCells.length} cell${result.probabilityCells.length > 1 ? 's' : ''} with highest safety probability marked with "?"`;
+      message = `No definite solution found. The ${result.probabilityCells.length} safest guess${result.probabilityCells.length > 1 ? 'es are' : ' is'} marked with a safety percentage — click the highest one.`;
       return;
     }
 
@@ -330,7 +329,8 @@
   function getCellContent(cell: Cell): string {
     if (cell.state === 'flagged') return '&#128681;';
     if (cell.state === 'greenFlag') return '&#128994;';
-    if (cell.state === 'safe' || cell.state === 'question') return '?';
+    if (cell.state === 'safe') return cell.probability !== undefined ? `${Math.round(cell.probability * 100)}%` : '?';
+    if (cell.state === 'question') return '?';
     if (cell.state === 'revealed' && cell.value > 0) return String(cell.value);
     return '';
   }
@@ -542,7 +542,7 @@
                 {#each row as cell, x}
                   <button
                     class={`flex items-center justify-center border-2 font-bold transition-all duration-150 ease-in-out ${getCellStateClasses(cell, x, y)}`}
-                    style={`width:${cellSize}px;height:${cellSize}px;font-size:${cellSize * 0.55}px;${getCellTextColor(cell) ? `color:${getCellTextColor(cell)};` : ''}`}
+                    style={`width:${cellSize}px;height:${cellSize}px;font-size:${cell.state === 'safe' ? cellSize * 0.34 : cellSize * 0.55}px;${getCellTextColor(cell) ? `color:${getCellTextColor(cell)};` : ''}`}
                     onclick={() => handleCellClick(x, y)}
                     oncontextmenu={(event) => handleCellRightClick(event, x, y)}
                     onmouseenter={() => (hoveredCell = { x, y })}
@@ -588,7 +588,7 @@
               </p>
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">6.</span>
-                A <span class="font-bold text-amber-400">?</span> marks the cells with the highest safety probability when no forced move exists.
+                When no forced move exists, up to five cells are marked with their safety percentage — the safest guesses on the board.
               </p>
             </div>
           </div>

@@ -5,6 +5,31 @@ export interface WordLadderIndex {
 	wordSet: Set<string>;
 	patternMap: Map<string, string[]>;
 	neighborCache: Map<string, string[]>;
+	/** Frequency rank per word (0 = most common); absent = obscure (WL-JUNK). */
+	ranks?: Map<string, number>;
+}
+
+/** Obscurity of a ladder: sum over intermediates, absent-from-common = 5. */
+export function ladderObscurity(index: WordLadderIndex, path: string[]): number {
+	if (!index.ranks) return 0;
+	let total = 0;
+	for (const word of path.slice(1, -1)) {
+		const rank = index.ranks.get(word);
+		total += rank === undefined ? 5 : Math.log10(rank + 10);
+	}
+	return total;
+}
+
+function compareByRank(index: WordLadderIndex, left: string, right: string): number {
+	const leftRank = index.ranks?.get(left) ?? Number.POSITIVE_INFINITY;
+	const rightRank = index.ranks?.get(right) ?? Number.POSITIVE_INFINITY;
+	return leftRank - rightRank || left.localeCompare(right);
+}
+
+function sortByObscurity(index: WordLadderIndex, solutions: string[][]): string[][] {
+	return [...solutions].sort(
+		(a, b) => ladderObscurity(index, a) - ladderObscurity(index, b) || a.join(',').localeCompare(b.join(','))
+	);
 }
 
 export interface SolveWordLadderOptions {
@@ -25,7 +50,7 @@ const BIG_EXTRA_STEPS = 4;
 const ALL_EXTRA_STEPS_FLOOR = 6;
 const ALL_EXTRA_STEPS_CAP = 14;
 
-export function buildWordLadderIndex(words: Iterable<string>): WordLadderIndex {
+export function buildWordLadderIndex(words: Iterable<string>, ranks?: Map<string, number>): WordLadderIndex {
 	const wordSet = new Set<string>();
 	const patternMap = new Map<string, string[]>();
 	let wordLength = 0;
@@ -59,7 +84,8 @@ export function buildWordLadderIndex(words: Iterable<string>): WordLadderIndex {
 		wordLength,
 		wordSet,
 		patternMap,
-		neighborCache: new Map()
+		neighborCache: new Map(),
+		ranks
 	};
 }
 
@@ -83,7 +109,7 @@ export function getWordLadderNeighbors(index: WordLadderIndex, word: string): st
 		}
 	}
 
-	const orderedNeighbors = Array.from(neighbors).sort((left, right) => left.localeCompare(right));
+	const orderedNeighbors = Array.from(neighbors).sort((left, right) => compareByRank(index, left, right));
 	index.neighborCache.set(word, orderedNeighbors);
 	return orderedNeighbors;
 }
@@ -170,7 +196,7 @@ function findAllShortestPaths(
 		const currentParents = parents.get(current);
 		if (!currentParents) return;
 
-		for (const parent of Array.from(currentParents).sort((left, right) => left.localeCompare(right))) {
+		for (const parent of Array.from(currentParents).sort((left, right) => compareByRank(index, left, right))) {
 			path.push(parent);
 			reconstruct(parent, path);
 			path.pop();
@@ -239,7 +265,7 @@ function collectPathsOfExactStepCount(
 			.sort((left, right) => {
 				const leftDistance = distanceToEnd.get(left)!;
 				const rightDistance = distanceToEnd.get(right)!;
-				return leftDistance - rightDistance || left.localeCompare(right);
+				return leftDistance - rightDistance || compareByRank(index, left, right);
 			});
 
 		for (const neighbor of orderedNeighbors) {
@@ -357,7 +383,7 @@ export function solveWordLadderWithIndex(
 
 	const shortestLength = shortest.distance + 1;
 	if (mode === 'short') {
-		const limitedSolutions = shortest.solutions.slice(0, maxSolutions);
+		const limitedSolutions = sortByObscurity(index, shortest.solutions).slice(0, maxSolutions);
 		const stepCounts = Array.from(
 			new Set(limitedSolutions.map((solution) => solution.length - 1))
 		).sort((left, right) => left - right);
@@ -372,7 +398,7 @@ export function solveWordLadderWithIndex(
 	}
 
 	const stepBuckets = new Map<number, string[][]>();
-	stepBuckets.set(shortest.distance, [...shortest.solutions]);
+	stepBuckets.set(shortest.distance, sortByObscurity(index, shortest.solutions));
 
 	const solutionKeys = new Set(shortest.solutions.map((solution) => solution.join(',')));
 	const distanceToEnd = buildDistanceMapToEnd(index, end);
@@ -391,7 +417,7 @@ export function solveWordLadderWithIndex(
 		);
 
 		if (extraSolutions.length > 0) {
-			stepBuckets.set(targetSteps, extraSolutions);
+			stepBuckets.set(targetSteps, sortByObscurity(index, extraSolutions));
 		}
 
 		if (extraSolutions.length >= internalCollectionLimit) {

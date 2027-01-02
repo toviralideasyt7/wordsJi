@@ -145,6 +145,26 @@ export async function getWordsOfLengthClient(
 	return dict.get(length) ?? new Set();
 }
 
+let commonRanksPromise: Promise<Map<string, number>> | null = null;
+
+/** Frequency ranks from /common-words.txt (WL-JUNK); empty map on failure. */
+function loadCommonRanks(): Promise<Map<string, number>> {
+	if (!commonRanksPromise) {
+		commonRanksPromise = fetch('/common-words.txt')
+			.then((response) => (response.ok ? response.text() : ''))
+			.then((content) => {
+				const ranks = new Map<string, number>();
+				for (const line of content.split('\n')) {
+					const word = line.trim().toUpperCase();
+					if (word && !ranks.has(word)) ranks.set(word, ranks.size);
+				}
+				return ranks;
+			})
+			.catch(() => new Map<string, number>());
+	}
+	return commonRanksPromise;
+}
+
 export async function getWordLadderIndexClient(
 	length: number,
 	dictionary: DictionaryType = 'wordauditor',
@@ -152,8 +172,15 @@ export async function getWordLadderIndexClient(
 ): Promise<WordLadderIndex> {
 	const cacheKey = `${dictionary}:${length}:${wordCase}`;
 	return cachePromise(indexCache, cacheKey, () =>
-		getWordsOfLengthClient(length, dictionary, wordCase).then((words) =>
-			buildWordLadderIndex(words)
+		Promise.all([getWordsOfLengthClient(length, dictionary, wordCase), loadCommonRanks()]).then(
+			([words, commonRanks]) => {
+				const ranks = new Map<string, number>();
+				for (const word of words) {
+					const rank = commonRanks.get(word.toUpperCase());
+					if (rank !== undefined) ranks.set(word, rank);
+				}
+				return buildWordLadderIndex(words, ranks);
+			}
 		)
 	);
 }

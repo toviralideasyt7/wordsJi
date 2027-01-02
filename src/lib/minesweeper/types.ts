@@ -27,6 +27,8 @@ export interface SolverResult {
   /** A revealed number cannot be satisfied (more flags than the number, or
    * more mines needed than hidden neighbours) — entered board is wrong. */
   inconsistent?: boolean;
+  /** Plain-language explanation when inconsistent. */
+  inconsistentReason?: string;
 }
 
 export const NUMBER_COLORS: Record<number, string> = {

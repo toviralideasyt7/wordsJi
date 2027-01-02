@@ -245,23 +245,40 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
       }
     }
 
-    let maxSafety = 0;
-    for (const probability of probabilities.values()) {
-      const safety = 1 - probability;
-      if (safety > maxSafety) maxSafety = safety;
-    }
-
-    const threshold = maxSafety * 0.95;
-    for (const [key, probability] of probabilities) {
-      const safety = 1 - probability;
-      if (safety >= threshold && safety > 0.5) {
+    // MS-PROB-ALL: mark only the five safest cells (with their safety %),
+    // not every cell within 95% of the best — at an opening that was
+    // 72 of 80 hidden cells, which is no guidance at all.
+    const ranked = [...probabilities.entries()]
+      .map(([key, probability]) => {
         const [x, y] = key.split(',').map(Number);
-        result.probabilityCells.push([x, y, safety]);
-      }
+        return { x, y, safety: 1 - probability };
+      })
+      .filter((cell) => cell.safety > 0.5)
+      .sort((a, b) => b.safety - a.safety || a.y - b.y || a.x - b.x);
+    for (const cell of ranked.slice(0, 5)) {
+      result.probabilityCells.push([cell.x, cell.y, cell.safety]);
     }
   }
 
-  // MS-03: flag impossible numbers instead of silently giving confident moves.
+  // MS-03 / MS-INCONSISTENT: flag impossible boards instead of silently
+  // giving confident moves — locally (a number vs its neighbours) and
+  // globally (a number vs the total mine count: centre 8 with 1 mine
+  // total is locally satisfiable but globally impossible).
+  const totalFlagged = countFlaggedMinesInBoard(board);
+  const minesLeft = totalMines - totalFlagged;
+  let hiddenTotal = 0;
+  for (const row of board) {
+    for (const cell of row) {
+      if (cell.state === 'hidden' || cell.state === 'question') hiddenTotal += 1;
+    }
+  }
+  if (minesLeft < 0) {
+    result.inconsistent = true;
+    result.inconsistentReason = `You have flagged ${totalFlagged} mines but the board only has ${totalMines}. Remove a flag or raise the mine count.`;
+  } else if (minesLeft > hiddenTotal) {
+    result.inconsistent = true;
+    result.inconsistentReason = `${minesLeft} mines are left to place but only ${hiddenTotal} hidden cells remain. Check the mine count and the numbers you entered.`;
+  }
   for (let y = 0; y < height && !result.inconsistent; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const cell = board[y][x];
@@ -274,8 +291,22 @@ export function solveMinesweeperJS(board: Cell[][], totalMines: number): SolverR
         else if (n.state === 'hidden' || n.state === 'question') unknown += 1;
       }
       const needed = cell.value - flagged;
-      if (needed < 0 || needed > unknown) result.inconsistent = true;
+      if (needed < 0) {
+        result.inconsistent = true;
+        result.inconsistentReason = `The ${cell.value} at row ${y + 1}, column ${x + 1} already has ${flagged} flags around it — more than its number. One of those flags must be wrong.`;
+      } else if (needed > unknown) {
+        result.inconsistent = true;
+        result.inconsistentReason = `The ${cell.value} at row ${y + 1}, column ${x + 1} needs ${needed} more mines around it but only has ${unknown} hidden neighbours. Check that number.`;
+      } else if (needed > minesLeft) {
+        result.inconsistent = true;
+        result.inconsistentReason = `The ${cell.value} at row ${y + 1}, column ${x + 1} needs ${needed} mines around it, but only ${minesLeft} mine${minesLeft === 1 ? '' : 's'} remain${minesLeft === 1 ? 's' : ''} on the whole board. Check that number or the total mine count.`;
+      }
     }
+  }
+  if (result.inconsistent) {
+    result.safeCells = [];
+    result.mineCells = [];
+    result.probabilityCells = [];
   }
 
   return result;

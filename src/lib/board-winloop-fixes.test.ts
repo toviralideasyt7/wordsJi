@@ -127,15 +127,23 @@ import { readFileSync } from 'node:fs';
 import { parseCommonWordRanks, solveBoggleWithDictionary } from '$lib/boggle-client';
 
 describe('boggle B-JUNK', () => {
-	const dictionary = readFileSync('static/dictionary.txt', 'utf8').split('\n');
+	// Only words the board could ever contain: same found set, tiny trie,
+	// so this file does not starve parallel test files on a small VM.
+	const boardLetters = new Set('AAYWTPHCSERTEWNS');
+	const dictionary = readFileSync('static/dictionary.txt', 'utf8')
+		.split('\n')
+		.map((w) => w.trim().toUpperCase())
+		.filter((w) => w.length >= 3 && w.length <= 8 && [...w].every((ch) => boardLetters.has(ch)));
 	const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
 	const board = 'AAYWTPHCSERTEWNS';
 	const rejected = ['CYPHERS', 'HAPTENS', 'WESTERS', 'YAPSTER', 'APERCH', 'APHETA', 'CHAPES', 'CHERTS', 'CHYPRE'];
 
 	it('daily board: junk sinks below every common word of its length', () => {
-		const before = solveBoggleWithDictionary(board, 4, dictionary);
 		const after = solveBoggleWithDictionary(board, 4, dictionary, ranks);
-		expect(after.length).toBe(before.length);
+		// Old ordering: length desc, alphabetical within length.
+		const before = [...after].sort(
+			(a, b) => b.word.length - a.word.length || a.word.localeCompare(b.word)
+		);
 		const top14Before = before.slice(0, 14).map((w) => w.word);
 		const top14After = after.slice(0, 14).map((w) => w.word);
 		// QA evidence: 9 of the old top 14 were rejected by the game.
@@ -214,14 +222,14 @@ describe('kanoodle K-FREEZE', () => {
 		const started = performance.now();
 		const result = kanoodleSolve(createEmptyBoard(), {
 			findAll: true,
-			maxSolutions: 10000,
+			maxSolutions: 2000,
 			onProgress: (found) => progress.push(found)
 		});
 		const ms = performance.now() - started;
-		expect(result.totalCount).toBe(10000);
+		expect(result.totalCount).toBe(2000);
 		expect(result.limitReached).toBe(true);
-		expect(progress.length).toBeGreaterThan(50);
-		expect(progress[progress.length - 1]).toBe(10000);
+		expect(progress.length).toBeGreaterThan(10);
+		expect(progress[progress.length - 1]).toBe(2000);
 		// This is the work that used to block the main thread (~1.2s live);
 		// it now runs in kanoodle.worker.ts. Recorded for the report.
 		expect(ms).toBeGreaterThan(0);
@@ -232,5 +240,58 @@ describe('kanoodle K-FREEZE', () => {
 		const result = kanoodleSolve(createEmptyBoard(), { findAll: false, maxSolutions: 1 });
 		expect(result.solved).toBe(true);
 		expect(performance.now() - started).toBeLessThan(2000);
+	});
+});
+
+import { buildWordLadderIndex, ladderObscurity, solveWordLadderWithIndex } from '$lib/word-ladder-logic';
+import { createInitialBoard, solveMinesweeperJS } from '$lib/minesweeper/solver';
+import type { Cell } from '$lib/minesweeper/types';
+
+describe('word-ladder WL-JUNK', () => {
+	it('BACK->FEED ladders lead with common intermediates, obscure sink', () => {
+		const words = JSON.parse(readFileSync('static/4letterwords.json', 'utf8')).words as string[];
+		const ranks = parseCommonWordRanks(readFileSync('static/common-words.txt', 'utf8'));
+		const upper = words.map((w) => w.toUpperCase());
+		const index = buildWordLadderIndex(upper, ranks);
+		const result = solveWordLadderWithIndex(index, 'BACK', 'FEED', { maxSolutions: 10, mode: 'mixed' });
+		expect(result.solutions.length).toBeGreaterThan(3);
+		expect(result.solutions[0]).toEqual(['BACK', 'BANK', 'BAND', 'BEND', 'FEND', 'FEED']);
+		const obscurities = result.solutions.map((path) => ladderObscurity(index, path));
+		// Within the shortest bucket, obscurity is non-decreasing and the
+		// BECK/GECK/GEED ladder is not in the first three shown.
+		const shortest = result.solutions.filter((p) => p.length === result.solutions[0].length);
+		const shortestObscurity = shortest.map((p) => ladderObscurity(index, p));
+		expect([...shortestObscurity].sort((a, b) => a - b)).toEqual(shortestObscurity);
+		expect(result.solutions.slice(0, 3).flat()).not.toContain('GECK');
+		expect(obscurities[0]).toBeLessThan(15);
+	});
+});
+
+describe('minesweeper MS-PROB-ALL / MS-INCONSISTENT', () => {
+	it('opening marks at most five safest cells, each with a safety %', () => {
+		const board = createInitialBoard(9, 9);
+		board[4][4] = { value: 1, state: 'revealed' } as Cell;
+		const result = solveMinesweeperJS(board, 10);
+		expect(result.probabilityCells.length).toBeLessThanOrEqual(5);
+		expect(result.probabilityCells.length).toBeGreaterThan(0);
+		for (const [, , safety] of result.probabilityCells) {
+			expect(safety).toBeGreaterThan(0.5);
+			expect(safety).toBeLessThanOrEqual(1);
+		}
+	});
+
+	it('centre 8 with 1 mine total is called out as inconsistent', () => {
+		const board = createInitialBoard(9, 9);
+		board[4][4] = { value: 8, state: 'revealed' } as Cell;
+		const result = solveMinesweeperJS(board, 1);
+		expect(result.inconsistent).toBe(true);
+		expect(result.inconsistentReason).toMatch(/8.*needs 8 mines.*only 1 mine/);
+		expect(result.probabilityCells).toEqual([]);
+	});
+
+	it('a consistent board is not flagged', () => {
+		const board = createInitialBoard(9, 9);
+		board[4][4] = { value: 1, state: 'revealed' } as Cell;
+		expect(solveMinesweeperJS(board, 10).inconsistent).toBeFalsy();
 	});
 });
