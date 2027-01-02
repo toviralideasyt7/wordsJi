@@ -114,7 +114,7 @@ describe('canuckle unlikely-bank dead end (QA: HABIT, "No guesses available")', 
 		);
 		expect(response.likelyAnswers[0]).toContain('HABIT');
 		expect(response.suggestions.map((suggestion) => suggestion.word)).toContain('HABIT');
-		expect(response.suggestions[0].note).toBe('remaining possibility');
+		expect(response.suggestions[0].note).toContain('possible answer');
 	});
 
 	it('fallbackSuggestions uses unlikely answers when probable is empty', () => {
@@ -691,7 +691,30 @@ describe('loop-4 wordle/canuckle fixes', () => {
 		expect(afterAdapt.likelyAnswers[0]).toEqual(['CORPS']);
 		expect(afterAdapt.totalUnlikely).toBe(0);
 		expect(afterAdapt.suggestions[0].word).toBe('CORPS');
-		expect(afterAdapt.suggestions[0].note).toContain('remaining possibility');
+		expect(afterAdapt.suggestions[0].note).toContain('possible answer');
+	});
+
+	it('loop-5: every candidate shows possible answer + information score (CORMS)', () => {
+		const afterCount = solveInTypeScript(
+			corpsState([
+				{ guess: 'RAISE', feedback: ['YBBYB'] },
+				{ guess: 'COUNT', feedback: ['GGBBB'] }
+			])
+		);
+		// CORMS is guess-bank only: zero entropy over the complete-bank
+		// pool, ranking score slightly positive. It must still show a
+		// score (0.00) like CORDS/CORKS/CORPS, with the same label the
+		// opener list uses — no "remaining possibility" wording.
+		for (const word of ['CORDS', 'CORKS', 'CORPS', 'CORMS']) {
+			const suggestion = afterCount.suggestions.find((s) => s.word === word);
+			expect(suggestion?.note).toMatch(/^possible answer · [\d.]+ information score$/);
+		}
+		const corms = afterCount.suggestions.find((s) => s.word === 'CORMS');
+		expect(corms?.note).toBe('possible answer · 0.00 information score');
+		for (const suggestion of afterCount.suggestions) {
+			expect(suggestion.note).not.toContain('remaining possibility');
+			expect(suggestion.note).toMatch(/information score$/);
+		}
 	});
 
 	it('family probe still wins when guesses left < possibilities (c)', () => {

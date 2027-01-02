@@ -779,7 +779,7 @@ export function rankSuggestions(
 					(pairPool.includes(entry.word)
 						? 'possible answer'
 						: 'probe — not a possible answer') +
-					` · ${(-entry.score).toFixed(2)} information score`
+					` · ${Math.max(0, -entry.score).toFixed(2)} information score`
 			}));
 		}
 	}
@@ -879,14 +879,15 @@ export function rankSuggestions(
 		// TEARS above RAISE despite a worse displayed number). Within
 		// each labelled tier the information score now descends exactly.
 		note:
-			(entry.isPossible
-				? (state.boards === 1 ? declaredPossibilities <= 10 : candidateWords.length <= 10) &&
-						state.turns.length > 0
-					? 'remaining possibility'
-					: 'possible answer'
-				: 'probe — not a possible answer') +
-			(totalCandidates > 2 && entry.score < 0
-				? ` · ${(-entry.score).toFixed(2)} information score`
+			(entry.isPossible ? 'possible answer' : 'probe — not a possible answer') +
+			// Always show the score when anyone in the list has one
+			// (loop-5): a guess-bank-only candidate like CORMS has zero
+			// entropy over the complete-bank pool, so its ranking score
+			// is slightly positive and the old `score < 0` gate hid its
+			// score while CORDS/CORKS/CORPS showed 1.11. Clamp at 0.00
+			// (it genuinely carries no information about the pool).
+			(totalCandidates > 2
+				? ` · ${Math.max(0, -entry.score).toFixed(2)} information score`
 				: '') +
 			(hardFallback ? ' · no hard-mode-legal guess exists' : '')
 	}));
@@ -1012,7 +1013,7 @@ export function fallbackSuggestions(response: SolverResponse): SolverSuggestion[
 		word,
 		average: 0,
 		wrong: 0,
-		note: 'remaining possibility'
+		note: 'possible answer'
 	}));
 }
 
