@@ -321,9 +321,9 @@ function hasIsolatedCells(board: (string | null)[][]): boolean {
 // Main solve function
 export function kanoodleSolve(
   board: (string | null)[][],
-  options: { findAll?: boolean; maxSolutions?: number } = {}
+  options: { findAll?: boolean; maxSolutions?: number; onProgress?: (found: number) => void } = {}
 ): { solved: boolean; grid: (string | null)[][] | null; solutions: (string | null)[][][]; totalCount: number; limitReached?: boolean; message?: string } {
-  const { findAll = false, maxSolutions = 1000 } = options;
+  const { findAll = false, maxSolutions = 1000, onProgress } = options;
 
   // Convert board to string format using our piece IDs
   let boardStr = "";
@@ -368,6 +368,7 @@ export function kanoodleSolve(
               }
             }
             solutions.push(solution);
+            if (onProgress && solutions.length % 100 === 0) onProgress(solutions.length);
             return solutions.length >= maxSolutions;
           }
         }

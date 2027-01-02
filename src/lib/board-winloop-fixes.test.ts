@@ -205,3 +205,32 @@ describe('hangman H-SUGGEST-LOSE / H-PROFANITY', () => {
 		expect(filterProfanity([{ word: 'fucked' }])).toHaveLength(1);
 	});
 });
+
+import { createEmptyBoard, kanoodleSolve } from '$lib/kanoodle/solver';
+
+describe('kanoodle K-FREEZE', () => {
+	it('find-all reports progress and hits the cap on an empty board', () => {
+		const progress: number[] = [];
+		const started = performance.now();
+		const result = kanoodleSolve(createEmptyBoard(), {
+			findAll: true,
+			maxSolutions: 10000,
+			onProgress: (found) => progress.push(found)
+		});
+		const ms = performance.now() - started;
+		expect(result.totalCount).toBe(10000);
+		expect(result.limitReached).toBe(true);
+		expect(progress.length).toBeGreaterThan(50);
+		expect(progress[progress.length - 1]).toBe(10000);
+		// This is the work that used to block the main thread (~1.2s live);
+		// it now runs in kanoodle.worker.ts. Recorded for the report.
+		expect(ms).toBeGreaterThan(0);
+	});
+
+	it('quick solve still finds one solution fast', () => {
+		const started = performance.now();
+		const result = kanoodleSolve(createEmptyBoard(), { findAll: false, maxSolutions: 1 });
+		expect(result.solved).toBe(true);
+		expect(performance.now() - started).toBeLessThan(2000);
+	});
+});

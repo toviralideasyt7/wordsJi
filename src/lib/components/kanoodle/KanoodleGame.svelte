@@ -10,6 +10,7 @@
     type PieceInfo,
   } from '$lib/kanoodle/types';
   import { createEmptyBoard, generatePuzzleWithPieces, kanoodleSolve } from '$lib/kanoodle/solver';
+  import type { KanoodleWorkerRequest, KanoodleWorkerResponse } from '$lib/kanoodle/kanoodle.worker';
 
   const PIECE_CELL = 22;
   const PUZZLE_OPTIONS = [1, 2, 3, 4, 5, 6];
@@ -18,6 +19,9 @@
   let placedPieces = $state<Set<string>>(new Set());
   let message = $state('');
   let isSolving = $state(false);
+  let isCounting = $state(false);
+  let countFound = $state(0);
+  let countWorker: Worker | null = null;
   let challengeMode = $state(false);
   let timeRemaining = $state(120);
   let selectedTimeOption = $state(120);
@@ -324,9 +328,32 @@
     });
   }
 
-  async function findAllSolutions(): Promise<void> {
-    await runTask('Counting solutions...', () => {
-      const result = kanoodleSolve(board, { findAll: true, maxSolutions: 10000 });
+  // K-FREEZE: Find All runs in a Web Worker with progress + cancel;
+  // Quick Solve / Hint / Check stay synchronous on the main thread.
+  function findAllSolutions(): void {
+    if (isCounting) return;
+    isCounting = true;
+    isSolving = true;
+    countFound = 0;
+    message = 'Counting solutions...';
+    const worker = new Worker(new URL('../../kanoodle/kanoodle.worker.ts', import.meta.url), {
+      type: 'module'
+    });
+    countWorker = worker;
+    const finish = () => {
+      worker.terminate();
+      if (countWorker === worker) countWorker = null;
+      isCounting = false;
+      isSolving = false;
+    };
+    worker.onmessage = (event: MessageEvent<KanoodleWorkerResponse>) => {
+      const response = event.data;
+      if (response.type === 'progress') {
+        countFound = response.found;
+        message = `Counting solutions... ${response.found.toLocaleString()} found so far`;
+        return;
+      }
+      const result = response.result;
       solutions = result.solutions;
       currentSolutionIndex = 0;
       if (result.grid) {
@@ -334,7 +361,25 @@
         placedPieces = getPlaced(result.grid);
       }
       message = result.limitReached ? `${result.totalCount}+ solutions found` : `${result.totalCount} solution${result.totalCount === 1 ? '' : 's'} found`;
-    });
+      finish();
+    };
+    worker.onerror = () => {
+      message = 'Something went wrong while counting. Try Reset, then solve again.';
+      finish();
+    };
+    const request: KanoodleWorkerRequest = {
+      board: board.map((row) => [...row]),
+      maxSolutions: 10000
+    };
+    worker.postMessage(request);
+  }
+
+  function cancelFindAll(): void {
+    countWorker?.terminate();
+    countWorker = null;
+    isCounting = false;
+    isSolving = false;
+    message = `Counting cancelled${countFound > 0 ? ` after ${countFound.toLocaleString()} solutions` : ''}.`;
   }
 
   function applySolution(index: number): void {
@@ -600,7 +645,11 @@
           <button class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold shadow-sm disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900" disabled={isSolving} onclick={checkBoard} type="button">Check</button>
           <button class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold shadow-sm disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900" disabled={isSolving || unplacedPieces.length === 0} onclick={hint} type="button">Hint</button>
           <button class="w-full rounded-2xl bg-gradient-to-r from-teal-500 to-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-lg disabled:opacity-60" disabled={isSolving} onclick={quickSolve} type="button">Quick Solve</button>
-          <button class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold shadow-sm disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900" disabled={isSolving} onclick={findAllSolutions} type="button">Find All Solutions</button>
+          {#if isCounting}
+            <button class="w-full rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 shadow-sm" onclick={cancelFindAll} type="button">Cancel counting{countFound > 0 ? ` (${countFound.toLocaleString()} found)` : ''}</button>
+          {:else}
+            <button class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold shadow-sm disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900" disabled={isSolving} onclick={findAllSolutions} type="button">Find All Solutions</button>
+          {/if}
           <label class="col-span-2 w-full rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold shadow-sm lg:col-span-1 dark:border-slate-700 dark:bg-slate-900">
             <select bind:value={puzzlePrefill} class="w-full bg-transparent outline-none">
               {#each PUZZLE_OPTIONS as count}
