@@ -191,7 +191,7 @@
   }
 
   function playDaily() {
-    if (!dailyPuzzle) return;
+    if (!dailyPuzzle || dailyPuzzle.promptMissing || !dailyPuzzle.prompt) return;
     prompt = dailyPuzzle.prompt;
     useDaily = true;
     clearResults();
@@ -452,15 +452,21 @@
               <span class="font-medium">Today&apos;s Searchle</span>
               <span class="text-xs px-2 py-0.5 rounded-full bg-white/20 text-white">{dailyPuzzle.date}</span>
             </div>
-            <p class="text-purple-100 text-sm">"{dailyPuzzle.prompt}"</p>
+            {#if dailyPuzzle.promptMissing}
+              <p class="text-purple-100 text-sm">Today's prompt is newer than the solver dataset — type it below exactly as the game shows it.</p>
+            {:else}
+              <p class="text-purple-100 text-sm">"{dailyPuzzle.prompt}"</p>
+            {/if}
           </div>
-          <button
-            type="button"
-            onclick={playDaily}
-            class="bg-white text-purple-600 hover:bg-purple-50 px-4 py-2 rounded-lg"
-          >
-            Play Daily
-          </button>
+          {#if !dailyPuzzle.promptMissing}
+            <button
+              type="button"
+              onclick={playDaily}
+              class="bg-white text-purple-600 hover:bg-purple-50 px-4 py-2 rounded-lg"
+            >
+              Play Daily
+            </button>
+          {/if}
         </div>
       </div>
     {/if}

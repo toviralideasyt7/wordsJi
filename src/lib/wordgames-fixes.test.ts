@@ -506,3 +506,21 @@ describe('loop-3 phoodle candidate prune (PH-JUNK residual)', () => {
 		expect(ordered[ordered.length - 1]).toBe('bizzo');
 	});
 });
+
+describe('loop-3 searchle dataset lag (SE-PROMPT-NO-MATCH)', () => {
+	it('solves the 2027-01-02 prompt "can owls..." -> swim in every variant', () => {
+		for (const prompt of ['can owls...', 'can owls', 'Can Owls ___', 'can owls?']) {
+			const result = solveSearchle(prompt, []);
+			expect(result.matchKind).toBe('exact');
+			expect(result.suggestions[0]?.word).toBe('swim');
+		}
+	});
+
+	it('fuzzy typo/prefix fallback reaches the prompt instead of dead-ending', () => {
+		expect(solveSearchle('can owl...', []).suggestions[0]?.word).toBe('swim');
+		expect(solveSearchle('why does my hair smel like...', []).suggestions[0]?.word).toBe('vinegar');
+		expect(getSearchlePromptSuggestions('can ow')).toContain('can owls...');
+		// Unrelated prompts still get an honest no-match.
+		expect(solveSearchle('zqxjkv blorp...', []).matchKind).toBe('none');
+	});
+});

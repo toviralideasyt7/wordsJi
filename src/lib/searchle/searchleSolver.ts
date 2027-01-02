@@ -28,7 +28,10 @@ interface SearchleSolverPuzzle {
 // is kept. Note the daily rotation pool (searchleData.ts) is a
 // separate stale snapshot — verified newer prompts (e.g. 2027-01-01
 // "why does my hair smell like" -> vinegar) are added here for the
-// solver without shifting that pool's day-index rotation.
+// solver without shifting that pool's day-index rotation. Latest
+// verified addition: 2027-01-02 "can owls" -> swim (won all-green in
+// the original on camera); scripts/update-searchle-data.mjs checks the
+// daily-games record for newer prompts on every data update.
 const SEARCHLE_SOLVER_PUZZLES: SearchleSolverPuzzle[] = (() => {
   const seen = new Set<string>();
   const puzzles: SearchleSolverPuzzle[] = [];
@@ -91,7 +94,32 @@ function promptMatchTier(normalizedQuery: string, normalizedText: string): numbe
     textTokens.some((textToken) => textToken === token || textToken.startsWith(token) || token.startsWith(textToken));
   const matched = queryTokens.filter(tokenMatches).length;
   if (matched === queryTokens.length && queryTokens.length >= 2) return 3;
-  if (matched >= 3 && matched / Math.max(queryTokens.length, textTokens.length) >= 0.8) return 4;
+  // Typo tier (loop-3): every query token matches a prompt token exactly,
+  // as a prefix, or within one edit (len >= 4) — "can owl", "smel like"
+  // reach their prompt instead of dead-ending, while unrelated prompts
+  // still return an honest no-match.
+  const editWithinOne = (a: string, b: string) => {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else { i++; j++; }
+    }
+    return edits + (a.length - i) + (b.length - j) <= 1;
+  };
+  const fuzzyTokenMatches = (token: string) =>
+    textTokens.some(
+      (textToken) =>
+        textToken === token ||
+        textToken.startsWith(token) ||
+        token.startsWith(textToken) ||
+        (token.length >= 4 && editWithinOne(token, textToken))
+    );
+  if (queryTokens.length >= 2 && queryTokens.every(fuzzyTokenMatches)) return 4;
+  if (matched >= 3 && matched / Math.max(queryTokens.length, textTokens.length) >= 0.8) return 5;
   return -1;
 }
 
