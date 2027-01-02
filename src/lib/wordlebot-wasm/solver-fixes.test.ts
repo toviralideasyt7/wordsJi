@@ -8,6 +8,7 @@ import {
 	fallbackSuggestions,
 	isAllowedGuess,
 	normalizeSuggestions,
+	parseSavedSolverSettings,
 	orderSuggestionsForDisplay,
 	shouldUseWasmFallback,
 	solveInTypeScript,
@@ -529,8 +530,11 @@ describe('loop-3 wordle replay fixes', () => {
 		// (LEEAR may sit in the declared fallback tier of this tiny fixture;
 		// at real scale the 140-word curated pool never merges it.)
 		expect(response.likelyAnswers[0]).not.toContain('LEEAR');
-		expect(response.suggestions.map((s) => s.word)).not.toContain('LEEAR');
-		expect(response.suggestions.map((s) => s.word)).not.toContain('BRENS');
+		// Loop-4: declared possibilities are suggestible (labelled
+		// remaining possibilities), so in this tiny fixture BRENS may
+		// appear below the curated candidates; at real scale it is
+		// never declared after MOOSE. It must not outrank STERN.
+		expect(response.suggestions[0].word).toBe('STERN');
 	});
 
 	it('anticipatory fallback: declared pool shrinks 8 -> 4 in the COL/-OL replay, never grows', () => {
@@ -547,8 +551,11 @@ describe('loop-3 wordle replay fixes', () => {
 			{ guess: 'EEL', feedback: ['BBG'] },
 			{ guess: 'AIL', feedback: ['BBG'] }
 		]);
-		// Fallback tier already declared (SOL included) before it is needed.
-		expect(afterAil.unlikelyAnswers[0]).toContain('SOL');
+		// Fallback tier already declared (SOL included) before it is
+		// needed. Loop-4 promotion: with no most-likely answer left and
+		// a small remainder, it presents as most-likely, not unlikely.
+		expect(afterAil.likelyAnswers[0]).toContain('SOL');
+		expect(afterAil.totalUnlikely).toBe(0);
 		const afterCol = at([
 			{ guess: 'EEL', feedback: ['BBG'] },
 			{ guess: 'AIL', feedback: ['BBG'] },
@@ -557,7 +564,7 @@ describe('loop-3 wordle replay fixes', () => {
 		expect(afterCol.totalLikely + afterCol.totalUnlikely).toBeLessThan(
 			afterAil.totalLikely + afterAil.totalUnlikely
 		);
-		expect(afterCol.unlikelyAnswers[0]).toEqual(expect.arrayContaining(['DOL', 'MOL', 'POL', 'SOL']));
+		expect(afterCol.likelyAnswers[0]).toEqual(expect.arrayContaining(['DOL', 'MOL', 'POL', 'SOL']));
 		// Family endgame: top suggestion is a distinguishing probe, not a
 		// one-by-one family member.
 		expect(['DOL', 'MOL', 'POL', 'SOL']).not.toContain(afterCol.suggestions[0].word);
@@ -614,5 +621,125 @@ describe('loop-3 wordle replay fixes', () => {
 			);
 			expect(response.totalLikely + response.totalUnlikely).toBe(listed);
 		}
+	});
+});
+
+describe('loop-4 wordle/canuckle fixes', () => {
+	// CORPS line, 2027-01-02: RAISE YBBYB, COUNT GGBBB, ADAPT BBBGB.
+	// CORPS is complete-bank only (not restricted), CORMS guess-bank only.
+	const corpsDataset: SolverDataset = {
+		length: 5,
+		guesses: ['RAISE', 'COUNT', 'ADAPT', 'ADEPT', 'SHORT', 'SPOUT', 'CORDS', 'CORKS', 'CORPS', 'CORMS'],
+		restrictedAnswers: ['RAISE', 'COUNT', 'ADAPT', 'ADEPT', 'SHORT'],
+		completeAnswers: ['RAISE', 'COUNT', 'ADAPT', 'ADEPT', 'SHORT', 'CORDS', 'CORKS', 'CORPS'],
+		easyRankings: {}
+	};
+	const corpsState = (turns: SolverState['turns'], extra: Partial<SolverState> = {}) =>
+		state({ dataset: corpsDataset, maxGuesses: 6, turns, ...extra });
+
+	it('empty default: saved turns are ignored, settings kept (a)', () => {
+		const saved = JSON.stringify({
+			bank: 'complete',
+			hardMode: true,
+			maxGuesses: 6,
+			turns: [
+				{ guess: 'CRANE', feedback: ['BBBBB'] },
+				{ guess: 'CRANE', feedback: ['BBBBB'] }
+			]
+		});
+		expect(parseSavedSolverSettings(saved)).toEqual({
+			bank: 'complete',
+			hardMode: true,
+			maxGuesses: 6,
+			warmleDistance: undefined
+		});
+		expect(parseSavedSolverSettings(null)).toEqual({});
+		expect(parseSavedSolverSettings('not json')).toEqual({});
+	});
+
+	it('CORPS line: candidates before probes, sole survivor not unlikely (c, d)', () => {
+		const afterCount = solveInTypeScript(
+			corpsState([
+				{ guess: 'RAISE', feedback: ['YBBYB'] },
+				{ guess: 'COUNT', feedback: ['GGBBB'] }
+			])
+		);
+		// 4 declared possibilities, presented as most likely (was
+		// "0 probable, 4 unlikely"), candidates first, ADAPT labelled probe.
+		expect(afterCount.totalLikely).toBe(4);
+		expect(afterCount.totalUnlikely).toBe(0);
+		expect(afterCount.likelyAnswers[0]).toEqual(
+			expect.arrayContaining(['CORDS', 'CORKS', 'CORPS', 'CORMS'])
+		);
+		expect(afterCount.suggestions.slice(0, 4).map((s) => s.word).sort()).toEqual([
+			'CORDS',
+			'CORKS',
+			'CORMS',
+			'CORPS'
+		]);
+		const adapt = afterCount.suggestions.find((s) => s.word === 'ADAPT');
+		expect(adapt?.note).toContain('probe — not a possible answer');
+		expect(afterCount.suggestions.indexOf(adapt!)).toBeGreaterThan(3);
+
+		const afterAdapt = solveInTypeScript(
+			corpsState([
+				{ guess: 'RAISE', feedback: ['YBBYB'] },
+				{ guess: 'COUNT', feedback: ['GGBBB'] },
+				{ guess: 'ADAPT', feedback: ['BBBGB'] }
+			])
+		);
+		expect(afterAdapt.likelyAnswers[0]).toEqual(['CORPS']);
+		expect(afterAdapt.totalUnlikely).toBe(0);
+		expect(afterAdapt.suggestions[0].word).toBe('CORPS');
+		expect(afterAdapt.suggestions[0].note).toContain('remaining possibility');
+	});
+
+	it('family probe still wins when guesses left < possibilities (c)', () => {
+		const tight = solveInTypeScript(
+			corpsState(
+				[
+					{ guess: 'RAISE', feedback: ['YBBYB'] },
+					{ guess: 'COUNT', feedback: ['GGBBB'] }
+				],
+				{ maxGuesses: 3 }
+			)
+		);
+		expect(tight.suggestions[0].note).toContain('probe — not a possible answer');
+	});
+
+	it('hard mode suggestions reuse revealed hints (c)', () => {
+		const hard = solveInTypeScript(
+			corpsState([{ guess: 'RAISE', feedback: ['YBBYB'] }], { hardMode: true })
+		);
+		// RAISE yellows R and S: every suggestion must contain both.
+		for (const suggestion of hard.suggestions) {
+			expect(suggestion.word).toContain('R');
+			expect(suggestion.word).toContain('S');
+		}
+		expect(hard.suggestions.map((s) => s.word)).not.toContain('COUNT');
+	});
+
+	it('displayed information score descends with the ranking (e)', () => {
+		const opener = solveInTypeScript(state({}));
+		const scores = opener.suggestions.map((s) =>
+			Number(/([\d.]+) information score/.exec(s.note ?? '')?.[1])
+		);
+		expect(scores.every((score) => Number.isFinite(score))).toBe(true);
+		expect([...scores].sort((a, b) => b - a)).toEqual(scores);
+	});
+
+	it('large other-possible remainder is not promoted (d)', () => {
+		const many: SolverDataset = {
+			length: 5,
+			guesses: ['AAAAA', 'BCDFG', 'BCDFH', 'BCDFJ', 'BCDFK', 'BCDFL', 'BCDFM', 'BCDFN', 'BCDFP', 'BCDFQ', 'BCDFR'],
+			restrictedAnswers: ['AAAAA'],
+			completeAnswers: ['AAAAA', 'BCDFG', 'BCDFH', 'BCDFJ', 'BCDFK', 'BCDFL', 'BCDFM', 'BCDFN', 'BCDFP', 'BCDFQ', 'BCDFR'],
+			easyRankings: {}
+		};
+		const response = solveInTypeScript(
+			state({ dataset: many, maxGuesses: 6, turns: [{ guess: 'AAAAA', feedback: ['BBBBB'] }] })
+		);
+		expect(response.totalLikely).toBe(0);
+		expect(response.totalUnlikely).toBe(10);
 	});
 });

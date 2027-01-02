@@ -204,16 +204,16 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         paragraphs: [
           "Using the same opener every day is strategy, not superstition. A fixed opener gives you a baseline: you learn what two grays on that specific word actually mean, because you have seen that board shape many times. Rotating openers to chase yesterday's result never builds that library.",
           "The word matters less than the shape. Strong openers carry two or three vowels, at least one of R, S, T, L, or N, and zero repeated letters. Duplicates are the quiet killer in slot one: opening with EERIE spends a tile on a second E that cannot teach you anything new.",
-          "These five rank highest in the solver on this site, which scores every candidate by how much of the remaining answer pool it eliminates:"
+          "These five rank highest in the solver on this site, which scores every candidate by how evenly it splits the remaining answer pool:"
         ],
         list: {
           title: 'Five openers that pull the most information',
           items: [
+            '<strong>RAISE</strong>: R, A, I, S, E. The solver\'s top-ranked opener against its answer pool.',
             '<strong>SLATE</strong>: S, L, A, T, E. Two vowels, three workhorse consonants, a clean spread across the keyboard.',
-            "<strong>CRANE</strong>: C, R, A, N, E. The frequency pick, because R and N show up in a huge share of five-letter answers.",
-            '<strong>SOARE</strong>: S, O, A, R, E. Maximum vowel coverage if you would rather learn about O early.',
-            '<strong>RAISE</strong>: R, A, I, S, E. Swaps the second vowel to I, which catches words that O misses.',
-            '<strong>LATER</strong>: L, A, T, E, R. Same core letters repositioned, a natural follow-up when the opener comes back quiet.'
+            '<strong>STARE</strong>: S, T, A, R, E. The same shape with R doing the heavy lifting.',
+            '<strong>IRATE</strong>: I, R, A, T, E. Tests I early, which catches words the A/E openers miss.',
+            '<strong>ARISE</strong>: A, R, I, S, E. RAISE\'s letters repositioned, a natural follow-up when the opener returns quiet.'
           ]
         }
       },
@@ -272,7 +272,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
     faqs: [
       {
         question: 'What is the best first word in Wordle?',
-        answer: "SLATE and CRANE both rank at the top, because they cover common vowels and consonants with no repeats. Pick one and open with it every day; the real edge is knowing your baseline board, not the word itself."
+        answer: "RAISE ranks at the top of this site's solver, with SLATE close behind, because they cover common vowels and consonants with no repeats. Pick one and open with it every day; the real edge is knowing your baseline board, not the word itself."
       },
       {
         question: 'What do yellow tiles mean in Wordle?',
@@ -710,18 +710,17 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         heading: 'The wordle solver 5 letters ranking for openers',
         paragraphs: [
-          "Openers draw the most arguments, so here is the ranking straight from the engine on this page: SLATE and CRANE on top, SOARE, RAISE, and LATER right behind. Reset the board and the order reproduces. That repeatability is the point. A ranking that changes with your mood is not a ranking.",
-          "What puts SLATE and CRANE ahead is unglamorous. Three consonants from the frequent set, two vowels, no repeats. A duplicate letter in slot one spends a tile that teaches nothing. EERIE as an opener burns a guess on a second E before the board has told you anything.",
-          "SOARE looks strange under the fingers and new players avoid it for that reason alone. Ignore the feeling. You will type this word hundreds of times, so pick the top-ranked opener you can type without thinking. Comfort you actually use beats theory you abandon by February."
+          "Openers draw the most arguments, so here is the ranking straight from the engine on this page: RAISE on top, then SLATE, STARE, IRATE, and ARISE. Reset the board and the order reproduces. That repeatability is the point. A ranking that changes with your mood is not a ranking.",
+          "What puts RAISE and SLATE ahead is unglamorous. Frequent consonants, two vowels, no repeats. A duplicate letter in slot one spends a tile that teaches nothing. EERIE as an opener burns a guess on a second E before the board has told you anything.",
+          "CRANE, the classic opener, sits below that group on this engine: its letters split the remaining answer pool less evenly than RAISE or SLATE do. You will type your opener hundreds of times, so pick the top-ranked one you can type without thinking. Comfort you actually use beats theory you abandon by February."
         ],
         list: {
           title: 'Why the top five score the way they do',
           items: [
-            '<strong>SLATE</strong> covers S, L, T with A and E, the densest mix of frequent consonants and vowels in one row.',
-            '<strong>CRANE</strong> trades L and T for C, R, and N, the letters that show up in a huge share of answers.',
-            '<strong>SOARE</strong> spends three vowels at once for players who want O settled on turn one.',
-            '<strong>RAISE</strong> brings a different second vowel and catches the answers SOARE misses.',
-            '<strong>LATER</strong> recycles the same core letters in new slots, a natural second guess when the opener returns little.'
+            '<strong>RAISE</strong> tests R, S, A, I, and E, the split this engine scores highest against its answer pool.',
+            '<strong>SLATE</strong> covers S, L, T with A and E, a dense mix of frequent consonants and vowels in one row.',
+            '<strong>STARE</strong> swaps L for R and keeps the same two-vowel shape.',
+            '<strong>IRATE</strong> and <strong>ARISE</strong> bring I as the second vowel and catch answers the A/E openers miss.'
           ]
         }
       },
@@ -799,7 +798,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: 'What is the best 5 letter wordle solver opener?',
         answer:
-          "SLATE and CRANE share the top of this page's ranking, with SOARE, RAISE, and LATER close behind. All five mix frequent vowels with frequent consonants and repeat nothing, which squeezes the most information from guess one."
+          "RAISE tops this page's ranking, with SLATE, STARE, IRATE, and ARISE close behind. All five mix frequent vowels with frequent consonants and repeat nothing, which squeezes the most information from guess one."
       },
       {
         question: 'Which wordle 5 letter solver website runs entirely in the browser?',
@@ -2223,7 +2222,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: "How do you play Canuckle?",
         answer:
-          "Same rules as Wordle, six guesses, green/yellow/gray feedback, but the answer pool is Canadian English, including U-spellings and Canadian culture words."
+          "Same rules as Wordle, six guesses, red/yellow/gray feedback, but the answer pool is Canadian English, including U-spellings and Canadian culture words."
       },
       {
         question: "What is the best first word in Canuckle?",
@@ -8240,22 +8239,22 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
     key: 'canuckle-solver',
     eyebrow: "Canuckle solver for Canada's Wordle",
     intro:
-      "A canuckle solver plays Canada's Wordle: five letters, six guesses, and brown tiles where gray would be. Every answer comes from a Canadian word list and ships with a daily fact. Enter each guess with its brown, yellow, and green tiles, and the solver filters that same Canadian pool.",
+      "A canuckle solver plays Canada's Wordle: five letters, six guesses, and red tiles where Wordle would show green. Every answer comes from a Canadian word list and ships with a daily fact. Enter each guess with its gray, yellow, and red tiles, and the solver filters that same Canadian pool.",
     sections: [
       {
         heading: "The Canadian word list is the real twist",
         paragraphs: [
-          "Canuckle's answers are drawn from a curated list of Canadian words, place names, hockey terms, foods, and everyday vocabulary with a distinctly Canadian flavor. That's the real difference from Wordle, more than the brown tile ever was.",
+          "Canuckle's answers are drawn from a curated list of Canadian words, place names, hockey terms, foods, and everyday vocabulary with a distinctly Canadian flavor. That's the real difference from Wordle, more than the red tile ever was.",
           "A solver that used a generic English dictionary would suggest words that can never be Canuckle answers, which is why this solver loads the Canadian word list specifically. A generic list keeps feeding perfectly valid English words the game will never accept.",
           "For players, the Canadian list changes the opening math slightly. Certain letter combinations and word shapes appear more often than in general English, and repeated exposure to the list teaches you the game's vocabulary habits. It is a smaller, more opinionated dictionary, and the solver uses that same list, so its suggestions are always legal daily answers instead of dictionary filler."
         ]
       },
       {
-        heading: "Green, yellow, and brown: what the colors mean",
+        heading: "Red, yellow, and gray: what the colors mean",
         paragraphs: [
-          "Green means the letter is correct in that position, exactly as in Wordle. Yellow means the letter is in the answer but in a different position. Brown is Canuckle's version of gray, the letter is not in the answer at all.",
-          "New players often misread brown as a second \"in the word\" color, which wrecks their deductions. Brown is a ban. That letter is out, full stop, and a single misread brown quietly ruins an entire board.",
-          "The solver matches the game's exact coloring, so you tap the tiles to match what Canuckle showed you and the candidate filter does the rest. No translation is needed, which is the part most people get wrong when doing it by hand. Brown bans a letter for the rest of the game, yellow relocates it, and green locks it."
+          "Red means the letter is correct in that position, exactly where Wordle would show green. Yellow means the letter is in the answer but in a different position. Gray means the letter is not in the answer at all.",
+          "New players often misread red as a warning color, which wrecks their deductions. Red is the win tile: that letter is locked in. Gray is the ban, and a single misread tile quietly ruins an entire board.",
+          "The solver matches the game's exact coloring, so you tap the tiles to cycle gray, yellow, and red until they match what Canuckle showed you and the candidate filter does the rest. No translation is needed, which is the part most people get wrong when doing it by hand. Gray bans a letter for the rest of the game, yellow relocates it, and red locks it."
         ]
       },
       {
@@ -8269,7 +8268,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         heading: "How to use the canuckle solver",
         paragraphs: [
-          "Enter the guess you played, then tap each tile until it matches the brown, yellow, or green result shown in the game. The solver eliminates impossible answers from the Canadian list and ranks the best next guesses.",
+          "Enter the guess you played, then tap each tile until it matches the gray, yellow, or red result shown in the game. The solver eliminates impossible answers from the Canadian list and ranks the best next guesses.",
           "The ranked list is the payoff. The top suggestion is the word that would reveal the most information next, which is the difference between hoping and knowing in a six-guess game. Playing the word the solver ranks first is often the same choice a player would make anyway, but seeing where the solver disagrees is where the learning happens.",
           "It also works for archive puzzles. It works on any past Canuckle position, not just today's, so a stuck old puzzle is never more than a few taps from a solution, which matters when replaying a board to see where a guess went wrong."
         ]
@@ -8278,7 +8277,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         heading: "The strategy that wins Canuckle",
         paragraphs: [
           "Open with a common five-letter word that could plausibly be a Canadian answer. Words like NORTH, LAKES, or MAPLE are both common and thematically on-brand, and they carry high-frequency letters. Opening with a memorized Wordle word costs early information every single game.",
-          "Respect the brown tiles absolutely. Every brown bans a letter for the rest of the game, and the solver treats them as hard eliminations. Treating a brown as a maybe is the fastest way to throw a winning position.",
+          "Respect the gray tiles absolutely. Every gray bans a letter for the rest of the game, and the solver treats them as hard eliminations. Treating a gray as a maybe is the fastest way to throw a winning position.",
           "Then let the solver's rankings drive. Each turn, play the highest-ranked word that fits everything you know. Six guesses is enough for most Canuckle puzzles, and with the Canadian list loaded, the suggestions are always words the game could actually use."
         ]
       },
@@ -8286,7 +8285,7 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         heading: "Why the Canadian list matters most in the endgame",
         paragraphs: [
           "The endgame is where the Canadian word list earns its keep, because it's where a generic solver falls apart. With three or four letters confirmed, a general dictionary will offer you a dozen plausible-looking words, most of which can never be a Canuckle answer. The solver's Canadian list prunes all of those before it even ranks the survivors.",
-          "Some boards narrow to two very Canadian words, a hockey term and a place name, where the green letters alone can't tell them apart. That's when knowing the list, or letting the solver hold it for you, turns a coin flip into a decision.",
+          "Some boards narrow to two very Canadian words, a hockey term and a place name, where the red letters alone can't tell them apart. That's when knowing the list, or letting the solver hold it for you, turns a coin flip into a decision.",
           "The daily fact is the tiebreaker to reach for in that spot. If today's fact leans toward a place and one candidate is a city while the other is a sport, the fact hands over the answer before the solver has to work for it. It's the game's own built-in hint, so treat it as essential rather than optional."
         ]
       },
@@ -8295,9 +8294,9 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
         paragraphs: [
           "Canuckle publishes one Canadian word per day, and its archive is a record of the country in five-letter increments, hockey terms, place names, foods, and the everyday vocabulary of Canadian English. The daily fact that ships with each puzzle is the flavor that keeps players coming back.",
           "The solver works on any of these puzzles, today or archived, because it filters the same Canadian word list the game uses. Whether you play for the word or the fact, log the clues, read the ranked list, and take the daily Canadian win.",
-          "The most common Canuckle mistake is misreading brown as a partial match. New players see a third color and assume it carries a third meaning, but brown is simply Canuckle's gray. The letter is not in the word, and treating it as anything else poisons the candidate filter.",
+          "The most common Canuckle mistake is misreading red as a partial match. Red is the correct-spot tile, Canuckle's version of Wordle's green. The letter is locked in, and treating it as anything else poisons the candidate filter.",
           "The second mistake is carrying a generic English dictionary mindset. Words that feel natural south of the border are often not in the pool at all, and the solver removes that guesswork by loading the Canadian list directly. The third is ignoring the daily fact, which is a legitimate hint: when it leans toward a place and one candidate is a city while the other is a sport, the fact hands over the answer.",
-          "The winning pattern is to open with a thematically safe, letter-rich word, respect every brown as a hard ban, and let the solver's Canadian-list rankings carry the endgame. Six guesses is enough for nearly every Canuckle daily when the pool is the right pool."
+          "The winning pattern is to open with a thematically safe, letter-rich word, respect every gray as a hard ban, and let the solver's Canadian-list rankings carry the endgame. Six guesses is enough for nearly every Canuckle daily when the pool is the right pool."
         ]
       }
     ],
@@ -8306,12 +8305,12 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
       {
         question: "What is Canuckle?",
         answer:
-          "Canuckle is a Canadian-themed Wordle variant: five-letter words, six guesses, and brown-yellow-green clue colors, with every answer drawn from a Canadian word list and tied to a daily Canadian fact."
+          "Canuckle is a Canadian-themed Wordle variant: five-letter words, six guesses, and gray-yellow-red clue colors, with every answer drawn from a Canadian word list and tied to a daily Canadian fact."
       },
       {
-        question: "What does brown mean in Canuckle?",
+        question: "What does red mean in Canuckle?",
         answer:
-          "Brown means the letter is not in the answer at all, it's Canuckle's version of Wordle's gray. Yellow means the letter is in the word but misplaced, and green means it's exactly right."
+          "Red means the letter is exactly right, it's Canuckle's version of Wordle's green. Yellow means the letter is in the word but misplaced, and gray means it is not in the answer at all."
       },
       {
         question: "Does the Canuckle solver use the same word list as the game?",
@@ -8334,9 +8333,9 @@ export const ARTICLE_CONTENT: Record<string, StaticArticleContent> = {
           "The dictionary. A generic solver suggests valid English words the game will never accept, while a canuckle solver draws from the Canadian word list, so every suggestion is a legal daily answer."
       },
       {
-        question: "How do I enter brown tiles in the canuckle solver?",
+        question: "How do I enter red tiles in the canuckle solver?",
         answer:
-          "Tap each tile until it matches the brown, yellow, or green result shown in the game. Brown bans the letter outright, exactly like gray in Wordle, and the solver treats it as a hard elimination."
+          "Tap each tile to cycle gray, yellow, and red until it matches the result shown in the game. Red locks the letter in that spot, exactly like green in Wordle, and the solver treats it as a fixed position."
       }
     ],
     relatedLinks: [

@@ -25,30 +25,11 @@
   );
   let boardCount = $derived(game.boards);
 
-  /** One legal opener per length, used as the sample row so the tiles read as a board. */
-  const SAMPLE_WORDS: Record<number, string> = {
-    3: 'CAT',
-    4: 'WORD',
-    5: 'CRANE',
-    6: 'PLANET',
-    7: 'PIRATES',
-    8: 'ELEPHANT',
-    9: 'BUTTERFLY',
-    10: 'STRAWBERRY',
-    11: 'HELLOWORLD'
-  };
-
-  /** Green / gray / yellow mix so the placeholder reads as a real row of feedback. */
-  const SAMPLE_PATTERN = ['correct', 'present', '', 'correct', 'present', '', 'correct'];
-
-  let sampleWord = $derived((SAMPLE_WORDS[wordLength] ?? 'CRANE').slice(0, wordLength));
-
-  let sampleTiles = $derived(
-    Array.from({ length: wordLength }, (_, column) => ({
-      letter: sampleWord[column] ?? '',
-      state: SAMPLE_PATTERN[column % SAMPLE_PATTERN.length]
-    }))
-  );
+  // Empty tiles only (loop-4): the placeholder used to draw a sample
+  // CRANE row with green/yellow tiles, which read as a pre-populated
+  // board before the solver even mounted. The default board is empty,
+  // so the loading placeholder is empty too.
+  let sampleTiles = $derived(Array.from({ length: wordLength }, () => ({ letter: '', state: '' })));
 
   let boardList = $derived(Array.from({ length: boardCount }, (_, index) => index));
 </script>

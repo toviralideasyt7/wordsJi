@@ -44,7 +44,7 @@ function buildSolverFaqs(game: WordlebotGameConfig, wordLength?: number) {
       {
         question: 'How does the Canuckle solver work?',
         answer:
-          'Enter your guess, tap tiles to match the brown/yellow/green clue colors from the game, the solver eliminates impossible answers and ranks the best next guesses from the Canadian word list.'
+          'Enter your guess, tap tiles to match the gray/yellow/red clue colors from the game, the solver eliminates impossible answers and ranks the best next guesses from the Canadian word list.'
       },
       {
         question: 'Does the Canuckle solver use the same word list as the game?',
@@ -57,9 +57,9 @@ function buildSolverFaqs(game: WordlebotGameConfig, wordLength?: number) {
           'Yes. The top navigation tabs on the Canuckle section let you jump between the daily answer page, the searchable archive, and the solver without leaving WordAuditor.'
       },
       {
-        question: 'What do the brown, yellow, and green clue colors mean in Canuckle?',
+        question: 'What do the gray, yellow, and red clue colors mean in Canuckle?',
         answer:
-          'Brown means the letter is not in the answer at that position. Yellow means the letter is in the answer but in a different position. Green means the letter is correct in that exact spot — same as standard Wordle coloring.'
+          'Gray means the letter is not in the answer. Yellow means the letter is in the answer but in a different position. Red means the letter is correct in that exact spot — Canuckle\'s version of Wordle\'s green.'
       },
       {
         question: 'Why does Canuckle include a daily Canadian fact?',
@@ -333,11 +333,11 @@ function buildSolverFaqs(game: WordlebotGameConfig, wordLength?: number) {
       },
       {
         question: 'What is the best starting word for 5-letter Wordle?',
-        answer: 'CRANE is the classic because it hits five common letters with good position spread. SLATE and ADIEU are also strong — ADIEU is especially good if your variant uses more vowels.'
+        answer: 'RAISE ranks first in the solver on this page, with SLATE and STARE close behind. CRANE is the classic opener, but its letters split this answer pool less evenly.'
       },
       {
         question: 'How does hard mode work with the 5-letter solver?',
-        answer: 'The solver does not enforce hard mode automatically. You can use it alongside a hard mode game — just manually make sure each new guess respects your confirmed green and yellow tiles.'
+        answer: 'Turn on the Hard mode toggle above the board and suggestions are restricted to guesses that reuse every revealed green and yellow hint. With it off, probes that ignore hints are labelled as probes.'
       },
       {
         question: 'How many possible 5-letter answers are there?',
@@ -685,7 +685,7 @@ function buildSolverSections(game: WordlebotGameConfig, wordLength?: number) {
       {
         title: 'How the Canuckle solver helps you win',
         paragraphs: [
-          'The solver works by narrowing the Canadian word list with each guess you enter. When you tap a tile to set the brown, yellow, or green clue color, the solver eliminates every word that cannot fit that pattern across all six of your guess slots.',
+          'The solver works by narrowing the Canadian word list with each guess you enter. When you tap a tile to cycle gray, yellow, and red, the solver eliminates every word that cannot fit that pattern across all six of your guess slots.',
           'The suggestions are ranked by which words are most likely to be the actual answer, based on letter frequency in the Canadian word dataset. The solver keeps working as you narrow down the list, updating the best next guesses after every entry.',
           'Because Canuckle uses a distinct Canadian word list rather than the standard English one, the solver only loads words that could actually appear in the game. This means suggestions like "about" or "house" will never show up here if they are not in the Canadian dataset.'
         ]
@@ -695,16 +695,16 @@ function buildSolverSections(game: WordlebotGameConfig, wordLength?: number) {
         paragraphs: [
           'Canuckle swaps out the standard Wordle word list for a Canadian-specific one. This means some answers that are common in American English do not appear in Canuckle, and vice versa. The Canadian words include slightly different spelling patterns that reflect Canadian English usage.',
           'Beyond the word list, Canuckle adds a daily Canadian fact tied to each puzzle. The fact gives context about the answer word — Canadian history, geography, culture, or notable figures. This turns each daily puzzle into a small learning moment alongside the word game.',
-          'The interface also uses different clue colors. Where Wordle shows gray, yellow, and green, Canuckle shows brown, yellow, and green. The meaning is the same — absent, misplaced, and correct — but the color names are distinct.'
+          'The interface also uses different clue colors. Where Wordle shows gray, yellow, and green, Canuckle shows gray, yellow, and red. The meaning is the same — absent, misplaced, and correct — but the correct tile is red.'
         ]
       },
       {
-        title: 'How to read Canuckle\'s brown, yellow, and green clues',
+        title: 'How to read Canuckle\'s gray, yellow, and red clues',
         paragraphs: [
-          'Brown means the letter does not appear in the answer at any position. When you see a brown tile, you can eliminate that letter entirely from consideration for that guess slot and all future slots.',
+          'Gray means the letter does not appear in the answer at any position. When you see a gray tile, you can eliminate that letter entirely from consideration for that guess slot and all future slots.',
           'Yellow means the letter appears in the answer but not in the position you just tried. The solver treats this as a constraint — the letter must go somewhere else in the word.',
-          'Green means the letter is correct in that exact spot. The solver treats green tiles as fixed positions. When you get a green, you lock in that letter and focus on filling the remaining slots.',
-          'This is the same logic as standard Wordle, just with different color names. The solver accepts this feedback just like any Wordle variant.'
+          'Red means the letter is correct in that exact spot. The solver treats red tiles as fixed positions. When you get a red, you lock in that letter and focus on filling the remaining slots.',
+          'This is the same logic as standard Wordle, just with red where Wordle shows green. The solver accepts this feedback just like any Wordle variant.'
         ]
       },
       {
@@ -728,7 +728,7 @@ function buildSolverSections(game: WordlebotGameConfig, wordLength?: number) {
         paragraphs: [
           'Start with words that use common Canadian letters. The solver suggests ranked candidates, but if you prefer to guess manually, pick words with frequent vowels and common consonants like R, S, T, L, and N.',
           'Treat the daily Canadian fact as a clue. Even though it does not directly tell you the answer spelling, it tells you what the answer is about. A fact about Toronto tells you the answer is related to that city.',
-          'You only get six guesses in Canuckle, just like standard Wordle. The solver helps you use those six guesses efficiently by narrowing the word list quickly after each entry. Focus on feedback quality — double-check your brown, yellow, and green settings before running the solver.'
+          'You only get six guesses in Canuckle, just like standard Wordle. The solver helps you use those six guesses efficiently by narrowing the word list quickly after each entry. Focus on feedback quality — double-check your gray, yellow, and red settings before running the solver.'
         ]
       },
       {

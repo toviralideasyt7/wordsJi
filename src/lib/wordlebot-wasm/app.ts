@@ -9,6 +9,7 @@ import {
         fallbackSuggestions,
         isAllowedGuess,
         orderSuggestionsForDisplay,
+        parseSavedSolverSettings,
         shouldUseWasmFallback,
         solveInTypeScript,
         zeroCandidateMessage
@@ -143,7 +144,15 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         gameSlug === 'hardle'
                                 ? `wordlebot-wasm:${gameSlug}:${wordLength}:counts`
                                 : `wordlebot-wasm:${gameSlug}:${wordLength}`;
-                const saved = readState(storageKey, wordLength, gameConfig.boards);
+                // Settings carry over; the board does not (loop-4: restoring
+                // saved turns opened solvers pre-populated with old guesses).
+                let savedRaw: string | null = null;
+                try {
+                        savedRaw = localStorage.getItem(storageKey);
+                } catch {
+                        // Private mode: defaults, empty board.
+                }
+                const saved = parseSavedSolverSettings(savedRaw);
                 const state: SolverState = {
                         game: gameSlug,
                         gameName: gameConfig.name,
@@ -156,7 +165,7 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         hardMode: saved.hardMode ?? false,
                         maxGuesses: resolveMaxGuesses(gameSlug, saved.maxGuesses),
                         warmleDistance: saved.warmleDistance ?? 3,
-                        turns: saved.turns ?? []
+                        turns: []
                 };
 
                 const extraSetting = gameConfig.supportsWarmleDistance
@@ -805,12 +814,12 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                         ${hasGuesses ? `
                                 <h2 class="possibilities total">${total} possibilit${pluralizePossibility(total)}</h2>
                                 <h3 class="possibilities separated">
-                                        ${response.totalLikely} probable answer${response.totalLikely === 1 ? '' : 's'},
-                                        ${response.totalUnlikely} unlikely possibilit${response.totalUnlikely === 1 ? 'y' : 'ies'}.
+                                        ${response.totalLikely} most likely answer${response.totalLikely === 1 ? '' : 's'},
+                                        ${response.totalUnlikely} other possible answer${response.totalUnlikely === 1 ? '' : 's'}.
                                 </h3>
                         ` : ''}
                         <h3 class="mini-title">${hasGuesses ? 'Your best possible guesses are:' : 'Best starting words:'}</h3>
-                        ${state.boards > 1 && hasGuesses ? `<p class="hint-text">${state.hardMode ? 'Hard mode is on: suggestions reuse every revealed hint on every unsolved board where a legal guess exists.' : 'Ranked for normal mode — a suggestion may not reuse every revealed hint. Turn on Hard mode above if your game requires that.'}</p>` : ''}
+                        ${hasGuesses && state.feedbackMode === 'standard' ? `<p class="hint-text">${state.hardMode ? 'Hard mode is on: suggestions reuse every revealed hint where a legal guess exists.' : 'Ranked for normal mode — a probe may not reuse every revealed hint and is labelled as a probe. Turn on Hard mode above if your game requires reusing hints.'}</p>` : ''}
                         <ol class="suggestion-list">
                                 ${suggestions
                                         .map(
@@ -834,14 +843,14 @@ export function mountWordlebotApp(target: HTMLElement, config: WordlebotAppPageC
                                                         const unlikely = response.unlikelyAnswers[index];
                                                         return `
                                                                 <div class="candidate-group-open">
-                                                                        ${response.boardCount > 1 ? `<p class="board-label">Board ${index + 1}: ${likely.length} probable, ${unlikely.length} unlikely</p>` : ''}
+                                                                        ${response.boardCount > 1 ? `<p class="board-label">Board ${index + 1}: ${likely.length} most likely, ${unlikely.length} other possible</p>` : ''}
                                                                         <div class="candidate-columns">
                                                                                 <div>
-                                                                                        <p class="column-heading">Probable answers (${likely.length})</p>
+                                                                                        <p class="column-heading">Most likely answers (${likely.length})</p>
                                                                                         <p>${likely.map(escapeHtml).join(', ') || 'None'}</p>
                                                                                 </div>
                                                                                 <div>
-                                                                                        <p class="column-heading">Unlikely answers (${unlikely.length})</p>
+                                                                                        <p class="column-heading">Other possible answers (${unlikely.length})</p>
                                                                                         <p>${unlikely.map(escapeHtml).join(', ') || 'None'}</p>
                                                                                 </div>
                                                                         </div>
@@ -1048,42 +1057,6 @@ function formatCanuckleDate(isoDate: string) {
         }).format(new Date(`${isoDate}T12:00:00Z`));
 }
 
-function readState(key: string, wordLength: number, boards: number) {
-        try {
-                const parsed = JSON.parse(localStorage.getItem(key) ?? '{}') as Partial<SolverState>;
-                const turns = Array.isArray(parsed.turns)
-                        ? parsed.turns.filter(
-                                        (turn) =>
-                                                typeof turn?.guess === 'string' &&
-                                                new RegExp(`^[A-Z]{${wordLength}}$`).test(turn.guess) &&
-                                                Array.isArray(turn.feedback) &&
-                                                turn.feedback.length === boards &&
-                                                turn.feedback.every(
-                                                        (feedback) =>
-                                                                typeof feedback === 'string' &&
-                                                                new RegExp(`^[BGYX]{${wordLength}}$`).test(feedback)
-                                                )
-                                )
-                        : [];
-                return {
-                        bank: parsed.bank === 'complete' ? ('complete' as const) : undefined,
-                        hardMode: typeof parsed.hardMode === 'boolean' ? parsed.hardMode : undefined,
-                        maxGuesses:
-                                typeof parsed.maxGuesses === 'number' &&
-                                parsed.maxGuesses >= 3 &&
-                                parsed.maxGuesses <= 21
-                                        ? parsed.maxGuesses
-                                        : undefined,
-                        warmleDistance: [1, 2, 3].includes(parsed.warmleDistance as number)
-                                ? parsed.warmleDistance
-                                : undefined,
-                        turns
-                };
-        } catch {
-                return { turns: [] };
-        }
-}
-
 function persistState(key: string, state: SolverState) {
         try {
                 localStorage.setItem(
@@ -1092,8 +1065,8 @@ function persistState(key: string, state: SolverState) {
                                 bank: state.bank,
                                 hardMode: state.hardMode,
                                 maxGuesses: state.maxGuesses,
-                                warmleDistance: state.warmleDistance,
-                                turns: state.turns
+                                warmleDistance: state.warmleDistance
+                                // Settings only, never the board (loop-4).
                         })
                 );
         } catch {

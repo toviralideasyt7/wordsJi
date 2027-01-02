@@ -57,6 +57,40 @@ export function isAllowedGuess(
 	return allowed.has(guess);
 }
 
+/**
+ * Settings restored from localStorage on page load. Saved TURNS are
+ * deliberately ignored (loop-4): restoring them meant /wordle-solver
+ * opened pre-populated with a previous session's CRANE rows (539
+ * possibilities) and Canuckle with one CRANE row, so every visit had to
+ * start with Reset. The default board is always empty; only settings
+ * (bank, hard mode, max guesses, Warmle distance) carry over.
+ */
+export function parseSavedSolverSettings(raw: string | null): {
+	bank?: 'complete';
+	hardMode?: boolean;
+	maxGuesses?: number;
+	warmleDistance?: number;
+} {
+	try {
+		const parsed = JSON.parse(raw ?? '{}') as Partial<SolverState>;
+		return {
+			bank: parsed.bank === 'complete' ? 'complete' : undefined,
+			hardMode: typeof parsed.hardMode === 'boolean' ? parsed.hardMode : undefined,
+			maxGuesses:
+				typeof parsed.maxGuesses === 'number' &&
+				parsed.maxGuesses >= 3 &&
+				parsed.maxGuesses <= 21
+					? parsed.maxGuesses
+					: undefined,
+			warmleDistance: [1, 2, 3].includes(parsed.warmleDistance as number)
+				? parsed.warmleDistance
+				: undefined
+		};
+	} catch {
+		return {};
+	}
+}
+
 /** Standard duplicate-aware Wordle feedback of `guess` against `secret`. */
 const feedbackCounts = new Int8Array(26);
 export function standardFeedback(guess: string, secret: string): string {
@@ -626,10 +660,16 @@ export function rankSuggestions(
 		// probes displaced FITCH with HEFTY in the Jan 2 Quordle replay.
 		// With 1-2 candidates a candidate always outranks a probe, so
 		// probes would only pad the list with junk (ABACK after JUICE).
+		// Declared possibilities include guess-bank fallback words the
+		// ranking pool excludes (CORMS in the CORPS line): they are
+		// listed as possibilities, so they must be suggestible too.
+		const declaredWords = [
+			...new Set([...likelyAnswers.flat(), ...unlikelyAnswers.flat()])
+		];
 		probes = legalProbes(
 			state.boards === 1 && candidateWords.length >= 3
-				? [...new Set([...remainingWords, ...answerTier])]
-				: remainingWords.slice(0, 60)
+				? [...new Set([...remainingWords, ...declaredWords, ...answerTier])]
+				: [...new Set([...remainingWords, ...declaredWords])].slice(0, 60)
 		);
 	} else {
 		// Rank possible probes by letter frequency in the candidate pool so
@@ -732,7 +772,14 @@ export function rankSuggestions(
 				word: entry.word,
 				average: entry.expected,
 				wrong: 0,
-				note: `≈${entry.expected.toFixed(1)} word pairs left on average`
+				// Displayed metric is the ranking score itself (loop-4):
+				// the old "pairs left" number was not the sort key, so the
+				// list read as unsorted. Probes are labelled as probes.
+				note:
+					(pairPool.includes(entry.word)
+						? 'possible answer'
+						: 'probe — not a possible answer') +
+					` · ${(-entry.score).toFixed(2)} information score`
 			}));
 		}
 	}
@@ -742,6 +789,21 @@ export function rankSuggestions(
 		if (state.wordLength === 3) return answers.has(word) ? 0.18 : 0.28;
 		return answers.has(word) ? 0.02 : 0.06;
 	};
+
+	const declaredPossibilities =
+		state.boards === 1
+			? new Set([...(likelyAnswers[0] ?? []), ...(unlikelyAnswers[0] ?? [])]).size
+			: 0;
+	const declaredSet = new Set([
+		...likelyAnswers.flat(),
+		...unlikelyAnswers.flat()
+	]);
+	const candidateTier =
+		state.boards === 1 &&
+		state.turns.length > 0 &&
+		declaredPossibilities > 0 &&
+		declaredPossibilities <= 8 &&
+		guessesLeft >= declaredPossibilities;
 
 	const scored = probes
 		.filter((probe) => !guessed.has(probe))
@@ -766,19 +828,41 @@ export function rankSuggestions(
 				if (poolSets[board].has(probe)) solveProb += 1 / pool.length;
 			});
 			const penalty = commonPenalty(probe);
-			const score = tightEndgame
-				? -3 * solveProb - 0.3 * entropy + penalty
-				: -entropy - 0.5 * solveProb + penalty;
+			const isPossible =
+				candidateSet.has(probe) ||
+				remainingSet.has(probe) ||
+				declaredSet.has(probe);
+			// Candidate tie-break (loop-4, single board): a possible answer
+			// within epsilon of a probe wins, because it can also end the
+			// game. 0.05 bits is a tie-break, not a ranking change.
+			const candidateBonus = state.boards === 1 && isPossible ? 0.05 : 0;
+			const score =
+				(tightEndgame
+					? -3 * solveProb - 0.3 * entropy + penalty
+					: -entropy - 0.5 * solveProb + penalty) - candidateBonus;
 			return {
 				word: probe,
 				expected,
 				score,
 				isCandidate: candidateSet.has(probe),
-				isRemaining: remainingSet.has(probe)
+				isRemaining: remainingSet.has(probe),
+				isPossible
 			};
 		})
 		.sort(
 			(a, b) =>
+				// Possible-answer tier (loop-4): single board, few declared
+				// possibilities left, and enough guesses to play them one by
+				// one. Then a probe can only burn a guess the answer might
+				// have used (CORPS line: ADAPT outranked every COR?S word
+				// alphabetically on a perfect split). Candidates first,
+				// probes after, each tier sorted by information score.
+				// When guesses left < possibilities, a distinguishing probe
+				// may be the only way to guarantee the win, so pure score
+				// order stands (family endgame) and probes are labelled.
+				(candidateTier
+					? Number(b.isPossible) - Number(a.isPossible)
+					: 0) ||
 				a.score - b.score ||
 				Number(b.isCandidate) - Number(a.isCandidate) ||
 				Number(b.isRemaining) - Number(a.isRemaining) ||
@@ -789,10 +873,21 @@ export function rankSuggestions(
 		word: entry.word,
 		average: entry.expected,
 		wrong: 0,
+		// The displayed metric IS the ranking score (loop-4): the old
+		// "candidates left on average" was expected-remaining while the
+		// sort key was entropy, so lists read as unsorted (Canuckle
+		// TEARS above RAISE despite a worse displayed number). Within
+		// each labelled tier the information score now descends exactly.
 		note:
-			(candidateWords.length <= 10 && entry.isRemaining
-				? 'remaining possibility'
-				: `≈${entry.expected.toFixed(1)} candidates left on average`) +
+			(entry.isPossible
+				? (state.boards === 1 ? declaredPossibilities <= 10 : candidateWords.length <= 10) &&
+						state.turns.length > 0
+					? 'remaining possibility'
+					: 'possible answer'
+				: 'probe — not a possible answer') +
+			(totalCandidates > 2 && entry.score < 0
+				? ` · ${(-entry.score).toFixed(2)} information score`
+				: '') +
 			(hardFallback ? ' · no hard-mode-legal guess exists' : '')
 	}));
 }
@@ -815,12 +910,31 @@ export function shouldUseWasmFallback(state: Pick<SolverState, 'turns'>): boolea
 /** Full TypeScript solve: filtering + ranking, same shape as the WASM reply. */
 export function solveInTypeScript(state: SolverState): SolverResponse {
 	const { likelyAnswers, unlikelyAnswers } = filterCandidates(state);
+	const suggestions = rankSuggestions(state, likelyAnswers, unlikelyAnswers);
+	// Classification promotion (loop-4): when no most-likely answer fits
+	// and only a few other-possible words remain, those words ARE the
+	// possible answers by elimination — presenting the sole survivor as
+	// "0 probable, 1 unlikely" (CORPS, 2027-01-02) told the player the
+	// answer was unlikely when it was the only word left. Promote the
+	// small remainder for presentation; ranking above already used the
+	// unpromoted tiers, so suggestion order is unchanged. A large
+	// remainder stays "other possible": the feedback eliminated the
+	// curated bank, it did not make dozens of obscure words probable.
+	const presentedLikely = likelyAnswers.map((likely, index) => {
+		const unlikely = unlikelyAnswers[index] ?? [];
+		return likely.length === 0 && unlikely.length > 0 && unlikely.length <= 8
+			? unlikely
+			: likely;
+	});
+	const presentedUnlikely = unlikelyAnswers.map((unlikely, index) =>
+		presentedLikely[index] === unlikely ? [] : unlikely
+	);
 	return {
-		totalLikely: likelyAnswers.reduce((sum, list) => sum + list.length, 0),
-		totalUnlikely: unlikelyAnswers.reduce((sum, list) => sum + list.length, 0),
-		suggestions: rankSuggestions(state, likelyAnswers, unlikelyAnswers),
-		likelyAnswers,
-		unlikelyAnswers,
+		totalLikely: presentedLikely.reduce((sum, list) => sum + list.length, 0),
+		totalUnlikely: presentedUnlikely.reduce((sum, list) => sum + list.length, 0),
+		suggestions,
+		likelyAnswers: presentedLikely,
+		unlikelyAnswers: presentedUnlikely,
 		boardCount: state.boards
 	};
 }
