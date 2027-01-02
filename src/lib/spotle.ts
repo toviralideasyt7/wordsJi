@@ -222,6 +222,15 @@ function spotleArtistDedupeKey(artist: SpotleArtist): string {
  * e.g. BLACKPINK / The Marias). Keep one row per artist, preferring the
  * complete, unmangled copy.
  */
+/**
+ * Display names with their proper diacritics. Upstream data stores
+ * "Beyonce"; the artist is Beyoncé, and search is diacritic-insensitive
+ * either way. Applied in dedupe so a data refresh cannot revert it.
+ */
+const SPOTLE_DISPLAY_NAMES: Record<string, string> = {
+	Beyonce: 'Beyoncé'
+};
+
 export function dedupeSpotleArtists(artists: SpotleArtist[]): SpotleArtist[] {
 	const byKey = new Map<string, SpotleArtist>();
 	const quality = (artist: SpotleArtist) =>
@@ -233,7 +242,13 @@ export function dedupeSpotleArtists(artists: SpotleArtist[]): SpotleArtist[] {
 			byKey.set(key, artist);
 		}
 	}
-	return [...byKey.values()].sort((a, b) => a.index - b.index);
+	return [...byKey.values()]
+		.map((artist) =>
+			SPOTLE_DISPLAY_NAMES[artist.artist]
+				? { ...artist, artist: SPOTLE_DISPLAY_NAMES[artist.artist] }
+				: artist
+		)
+		.sort((a, b) => a.index - b.index);
 }
 
 export function getNextSpotleArrow(current: SpotleArrowDirection): SpotleArrowDirection {

@@ -1,5 +1,49 @@
 import type { AttributeConfig, CharacterRecord, FeedbackState, GuessFeedback } from './types';
 
+/**
+ * Narutodle's original shows Kekkei Genkai by TYPE ("Nature
+ * Transformation", "Body Enhancement", "Dôjutsu"), while solver data
+ * also carries specific names (Haku = "Ice Release"). Comparing names
+ * eliminated Orochimaru on a yellow/partial tile on 2027-01-02: Haku's
+ * type intersects Orochimaru's types, his specific name does not
+ * intersect Orochimaru's names. Map specifics to their type so array
+ * partial/green/red semantics match the original's taxonomy whichever
+ * field a record carries.
+ */
+const KEKKEI_GENKAI_TYPES: Record<string, string> = {
+	'Boil Release': 'Nature Transformation',
+	'Dust Release': 'Nature Transformation',
+	'Explosion Release': 'Nature Transformation',
+	'Ice Release': 'Nature Transformation',
+	'Lava Release': 'Nature Transformation',
+	'Magnet Release': 'Nature Transformation',
+	'Storm Release': 'Nature Transformation',
+	'Wood Release': 'Nature Transformation',
+	"Jūgo's Clan's Kekkei Genkai": 'Body Enhancement',
+	"Sakon and Ukon's Kekkei Genkai": 'Body Enhancement',
+	Shikotsumyaku: 'Body Enhancement',
+	Byakugan: 'Dôjutsu',
+	'Eternal Mangekyō Sharingan': 'Dôjutsu',
+	'Mangekyō Sharingan': 'Dôjutsu',
+	'Rinne Sharingan': 'Dôjutsu',
+	Rinnegan: 'Dôjutsu',
+	Sharingan: 'Dôjutsu'
+};
+
+/**
+ * Names as the original game knows them. Solver data calls the Fourth
+ * Raikage "A (Fourth Raikage)"; narutodle.net only accepts "A", so the
+ * solver must display/search the original's name or its suggestion
+ * cannot be entered (2027-01-02 closest-match pick was rejected).
+ */
+const GAME_DLE_DISPLAY_NAMES: Record<string, string> = {
+	'A (Fourth Raikage)': 'A'
+};
+
+export function displayGameDleName(name: string): string {
+	return GAME_DLE_DISPLAY_NAMES[name] ?? name;
+}
+
 export function normalizeGameDleValue(
 	value: unknown,
 	attr: AttributeConfig
@@ -12,16 +56,24 @@ export function normalizeGameDleValue(
 		if (value.length === 0) {
 			return ['None'];
 		}
-		return value.map((entry) => {
+		const values = value.map((entry) => {
 			if (entry === null || entry === undefined) {
 				return 'None';
 			}
 			if (typeof entry === 'object') {
+				// Kekkei Genkai objects carry both name and type; the
+				// original compares types.
+				const typeField = (entry as { type?: unknown }).type;
+				if (attr.key.startsWith('kekkeiGenkai') && typeField) return String(typeField);
 				const nameField = (entry as { name?: unknown }).name;
 				return nameField ? String(nameField) : JSON.stringify(entry);
 			}
 			return String(entry);
 		});
+		if (attr.key.startsWith('kekkeiGenkai')) {
+			return [...new Set(values.map((v) => KEKKEI_GENKAI_TYPES[v] ?? v))];
+		}
+		return values;
 	}
 
 	if (typeof value === 'number') {

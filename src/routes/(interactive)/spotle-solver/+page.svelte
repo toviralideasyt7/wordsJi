@@ -360,7 +360,7 @@ import AuthorCard from '$lib/components/AuthorCard.svelte';
                                         <div class="bg-white border border-slate-200 rounded-3xl p-5">
                                                 <h3 class="text-sm font-semibold text-slate-600 mb-3">Quick Picks</h3>
                                                 <div class="flex flex-wrap gap-2 text-xs">
-                                                        {#each ['Drake', 'Taylor Swift', 'Bad Bunny', 'The Weeknd', 'Ed Sheeran', 'Beyonce'] as name}
+                                                        {#each ['Drake', 'Taylor Swift', 'Bad Bunny', 'The Weeknd', 'Ed Sheeran', 'Beyoncé'] as name}
                                                                 {@const artist = artists.find((a) => a.artist === name)}
                                                                 {#if artist}
                                                                         <button

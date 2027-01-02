@@ -131,7 +131,7 @@ export const GAME_SOLVER_CONFIGS: Record<SolverGameKey, GameSolverConfig> = {
 			{ key: 'gender', label: 'Gender', type: 'string', compareType: 'exact' },
 			{ key: 'affiliations', label: 'Affiliations', type: 'array', compareType: 'contains' },
 			{ key: 'jutsusTypes', label: 'Jutsu Types', type: 'array', compareType: 'contains' },
-			{ key: 'kekkeiGenkais', label: 'Kekkei Genkai', type: 'array', compareType: 'contains' },
+			{ key: 'kekkeiGenkaiTypes', label: 'Kekkei Genkai', type: 'array', compareType: 'contains' },
 			{ key: 'natureTypes', label: 'Nature Types', type: 'array', compareType: 'contains' },
 			{ key: 'classifications', label: 'Attributes', type: 'array', compareType: 'contains' },
 			{ key: 'debut', label: 'Debut Arc (chapter)', type: 'number', compareType: 'numeric' }

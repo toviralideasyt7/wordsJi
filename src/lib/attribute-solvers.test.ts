@@ -29,7 +29,7 @@ import {
 import marvelComics from './data/marveldle-comics.json';
 import marvelMcu from './data/marveldle-mcu.json';
 import { GAME_SOLVER_CONFIGS } from './game-dle/config';
-import { closestGameDleMatches, filterGameDleCandidates, suggestGameDleGuess } from './game-dle/filter';
+import { closestGameDleMatches, displayGameDleName, filterGameDleCandidates, matchesGameDleFeedback, suggestGameDleGuess } from './game-dle/filter';
 import type { CharacterRecord, FeedbackState } from './game-dle/types';
 import { calculateFeedback, filterCandidates } from './soundmap/algorithm';
 import type { Artist } from './soundmap/types';
@@ -461,5 +461,62 @@ describe('soundmap direction labels describe the guess', () => {
 		expect(feedback.debut).toBe('earlier'); // guess debuted earlier than answer
 		expect(filterCandidates([beatles, abba], [{ artist: beatles, feedback }]).map((a) => a.name))
 			.toEqual(['ABBA']);
+	});
+});
+
+describe('loop-3 attribute replay fixes', () => {
+	it('narutodle Kekkei Genkai taxonomy: Haku partial keeps Orochimaru', () => {
+		// Jan 2 #975: Haku tile yellow (partial). Original compares types
+		// (Haku Nature Transformation vs Orochimaru Body Enhancement +
+		// Nature Transformation); solver compared specific names (Ice
+		// Release) and eliminated the answer, 0 exact candidates.
+		const attrs = GAME_SOLVER_CONFIGS.narutodle.attributes;
+		const kekkei = attrs.find((a) => a.label === 'Kekkei Genkai')!;
+		expect(kekkei.key).toBe('kekkeiGenkaiTypes');
+		const haku: CharacterRecord = {
+			championName: 'Haku', gender: 'Male', affiliations: ['Kiri'],
+			jutsusTypes: ['Ninjutsu', 'Taijutsu'],
+			kekkeiGenkais: [{ name: 'Ice Release', type: 'Nature Transformation' }],
+			kekkeiGenkaiTypes: ['Nature Transformation'],
+			natureTypes: ['Wind', 'Water'], classifications: ['Mercenary Ninja'], debut: 15
+		};
+		const orochimaru: CharacterRecord = {
+			championName: 'Orochimaru', gender: 'Male', affiliations: ['Konoha', 'Akatsuki', 'Oto'],
+			jutsusTypes: ['Ninjutsu', 'Taijutsu'],
+			kekkeiGenkais: [
+				{ name: "Jūgo's Clan's Kekkei Genkai", type: 'Body Enhancement' },
+				{ name: 'Wood Release', type: 'Nature Transformation' }
+			],
+			kekkeiGenkaiTypes: ['Body Enhancement', 'Nature Transformation'],
+			natureTypes: ['Wind', 'Lightning', 'Earth', 'Water', 'Fire'],
+			classifications: ['Missing-nin'], debut: 45
+		};
+		// Partial semantics hold whichever field carries the values.
+		expect(matchesGameDleFeedback(kekkei, haku[kekkei.key], orochimaru[kekkei.key], 'yellow_up')).toBe(true);
+		expect(matchesGameDleFeedback({ ...kekkei, key: 'kekkeiGenkais' }, haku.kekkeiGenkais, orochimaru.kekkeiGenkais, 'yellow_up')).toBe(true);
+		expect(matchesGameDleFeedback(kekkei, ['Ice Release'], ['Wood Release', 'Shikotsumyaku'], 'yellow_up')).toBe(true);
+		const feedback: Record<string, FeedbackState> = {
+			gender: 'green', affiliations: 'red', jutsusTypes: 'green',
+			kekkeiGenkaiTypes: 'yellow_up', natureTypes: 'yellow_up',
+			classifications: 'red', debut: 'yellow_up'
+		};
+		const kept = filterGameDleCandidates([haku, orochimaru], attrs, [{ character: haku, feedback }]);
+		expect(kept.map((c) => c.championName)).toContain('Orochimaru');
+	});
+
+	it('narutodle display name matches the original: A, not A (Fourth Raikage)', () => {
+		expect(displayGameDleName('A (Fourth Raikage)')).toBe('A');
+		expect(displayGameDleName('Orochimaru')).toBe('Orochimaru');
+		expect(matchesSearchText(displayGameDleName('A (Fourth Raikage)'), 'A')).toBe(true);
+	});
+
+	it('spotle Beyoncé accent in display data, search still matches unaccented', () => {
+		const beyonce: SpotleArtist = {
+			index: 42, artist: 'Beyonce', country: 'us', genre: 'Pop', gender: 'f',
+			group_size: 1, debut_album_year: 2003, uri: 'spotify:artist:x'
+		};
+		const [deduped] = dedupeSpotleArtists([beyonce]);
+		expect(deduped.artist).toBe('Beyoncé');
+		expect(matchesSearchText(deduped.artist, 'Beyonce')).toBe(true);
 	});
 });

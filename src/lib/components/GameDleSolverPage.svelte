@@ -3,7 +3,8 @@
         import { onVisible } from '$lib/on-visible';
         import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
         import { GAME_SOLVER_CONFIGS, getSolverCrossLinks } from '$lib/game-dle/config';
-        import { closestGameDleMatches, filterGameDleCandidates, suggestGameDleGuess } from '$lib/game-dle/filter';
+        import { closestGameDleMatches,
+                displayGameDleName, filterGameDleCandidates, suggestGameDleGuess } from '$lib/game-dle/filter';
         import { matchesSearchText } from '$lib/text-search';
         import { gameSolverSeoContent } from '$lib/game-dle/seo-content';
         import type {
@@ -102,7 +103,7 @@
                 return characters
                         .filter((character) => {
                                 const rawName = character[config.nameKey];
-                                return typeof rawName === 'string' && matchesSearchText(rawName, searchQuery);
+                                return typeof rawName === 'string' && (matchesSearchText(rawName, searchQuery) || matchesSearchText(displayGameDleName(rawName), searchQuery));
                         })
                         .slice(0, 10);
         });
@@ -161,7 +162,7 @@
 
         function getDisplayName(character: CharacterRecord): string {
                 const value = character[config.nameKey];
-                return typeof value === 'string' ? value : 'Unknown';
+                return typeof value === 'string' ? displayGameDleName(value) : 'Unknown';
         }
 
         function handleSelectCharacter(character: CharacterRecord): void {
