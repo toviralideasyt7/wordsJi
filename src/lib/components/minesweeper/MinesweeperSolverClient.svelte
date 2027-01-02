@@ -2,11 +2,17 @@
   import { onMount } from 'svelte';
 
   import {
+    BOARD_PRESETS,
+    boardToText,
+    buildSolveMessage,
+    cellStateClasses,
     cloneBoard,
     countFlaggedMinesInBoard,
     createInitialBoard,
     isEditableEventTarget,
+    parseBoardText,
     solveMinesweeperJS,
+    type BoardPreset,
   } from '$lib/minesweeper/solver';
   import { NUMBER_COLORS, type Cell, type SelectedTool, type SolverResult } from '$lib/minesweeper/types';
 
@@ -29,6 +35,9 @@
   let minesLeft = $state(DEFAULT_MINES);
   let isSolving = $state(false);
   let cellSize = $state(32);
+  let importText = $state('');
+  let importMessage = $state('');
+  let importFailed = $state(false);
 
   onMount(() => {
     const onResize = () => updateCellSize();
@@ -78,11 +87,11 @@
     return Math.min(width * height - 1, Math.max(1, value || 1));
   }
 
-  function updateCellSize(): void {
+  function updateCellSize(boardWidth = width, boardHeight = height): void {
     const maxWidth = window.innerWidth - 40;
     const maxHeight = window.innerHeight - 420;
-    const maxCellWidth = Math.floor(maxWidth / width);
-    const maxCellHeight = Math.floor(maxHeight / height);
+    const maxCellWidth = Math.floor(maxWidth / boardWidth);
+    const maxCellHeight = Math.floor(maxHeight / boardHeight);
     cellSize = Math.min(40, Math.max(24, Math.min(maxCellWidth, maxCellHeight)));
   }
 
@@ -92,6 +101,61 @@
     message = 'Fill the board with numbers and flags, then click Solve to find safe moves!';
     hoveredCell = null;
     updateCellSize();
+  }
+
+  // Loop-4 (l): one-click standard difficulties. The click is the explicit
+  // consent to start a fresh board at that size; typing in Width/Height
+  // still never wipes entered cells (MS-01 guard untouched).
+  function applyPreset(preset: BoardPreset): void {
+    width = preset.width;
+    height = preset.height;
+    mines = preset.mines;
+    board = createInitialBoard(preset.width, preset.height);
+    minesLeft = preset.mines;
+    hoveredCell = null;
+    importMessage = '';
+    message = `${preset.name} board ready: ${preset.width} wide x ${preset.height} high, ${preset.mines} mines. Enter the numbers your game shows, or paste the board below.`;
+    updateCellSize(preset.width, preset.height);
+  }
+
+  function isPresetActive(preset: BoardPreset): boolean {
+    return width === preset.width && height === preset.height && mines === preset.mines;
+  }
+
+  // Loop-4 (n): paste/import a whole board as text. A bad paste only sets
+  // the error line — the entered board is never clobbered.
+  function handleImportBoard(): void {
+    const parsed = parseBoardText(importText);
+    if (!parsed.ok) {
+      importFailed = true;
+      importMessage = parsed.error;
+      return;
+    }
+    const effectiveMines = Math.min(mines, parsed.width * parsed.height - 1);
+    if (parsed.flags > effectiveMines) {
+      importFailed = true;
+      importMessage = `That board has ${parsed.flags} flags but the mine count is ${effectiveMines}. Raise Mines first — board not changed.`;
+      return;
+    }
+    width = parsed.width;
+    height = parsed.height;
+    applyBoardChange(parsed.board);
+    hoveredCell = null;
+    importFailed = false;
+    importMessage = `Imported a ${parsed.width} x ${parsed.height} board (${parsed.flags} flags). Click Find Next Move.`;
+    message = 'Board imported. Click Find Next Move to find safe squares and mines.';
+    updateCellSize(parsed.width, parsed.height);
+  }
+
+  async function handleCopyBoard(): Promise<void> {
+    importText = boardToText(board);
+    importFailed = false;
+    try {
+      await navigator.clipboard.writeText(importText);
+      importMessage = 'Current board copied as text (solver markers export as hidden cells).';
+    } catch {
+      importMessage = 'Current board is in the box below — copy it manually.';
+    }
   }
 
   function setWidthValue(value: string): void {
@@ -143,8 +207,10 @@
     const nextBoard = cloneBoard(board);
     const cell = nextBoard[y][x];
 
-    if ((cell.state === 'greenFlag' || cell.state === 'safe') && selectedTool !== 'clear') return;
-
+    // Loop-4 (n): a solver marker (green safe / % guess) converts straight
+    // into the entered number/flag with the selected tool — no Clear
+    // Results + re-entry round trip. Entered numbers persist across
+    // Find Next Move and Clear Results; markers are overlay only.
     if (selectedTool === 'clear') {
       cell.state = 'hidden';
       cell.value = -2;
@@ -171,7 +237,7 @@
     const nextBoard = cloneBoard(board);
     const cell = nextBoard[y][x];
 
-    if (cell.state === 'greenFlag' || cell.state === 'safe' || cell.state === 'revealed') return;
+    if (cell.state === 'revealed') return;
 
     if (cell.state === 'flagged') {
       cell.state = 'hidden';
@@ -184,6 +250,69 @@
     }
 
     applyBoardChange(nextBoard);
+  }
+
+  function focusCell(x: number, y: number): void {
+    const el = document.querySelector<HTMLButtonElement>(`[data-cell="${x},${y}"]`);
+    el?.focus();
+  }
+
+  // Loop-4 (n): keyboard entry on a focused cell. Arrows move between
+  // cells; 0-8/F/G enter that value and advance right (wrapping to the
+  // next row) so a revealed row can be typed without touching the mouse;
+  // C/Backspace/Delete clears in place. stopPropagation keeps the global
+  // tool-shortcut handler from also firing (and focus is moved explicitly,
+  // so re-rendering the board never drops it).
+  function handleCellKeyDown(event: KeyboardEvent, x: number, y: number): void {
+    const boardWidth = board[0]?.length ?? 0;
+    const boardHeight = board.length;
+    const advance = () => {
+      const nextX = x + 1 < boardWidth ? x + 1 : 0;
+      const nextY = x + 1 < boardWidth ? y : Math.min(boardHeight - 1, y + 1);
+      requestAnimationFrame(() => focusCell(nextX, nextY));
+    };
+    const enterWithTool = (tool: SelectedTool) => {
+      selectedTool = tool;
+      const nextBoard = cloneBoard(board);
+      const cell = nextBoard[y][x];
+      if (tool === 'clear') {
+        cell.state = 'hidden';
+        cell.value = -2;
+      } else if (tool === 'flag') {
+        cell.state = 'flagged';
+        cell.value = -1;
+      } else if (tool === 'greenFlag') {
+        cell.state = 'greenFlag';
+        cell.value = -2;
+      } else {
+        cell.state = 'revealed';
+        cell.value = parseInt(tool, 10);
+      }
+      cell.probability = tool === 'greenFlag' ? 1 : undefined;
+      applyBoardChange(nextBoard);
+    };
+
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      event.stopPropagation();
+      const dx = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+      const dy = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+      focusCell(Math.min(boardWidth - 1, Math.max(0, x + dx)), Math.min(boardHeight - 1, Math.max(0, y + dy)));
+    } else if (event.key >= '0' && event.key <= '8') {
+      event.preventDefault();
+      event.stopPropagation();
+      enterWithTool(event.key as SelectedTool);
+      advance();
+    } else if (event.key === 'f' || event.key === 'F' || event.key === 'g' || event.key === 'G') {
+      event.preventDefault();
+      event.stopPropagation();
+      enterWithTool(event.key.toLowerCase() === 'f' ? 'flag' : 'greenFlag');
+      advance();
+    } else if (event.key === 'c' || event.key === 'C' || event.key === 'Backspace' || event.key === 'Delete') {
+      event.preventDefault();
+      event.stopPropagation();
+      enterWithTool('clear');
+    }
   }
 
   function applySolverResult(sourceBoard: Cell[][], result: SolverResult): Cell[][] {
@@ -208,33 +337,8 @@
     return nextBoard;
   }
 
-  function updateMessageFromResult(result: SolverResult, allMoves = false): void {
-    if (result.inconsistent) {
-      message = `This board cannot be right: ${result.inconsistentReason ?? 'a number cannot be satisfied by its neighbours. Check the numbers and flags you entered.'}`;
-      return;
-    }
-    if (result.safeCells.length > 0 || result.mineCells.length > 0) {
-      const parts: string[] = [];
-      if (result.safeCells.length > 0) {
-        parts.push(`${result.safeCells.length} safe square${result.safeCells.length > 1 ? 's' : ''} found${allMoves ? '' : ' (green flags)'}`);
-      }
-      if (result.mineCells.length > 0) {
-        parts.push(`${result.mineCells.length} mine${result.mineCells.length > 1 ? 's' : ''} found${allMoves ? '' : ' (red flags)'}`);
-      }
-      message = `${allMoves ? 'All moves found! ' : ''}${parts.join(' | ')}. Replace green flags with actual numbers and solve again!${
-        !allMoves && result.probabilityCells.length > 0
-          ? ` The ${result.probabilityCells.length} cells marked with a percentage are the safest guesses for the rest (that % is the chance each is safe).`
-          : ''
-      }`;
-      return;
-    }
-
-    if (!allMoves && result.probabilityCells.length > 0) {
-      message = `No definite solution found. The ${result.probabilityCells.length} safest guess${result.probabilityCells.length > 1 ? 'es are' : ' is'} marked with a safety percentage — click the highest one.`;
-      return;
-    }
-
-    message = allMoves ? 'No definite moves found. Add more numbers to the board.' : 'No solution found. Please add more numbers to the board.';
+  function updateMessageFromResult(result: SolverResult, flagsBefore: number, allMoves = false): void {
+    message = buildSolveMessage(result, { flagsBefore, allMoves });
   }
 
   async function handleSolve(): Promise<void> {
@@ -242,10 +346,11 @@
     message = 'Analyzing board...';
     await new Promise((resolve) => window.setTimeout(resolve, 10));
 
+    const flagsBefore = countFlaggedMinesInBoard(board);
     const result = solveMinesweeperJS(board, mines);
     const nextBoard = applySolverResult(board, result);
     applyBoardChange(nextBoard);
-    updateMessageFromResult(result);
+    updateMessageFromResult(result, flagsBefore);
     isSolving = false;
   }
 
@@ -254,11 +359,17 @@
     message = 'Finding all possible moves...';
 
     let currentBoard = cloneBoard(board);
+    const flagsBefore = countFlaggedMinesInBoard(board);
     const safeSeen = new Set<string>();
     const mineSeen = new Set<string>();
+    let inconsistentResult: SolverResult | null = null;
 
     for (let iteration = 0; iteration < 50; iteration += 1) {
       const result = solveMinesweeperJS(currentBoard, mines);
+      if (result.inconsistent) {
+        inconsistentResult = result;
+        break;
+      }
       if (result.safeCells.length === 0 && result.mineCells.length === 0) break;
 
       for (const [x, y] of result.safeCells) safeSeen.add(`${x},${y}`);
@@ -268,14 +379,19 @@
     }
 
     applyBoardChange(currentBoard);
-    updateMessageFromResult(
-      {
-        safeCells: Array.from({ length: safeSeen.size }, () => [0, 0] as [number, number]),
-        mineCells: Array.from({ length: mineSeen.size }, () => [0, 0] as [number, number]),
-        probabilityCells: [],
-      },
-      true
-    );
+    if (inconsistentResult && safeSeen.size === 0 && mineSeen.size === 0) {
+      updateMessageFromResult(inconsistentResult, flagsBefore, true);
+    } else {
+      updateMessageFromResult(
+        {
+          safeCells: Array.from({ length: safeSeen.size }, () => [0, 0] as [number, number]),
+          mineCells: Array.from({ length: mineSeen.size }, () => [0, 0] as [number, number]),
+          probabilityCells: [],
+        },
+        flagsBefore,
+        true
+      );
+    }
     isSolving = false;
   }
 
@@ -290,7 +406,7 @@
     );
 
     applyBoardChange(nextBoard);
-    message = 'Solver results cleared. Fill in the actual numbers from your game.';
+    message = 'Solver markers cleared — your entered numbers and flags are still on the board. Fill in any new numbers from your game.';
   }
 
   function isToolSelected(tool: SelectedTool): boolean {
@@ -303,27 +419,7 @@
   }
 
   function getCellStateClasses(cell: Cell, x: number, y: number): string {
-    const isHovered = hoveredCell?.x === x && hoveredCell?.y === y;
-
-    if (cell.state === 'hidden') {
-      return isHovered
-        ? 'border-blue-700 bg-gradient-to-br from-blue-300 to-blue-500'
-        : 'border-blue-700 bg-gradient-to-br from-blue-400 to-blue-600';
-    }
-
-    if (cell.state === 'revealed' || cell.state === 'flagged') {
-      return 'border-slate-400 bg-gradient-to-br from-slate-100 to-slate-200';
-    }
-
-    if (cell.state === 'greenFlag') {
-      return 'border-teal-500 bg-gradient-to-br from-teal-100 to-teal-200';
-    }
-
-    if (cell.state === 'safe') {
-      return 'border-amber-500 bg-gradient-to-br from-amber-100 to-amber-200';
-    }
-
-    return 'border-amber-600 bg-gradient-to-br from-amber-300 to-amber-500';
+    return cellStateClasses(cell, hoveredCell?.x === x && hoveredCell?.y === y);
   }
 
   function getCellContent(cell: Cell): string {
@@ -361,6 +457,22 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Board presets">
+              {#each BOARD_PRESETS as preset}
+                <button
+                  class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                    isPresetActive(preset)
+                      ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-lg'
+                      : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                  }`}
+                  onclick={() => applyPreset(preset)}
+                  title={`${preset.name}: ${preset.width} wide x ${preset.height} high, ${preset.mines} mines (starts a fresh board)`}
+                  type="button"
+                >
+                  {preset.name} {preset.width}x{preset.height}/{preset.mines}
+                </button>
+              {/each}
+            </div>
             <label class="flex items-center gap-2">
               <span class="text-xs text-slate-300">Width:</span>
               <input
@@ -542,8 +654,12 @@
                 {#each row as cell, x}
                   <button
                     class={`flex items-center justify-center border-2 font-bold transition-all duration-150 ease-in-out ${getCellStateClasses(cell, x, y)}`}
+                    data-cell={`${x},${y}`}
+                    data-state={cell.state}
+                    data-value={cell.state === 'revealed' ? cell.value : undefined}
                     style={`width:${cellSize}px;height:${cellSize}px;font-size:${cell.state === 'safe' ? cellSize * 0.34 : cellSize * 0.55}px;${getCellTextColor(cell) ? `color:${getCellTextColor(cell)};` : ''}`}
                     onclick={() => handleCellClick(x, y)}
+                    onkeydown={(event) => handleCellKeyDown(event, x, y)}
                     oncontextmenu={(event) => handleCellRightClick(event, x, y)}
                     onmouseenter={() => (hoveredCell = { x, y })}
                     onmouseleave={() => (hoveredCell = null)}
@@ -558,6 +674,45 @@
           </div>
         </div>
 
+        <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+          <h3 class="mb-2 text-base font-bold text-white">Paste / import a board</h3>
+          <p class="mb-3 text-sm text-slate-300">
+            One row per line: <code class="rounded bg-white/10 px-1">.</code> hidden,
+            <code class="rounded bg-white/10 px-1">F</code> flag,
+            <code class="rounded bg-white/10 px-1">0</code>-<code class="rounded bg-white/10 px-1">8</code> revealed numbers.
+            Spaces and commas between cells are ignored. Example row:
+            <code class="rounded bg-white/10 px-1">..F110...</code>
+            A bad paste shows an error and leaves your current board untouched.
+          </p>
+          <textarea
+            bind:value={importText}
+            class="w-full rounded-xl border border-white/20 bg-black/30 px-3 py-2 font-mono text-sm leading-5 text-white outline-none focus:border-indigo-400"
+            placeholder={'.........\n..111....\n..100....\n..111....'}
+            rows="6"
+            spellcheck="false"
+            aria-label="Paste board as text"
+          ></textarea>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              class="rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all hover:from-teal-600 hover:to-emerald-600"
+              onclick={handleImportBoard}
+              type="button"
+            >
+              Import board
+            </button>
+            <button
+              class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100 transition-all hover:bg-white/20"
+              onclick={handleCopyBoard}
+              type="button"
+            >
+              Copy current board as text
+            </button>
+            {#if importMessage}
+              <p class={`text-sm ${importFailed ? 'text-red-300' : 'text-teal-300'}`} role={importFailed ? 'alert' : 'status'}>{importMessage}</p>
+            {/if}
+          </div>
+        </div>
+
         <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
           <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-white">
             <span class="text-2xl">{@html '&#128214;'}</span> How to use the Minesweeper Solver
@@ -566,11 +721,11 @@
             <div class="space-y-2">
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">1.</span>
-                Set the board size and number of mines to match your game.
+                Pick a preset (Beginner 9x9/10, Intermediate 16x16/40, Expert 30x16/99) or set width, height and mines to match your game.
               </p>
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">2.</span>
-                Click a tool, then click board cells to enter numbers or mark flags.
+                Click a tool, then click cells to enter numbers or flags — or paste the whole board as text below. Clicking a cell and typing 0-8 enters numbers fast.
               </p>
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">3.</span>
@@ -584,11 +739,11 @@
               </p>
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">5.</span>
-                Green markers are safe squares. Red markers are mines.
+                Green markers are safe squares, red flags are mines. After clicking a green square in your game, click its marker here and enter the number it revealed — entered numbers stay put between solves.
               </p>
               <p class="flex items-start gap-2">
                 <span class="text-teal-400">6.</span>
-                When no forced move exists, up to five cells are marked with their safety percentage — the safest guesses on the board.
+                Only when no forced move exists, up to five cells are marked with their safety percentage — the safest guesses on the board, including on the opening move.
               </p>
             </div>
           </div>
@@ -604,6 +759,7 @@
             <span><kbd class="rounded bg-white/10 px-1.5 py-0.5">G</kbd> Safe tool</span>
             <span><kbd class="rounded bg-white/10 px-1.5 py-0.5">C</kbd> Clear tool</span>
             <span><kbd class="rounded bg-white/10 px-1.5 py-0.5">R</kbd> Reset board</span>
+            <span>On a focused cell: <kbd class="rounded bg-white/10 px-1.5 py-0.5">0-8</kbd>/<kbd class="rounded bg-white/10 px-1.5 py-0.5">F</kbd> types the value and moves right, <kbd class="rounded bg-white/10 px-1.5 py-0.5">←↑↓→</kbd> moves between cells</span>
           </div>
         </div>
 

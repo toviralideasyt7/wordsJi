@@ -24,6 +24,9 @@ export interface SolverResult {
   safeCells: Array<[number, number]>;
   mineCells: Array<[number, number]>;
   probabilityCells: Array<[number, number, number]>;
+  /** True when no numbers are entered, so every hidden cell is equally
+   * likely safe and the % marks are arbitrary picks, not guidance. */
+  probabilityUniform?: boolean;
   /** A revealed number cannot be satisfied (more flags than the number, or
    * more mines needed than hidden neighbours) — entered board is wrong. */
   inconsistent?: boolean;
